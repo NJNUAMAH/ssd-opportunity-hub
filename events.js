@@ -36,7 +36,7 @@ window.EVENTS_DATA = [
       "Practical insights on overcoming funding barriers, IELTS/GRE waivers, and interview prep.",
       "Peer-to-peer mentorship connections across climate, water, energy, and sustainability tracks."
     ],
-    link: "https://forms.gle/i3Zi9vHBMrDKo7V17",
-    linkLabel: "Share Your Story / Nominate an Alumnus ↗"
+    link: "mailto:njnuamah@gmail.com?subject=SSD%20Alumni%20Spotlight%20%E2%80%93%20Share%20My%20Story&body=Hello%20SSD%20Opportunity%20Hub%20Team%2C%0A%0AI%20would%20like%20to%20share%20my%20fellowship%2Fscholarship%20story%20(or%20nominate%20an%20SSD%20alumnus)%3A%0A%0A-%20Full%20Name%3A%0A-%20Graduation%20Year%20%26%20Track%3A%0A-%20Award%20%2F%20University%3A%0A-%20Contact%20Details%3A",
+    linkLabel: "Share Your Story / Nominate an Alumnus ✉"
   }
 ];
