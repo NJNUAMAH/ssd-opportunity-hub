@@ -477,7 +477,6 @@
         border: 1px solid rgba(251, 191, 36, 0.65);
         box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.5);
       }
-      /* Clear Liquid-Glass Dock Overlaid at Bottom */
       .vapor-photo-glass-dock {
         position: relative;
         z-index: 2;
@@ -1256,10 +1255,14 @@
         const location = escapeHtml(ev.location || "UESD, Somanya");
         const rawCardImg = ev.cardImage || ev.image || FALLBACK_IMAGE;
         const cardImg = escapeHtml(rawCardImg);
-        const altExtImg = escapeHtml(rawCardImg.replace(/\.jpeg$/i, ".jpg"));
+        const altExtImg = escapeHtml(
+          /\.jpeg$/i.test(rawCardImg)
+            ? rawCardImg.replace(/\.jpeg$/i, ".jpg")
+            : rawCardImg.replace(/\.jpg$/i, ".jpeg")
+        );
         return `
           <article class="vapor-photo-event" onclick="openEventModal('${id}')">
-            <img class="vapor-photo-bg" src="${cardImg}" alt="${title}" loading="lazy" onerror="if(this.dataset.triedJpg!=='1'&&this.src!=='${altExtImg}'){this.dataset.triedJpg='1';this.src='${altExtImg}';return;}this.onerror=null;this.src='${FALLBACK_IMAGE}';" />
+            <img class="vapor-photo-bg" src="${cardImg}" alt="${title}" loading="lazy" onerror="if(this.dataset.triedAlt!=='1'&&this.src!=='${altExtImg}'){this.dataset.triedAlt='1';this.src='${altExtImg}';return;}this.onerror=null;this.src='${FALLBACK_IMAGE}';" />
             <div class="vapor-photo-scrim"></div>
             <div class="vapor-photo-top">
               <span class="vapor-photo-pill">${type}</span>
