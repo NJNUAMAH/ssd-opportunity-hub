@@ -10,7 +10,7 @@ window.EVENTS_DATA = [
     location: "Online (Zoom / Google Meet)",
     speaker: "SSD Fellowship Alumni & Guest Scholars",
     image: "./images/campus-uesd.jpeg",
-    cardImage: "./images/ssd-clinic-host.jpg",
+    cardImage: "./images/prof-amoah.jpg?v=2",
     comingSoon: true,
     highlights: [
       "Step-by-step breakdown of winning Statements of Purpose and Research Concept Notes.",
