@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./style.css?v=12" />
+  <link rel="stylesheet" href="./style.css?v=13" />
   <style>
     .modal-backdrop.open { display: flex; opacity: 1; pointer-events: auto; }
     #categoryBriefingModal, #resourceModal, #submitOpportunityModal, #eventModal { z-index: 1950; }
@@ -57,21 +57,39 @@
     <div class="hero-bg" id="heroBg"></div>
     <div class="hero-gradient"></div>
     <nav class="navbar">
-      <a href="#" class="brand" onclick="collapseAllSections()">
-        <span class="brand-logo-wrap">
-          <img src="./images/logo.png?v=7" alt="SSD Opportunity Hub Crest" onerror="this.onerror=null;this.src='./images/campus-uesd.jpeg';" />
-        </span>
-        SSD <span>Opportunity Hub</span>
-      </a>
-      <div class="nav-links">
-        <a role="button" tabindex="0" onclick="collapseAllSections()" class="active-link">Home</a>
-        <a role="button" tabindex="0" onclick="openCategoryBriefing('Scholarship')">Scholarships (21)</a>
-        <a role="button" tabindex="0" onclick="openCategoryBriefing('Competitions')">Competitions (8)</a>
-        <a role="button" tabindex="0" onclick="openCategoryBriefing('Conferences and Workshops')">Conferences &amp; Workshops (10)</a>
-        <a role="button" tabindex="0" onclick="toggleDisclosure('eventsDisclosure', true)">Events</a>
-        <a role="button" tabindex="0" onclick="toggleDisclosure('resourceDisclosure', true)">Resource Center</a>
-        <a role="button" tabindex="0" onclick="toggleDisclosure('aboutDisclosure', true)">About</a>
-        <a role="button" tabindex="0" onclick="openSubmitOpportunityModal()" class="nav-cta">+ Submit an Opportunity</a>
+      <div class="nav-left-group">
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open navigation menu" aria-expanded="false" onclick="toggleMobileNav()">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+
+        <a href="#" class="brand" onclick="collapseAllSections(); closeMobileNav();">
+          <span class="brand-logo-wrap">
+            <img src="./images/logo.png?v=7" alt="SSD Opportunity Hub Crest" onerror="this.onerror=null;this.src='./images/campus-uesd.jpeg';" />
+          </span>
+          <span class="brand-text">SSD <span>Opportunity Hub</span></span>
+        </a>
+      </div>
+
+      <button type="button" class="mobile-search-btn" aria-label="Jump to search" onclick="focusMobileSearch()">
+        <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="7"></circle>
+          <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+        </svg>
+      </button>
+
+      <div class="nav-links" id="navLinksMenu">
+        <a role="button" tabindex="0" onclick="collapseAllSections(); closeMobileNav();" class="active-link">Home</a>
+        <a role="button" tabindex="0" onclick="openCategoryBriefing('Scholarship'); closeMobileNav();">Scholarships (21)</a>
+        <a role="button" tabindex="0" onclick="openCategoryBriefing('Competitions'); closeMobileNav();">Competitions (8)</a>
+        <a role="button" tabindex="0" onclick="openCategoryBriefing('Conferences and Workshops'); closeMobileNav();">Conferences &amp; Workshops (10)</a>
+        <a role="button" tabindex="0" onclick="toggleDisclosure('eventsDisclosure', true); closeMobileNav();">Events</a>
+        <a role="button" tabindex="0" onclick="toggleDisclosure('resourceDisclosure', true); closeMobileNav();">Resource Center</a>
+        <a role="button" tabindex="0" onclick="toggleDisclosure('aboutDisclosure', true); closeMobileNav();">About</a>
+        <a role="button" tabindex="0" onclick="openSubmitOpportunityModal(); closeMobileNav();" class="nav-cta">+ Submit an Opportunity</a>
       </div>
     </nav>
     <div class="hero-center">
@@ -467,7 +485,7 @@
   <script src="./conferences.js?v=8"></script>
   <script src="./resources.js?v=8"></script>
   <script src="./events.js?v=3"></script>
-  <script src="./app.js?v=19"></script>
+  <script src="./app.js?v=20"></script>
   <script src="./monarch.js?v=12"></script>
 </body>
 </html>
