@@ -89,6 +89,28 @@
     setTimeout(() => input.focus(), 250);
   }
 
+  function scrollToTopInstant() {
+    window.scrollTo({ top: 0, behavior: "auto" });
+  }
+  function initBackToTopButton() {
+    if (document.getElementById("backToTopBtn")) return;
+    const btn = document.createElement("button");
+    btn.id = "backToTopBtn";
+    btn.type = "button";
+    btn.className = "back-to-top-btn";
+    btn.setAttribute("aria-label", "Back to top");
+    btn.title = "Back to top";
+    btn.innerHTML = "↑";
+    btn.addEventListener("click", scrollToTopInstant);
+    document.body.appendChild(btn);
+
+    const updateVisibility = () => {
+      btn.classList.toggle("visible", window.scrollY > 420);
+    };
+    window.addEventListener("scroll", updateVisibility, { passive: true });
+    updateVisibility();
+  }
+
   function initEventsSlider() {
     const box = document.getElementById("uesd3dSlider");
     if (!box) return;
@@ -1546,6 +1568,7 @@
     renderResourceCenter();
     renderEventsSection();
     initEventsSlider();
+    initBackToTopButton();
   });
   window.toggleMobileNav = toggleMobileNav;
   window.closeMobileNav = closeMobileNav;
@@ -1570,4 +1593,5 @@
   window.filterEvents = filterEvents;
   window.openEventModal = openEventModal;
   window.closeEventModal = closeEventModal;
+  window.scrollToTopInstant = scrollToTopInstant;
 })();
