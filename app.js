@@ -1255,11 +1255,12 @@
         const location = escapeHtml(ev.location || "UESD, Somanya");
         const rawCardImg = ev.cardImage || ev.image || FALLBACK_IMAGE;
         const cardImg = escapeHtml(rawCardImg);
-        const altExtImg = escapeHtml(
-          /\.jpeg$/i.test(rawCardImg)
-            ? rawCardImg.replace(/\.jpeg$/i, ".jpg")
-            : rawCardImg.replace(/\.jpg$/i, ".jpeg")
-        );
+        const [pathPart, queryPart] = rawCardImg.split("?");
+        const querySuffix = queryPart ? `?${queryPart}` : "";
+        const altPath = /\.jpeg$/i.test(pathPart)
+          ? pathPart.replace(/\.jpeg$/i, ".jpg")
+          : pathPart.replace(/\.jpg$/i, ".jpeg");
+        const altExtImg = escapeHtml(`${altPath}${querySuffix}`);
         return `
           <article class="vapor-photo-event" onclick="openEventModal('${id}')">
             <img class="vapor-photo-bg" src="${cardImg}" alt="${title}" loading="lazy" onerror="if(this.dataset.triedAlt!=='1'&&this.src!=='${altExtImg}'){this.dataset.triedAlt='1';this.src='${altExtImg}';return;}this.onerror=null;this.src='${FALLBACK_IMAGE}';" />
