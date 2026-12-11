@@ -1,6 +1,7 @@
 window.EVENTS_DATA = [
   {
     id: "ssd-scholarship-clinic",
+    filterGroup: "Speaker",
     type: "Speaker Series & Application Clinic",
     status: "Upcoming",
     title: "SSD Global Scholarship & Fellowship Application Clinic",
@@ -10,7 +11,7 @@ window.EVENTS_DATA = [
     location: "Online (Zoom / Google Meet)",
     speaker: "SSD Fellowship Alumni & Guest Scholars",
     image: "./images/campus-uesd.jpeg",
-    cardImage: "./images/prof-amoah.jpg?v=2",
+    cardImage: "./images/prof-amoah.jpg?v=3",
     comingSoon: true,
     highlights: [
       "Step-by-step breakdown of winning Statements of Purpose and Research Concept Notes.",
@@ -20,6 +21,7 @@ window.EVENTS_DATA = [
   },
   {
     id: "ssd-senior-stories",
+    filterGroup: "Alumni",
     type: "Alumni & Senior Spotlight",
     status: "Featured Series",
     title: "From UESD to Global Fellowships: Stories from SSD Seniors",
@@ -29,7 +31,7 @@ window.EVENTS_DATA = [
     location: "SSD Opportunity Hub • Online",
     speaker: "UESD SSD Alumni & Graduate Scholars",
     image: "./images/campus-uesd.jpeg",
-    cardImage: "./images/ssd-senior-stories.jpeg",
+    cardImage: "./images/ssd-senior-stories.jpeg?v=3",
     comingSoon: false,
     highlights: [
       "First-hand timelines from final-year SSD projects to international graduate offers.",
