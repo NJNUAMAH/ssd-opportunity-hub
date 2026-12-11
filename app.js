@@ -202,9 +202,14 @@
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 22px;
       }
+      #eventsGrid.vapor-events-grid.single-result {
+        grid-template-columns: minmax(0, 520px);
+        justify-content: center;
+      }
       @media (max-width: 820px) {
         #resourceGrid.vapor-glass-grid,
-        #eventsGrid.vapor-events-grid {
+        #eventsGrid.vapor-events-grid,
+        #eventsGrid.vapor-events-grid.single-result {
           grid-template-columns: 1fr;
         }
         .vapor-shelf-wrap {
@@ -410,11 +415,14 @@
         height: 100%;
         object-fit: cover;
         object-position: top center;
+        image-rendering: auto;
+        transform: translateZ(0);
+        backface-visibility: hidden;
         transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
         z-index: 0;
       }
       .vapor-photo-event:hover .vapor-photo-bg {
-        transform: scale(1.04);
+        transform: translateZ(0) scale(1.03);
       }
       .vapor-photo-scrim {
         position: absolute;
@@ -425,7 +433,7 @@
           radial-gradient(380px circle at var(--mx) var(--my), rgba(255, 255, 255, 0.24), transparent 58%),
           linear-gradient(
             180deg,
-            rgba(4, 20, 15, 0.24) 0%,
+            rgba(4, 20, 15, 0.22) 0%,
             rgba(4, 20, 15, 0.0) 42%,
             rgba(4, 20, 15, 0.42) 68%,
             rgba(4, 20, 15, 0.72) 100%
@@ -1221,9 +1229,14 @@
     }
     const filtered = events.filter((ev) => {
       if (selectedEventFilter === "ALL") return true;
-      const hay = `${ev.type || ""} ${ev.title || ""} ${ev.summary || ""}`.toLowerCase();
-      if (selectedEventFilter === "Speaker") return hay.includes("speaker") || hay.includes("clinic") || hay.includes("webinar");
-      if (selectedEventFilter === "Alumni") return hay.includes("alumni") || hay.includes("senior") || hay.includes("stor");
+      if (ev.filterGroup) return ev.filterGroup === selectedEventFilter;
+      const typeOnly = String(ev.type || "").toLowerCase();
+      if (selectedEventFilter === "Speaker") {
+        return typeOnly.includes("speaker") || typeOnly.includes("clinic") || typeOnly.includes("webinar");
+      }
+      if (selectedEventFilter === "Alumni") {
+        return typeOnly.includes("alumni") || typeOnly.includes("senior") || typeOnly.includes("spotlight");
+      }
       return true;
     });
     let wrap = grid.parentElement?.classList.contains("vapor-shelf-wrap")
@@ -1236,6 +1249,7 @@
       wrap.appendChild(grid);
     }
     grid.className = "vapor-events-grid";
+    grid.classList.toggle("single-result", filtered.length === 1);
     if (!filtered.length) {
       grid.innerHTML = `
         <div style="grid-column:1/-1;background:rgba(255,255,255,0.78);border-radius:18px;padding:24px;text-align:center;color:var(--muted);">
@@ -1263,7 +1277,7 @@
         const altExtImg = escapeHtml(`${altPath}${querySuffix}`);
         return `
           <article class="vapor-photo-event" onclick="openEventModal('${id}')">
-            <img class="vapor-photo-bg" src="${cardImg}" alt="${title}" loading="lazy" onerror="if(this.dataset.triedAlt!=='1'&&this.src!=='${altExtImg}'){this.dataset.triedAlt='1';this.src='${altExtImg}';return;}this.onerror=null;this.src='${FALLBACK_IMAGE}';" />
+            <img class="vapor-photo-bg" src="${cardImg}" alt="${title}" loading="lazy" decoding="async" onerror="if(this.dataset.triedAlt!=='1'&&this.src!=='${altExtImg}'){this.dataset.triedAlt='1';this.src='${altExtImg}';return;}this.onerror=null;this.src='${FALLBACK_IMAGE}';" />
             <div class="vapor-photo-scrim"></div>
             <div class="vapor-photo-top">
               <span class="vapor-photo-pill">${type}</span>
