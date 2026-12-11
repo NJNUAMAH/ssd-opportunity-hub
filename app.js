@@ -68,6 +68,27 @@
   let s3dIndex = 0;
   let s3dTimer = null;
 
+  function toggleMobileNav() {
+    const menu = document.getElementById("navLinksMenu");
+    const btn = document.getElementById("mobileMenuBtn");
+    if (!menu) return;
+    const isOpen = menu.classList.toggle("mobile-open");
+    if (btn) btn.setAttribute("aria-expanded", String(isOpen));
+  }
+  function closeMobileNav() {
+    const menu = document.getElementById("navLinksMenu");
+    const btn = document.getElementById("mobileMenuBtn");
+    if (menu) menu.classList.remove("mobile-open");
+    if (btn) btn.setAttribute("aria-expanded", "false");
+  }
+  function focusMobileSearch() {
+    closeMobileNav();
+    const input = document.getElementById("searchInput");
+    if (!input) return;
+    input.scrollIntoView({ behavior: "smooth", block: "center" });
+    setTimeout(() => input.focus(), 250);
+  }
+
   function initEventsSlider() {
     const box = document.getElementById("uesd3dSlider");
     if (!box) return;
@@ -75,26 +96,22 @@
     const dots = Array.from(box.querySelectorAll(".s3d-dot"));
     const progress = document.getElementById("s3dProgressLine");
     if (!slides.length) return;
-
     function restartProgress() {
       if (!progress) return;
       progress.classList.remove("running");
       void progress.offsetWidth;
       progress.classList.add("running");
     }
-
     function renderSlide(idx) {
       s3dIndex = ((idx % slides.length) + slides.length) % slides.length;
       slides.forEach((slide, i) => slide.classList.toggle("active", i === s3dIndex));
       dots.forEach((dot, i) => dot.classList.toggle("active", i === s3dIndex));
       restartProgress();
     }
-
     function scheduleNext() {
       if (s3dTimer) clearInterval(s3dTimer);
       s3dTimer = setInterval(() => renderSlide(s3dIndex + 1), 5500);
     }
-
     window.goS3d = function (idx) {
       renderSlide(idx);
       scheduleNext();
@@ -103,7 +120,6 @@
       renderSlide(s3dIndex + delta);
       scheduleNext();
     };
-
     if (!box.dataset.s3dBound) {
       box.dataset.s3dBound = "1";
       box.addEventListener("mouseenter", () => {
@@ -115,11 +131,9 @@
         scheduleNext();
       });
     }
-
     renderSlide(s3dIndex);
     scheduleNext();
   }
-
   function injectHubDynamicStyles() {
     const oldStyle = document.getElementById("draftsGlassStyles");
     if (oldStyle) oldStyle.remove();
@@ -765,7 +779,6 @@
     if (!text) {
       return "<p>Review official call requirements before submitting.</p>";
     }
-
     const normalized = text
       .replace(/\s*((?:Requirements|Eligibility(?:\s*&\s*Requirements)?)\s*[-–—:]\s*)/gi, "\nRequirements\n")
       .replace(/\s*((?:Budget(?:\s*&\s*Coverage)?|Prizes?(?:\s*&\s*Awards)?|Funding)\s*[-–—:]\s*)/gi, "\nBudget\n")
@@ -773,22 +786,18 @@
       .replace(/\s*((?:For\s+More\s+Information|Official\s+Information)\s*[-–—:]\s*)/gi, "\nFor More Information\n")
       .replace(/\s+-\s+/g, "\n- ")
       .replace(/\s+(?=\d+\.\s+)/g, "\n");
-
     const rawLines = normalized
       .split(/\n+/)
       .map((l) => l.trim())
       .filter(Boolean);
-
     const sections = [];
     let current = { heading: "", bullets: [], steps: [], paragraphs: [] };
-
     const flushCurrent = () => {
       if (current.heading || current.bullets.length || current.steps.length || current.paragraphs.length) {
         sections.push(current);
       }
       current = { heading: "", bullets: [], steps: [], paragraphs: [] };
     };
-
     for (const line of rawLines) {
       const heading = cleanSectionHeadingLine(line);
       if (heading) {
@@ -796,7 +805,6 @@
         current.heading = heading;
         continue;
       }
-
       const infoInlineMatch = line.match(/^(?:For\s+More\s+Information|Official\s+Information)\s*[:\-–—]\s*(.+)$/i);
       if (infoInlineMatch) {
         flushCurrent();
@@ -805,20 +813,17 @@
         flushCurrent();
         continue;
       }
-
       const stepMatch = line.match(/^\d+\.\s*(.+)$/);
       if (stepMatch) {
         if (!current.heading) current.heading = "How to Apply";
         current.steps.push(stepMatch[1].trim());
         continue;
       }
-
       const bulletMatch = line.match(/^[-•*]\s*(.+)$/);
       if (bulletMatch) {
         current.bullets.push(bulletMatch[1].trim());
         continue;
       }
-
       if (current.heading === "For More Information" || /^(?:https?:\/\/|www\.)/i.test(line) || /visit the official webpage/i.test(line)) {
         if (!current.heading) current.heading = "For More Information";
         current.paragraphs.push(line);
@@ -827,7 +832,6 @@
       }
     }
     flushCurrent();
-
     return sections
       .map((sec) => {
         const headingHtml = sec.heading
@@ -1309,6 +1313,7 @@
       closeCategoryBriefing();
       closeSubmitOpportunityModal();
       closeEventModal();
+      closeMobileNav();
     }
   });
   document.addEventListener("DOMContentLoaded", () => {
@@ -1321,6 +1326,9 @@
     renderEventsSection();
     initEventsSlider();
   });
+  window.toggleMobileNav = toggleMobileNav;
+  window.closeMobileNav = closeMobileNav;
+  window.focusMobileSearch = focusMobileSearch;
   window.revealCategory = revealCategory;
   window.hideOpportunities = hideOpportunities;
   window.collapseAllSections = collapseAllSections;
