@@ -89,25 +89,118 @@
     setTimeout(() => input.focus(), 250);
   }
 
-  function scrollToTopInstant() {
-    window.scrollTo({ top: 0, behavior: "auto" });
+  function getOpenDisclosurePanels() {
+    const ids = [
+      "opportunitiesDisclosure",
+      "eventsDisclosure",
+      "resourceDisclosure",
+      "aboutDisclosure"
+    ];
+    return ids
+      .map((id) => document.getElementById(id))
+      .filter((el) => el && el.classList.contains("revealed"));
   }
+
+  function findHideButtonForPanel(panel) {
+    if (!panel) return null;
+    const selectors = [
+      ".hide-panel-btn",
+      "[data-hide-panel]",
+      "#resourceToggleBtn",
+      "#aboutToggleBtn",
+      "#eventsToggleBtn"
+    ];
+    for (const sel of selectors) {
+      const btn = panel.querySelector(sel);
+      if (btn && btn.offsetParent !== null) return btn;
+    }
+    const id = panel.id;
+    if (id === "resourceDisclosure") return document.getElementById("resourceToggleBtn");
+    if (id === "aboutDisclosure") return document.getElementById("aboutToggleBtn");
+    if (id === "eventsDisclosure") return document.getElementById("eventsToggleBtn");
+    return null;
+  }
+
+  function getActiveHideTarget() {
+    const openPanels = getOpenDisclosurePanels();
+    if (!openPanels.length) return null;
+
+    const viewportMid = window.scrollY + window.innerHeight * 0.45;
+    let bestPanel = openPanels[openPanels.length - 1];
+    let bestDist = Infinity;
+
+    for (const panel of openPanels) {
+      const rect = panel.getBoundingClientRect();
+      const top = rect.top + window.scrollY;
+      const bottom = rect.bottom + window.scrollY;
+      if (viewportMid >= top && viewportMid <= bottom) {
+        bestPanel = panel;
+        bestDist = 0;
+        break;
+      }
+      const dist = Math.min(Math.abs(top - viewportMid), Math.abs(bottom - viewportMid));
+      if (dist < bestDist) {
+        bestDist = dist;
+        bestPanel = panel;
+      }
+    }
+
+    const button = findHideButtonForPanel(bestPanel);
+    return { panel: bestPanel, button };
+  }
+
+  function scrollToActiveHideButton() {
+    const target = getActiveHideTarget();
+    if (!target) return;
+    const focusEl = target.button || target.panel;
+    focusEl.scrollIntoView({ behavior: "smooth", block: "center" });
+    if (target.button && typeof target.button.focus === "function") {
+      setTimeout(() => {
+        target.button.focus({ preventScroll: true });
+        target.button.classList.add("hide-btn-pulse");
+        setTimeout(() => target.button.classList.remove("hide-btn-pulse"), 1100);
+      }, 260);
+    }
+  }
+
   function initBackToTopButton() {
     if (document.getElementById("backToTopBtn")) return;
     const btn = document.createElement("button");
     btn.id = "backToTopBtn";
     btn.type = "button";
     btn.className = "back-to-top-btn";
-    btn.setAttribute("aria-label", "Back to top");
-    btn.title = "Back to top";
-    btn.innerHTML = "↑";
-    btn.addEventListener("click", scrollToTopInstant);
+    btn.setAttribute("aria-label", "Go to hide button for current open section");
+    btn.title = "Go to Hide button";
+    btn.innerHTML = `
+      <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 19V6" />
+        <path d="M6.5 11.5L12 6l5.5 5.5" />
+      </svg>
+    `;
+    btn.addEventListener("click", scrollToActiveHideButton);
     document.body.appendChild(btn);
 
     const updateVisibility = () => {
-      btn.classList.toggle("visible", window.scrollY > 420);
+      const target = getActiveHideTarget();
+      const shouldShow = Boolean(target && window.scrollY > 260);
+      btn.classList.toggle("visible", shouldShow);
+      if (target?.panel?.id === "opportunitiesDisclosure") {
+        btn.title = "Jump to Hide Opportunities";
+        btn.setAttribute("aria-label", "Jump to Hide Opportunities button");
+      } else if (target?.panel?.id === "eventsDisclosure") {
+        btn.title = "Jump to Hide Events";
+        btn.setAttribute("aria-label", "Jump to Hide Events button");
+      } else if (target?.panel?.id === "resourceDisclosure") {
+        btn.title = "Jump to Hide Resource Center";
+        btn.setAttribute("aria-label", "Jump to Hide Resource Center button");
+      } else if (target?.panel?.id === "aboutDisclosure") {
+        btn.title = "Jump to Hide About Hub";
+        btn.setAttribute("aria-label", "Jump to Hide About Hub button");
+      }
     };
+
     window.addEventListener("scroll", updateVisibility, { passive: true });
+    document.addEventListener("click", () => setTimeout(updateVisibility, 60));
     updateVisibility();
   }
 
@@ -156,6 +249,7 @@
     renderSlide(s3dIndex);
     scheduleNext();
   }
+
   function injectHubDynamicStyles() {
     const oldStyle = document.getElementById("draftsGlassStyles");
     if (oldStyle) oldStyle.remove();
@@ -1593,5 +1687,6 @@
   window.filterEvents = filterEvents;
   window.openEventModal = openEventModal;
   window.closeEventModal = closeEventModal;
-  window.scrollToTopInstant = scrollToTopInstant;
+  window.scrollToTopInstant = scrollToActiveHideButton;
+  window.scrollToActiveHideButton = scrollToActiveHideButton;
 })();
