@@ -356,60 +356,26 @@
         filter: brightness(1.08);
       }
 
-      /* Full-Bleed Portrait Vapor Glass Event Cards */
+      /* Unobstructed Portrait Showcase + Vapor Glass Card */
       .vapor-photo-event {
         --mx: 50%;
         --my: 50%;
         position: relative;
-        min-height: 510px;
         border-radius: 28px;
         overflow: hidden;
         cursor: pointer;
         display: flex;
         flex-direction: column;
-        justify-content: space-between;
-        padding: 22px;
-        color: #ffffff;
-        background: #07241a;
-        border: 1.5px solid rgba(255, 255, 255, 0.58);
-        box-shadow:
-          0 24px 54px rgba(6, 43, 30, 0.24),
-          inset 0 1px 0 rgba(255, 255, 255, 0.72);
-        transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.34s ease;
-      }
-      .vapor-photo-event:hover {
-        transform: translateY(-8px) scale(1.008);
-        box-shadow:
-          0 34px 72px rgba(6, 43, 30, 0.34),
-          0 0 38px rgba(52, 211, 153, 0.28),
-          inset 0 1px 0 rgba(255, 255, 255, 0.92);
-      }
-      .vapor-photo-bg {
-        position: absolute;
-        inset: 0;
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        object-position: center 14%;
-        transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-        z-index: 0;
-      }
-      .vapor-photo-event:hover .vapor-photo-bg {
-        transform: scale(1.05);
-      }
-      .vapor-photo-scrim {
-        position: absolute;
-        inset: 0;
-        z-index: 1;
         background:
-          radial-gradient(460px circle at var(--mx) var(--my), rgba(255, 255, 255, 0.22), transparent 60%),
-          linear-gradient(
-            180deg,
-            rgba(5, 24, 18, 0.32) 0%,
-            rgba(5, 24, 18, 0.12) 34%,
-            rgba(5, 24, 18, 0.76) 62%,
-            rgba(4, 20, 15, 0.95) 100%
-          );
+          radial-gradient(460px circle at var(--mx) var(--my), rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.14) 52%, transparent 74%),
+          linear-gradient(165deg, rgba(255, 255, 255, 0.76), rgba(232, 248, 242, 0.56));
+        backdrop-filter: blur(24px) saturate(180%);
+        -webkit-backdrop-filter: blur(24px) saturate(180%);
+        border: 1.5px solid rgba(255, 255, 255, 0.85);
+        box-shadow:
+          0 22px 50px rgba(6, 43, 30, 0.16),
+          inset 0 1.5px 0 rgba(255, 255, 255, 0.95);
+        transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.34s ease;
       }
       .vapor-photo-event::after {
         content: "";
@@ -419,24 +385,59 @@
         padding: 1.5px;
         background: linear-gradient(
           135deg,
-          rgba(255, 255, 255, 0.88),
-          rgba(52, 211, 153, 0.58) 35%,
-          rgba(251, 191, 36, 0.68) 75%,
-          rgba(255, 255, 255, 0.88)
+          rgba(255, 255, 255, 0.95),
+          rgba(16, 185, 129, 0.52) 35%,
+          rgba(245, 158, 11, 0.58) 75%,
+          rgba(255, 255, 255, 0.92)
         );
         -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
         -webkit-mask-composite: xor;
         mask-composite: exclude;
         pointer-events: none;
-        z-index: 3;
+        z-index: 4;
+      }
+      .vapor-photo-event:hover {
+        transform: translateY(-7px) scale(1.006);
+        box-shadow:
+          0 32px 68px rgba(6, 43, 30, 0.24),
+          0 0 36px rgba(52, 211, 153, 0.24),
+          inset 0 1.5px 0 rgba(255, 255, 255, 1);
+      }
+      .vapor-portrait-stage {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 4 / 4.25;
+        overflow: hidden;
+        background: #0a1914;
+      }
+      .vapor-photo-bg {
+        width: 100%;
+        height: 100%;
+        display: block;
+        object-fit: cover;
+        object-position: top center;
+        transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .vapor-photo-event:hover .vapor-photo-bg {
+        transform: scale(1.04);
+      }
+      .vapor-portrait-edge {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background:
+          linear-gradient(180deg, rgba(5, 24, 18, 0.30) 0%, transparent 24%, transparent 78%, rgba(6, 36, 27, 0.45) 100%);
       }
       .vapor-photo-top {
-        position: relative;
+        position: absolute;
+        top: 16px;
+        left: 16px;
+        right: 16px;
         z-index: 2;
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 10px;
+        gap: 8px;
         flex-wrap: wrap;
       }
       .vapor-photo-pill {
@@ -445,16 +446,16 @@
         gap: 7px;
         padding: 6px 13px;
         border-radius: 999px;
-        font-size: 0.7rem;
+        font-size: 0.69rem;
         font-weight: 800;
         letter-spacing: 0.07em;
         text-transform: uppercase;
         color: #ffffff;
-        background: rgba(6, 46, 36, 0.56);
+        background: rgba(6, 46, 36, 0.62);
         backdrop-filter: blur(16px) saturate(180%);
         -webkit-backdrop-filter: blur(16px) saturate(180%);
-        border: 1px solid rgba(255, 255, 255, 0.44);
-        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+        border: 1px solid rgba(255, 255, 255, 0.46);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.24);
       }
       .vapor-photo-pill::before {
         content: "";
@@ -467,75 +468,72 @@
       .vapor-photo-status {
         padding: 5px 12px;
         border-radius: 999px;
-        font-size: 0.72rem;
-        font-weight: 700;
+        font-size: 0.71rem;
+        font-weight: 800;
         color: #fef3c7;
-        background: rgba(217, 119, 6, 0.52);
+        background: rgba(180, 83, 9, 0.68);
         backdrop-filter: blur(14px) saturate(170%);
         -webkit-backdrop-filter: blur(14px) saturate(170%);
-        border: 1px solid rgba(251, 191, 36, 0.58);
+        border: 1px solid rgba(251, 191, 36, 0.62);
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
       }
       .vapor-photo-glass-dock {
         position: relative;
         z-index: 2;
-        margin-top: auto;
-        padding: 20px;
-        border-radius: 22px;
+        flex: 1;
+        margin-top: -18px;
+        padding: 22px;
+        border-radius: 24px 24px 0 0;
         background: linear-gradient(
-          155deg,
-          rgba(255, 255, 255, 0.22) 0%,
-          rgba(12, 46, 36, 0.54) 100%
+          165deg,
+          rgba(255, 255, 255, 0.86) 0%,
+          rgba(236, 251, 245, 0.74) 100%
         );
-        backdrop-filter: blur(22px) saturate(185%);
-        -webkit-backdrop-filter: blur(22px) saturate(185%);
-        border: 1px solid rgba(255, 255, 255, 0.38);
-        box-shadow:
-          0 16px 36px rgba(0, 0, 0, 0.28),
-          inset 0 1px 0 rgba(255, 255, 255, 0.54);
+        backdrop-filter: blur(24px) saturate(185%);
+        -webkit-backdrop-filter: blur(24px) saturate(185%);
+        border-top: 1.5px solid rgba(255, 255, 255, 0.95);
+        box-shadow: 0 -10px 28px rgba(6, 43, 30, 0.14);
         display: flex;
         flex-direction: column;
-        gap: 12px;
+        justify-content: space-between;
+        gap: 13px;
       }
       .vapor-photo-title {
         font-family: 'Outfit', sans-serif;
-        font-size: 1.24rem;
+        font-size: 1.2rem;
         font-weight: 800;
-        line-height: 1.22;
-        color: #ffffff;
-        text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+        line-height: 1.24;
+        color: #062c22;
       }
       .vapor-photo-desc {
-        font-size: 0.85rem;
-        line-height: 1.52;
-        color: rgba(255, 255, 255, 0.92);
-        display: -webkit-box;
-        -webkit-line-clamp: 3;
-        -webkit-box-orient: vertical;
-        overflow: hidden;
+        font-size: 0.87rem;
+        line-height: 1.55;
+        color: #1f453a;
       }
       .vapor-photo-meta {
         display: flex;
         flex-direction: column;
-        gap: 4px;
-        padding: 10px 12px;
-        border-radius: 14px;
-        background: rgba(5, 24, 18, 0.46);
-        border: 1px solid rgba(255, 255, 255, 0.24);
-        font-size: 0.78rem;
-        color: #dcfce7;
+        gap: 5px;
+        padding: 11px 14px;
+        border-radius: 15px;
+        background: rgba(255, 255, 255, 0.68);
+        border: 1px solid rgba(16, 185, 129, 0.24);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+        font-size: 0.8rem;
+        color: #064e3b;
       }
       .vapor-photo-btn {
         width: 100%;
-        padding: 11px 16px;
+        padding: 12px 16px;
         border-radius: 999px;
-        border: 1px solid rgba(255, 255, 255, 0.68);
-        background: linear-gradient(135deg, rgba(16, 185, 129, 0.92), rgba(6, 95, 70, 0.96));
+        border: 1px solid rgba(255, 255, 255, 0.8);
+        background: linear-gradient(135deg, #0b6e4f, #065f46);
         color: #ffffff;
-        font-size: 0.84rem;
+        font-size: 0.85rem;
         font-weight: 800;
         letter-spacing: 0.01em;
         cursor: pointer;
-        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+        box-shadow: 0 10px 24px rgba(6, 95, 70, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.45);
         transition: transform 0.2s ease, filter 0.2s ease;
       }
       .vapor-photo-btn:hover {
@@ -1250,15 +1248,19 @@
         const altExtImg = escapeHtml(rawCardImg.replace(/\.jpeg$/i, ".jpg"));
         return `
           <article class="vapor-photo-event" onclick="openEventModal('${id}')">
-            <img class="vapor-photo-bg" src="${cardImg}" alt="${title}" loading="lazy" onerror="if(this.dataset.triedJpg!=='1'&&this.src!=='${altExtImg}'){this.dataset.triedJpg='1';this.src='${altExtImg}';return;}this.onerror=null;this.src='${FALLBACK_IMAGE}';" />
-            <div class="vapor-photo-scrim"></div>
-            <div class="vapor-photo-top">
-              <span class="vapor-photo-pill">${type}</span>
-              <span class="vapor-photo-status">${status}</span>
+            <div class="vapor-portrait-stage">
+              <img class="vapor-photo-bg" src="${cardImg}" alt="${title}" loading="lazy" onerror="if(this.dataset.triedJpg!=='1'&&this.src!=='${altExtImg}'){this.dataset.triedJpg='1';this.src='${altExtImg}';return;}this.onerror=null;this.src='${FALLBACK_IMAGE}';" />
+              <div class="vapor-portrait-edge"></div>
+              <div class="vapor-photo-top">
+                <span class="vapor-photo-pill">${type}</span>
+                <span class="vapor-photo-status">${status}</span>
+              </div>
             </div>
             <div class="vapor-photo-glass-dock">
-              <h4 class="vapor-photo-title">${title}</h4>
-              <p class="vapor-photo-desc">${summary}</p>
+              <div>
+                <h4 class="vapor-photo-title">${title}</h4>
+                <p class="vapor-photo-desc">${summary}</p>
+              </div>
               <div class="vapor-photo-meta">
                 <span>📅 <strong>Schedule:</strong> ${date}</span>
                 <span>📍 <strong>Venue:</strong> ${location}</span>
@@ -1310,19 +1312,21 @@
         actionLink.removeAttribute("target");
         actionLink.textContent = "Coming Soon";
         actionLink.setAttribute("aria-disabled", "true");
-        actionLink.style.opacity = "0.78";
+        actionLink.style.opacity = "0.82";
         actionLink.style.cursor = "default";
         actionLink.style.background = "linear-gradient(135deg, #334155, #1e293b)";
+        actionLink.style.color = "#ffffff";
         actionLink.onclick = (e) => e.preventDefault();
       } else {
         actionLink.href = ev.link;
         actionLink.target = "_blank";
         actionLink.rel = "noopener noreferrer";
-        actionLink.textContent = ev.linkLabel || "Register / Inquire ↗";
+        actionLink.textContent = ev.linkLabel || "Share Your Story / Nominate an Alumnus ↗";
         actionLink.removeAttribute("aria-disabled");
         actionLink.style.opacity = "1";
         actionLink.style.cursor = "pointer";
-        actionLink.style.background = "";
+        actionLink.style.background = "linear-gradient(135deg, #0b6e4f, #065f46)";
+        actionLink.style.color = "#ffffff";
         actionLink.onclick = null;
       }
     }
