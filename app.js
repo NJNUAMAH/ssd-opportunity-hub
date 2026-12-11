@@ -361,7 +361,7 @@
         filter: brightness(1.08);
       }
 
-      /* Compact Full-Portrait Card with Clear Liquid-Glass Overlay */
+      /* Compact Full-Portrait Card with UESD Emerald-Gold Atmospheric Harmony */
       .vapor-photo-event {
         --mx: 50%;
         --my: 50%;
@@ -375,8 +375,11 @@
         justify-content: space-between;
         padding: 16px;
         color: #ffffff;
-        background: #081c16;
-        border: 1.5px solid rgba(255, 255, 255, 0.72);
+        background:
+          radial-gradient(circle at 22% 18%, rgba(22, 163, 74, 0.42), transparent 52%),
+          radial-gradient(circle at 82% 22%, rgba(251, 191, 36, 0.28), transparent 48%),
+          linear-gradient(160deg, #0b6e43 0%, #064e3b 55%, #07241a 100%);
+        border: 1.5px solid rgba(255, 255, 255, 0.76);
         box-shadow:
           0 20px 44px rgba(6, 43, 30, 0.22),
           inset 0 1.5px 0 rgba(255, 255, 255, 0.85);
@@ -391,8 +394,8 @@
         background: linear-gradient(
           135deg,
           rgba(255, 255, 255, 0.95),
-          rgba(52, 211, 153, 0.6) 35%,
-          rgba(251, 191, 36, 0.68) 75%,
+          rgba(52, 211, 153, 0.65) 35%,
+          rgba(251, 191, 36, 0.72) 75%,
           rgba(255, 255, 255, 0.92)
         );
         -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
@@ -416,10 +419,17 @@
         object-fit: cover;
         object-position: top center;
         image-rendering: auto;
+        filter: saturate(1.06) contrast(1.03) brightness(1.02);
         transform: translateZ(0);
         backface-visibility: hidden;
-        transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), filter 0.4s ease;
         z-index: 0;
+      }
+      /* Lift dark studio backdrop on right card into UESD forest emerald */
+      .vapor-photo-event[data-event-id="ssd-senior-stories"] .vapor-photo-bg {
+        mix-blend-mode: lighten;
+        opacity: 0.94;
+        filter: saturate(1.1) contrast(1.06) brightness(1.05);
       }
       .vapor-photo-event:hover .vapor-photo-bg {
         transform: translateZ(0) scale(1.03);
@@ -430,13 +440,15 @@
         z-index: 1;
         pointer-events: none;
         background:
-          radial-gradient(380px circle at var(--mx) var(--my), rgba(255, 255, 255, 0.24), transparent 58%),
+          radial-gradient(380px circle at var(--mx) var(--my), rgba(251, 191, 36, 0.20), transparent 58%),
+          radial-gradient(circle at 18% 16%, rgba(16, 185, 129, 0.22), transparent 52%),
+          radial-gradient(circle at 86% 24%, rgba(251, 191, 36, 0.16), transparent 48%),
           linear-gradient(
             180deg,
-            rgba(4, 20, 15, 0.22) 0%,
-            rgba(4, 20, 15, 0.0) 42%,
-            rgba(4, 20, 15, 0.42) 68%,
-            rgba(4, 20, 15, 0.72) 100%
+            rgba(6, 78, 59, 0.28) 0%,
+            rgba(11, 110, 67, 0.08) 42%,
+            rgba(6, 78, 59, 0.48) 68%,
+            rgba(7, 36, 26, 0.82) 100%
           );
       }
       .vapor-photo-top {
@@ -459,11 +471,11 @@
         letter-spacing: 0.06em;
         text-transform: uppercase;
         color: #ffffff;
-        background: rgba(6, 46, 36, 0.42);
+        background: rgba(6, 78, 59, 0.56);
         backdrop-filter: blur(14px) saturate(185%);
         -webkit-backdrop-filter: blur(14px) saturate(185%);
-        border: 1px solid rgba(255, 255, 255, 0.52);
-        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+        border: 1px solid rgba(255, 255, 255, 0.58);
+        box-shadow: 0 6px 16px rgba(6, 43, 30, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.65);
       }
       .vapor-photo-pill::before {
         content: "";
@@ -479,11 +491,11 @@
         font-size: 0.68rem;
         font-weight: 800;
         color: #fef3c7;
-        background: rgba(180, 83, 9, 0.46);
+        background: rgba(180, 83, 9, 0.52);
         backdrop-filter: blur(14px) saturate(180%);
         -webkit-backdrop-filter: blur(14px) saturate(180%);
-        border: 1px solid rgba(251, 191, 36, 0.65);
-        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+        border: 1px solid rgba(251, 191, 36, 0.72);
+        box-shadow: 0 6px 16px rgba(6, 43, 30, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.55);
       }
       .vapor-photo-glass-dock {
         position: relative;
@@ -493,16 +505,16 @@
         border-radius: 20px;
         background: linear-gradient(
           155deg,
-          rgba(255, 255, 255, 0.16) 0%,
-          rgba(6, 32, 24, 0.34) 100%
+          rgba(220, 252, 231, 0.18) 0%,
+          rgba(6, 78, 59, 0.54) 100%
         );
-        backdrop-filter: blur(16px) saturate(190%) brightness(0.92);
-        -webkit-backdrop-filter: blur(16px) saturate(190%) brightness(0.92);
-        border: 1px solid rgba(255, 255, 255, 0.48);
+        backdrop-filter: blur(16px) saturate(190%) brightness(0.95);
+        -webkit-backdrop-filter: blur(16px) saturate(190%) brightness(0.95);
+        border: 1px solid rgba(255, 255, 255, 0.52);
         box-shadow:
-          0 12px 30px rgba(0, 0, 0, 0.28),
-          inset 0 1.5px 0 rgba(255, 255, 255, 0.65),
-          inset 0 -1px 0 rgba(255, 255, 255, 0.2);
+          0 12px 30px rgba(6, 43, 30, 0.3),
+          inset 0 1.5px 0 rgba(255, 255, 255, 0.68),
+          inset 0 -1px 0 rgba(255, 255, 255, 0.22);
         display: flex;
         flex-direction: column;
         gap: 9px;
@@ -513,13 +525,13 @@
         font-weight: 800;
         line-height: 1.22;
         color: #ffffff;
-        text-shadow: 0 1px 6px rgba(0, 0, 0, 0.72);
+        text-shadow: 0 1px 6px rgba(4, 24, 17, 0.72);
       }
       .vapor-photo-desc {
         font-size: 0.79rem;
         line-height: 1.42;
         color: rgba(255, 255, 255, 0.96);
-        text-shadow: 0 1px 4px rgba(0, 0, 0, 0.68);
+        text-shadow: 0 1px 4px rgba(4, 24, 17, 0.68);
         display: -webkit-box;
         -webkit-line-clamp: 2;
         -webkit-box-orient: vertical;
@@ -531,32 +543,30 @@
         gap: 6px 14px;
         padding: 7px 10px;
         border-radius: 12px;
-        background: rgba(4, 22, 16, 0.32);
-        border: 1px solid rgba(255, 255, 255, 0.3);
+        background: rgba(6, 78, 59, 0.42);
+        border: 1px solid rgba(220, 252, 231, 0.34);
         font-size: 0.73rem;
         color: #ecfdf5;
-        text-shadow: 0 1px 3px rgba(0, 0, 0, 0.65);
+        text-shadow: 0 1px 3px rgba(4, 24, 17, 0.65);
       }
       .vapor-photo-btn {
         width: 100%;
         padding: 9px 14px;
         border-radius: 999px;
-        border: 1px solid rgba(255, 255, 255, 0.72);
-        background: linear-gradient(135deg, rgba(16, 185, 129, 0.78), rgba(6, 95, 70, 0.86));
-        backdrop-filter: blur(10px);
-        -webkit-backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.75);
+        background: linear-gradient(135deg, #16a34a, #064e3b);
         color: #ffffff;
         font-size: 0.8rem;
         font-weight: 800;
         letter-spacing: 0.01em;
         cursor: pointer;
         text-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
-        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+        box-shadow: 0 8px 20px rgba(6, 43, 30, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.65);
         transition: transform 0.2s ease, filter 0.2s ease;
       }
       .vapor-photo-btn:hover {
         transform: translateY(-1px);
-        filter: brightness(1.1);
+        filter: brightness(1.08);
       }
 
       .event-pill-btn {
@@ -1276,7 +1286,7 @@
           : pathPart.replace(/\.jpg$/i, ".jpeg");
         const altExtImg = escapeHtml(`${altPath}${querySuffix}`);
         return `
-          <article class="vapor-photo-event" onclick="openEventModal('${id}')">
+          <article class="vapor-photo-event" data-event-id="${id}" onclick="openEventModal('${id}')">
             <img class="vapor-photo-bg" src="${cardImg}" alt="${title}" loading="lazy" decoding="async" onerror="if(this.dataset.triedAlt!=='1'&&this.src!=='${altExtImg}'){this.dataset.triedAlt='1';this.src='${altExtImg}';return;}this.onerror=null;this.src='${FALLBACK_IMAGE}';" />
             <div class="vapor-photo-scrim"></div>
             <div class="vapor-photo-top">
