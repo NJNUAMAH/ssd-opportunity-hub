@@ -744,6 +744,16 @@ body {
 .crafted-right a:hover {
   color: #ffffff !important;
 }
+
+/* Borderless Portrait Cards Matching the Mint-Emerald Shelf Backdrop */
+.vapor-photo-event {
+  border: none !important;
+  outline: none !important;
+}
+.vapor-photo-event::after {
+  display: none !important;
+}
+
 .liquid-forest-footer {
   position: relative;
   z-index: 2;
@@ -1013,6 +1023,44 @@ body {
   animation: gentleFloat 3.2s ease-in-out infinite;
 }
 @keyframes gentleFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+
+/* Floating Back-to-Top Liquid Glass Button */
+.back-to-top-btn {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 9998;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.88);
+  background: linear-gradient(145deg, rgba(6, 78, 59, 0.88), rgba(11, 110, 67, 0.92));
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  color: #fde68a;
+  font-size: 1.25rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 12px 28px rgba(6, 43, 30, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+  transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s ease, background 0.2s ease;
+}
+.back-to-top-btn.visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+.back-to-top-btn:hover {
+  background: linear-gradient(145deg, #fbbf24, #d97706);
+  color: #07241a;
+  transform: translateY(-3px);
+}
+
 @media (max-width: 1120px) { .navbar { flex-wrap: wrap; } .nav-links { flex-wrap: wrap; justify-content: flex-start; } }
 @media (max-width: 900px) {
   .crafted-split { grid-template-columns: 1fr; }
@@ -1104,6 +1152,12 @@ body {
   .guide-glass-tile { aspect-ratio: 16 / 9; }
   .crafted-left, .resource-panel { padding: 22px 18px; }
   .chat-panel { height: 480px; }
+  .back-to-top-btn {
+    right: 16px;
+    bottom: 20px;
+    width: 48px;
+    height: 48px;
+  }
   .liquid-forest-footer { min-height: 410px; }
   .footer-forest-stage { padding: 48px 18px 66px !important; }
 }
