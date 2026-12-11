@@ -143,8 +143,8 @@
     style.textContent = `
       .vapor-shelf-wrap {
         position: relative;
-        padding: 26px;
-        border-radius: 30px;
+        padding: 22px;
+        border-radius: 28px;
         overflow: hidden;
         background:
           radial-gradient(circle at 12% 18%, rgba(16, 185, 129, 0.22), transparent 44%),
@@ -200,7 +200,7 @@
         z-index: 1;
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 24px;
+        gap: 22px;
       }
       @media (max-width: 820px) {
         #resourceGrid.vapor-glass-grid,
@@ -208,7 +208,7 @@
           grid-template-columns: 1fr;
         }
         .vapor-shelf-wrap {
-          padding: 16px;
+          padding: 14px;
           border-radius: 22px;
         }
       }
@@ -356,38 +356,38 @@
         filter: brightness(1.08);
       }
 
-      /* Unobstructed Portrait Showcase + Vapor Glass Card */
+      /* Compact Full-Portrait Card with Clear Liquid-Glass Overlay */
       .vapor-photo-event {
         --mx: 50%;
         --my: 50%;
         position: relative;
-        border-radius: 28px;
+        height: 465px;
+        border-radius: 26px;
         overflow: hidden;
         cursor: pointer;
         display: flex;
         flex-direction: column;
-        background:
-          radial-gradient(460px circle at var(--mx) var(--my), rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.14) 52%, transparent 74%),
-          linear-gradient(165deg, rgba(255, 255, 255, 0.76), rgba(232, 248, 242, 0.56));
-        backdrop-filter: blur(24px) saturate(180%);
-        -webkit-backdrop-filter: blur(24px) saturate(180%);
-        border: 1.5px solid rgba(255, 255, 255, 0.85);
+        justify-content: space-between;
+        padding: 16px;
+        color: #ffffff;
+        background: #081c16;
+        border: 1.5px solid rgba(255, 255, 255, 0.72);
         box-shadow:
-          0 22px 50px rgba(6, 43, 30, 0.16),
-          inset 0 1.5px 0 rgba(255, 255, 255, 0.95);
-        transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.34s ease;
+          0 20px 44px rgba(6, 43, 30, 0.22),
+          inset 0 1.5px 0 rgba(255, 255, 255, 0.85);
+        transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease;
       }
       .vapor-photo-event::after {
         content: "";
         position: absolute;
         inset: 0;
-        border-radius: 28px;
+        border-radius: 26px;
         padding: 1.5px;
         background: linear-gradient(
           135deg,
           rgba(255, 255, 255, 0.95),
-          rgba(16, 185, 129, 0.52) 35%,
-          rgba(245, 158, 11, 0.58) 75%,
+          rgba(52, 211, 153, 0.6) 35%,
+          rgba(251, 191, 36, 0.68) 75%,
           rgba(255, 255, 255, 0.92)
         );
         -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
@@ -397,42 +397,42 @@
         z-index: 4;
       }
       .vapor-photo-event:hover {
-        transform: translateY(-7px) scale(1.006);
+        transform: translateY(-6px);
         box-shadow:
-          0 32px 68px rgba(6, 43, 30, 0.24),
-          0 0 36px rgba(52, 211, 153, 0.24),
+          0 28px 60px rgba(6, 43, 30, 0.3),
+          0 0 32px rgba(52, 211, 153, 0.26),
           inset 0 1.5px 0 rgba(255, 255, 255, 1);
       }
-      .vapor-portrait-stage {
-        position: relative;
-        width: 100%;
-        aspect-ratio: 4 / 4.25;
-        overflow: hidden;
-        background: #0a1914;
-      }
       .vapor-photo-bg {
+        position: absolute;
+        inset: 0;
         width: 100%;
         height: 100%;
-        display: block;
         object-fit: cover;
         object-position: top center;
-        transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+        transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        z-index: 0;
       }
       .vapor-photo-event:hover .vapor-photo-bg {
         transform: scale(1.04);
       }
-      .vapor-portrait-edge {
+      .vapor-photo-scrim {
         position: absolute;
         inset: 0;
+        z-index: 1;
         pointer-events: none;
         background:
-          linear-gradient(180deg, rgba(5, 24, 18, 0.30) 0%, transparent 24%, transparent 78%, rgba(6, 36, 27, 0.45) 100%);
+          radial-gradient(380px circle at var(--mx) var(--my), rgba(255, 255, 255, 0.24), transparent 58%),
+          linear-gradient(
+            180deg,
+            rgba(4, 20, 15, 0.24) 0%,
+            rgba(4, 20, 15, 0.0) 42%,
+            rgba(4, 20, 15, 0.42) 68%,
+            rgba(4, 20, 15, 0.72) 100%
+          );
       }
       .vapor-photo-top {
-        position: absolute;
-        top: 16px;
-        left: 16px;
-        right: 16px;
+        position: relative;
         z-index: 2;
         display: flex;
         align-items: center;
@@ -443,102 +443,113 @@
       .vapor-photo-pill {
         display: inline-flex;
         align-items: center;
-        gap: 7px;
-        padding: 6px 13px;
+        gap: 6px;
+        padding: 5px 11px;
         border-radius: 999px;
-        font-size: 0.69rem;
+        font-size: 0.66rem;
         font-weight: 800;
-        letter-spacing: 0.07em;
+        letter-spacing: 0.06em;
         text-transform: uppercase;
         color: #ffffff;
-        background: rgba(6, 46, 36, 0.62);
-        backdrop-filter: blur(16px) saturate(180%);
-        -webkit-backdrop-filter: blur(16px) saturate(180%);
-        border: 1px solid rgba(255, 255, 255, 0.46);
-        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.24);
+        background: rgba(6, 46, 36, 0.42);
+        backdrop-filter: blur(14px) saturate(185%);
+        -webkit-backdrop-filter: blur(14px) saturate(185%);
+        border: 1px solid rgba(255, 255, 255, 0.52);
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.6);
       }
       .vapor-photo-pill::before {
         content: "";
-        width: 7px;
-        height: 7px;
+        width: 6px;
+        height: 6px;
         border-radius: 50%;
         background: #fbbf24;
         box-shadow: 0 0 8px #fbbf24;
       }
       .vapor-photo-status {
-        padding: 5px 12px;
+        padding: 4px 11px;
         border-radius: 999px;
-        font-size: 0.71rem;
+        font-size: 0.68rem;
         font-weight: 800;
         color: #fef3c7;
-        background: rgba(180, 83, 9, 0.68);
-        backdrop-filter: blur(14px) saturate(170%);
-        -webkit-backdrop-filter: blur(14px) saturate(170%);
-        border: 1px solid rgba(251, 191, 36, 0.62);
-        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+        background: rgba(180, 83, 9, 0.46);
+        backdrop-filter: blur(14px) saturate(180%);
+        -webkit-backdrop-filter: blur(14px) saturate(180%);
+        border: 1px solid rgba(251, 191, 36, 0.65);
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.5);
       }
+      /* Clear Liquid-Glass Dock Overlaid at Bottom */
       .vapor-photo-glass-dock {
         position: relative;
         z-index: 2;
-        flex: 1;
-        margin-top: -18px;
-        padding: 22px;
-        border-radius: 24px 24px 0 0;
+        margin-top: auto;
+        padding: 14px 16px;
+        border-radius: 20px;
         background: linear-gradient(
-          165deg,
-          rgba(255, 255, 255, 0.86) 0%,
-          rgba(236, 251, 245, 0.74) 100%
+          155deg,
+          rgba(255, 255, 255, 0.16) 0%,
+          rgba(6, 32, 24, 0.34) 100%
         );
-        backdrop-filter: blur(24px) saturate(185%);
-        -webkit-backdrop-filter: blur(24px) saturate(185%);
-        border-top: 1.5px solid rgba(255, 255, 255, 0.95);
-        box-shadow: 0 -10px 28px rgba(6, 43, 30, 0.14);
+        backdrop-filter: blur(16px) saturate(190%) brightness(0.92);
+        -webkit-backdrop-filter: blur(16px) saturate(190%) brightness(0.92);
+        border: 1px solid rgba(255, 255, 255, 0.48);
+        box-shadow:
+          0 12px 30px rgba(0, 0, 0, 0.28),
+          inset 0 1.5px 0 rgba(255, 255, 255, 0.65),
+          inset 0 -1px 0 rgba(255, 255, 255, 0.2);
         display: flex;
         flex-direction: column;
-        justify-content: space-between;
-        gap: 13px;
+        gap: 9px;
       }
       .vapor-photo-title {
         font-family: 'Outfit', sans-serif;
-        font-size: 1.2rem;
+        font-size: 1.04rem;
         font-weight: 800;
-        line-height: 1.24;
-        color: #062c22;
+        line-height: 1.22;
+        color: #ffffff;
+        text-shadow: 0 1px 6px rgba(0, 0, 0, 0.72);
       }
       .vapor-photo-desc {
-        font-size: 0.87rem;
-        line-height: 1.55;
-        color: #1f453a;
+        font-size: 0.79rem;
+        line-height: 1.42;
+        color: rgba(255, 255, 255, 0.96);
+        text-shadow: 0 1px 4px rgba(0, 0, 0, 0.68);
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
       }
       .vapor-photo-meta {
         display: flex;
-        flex-direction: column;
-        gap: 5px;
-        padding: 11px 14px;
-        border-radius: 15px;
-        background: rgba(255, 255, 255, 0.68);
-        border: 1px solid rgba(16, 185, 129, 0.24);
-        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
-        font-size: 0.8rem;
-        color: #064e3b;
+        flex-wrap: wrap;
+        gap: 6px 14px;
+        padding: 7px 10px;
+        border-radius: 12px;
+        background: rgba(4, 22, 16, 0.32);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        font-size: 0.73rem;
+        color: #ecfdf5;
+        text-shadow: 0 1px 3px rgba(0, 0, 0, 0.65);
       }
       .vapor-photo-btn {
         width: 100%;
-        padding: 12px 16px;
+        padding: 9px 14px;
         border-radius: 999px;
-        border: 1px solid rgba(255, 255, 255, 0.8);
-        background: linear-gradient(135deg, #0b6e4f, #065f46);
+        border: 1px solid rgba(255, 255, 255, 0.72);
+        background: linear-gradient(135deg, rgba(16, 185, 129, 0.78), rgba(6, 95, 70, 0.86));
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
         color: #ffffff;
-        font-size: 0.85rem;
+        font-size: 0.8rem;
         font-weight: 800;
         letter-spacing: 0.01em;
         cursor: pointer;
-        box-shadow: 0 10px 24px rgba(6, 95, 70, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+        text-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.65);
         transition: transform 0.2s ease, filter 0.2s ease;
       }
       .vapor-photo-btn:hover {
         transform: translateY(-1px);
-        filter: brightness(1.08);
+        filter: brightness(1.1);
       }
 
       .event-pill-btn {
@@ -862,7 +873,7 @@
   function sanitizeExternalUrl(raw) {
     const str = String(raw || "").trim().replace(/[.,;]+$/, "");
     if (!str) return "";
-    if (/^https?:\/\//i.test(str)) return str;
+    if (/^(?:https?:\/\/|mailto:)/i.test(str)) return str;
     if (/^www\./i.test(str)) return `https://${str}`;
     return "";
   }
@@ -1248,19 +1259,15 @@
         const altExtImg = escapeHtml(rawCardImg.replace(/\.jpeg$/i, ".jpg"));
         return `
           <article class="vapor-photo-event" onclick="openEventModal('${id}')">
-            <div class="vapor-portrait-stage">
-              <img class="vapor-photo-bg" src="${cardImg}" alt="${title}" loading="lazy" onerror="if(this.dataset.triedJpg!=='1'&&this.src!=='${altExtImg}'){this.dataset.triedJpg='1';this.src='${altExtImg}';return;}this.onerror=null;this.src='${FALLBACK_IMAGE}';" />
-              <div class="vapor-portrait-edge"></div>
-              <div class="vapor-photo-top">
-                <span class="vapor-photo-pill">${type}</span>
-                <span class="vapor-photo-status">${status}</span>
-              </div>
+            <img class="vapor-photo-bg" src="${cardImg}" alt="${title}" loading="lazy" onerror="if(this.dataset.triedJpg!=='1'&&this.src!=='${altExtImg}'){this.dataset.triedJpg='1';this.src='${altExtImg}';return;}this.onerror=null;this.src='${FALLBACK_IMAGE}';" />
+            <div class="vapor-photo-scrim"></div>
+            <div class="vapor-photo-top">
+              <span class="vapor-photo-pill">${type}</span>
+              <span class="vapor-photo-status">${status}</span>
             </div>
             <div class="vapor-photo-glass-dock">
-              <div>
-                <h4 class="vapor-photo-title">${title}</h4>
-                <p class="vapor-photo-desc">${summary}</p>
-              </div>
+              <h4 class="vapor-photo-title">${title}</h4>
+              <p class="vapor-photo-desc">${summary}</p>
               <div class="vapor-photo-meta">
                 <span>📅 <strong>Schedule:</strong> ${date}</span>
                 <span>📍 <strong>Venue:</strong> ${location}</span>
@@ -1310,18 +1317,25 @@
       if (isComingSoon) {
         actionLink.removeAttribute("href");
         actionLink.removeAttribute("target");
+        actionLink.removeAttribute("rel");
         actionLink.textContent = "Coming Soon";
         actionLink.setAttribute("aria-disabled", "true");
-        actionLink.style.opacity = "0.82";
+        actionLink.style.opacity = "0.84";
         actionLink.style.cursor = "default";
         actionLink.style.background = "linear-gradient(135deg, #334155, #1e293b)";
         actionLink.style.color = "#ffffff";
         actionLink.onclick = (e) => e.preventDefault();
       } else {
+        const isMailto = /^mailto:/i.test(String(ev.link || ""));
         actionLink.href = ev.link;
-        actionLink.target = "_blank";
-        actionLink.rel = "noopener noreferrer";
-        actionLink.textContent = ev.linkLabel || "Share Your Story / Nominate an Alumnus ↗";
+        if (isMailto) {
+          actionLink.removeAttribute("target");
+          actionLink.removeAttribute("rel");
+        } else {
+          actionLink.target = "_blank";
+          actionLink.rel = "noopener noreferrer";
+        }
+        actionLink.textContent = ev.linkLabel || "Share Your Story / Nominate an Alumnus ✉";
         actionLink.removeAttribute("aria-disabled");
         actionLink.style.opacity = "1";
         actionLink.style.cursor = "pointer";
