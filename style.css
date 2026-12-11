@@ -1025,11 +1025,12 @@ body {
 }
 @keyframes gentleFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
 
-/* Shapeless, borderless floating arrow pointing to the active section's Hide button */
+/* Shapeless, borderless floating arrow centered at bottom, pointing to the active section's Hide button */
 .back-to-top-btn {
   position: fixed;
-  right: 24px;
-  bottom: 24px;
+  left: 50%;
+  right: auto;
+  bottom: 22px;
   z-index: 9998;
   width: auto;
   height: auto;
@@ -1040,26 +1041,25 @@ body {
   background: transparent;
   box-shadow: none;
   border-radius: 0;
-  color: var(--uesd-forest);
+  color: #07241a;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
   opacity: 0;
   visibility: hidden;
-  transform: translateY(8px);
-  filter: drop-shadow(0 4px 10px rgba(6, 78, 59, 0.24));
-  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease, color 0.2s ease, filter 0.2s ease;
+  transform: translate(-50%, 8px);
+  filter: drop-shadow(0 2px 6px rgba(255, 255, 255, 0.85));
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease, color 0.2s ease;
 }
 .back-to-top-btn.visible {
   opacity: 1;
   visibility: visible;
-  transform: translateY(0);
+  transform: translate(-50%, 0);
 }
 .back-to-top-btn:hover {
   color: var(--uesd-gold);
-  transform: translateY(-3px);
-  filter: drop-shadow(0 6px 14px rgba(217, 119, 6, 0.35));
+  transform: translate(-50%, -3px);
 }
 .back-to-top-btn:focus-visible {
   outline: 2px solid var(--uesd-gold);
@@ -1157,8 +1157,7 @@ body {
   .crafted-left, .resource-panel { padding: 22px 18px; }
   .chat-panel { height: 480px; }
   .back-to-top-btn {
-    right: 18px;
-    bottom: 22px;
+    bottom: 20px;
   }
   .liquid-forest-footer { min-height: 410px; }
   .footer-forest-stage { padding: 48px 18px 66px !important; }
