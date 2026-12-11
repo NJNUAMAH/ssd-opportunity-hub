@@ -188,15 +188,21 @@
         0% { transform: translate(0, 0) scale(1); }
         100% { transform: translate(-38px, -24px) scale(1.08); }
       }
-      #resourceGrid.vapor-glass-grid,
-      #eventsGrid.vapor-events-grid {
+      #resourceGrid.vapor-glass-grid {
         position: relative;
         z-index: 1;
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 20px;
       }
-      @media (max-width: 760px) {
+      #eventsGrid.vapor-events-grid {
+        position: relative;
+        z-index: 1;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 24px;
+      }
+      @media (max-width: 820px) {
         #resourceGrid.vapor-glass-grid,
         #eventsGrid.vapor-events-grid {
           grid-template-columns: 1fr;
@@ -326,17 +332,6 @@
         overflow: hidden;
         text-overflow: ellipsis;
       }
-      .vapor-event-meta {
-        display: flex;
-        flex-direction: column;
-        gap: 4px;
-        padding: 12px 14px;
-        border-radius: 16px;
-        font-size: 0.8rem;
-        color: #0c3b2e;
-        background: rgba(255, 255, 255, 0.52);
-        border: 1px solid rgba(255, 255, 255, 0.72);
-      }
       .vapor-actions {
         display: flex;
         align-items: center;
@@ -360,6 +355,194 @@
         transform: translateY(-1px);
         filter: brightness(1.08);
       }
+
+      /* Full-Bleed Portrait Vapor Glass Event Cards */
+      .vapor-photo-event {
+        --mx: 50%;
+        --my: 50%;
+        position: relative;
+        min-height: 510px;
+        border-radius: 28px;
+        overflow: hidden;
+        cursor: pointer;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 22px;
+        color: #ffffff;
+        background: #07241a;
+        border: 1.5px solid rgba(255, 255, 255, 0.58);
+        box-shadow:
+          0 24px 54px rgba(6, 43, 30, 0.24),
+          inset 0 1px 0 rgba(255, 255, 255, 0.72);
+        transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.34s ease;
+      }
+      .vapor-photo-event:hover {
+        transform: translateY(-8px) scale(1.008);
+        box-shadow:
+          0 34px 72px rgba(6, 43, 30, 0.34),
+          0 0 38px rgba(52, 211, 153, 0.28),
+          inset 0 1px 0 rgba(255, 255, 255, 0.92);
+      }
+      .vapor-photo-bg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center 14%;
+        transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+        z-index: 0;
+      }
+      .vapor-photo-event:hover .vapor-photo-bg {
+        transform: scale(1.05);
+      }
+      .vapor-photo-scrim {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        background:
+          radial-gradient(460px circle at var(--mx) var(--my), rgba(255, 255, 255, 0.22), transparent 60%),
+          linear-gradient(
+            180deg,
+            rgba(5, 24, 18, 0.32) 0%,
+            rgba(5, 24, 18, 0.12) 34%,
+            rgba(5, 24, 18, 0.76) 62%,
+            rgba(4, 20, 15, 0.95) 100%
+          );
+      }
+      .vapor-photo-event::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: 28px;
+        padding: 1.5px;
+        background: linear-gradient(
+          135deg,
+          rgba(255, 255, 255, 0.88),
+          rgba(52, 211, 153, 0.58) 35%,
+          rgba(251, 191, 36, 0.68) 75%,
+          rgba(255, 255, 255, 0.88)
+        );
+        -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+        -webkit-mask-composite: xor;
+        mask-composite: exclude;
+        pointer-events: none;
+        z-index: 3;
+      }
+      .vapor-photo-top {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .vapor-photo-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 6px 13px;
+        border-radius: 999px;
+        font-size: 0.7rem;
+        font-weight: 800;
+        letter-spacing: 0.07em;
+        text-transform: uppercase;
+        color: #ffffff;
+        background: rgba(6, 46, 36, 0.56);
+        backdrop-filter: blur(16px) saturate(180%);
+        -webkit-backdrop-filter: blur(16px) saturate(180%);
+        border: 1px solid rgba(255, 255, 255, 0.44);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+      }
+      .vapor-photo-pill::before {
+        content: "";
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #fbbf24;
+        box-shadow: 0 0 8px #fbbf24;
+      }
+      .vapor-photo-status {
+        padding: 5px 12px;
+        border-radius: 999px;
+        font-size: 0.72rem;
+        font-weight: 700;
+        color: #fef3c7;
+        background: rgba(217, 119, 6, 0.52);
+        backdrop-filter: blur(14px) saturate(170%);
+        -webkit-backdrop-filter: blur(14px) saturate(170%);
+        border: 1px solid rgba(251, 191, 36, 0.58);
+      }
+      .vapor-photo-glass-dock {
+        position: relative;
+        z-index: 2;
+        margin-top: auto;
+        padding: 20px;
+        border-radius: 22px;
+        background: linear-gradient(
+          155deg,
+          rgba(255, 255, 255, 0.22) 0%,
+          rgba(12, 46, 36, 0.54) 100%
+        );
+        backdrop-filter: blur(22px) saturate(185%);
+        -webkit-backdrop-filter: blur(22px) saturate(185%);
+        border: 1px solid rgba(255, 255, 255, 0.38);
+        box-shadow:
+          0 16px 36px rgba(0, 0, 0, 0.28),
+          inset 0 1px 0 rgba(255, 255, 255, 0.54);
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .vapor-photo-title {
+        font-family: 'Outfit', sans-serif;
+        font-size: 1.24rem;
+        font-weight: 800;
+        line-height: 1.22;
+        color: #ffffff;
+        text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+      }
+      .vapor-photo-desc {
+        font-size: 0.85rem;
+        line-height: 1.52;
+        color: rgba(255, 255, 255, 0.92);
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+      .vapor-photo-meta {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        padding: 10px 12px;
+        border-radius: 14px;
+        background: rgba(5, 24, 18, 0.46);
+        border: 1px solid rgba(255, 255, 255, 0.24);
+        font-size: 0.78rem;
+        color: #dcfce7;
+      }
+      .vapor-photo-btn {
+        width: 100%;
+        padding: 11px 16px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.68);
+        background: linear-gradient(135deg, rgba(16, 185, 129, 0.92), rgba(6, 95, 70, 0.96));
+        color: #ffffff;
+        font-size: 0.84rem;
+        font-weight: 800;
+        letter-spacing: 0.01em;
+        cursor: pointer;
+        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+        transition: transform 0.2s ease, filter 0.2s ease;
+      }
+      .vapor-photo-btn:hover {
+        transform: translateY(-1px);
+        filter: brightness(1.08);
+      }
+
       .event-pill-btn {
         padding: 7px 14px;
         border-radius: 999px;
@@ -983,7 +1166,7 @@
     document.getElementById("categoryBriefingModal")?.classList.remove("open");
   }
   function bindVaporRefraction(container) {
-    container.querySelectorAll(".vapor-pane").forEach((pane) => {
+    container.querySelectorAll(".vapor-pane, .vapor-photo-event").forEach((pane) => {
       pane.addEventListener("pointermove", (e) => {
         const rect = pane.getBoundingClientRect();
         const x = ((e.clientX - rect.left) / rect.width) * 100;
@@ -1062,22 +1245,27 @@
         const summary = escapeHtml(ev.summary || "");
         const date = escapeHtml(ev.date || "TBA");
         const location = escapeHtml(ev.location || "UESD, Somanya");
+        const rawCardImg = ev.cardImage || ev.image || FALLBACK_IMAGE;
+        const cardImg = escapeHtml(rawCardImg);
+        const altExtImg = escapeHtml(rawCardImg.replace(/\.jpeg$/i, ".jpg"));
         return `
-          <article class="vapor-pane" onclick="openEventModal('${id}')">
-            <div>
-              <div class="vapor-head">
-                <span class="vapor-chip">${type}</span>
-                <span class="vapor-meta">${status}</span>
+          <article class="vapor-photo-event" onclick="openEventModal('${id}')">
+            <img class="vapor-photo-bg" src="${cardImg}" alt="${title}" loading="lazy" onerror="if(this.dataset.triedJpg!=='1'&&this.src!=='${altExtImg}'){this.dataset.triedJpg='1';this.src='${altExtImg}';return;}this.onerror=null;this.src='${FALLBACK_IMAGE}';" />
+            <div class="vapor-photo-scrim"></div>
+            <div class="vapor-photo-top">
+              <span class="vapor-photo-pill">${type}</span>
+              <span class="vapor-photo-status">${status}</span>
+            </div>
+            <div class="vapor-photo-glass-dock">
+              <h4 class="vapor-photo-title">${title}</h4>
+              <p class="vapor-photo-desc">${summary}</p>
+              <div class="vapor-photo-meta">
+                <span>📅 <strong>Schedule:</strong> ${date}</span>
+                <span>📍 <strong>Venue:</strong> ${location}</span>
               </div>
-              <h4 class="vapor-title">${title}</h4>
-              <p class="vapor-desc">${summary}</p>
-            </div>
-            <div class="vapor-event-meta">
-              <span>📅 <strong>Schedule:</strong> ${date}</span>
-              <span>📍 <strong>Venue:</strong> ${location}</span>
-            </div>
-            <div class="vapor-actions" onclick="event.stopPropagation();">
-              <button type="button" class="vapor-open-btn" onclick="openEventModal('${id}')">View Event Details</button>
+              <button type="button" class="vapor-photo-btn" onclick="event.stopPropagation(); openEventModal('${id}');">
+                View Event Details
+              </button>
             </div>
           </article>
         `;
@@ -1116,8 +1304,27 @@
       highlightsEl.innerHTML = list.map((h) => `<li>${escapeHtml(h)}</li>`).join("");
     }
     if (actionLink) {
-      actionLink.href = ev.link || SUBMIT_FORM_URL;
-      actionLink.textContent = ev.linkLabel || "Register / Inquire ↗";
+      const isComingSoon = Boolean(ev.comingSoon) || !ev.link;
+      if (isComingSoon) {
+        actionLink.removeAttribute("href");
+        actionLink.removeAttribute("target");
+        actionLink.textContent = "Coming Soon";
+        actionLink.setAttribute("aria-disabled", "true");
+        actionLink.style.opacity = "0.78";
+        actionLink.style.cursor = "default";
+        actionLink.style.background = "linear-gradient(135deg, #334155, #1e293b)";
+        actionLink.onclick = (e) => e.preventDefault();
+      } else {
+        actionLink.href = ev.link;
+        actionLink.target = "_blank";
+        actionLink.rel = "noopener noreferrer";
+        actionLink.textContent = ev.linkLabel || "Register / Inquire ↗";
+        actionLink.removeAttribute("aria-disabled");
+        actionLink.style.opacity = "1";
+        actionLink.style.cursor = "pointer";
+        actionLink.style.background = "";
+        actionLink.onclick = null;
+      }
     }
     syncModalWithMonarch("eventModal");
     modal?.classList.add("open");
