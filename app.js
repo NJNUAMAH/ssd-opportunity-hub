@@ -361,7 +361,7 @@
         filter: brightness(1.08);
       }
 
-      /* Compact Full-Portrait Card with UESD Emerald-Gold Atmospheric Harmony */
+      /* Borderless Portrait Cards Matching the Mint-Emerald Shelf Backdrop */
       .vapor-photo-event {
         --mx: 50%;
         --my: 50%;
@@ -375,41 +375,19 @@
         justify-content: space-between;
         padding: 16px;
         color: #ffffff;
+        border: none;
+        outline: none;
         background:
-          radial-gradient(circle at 22% 18%, rgba(22, 163, 74, 0.42), transparent 52%),
-          radial-gradient(circle at 82% 22%, rgba(251, 191, 36, 0.28), transparent 48%),
-          linear-gradient(160deg, #0b6e43 0%, #064e3b 55%, #07241a 100%);
-        border: 1.5px solid rgba(255, 255, 255, 0.76);
-        box-shadow:
-          0 20px 44px rgba(6, 43, 30, 0.22),
-          inset 0 1.5px 0 rgba(255, 255, 255, 0.85);
+          radial-gradient(circle at 12% 18%, rgba(16, 185, 129, 0.22), transparent 44%),
+          radial-gradient(circle at 86% 14%, rgba(56, 189, 248, 0.18), transparent 42%),
+          radial-gradient(circle at 72% 88%, rgba(251, 191, 36, 0.18), transparent 46%),
+          linear-gradient(145deg, rgba(244, 251, 248, 0.85), rgba(232, 244, 250, 0.72));
+        box-shadow: 0 16px 38px rgba(8, 35, 28, 0.12);
         transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease;
-      }
-      .vapor-photo-event::after {
-        content: "";
-        position: absolute;
-        inset: 0;
-        border-radius: 26px;
-        padding: 1.5px;
-        background: linear-gradient(
-          135deg,
-          rgba(255, 255, 255, 0.95),
-          rgba(52, 211, 153, 0.65) 35%,
-          rgba(251, 191, 36, 0.72) 75%,
-          rgba(255, 255, 255, 0.92)
-        );
-        -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-        -webkit-mask-composite: xor;
-        mask-composite: exclude;
-        pointer-events: none;
-        z-index: 4;
       }
       .vapor-photo-event:hover {
         transform: translateY(-6px);
-        box-shadow:
-          0 28px 60px rgba(6, 43, 30, 0.3),
-          0 0 32px rgba(52, 211, 153, 0.26),
-          inset 0 1.5px 0 rgba(255, 255, 255, 1);
+        box-shadow: 0 24px 52px rgba(8, 35, 28, 0.18);
       }
       .vapor-photo-bg {
         position: absolute;
@@ -419,17 +397,12 @@
         object-fit: cover;
         object-position: top center;
         image-rendering: auto;
-        filter: saturate(1.06) contrast(1.03) brightness(1.02);
+        opacity: 1;
+        filter: contrast(1.04) saturate(1.05);
         transform: translateZ(0);
         backface-visibility: hidden;
-        transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), filter 0.4s ease;
+        transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
         z-index: 0;
-      }
-      /* Lift dark studio backdrop on right card into UESD forest emerald */
-      .vapor-photo-event[data-event-id="ssd-senior-stories"] .vapor-photo-bg {
-        mix-blend-mode: lighten;
-        opacity: 0.94;
-        filter: saturate(1.1) contrast(1.06) brightness(1.05);
       }
       .vapor-photo-event:hover .vapor-photo-bg {
         transform: translateZ(0) scale(1.03);
@@ -440,15 +413,13 @@
         z-index: 1;
         pointer-events: none;
         background:
-          radial-gradient(380px circle at var(--mx) var(--my), rgba(251, 191, 36, 0.20), transparent 58%),
-          radial-gradient(circle at 18% 16%, rgba(16, 185, 129, 0.22), transparent 52%),
-          radial-gradient(circle at 86% 24%, rgba(251, 191, 36, 0.16), transparent 48%),
+          radial-gradient(380px circle at var(--mx) var(--my), rgba(255, 255, 255, 0.16), transparent 58%),
           linear-gradient(
             180deg,
-            rgba(6, 78, 59, 0.28) 0%,
-            rgba(11, 110, 67, 0.08) 42%,
-            rgba(6, 78, 59, 0.48) 68%,
-            rgba(7, 36, 26, 0.82) 100%
+            rgba(6, 46, 36, 0.14) 0%,
+            rgba(6, 46, 36, 0.0) 46%,
+            rgba(6, 46, 36, 0.42) 70%,
+            rgba(4, 24, 17, 0.78) 100%
           );
       }
       .vapor-photo-top {
@@ -471,11 +442,11 @@
         letter-spacing: 0.06em;
         text-transform: uppercase;
         color: #ffffff;
-        background: rgba(6, 78, 59, 0.56);
+        background: rgba(6, 78, 59, 0.64);
         backdrop-filter: blur(14px) saturate(185%);
         -webkit-backdrop-filter: blur(14px) saturate(185%);
-        border: 1px solid rgba(255, 255, 255, 0.58);
-        box-shadow: 0 6px 16px rgba(6, 43, 30, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+        border: none;
+        box-shadow: 0 6px 16px rgba(6, 43, 30, 0.22);
       }
       .vapor-photo-pill::before {
         content: "";
@@ -491,11 +462,11 @@
         font-size: 0.68rem;
         font-weight: 800;
         color: #fef3c7;
-        background: rgba(180, 83, 9, 0.52);
+        background: rgba(180, 83, 9, 0.66);
         backdrop-filter: blur(14px) saturate(180%);
         -webkit-backdrop-filter: blur(14px) saturate(180%);
-        border: 1px solid rgba(251, 191, 36, 0.72);
-        box-shadow: 0 6px 16px rgba(6, 43, 30, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+        border: none;
+        box-shadow: 0 6px 16px rgba(6, 43, 30, 0.2);
       }
       .vapor-photo-glass-dock {
         position: relative;
@@ -505,16 +476,13 @@
         border-radius: 20px;
         background: linear-gradient(
           155deg,
-          rgba(220, 252, 231, 0.18) 0%,
-          rgba(6, 78, 59, 0.54) 100%
+          rgba(220, 252, 231, 0.20) 0%,
+          rgba(6, 78, 59, 0.62) 100%
         );
         backdrop-filter: blur(16px) saturate(190%) brightness(0.95);
         -webkit-backdrop-filter: blur(16px) saturate(190%) brightness(0.95);
-        border: 1px solid rgba(255, 255, 255, 0.52);
-        box-shadow:
-          0 12px 30px rgba(6, 43, 30, 0.3),
-          inset 0 1.5px 0 rgba(255, 255, 255, 0.68),
-          inset 0 -1px 0 rgba(255, 255, 255, 0.22);
+        border: none;
+        box-shadow: 0 12px 30px rgba(6, 43, 30, 0.28);
         display: flex;
         flex-direction: column;
         gap: 9px;
@@ -543,8 +511,8 @@
         gap: 6px 14px;
         padding: 7px 10px;
         border-radius: 12px;
-        background: rgba(6, 78, 59, 0.42);
-        border: 1px solid rgba(220, 252, 231, 0.34);
+        background: rgba(6, 78, 59, 0.45);
+        border: none;
         font-size: 0.73rem;
         color: #ecfdf5;
         text-shadow: 0 1px 3px rgba(4, 24, 17, 0.65);
@@ -553,7 +521,7 @@
         width: 100%;
         padding: 9px 14px;
         border-radius: 999px;
-        border: 1px solid rgba(255, 255, 255, 0.75);
+        border: none;
         background: linear-gradient(135deg, #16a34a, #064e3b);
         color: #ffffff;
         font-size: 0.8rem;
@@ -561,7 +529,7 @@
         letter-spacing: 0.01em;
         cursor: pointer;
         text-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
-        box-shadow: 0 8px 20px rgba(6, 43, 30, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+        box-shadow: 0 8px 20px rgba(6, 43, 30, 0.26);
         transition: transform 0.2s ease, filter 0.2s ease;
       }
       .vapor-photo-btn:hover {
