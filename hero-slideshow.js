@@ -16,9 +16,12 @@
 
   let layers = [];
   let activeLayerIdx = 0;
-  let slideIdx = 0;
+  let currentSlideIdx = 0;
+  let transitionStep = 0;
   let timerId = null;
+  let settleTimerId = null;
   let isTransitioning = false;
+  let queuedTargetIdx = null;
   const readySet = new Set();
 
   function injectStyles() {
@@ -145,42 +148,107 @@
     a.className = "hero-slide-layer is-base";
     b.className = "hero-slide-layer";
     a.style.backgroundImage = `url("${SLIDES[0].src}")`;
+    a.style.opacity = "1";
+    b.style.opacity = "0";
     container.appendChild(a);
     container.appendChild(b);
     layers = [a, b];
     activeLayerIdx = 0;
+    currentSlideIdx = 0;
   }
 
-  async function showSlide(nextIdx, forcedTransition) {
-    if (isTransitioning || !layers.length) return;
-    isTransitioning = true;
+  function normalizeCircularIndex(index) {
+    const len = SLIDES.length;
+    return ((index % len) + len) % len;
+  }
 
-    const target = SLIDES[(nextIdx + SLIDES.length) % SLIDES.length];
+  async function showSlide(requestedIdx, forcedTransition) {
+    if (!layers.length || SLIDES.length < 2) return;
+
+    const normalized = normalizeCircularIndex(requestedIdx);
+    const targetIdx =
+      normalized === currentSlideIdx
+        ? normalizeCircularIndex(currentSlideIdx + 1)
+        : normalized;
+
+    if (isTransitioning) {
+      queuedTargetIdx = targetIdx;
+      return;
+    }
+
+    isTransitioning = true;
+    queuedTargetIdx = null;
+
+    const target = SLIDES[targetIdx];
     const resolvedSrc = await preloadSlide(target);
 
     const baseLayer = layers[activeLayerIdx];
     const incomingLayer = layers[1 - activeLayerIdx];
-    const transitionName = forcedTransition || TRANSITIONS[nextIdx % TRANSITIONS.length];
 
-    incomingLayer.classList.remove("is-base", "anim-wind", "anim-gallery", "anim-bind", "anim-curtain");
+    transitionStep += 1;
+    const transitionName =
+      forcedTransition && TRANSITIONS.includes(forcedTransition)
+        ? forcedTransition
+        : TRANSITIONS[(transitionStep - 1) % TRANSITIONS.length];
+
+    // Ensure outgoing layer stays solidly visible underneath
+    baseLayer.style.opacity = "1";
+    baseLayer.style.zIndex = "1";
+
+    incomingLayer.classList.remove(
+      "is-base",
+      "is-incoming",
+      "anim-wind",
+      "anim-gallery",
+      "anim-bind",
+      "anim-curtain"
+    );
     incomingLayer.style.backgroundImage = `url("${resolvedSrc}")`;
+    incomingLayer.style.opacity = "1";
+    incomingLayer.style.zIndex = "2";
     incomingLayer.classList.add("is-incoming");
 
-    // Force reflow so the keyframe animation always restarts cleanly
+    // Restart animation cleanly
     void incomingLayer.offsetWidth;
     incomingLayer.classList.add(`anim-${transitionName}`);
 
-    window.setTimeout(() => {
-      baseLayer.classList.remove("is-base", "is-incoming", "anim-wind", "anim-gallery", "anim-bind", "anim-curtain");
-      baseLayer.style.opacity = "0";
+    if (settleTimerId !== null) {
+      window.clearTimeout(settleTimerId);
+    }
 
-      incomingLayer.classList.remove("is-incoming", "anim-wind", "anim-gallery", "anim-bind", "anim-curtain");
+    settleTimerId = window.setTimeout(() => {
+      baseLayer.classList.remove(
+        "is-base",
+        "is-incoming",
+        "anim-wind",
+        "anim-gallery",
+        "anim-bind",
+        "anim-curtain"
+      );
+      baseLayer.style.opacity = "0";
+      baseLayer.style.zIndex = "1";
+
+      incomingLayer.classList.remove(
+        "is-incoming",
+        "anim-wind",
+        "anim-gallery",
+        "anim-bind",
+        "anim-curtain"
+      );
       incomingLayer.classList.add("is-base");
       incomingLayer.style.opacity = "1";
+      incomingLayer.style.zIndex = "1";
 
       activeLayerIdx = 1 - activeLayerIdx;
-      slideIdx = (nextIdx + SLIDES.length) % SLIDES.length;
+      currentSlideIdx = targetIdx;
       isTransitioning = false;
+      settleTimerId = null;
+
+      if (queuedTargetIdx !== null) {
+        const nextQueued = queuedTargetIdx;
+        queuedTargetIdx = null;
+        showSlide(nextQueued);
+      }
     }, DURATION_MS + 40);
   }
 
@@ -191,12 +259,14 @@
     buildLayers(container);
 
     // Warm the cache for all slides including conferences-workshops, proposal, and iphc
-    SLIDES.forEach((s) => { preloadSlide(s); });
+    SLIDES.forEach((s) => {
+      preloadSlide(s);
+    });
 
     stop();
     timerId = window.setInterval(() => {
       if (document.hidden) return;
-      showSlide(slideIdx + 1);
+      showSlide(currentSlideIdx + 1);
     }, INTERVAL_MS);
   }
 
@@ -204,6 +274,10 @@
     if (timerId !== null) {
       window.clearInterval(timerId);
       timerId = null;
+    }
+    if (settleTimerId !== null) {
+      window.clearTimeout(settleTimerId);
+      settleTimerId = null;
     }
   }
 
@@ -214,8 +288,9 @@
   }
 
   window.ssdHeroSlideshow = {
-    next: (transition) => showSlide(slideIdx + 1, transition),
+    next: (transition) => showSlide(currentSlideIdx + 1, transition),
     goTo: (index, transition) => showSlide(index, transition),
+    getCurrentIndex: () => currentSlideIdx,
     slides: SLIDES
   };
 })();
