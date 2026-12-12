@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./style.css?v=32" />
+  <link rel="stylesheet" href="./style.css?v=33" />
   <style>
     :root {
       color-scheme: light only !important;
@@ -44,7 +44,6 @@
       pointer-events: auto !important;
       cursor: pointer !important;
     }
-    /* Keep search dropdown / popup above the category dock */
     .search-results-dropdown,
     .search-popup,
     .hero-search-results,
@@ -81,7 +80,6 @@
     .category-dock .cat-count {
       color: #047857 !important;
     }
-    /* Strip any active glow, pill, ring, or pseudo-element trace after hiding */
     .category-dock .cat-tile.ssd-cleared,
     .category-dock .cat-tile.ssd-cleared:hover,
     .category-dock .cat-tile.ssd-cleared:focus,
@@ -193,6 +191,28 @@
       font-weight: 700;
       font-size: 0.84rem;
       color: #065f46;
+    }
+    .ssd-detail-sections {
+      display: grid;
+      gap: 8px;
+      margin-top: 6px;
+    }
+    .ssd-detail-row {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 0.83rem;
+      line-height: 1.48;
+      color: #0b241d;
+    }
+    .ssd-detail-row strong {
+      color: #065f46;
+      display: block;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 2px;
     }
     #detailModal.open,
     #resourceModal.open,
@@ -575,7 +595,7 @@
       <div class="modal-inner">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
           <span id="mSchool" style="font-size:0.78rem; font-weight:800; color:var(--uesd-green); background:var(--uesd-mint); padding:4px 12px; border-radius:999px;">SSD</span>
-          <button type="button" onclick="closeModal()" style="border:none; background:#f3f4f6; width:30px; height:30px; border-radius:50%; cursor:pointer; font-weight:700;">✕</button>
+          <button type="button" id="closeDetailModalBtn" onclick="closeModal()" style="border:none; background:#f3f4f6; width:30px; height:30px; border-radius:50%; cursor:pointer; font-weight:700;">✕</button>
         </div>
         <h3 id="mTitle" style="font-family:'Outfit',sans-serif; font-size:1.25rem; margin-bottom:8px;"></h3>
         <p id="mDesc" style="font-size:0.9rem; color:var(--muted); margin-bottom:12px;"></p>
@@ -651,8 +671,8 @@
   <script src="./events.js?v=5"></script>
   <script src="./hero-slideshow.js?v=2"></script>
   <script src="./search-popup.js?v=3"></script>
-  <script src="./app.js?v=32"></script>
-  <script src="./monarch.js?v=18"></script>
+  <script src="./app.js?v=33"></script>
+  <script src="./monarch.js?v=19"></script>
   <!-- Unified Dock Bar, 3-Column Fallback, Scroll-to-Top & Details Modal Controller -->
   <script>
   (function () {
@@ -797,6 +817,38 @@
       return null;
     }
 
+    function formatFieldList(val) {
+      if (Array.isArray(val)) return val.filter(Boolean).join(" • ");
+      return val ? String(val).trim() : "";
+    }
+
+    function buildStructuredNotes(item, category) {
+      const rows = [];
+      const organizer = formatFieldList(item.organizer || item.host || item.provider || item.institution);
+      const formatInfo = formatFieldList(item.format || item.mode || item.location || item.venue);
+      const fundingInfo = formatFieldList(item.funding || item.prize || item.prizes || item.award || item.benefits || item.coverage);
+      const tracksInfo = formatFieldList(item.tracks || item.themes || item.topics || item.focusAreas || item.eligibleDegrees);
+      const eligibilityInfo = formatFieldList(item.eligibility || item.requirements || item.whoCanApply || item.criteria);
+      const notesInfo = formatFieldList(item.notes || item.tips || item.deadlineNotes || item.applicationNotes);
+
+      if (organizer) rows.push(`<div class="ssd-detail-row"><strong>Organizer / Host</strong>${organizer}</div>`);
+      if (formatInfo) rows.push(`<div class="ssd-detail-row"><strong>Format &amp; Setting</strong>${formatInfo}</div>`);
+      if (fundingInfo) rows.push(`<div class="ssd-detail-row"><strong>Funding, Prizes &amp; Benefits</strong>${fundingInfo}</div>`);
+      if (tracksInfo) rows.push(`<div class="ssd-detail-row"><strong>Focus Areas &amp; Tracks</strong>${tracksInfo}</div>`);
+      if (eligibilityInfo) rows.push(`<div class="ssd-detail-row"><strong>Eligibility &amp; Requirements</strong>${eligibilityInfo}</div>`);
+      if (notesInfo) rows.push(`<div class="ssd-detail-row"><strong>Important Notes</strong>${notesInfo}</div>`);
+
+      if (!rows.length) {
+        const fallbackText =
+          category === "Competitions"
+            ? "Open to student and early-career innovators aligned with sustainability tracks. Review team size, pitch/proposal deliverables, and judging rubrics on the official portal before submitting."
+            : "Open to students, researchers, and practitioners in sustainability fields. Confirm registration tiers, travel/fellowship support, and abstract or session deadlines on the official portal.";
+        rows.push(`<div class="ssd-detail-row"><strong>Overview &amp; Next Steps</strong>${fallbackText}</div>`);
+      }
+
+      return `<div class="ssd-detail-sections">${rows.join("")}</div>`;
+    }
+
     function populateAndShowDetailModal(entry) {
       const modal = document.getElementById("detailModal");
       if (!modal || !entry || !entry.item) return;
@@ -812,14 +864,11 @@
       const linkEl = document.getElementById("mOfficialLink");
 
       if (titleEl) titleEl.textContent = item.title || item.name || "Opportunity Details";
-      if (descEl) descEl.textContent = item.description || item.summary || "";
-      if (schoolEl) schoolEl.textContent = item.funding || item.badge || entry.category || "SSD";
-      if (countryEl) countryEl.textContent = item.country || item.region || "Global";
-      if (deadlineEl) deadlineEl.textContent = item.deadline || "Check official portal";
-      if (notesEl) {
-        notesEl.textContent =
-          item.eligibility || item.notes || item.requirements || "Refer to the official portal for full criteria.";
-      }
+      if (descEl) descEl.textContent = item.description || item.summary || item.overview || "";
+      if (schoolEl) schoolEl.textContent = item.funding || item.badge || item.award || entry.category || "SSD";
+      if (countryEl) countryEl.textContent = item.country || item.region || item.location || "Global";
+      if (deadlineEl) deadlineEl.textContent = item.deadline || item.dates || "Check official portal";
+      if (notesEl) notesEl.innerHTML = buildStructuredNotes(item, entry.category);
       if (imgEl && (item.image || item.img)) {
         imgEl.src = item.image || item.img;
       }
@@ -832,49 +881,29 @@
       modal.style.setProperty("display", "flex", "important");
       modal.style.setProperty("opacity", "1", "important");
       modal.style.setProperty("visibility", "visible", "important");
+      modal.style.setProperty("pointer-events", "auto", "important");
     }
 
-    function renderFallbackGrid(cat) {
-      const grid = document.getElementById("oppGrid");
-      const heading = document.getElementById("gridHeading");
-      const summary = document.getElementById("resultsSummary");
-      if (!grid) return;
-
-      const visibleChildren = Array.from(grid.children).filter(
-        el => getComputedStyle(el).display !== "none"
-      );
-      if (grid.children.length > 0 && visibleChildren.length > 0) return;
-
-      const items = getItemsForCategory(cat);
-      if (heading) {
-        heading.textContent = cat === "ALL" ? "All Verified Opportunities" : cat;
+    function forceCloseDetailModal() {
+      const modal = document.getElementById("detailModal");
+      if (!modal) return;
+      modal.classList.remove("open", "monarch-side-by-side");
+      modal.style.setProperty("display", "none", "important");
+      modal.style.setProperty("opacity", "0", "important");
+      modal.style.setProperty("visibility", "hidden", "important");
+      modal.style.setProperty("pointer-events", "none", "important");
+      if (document.activeElement instanceof HTMLElement && modal.contains(document.activeElement)) {
+        document.activeElement.blur();
       }
-      if (!items.length) {
-        grid.innerHTML = `<div class="ssd-fallback-card" style="grid-column:1/-1;">
-          <h4>Unable to load opportunities</h4>
-          <p>No items found in window.SCHOLARSHIP_ITEMS / COMPETITION_ITEMS / CONFERENCE_ITEMS.</p>
-        </div>`;
-        return;
-      }
-      if (summary) summary.textContent = `Showing ${items.length} verified items`;
-      grid.innerHTML = items.map((item) => {
-        const title = item.title || item.name || "Opportunity";
-        const desc = item.description || item.summary || "";
-        const country = item.country || item.region || "Global";
-        const deadline = item.deadline || "Check official portal";
-        const link = item.officialLink || item.url || item.link || "#";
-        const safeTitle = title.replace(/"/g, "&quot;");
-        return `<article class="ssd-fallback-card" data-opp-title="${safeTitle}">
-          <div class="ssd-fallback-meta">${country} • Deadline: ${deadline}</div>
-          <h4>${title}</h4>
-          <p>${desc}</p>
-          <div class="ssd-fallback-actions">
-            ${link !== "#" ? `<a class="ssd-fallback-link" href="${link}" target="_blank" rel="noopener noreferrer">Official Portal ↗</a>` : "<span></span>"}
-            <button type="button" class="btn-details" data-opp-title="${safeTitle}">Details</button>
-          </div>
-        </article>`;
-      }).join("");
     }
+
+    const origCloseModal = window.closeModal;
+    window.closeModal = function () {
+      if (typeof origCloseModal === "function") {
+        try { origCloseModal.apply(this, arguments); } catch (_) {}
+      }
+      forceCloseDetailModal();
+    };
 
     const origHideOpportunities = window.hideOpportunities;
     window.hideOpportunities = function () {
@@ -943,14 +972,65 @@
           handled = false;
         }
       }
-      if (!handled) {
-        const key = typeof arg === "object" && arg !== null
-          ? (arg.id || arg.title || arg.name || "")
-          : arg;
-        const found = findOpportunityByKey(key);
-        if (found) populateAndShowDetailModal(found);
+      const key = typeof arg === "object" && arg !== null
+        ? (arg.id || arg.title || arg.name || "")
+        : arg;
+      const found = findOpportunityByKey(key);
+      if (found) {
+        populateAndShowDetailModal(found);
+      } else if (handled) {
+        const modal = document.getElementById("detailModal");
+        if (modal) {
+          modal.classList.add("open");
+          modal.style.setProperty("display", "flex", "important");
+          modal.style.setProperty("opacity", "1", "important");
+          modal.style.setProperty("visibility", "visible", "important");
+          modal.style.setProperty("pointer-events", "auto", "important");
+        }
       }
     };
+
+    function renderFallbackGrid(cat) {
+      const grid = document.getElementById("oppGrid");
+      const heading = document.getElementById("gridHeading");
+      const summary = document.getElementById("resultsSummary");
+      if (!grid) return;
+
+      const visibleChildren = Array.from(grid.children).filter(
+        el => getComputedStyle(el).display !== "none"
+      );
+      if (grid.children.length > 0 && visibleChildren.length > 0) return;
+
+      const items = getItemsForCategory(cat);
+      if (heading) {
+        heading.textContent = cat === "ALL" ? "All Verified Opportunities" : cat;
+      }
+      if (!items.length) {
+        grid.innerHTML = `<div class="ssd-fallback-card" style="grid-column:1/-1;">
+          <h4>Unable to load opportunities</h4>
+          <p>No items found in window.SCHOLARSHIP_ITEMS / COMPETITION_ITEMS / CONFERENCE_ITEMS.</p>
+        </div>`;
+        return;
+      }
+      if (summary) summary.textContent = `Showing ${items.length} verified items`;
+      grid.innerHTML = items.map((item) => {
+        const title = item.title || item.name || "Opportunity";
+        const desc = item.description || item.summary || "";
+        const country = item.country || item.region || "Global";
+        const deadline = item.deadline || "Check official portal";
+        const link = item.officialLink || item.url || item.link || "#";
+        const safeTitle = title.replace(/"/g, "&quot;");
+        return `<article class="ssd-fallback-card" data-opp-title="${safeTitle}">
+          <div class="ssd-fallback-meta">${country} • Deadline: ${deadline}</div>
+          <h4>${title}</h4>
+          <p>${desc}</p>
+          <div class="ssd-fallback-actions">
+            ${link !== "#" ? `<a class="ssd-fallback-link" href="${link}" target="_blank" rel="noopener noreferrer">Official Portal ↗</a>` : "<span></span>"}
+            <button type="button" class="btn-details" data-opp-title="${safeTitle}">Details</button>
+          </div>
+        </article>`;
+      }).join("");
+    }
 
     function activateDockTile(tile) {
       if (!tile) return;
@@ -990,6 +1070,18 @@
     }
 
     function handleGlobalPointerOrClick(e) {
+      const detailModal = document.getElementById("detailModal");
+      if (detailModal && detailModal.classList.contains("open")) {
+        const isBackdrop = e.target === detailModal;
+        const isCloseBtn = e.target && e.target.closest && e.target.closest("#closeDetailModalBtn, #detailModal button[onclick*='closeModal']");
+        if (isBackdrop || isCloseBtn) {
+          e.preventDefault();
+          e.stopPropagation();
+          forceCloseDetailModal();
+          return;
+        }
+      }
+
       const hideBtn = e.target && e.target.closest ? e.target.closest(".hide-panel-btn") : null;
       if (hideBtn) {
         const panel = hideBtn.closest(".disclosure-panel");
@@ -1026,6 +1118,15 @@
       }
     }
 
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") {
+        const detailModal = document.getElementById("detailModal");
+        if (detailModal && detailModal.classList.contains("open")) {
+          forceCloseDetailModal();
+        }
+      }
+    });
+
     document.addEventListener("pointerdown", handleGlobalPointerOrClick, true);
     document.addEventListener("click", handleGlobalPointerOrClick, true);
 
@@ -1040,11 +1141,6 @@
       if (!isDetailBtn) return;
 
       setTimeout(() => {
-        const modal = document.getElementById("detailModal");
-        const titleText = document.getElementById("mTitle")?.textContent?.trim();
-        const isVisible = modal && getComputedStyle(modal).display !== "none" && titleText;
-        if (isVisible) return;
-
         const lookupKey =
           btn.getAttribute("data-opp-title") ||
           btn.getAttribute("data-opp-id") ||
@@ -1052,7 +1148,9 @@
           card.getAttribute("data-id") ||
           card.querySelector("h3, h4")?.textContent?.trim();
         const found = lookupKey && findOpportunityByKey(lookupKey);
-        if (found) populateAndShowDetailModal(found);
+        if (found) {
+          populateAndShowDetailModal(found);
+        }
       }, 60);
     }, true);
 
