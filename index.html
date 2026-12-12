@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./style.css?v=23" />
+  <link rel="stylesheet" href="./style.css?v=24" />
   <style>
     :root {
       color-scheme: light only !important;
@@ -50,11 +50,16 @@
       color: #047857 !important;
     }
     .hero-search-bar input {
-      background: rgba(255, 255, 255, 0.88) !important;
-      color: #0b241d !important;
+      background: transparent !important;
+      background-color: transparent !important;
+      border: none !important;
+      outline: none !important;
+      box-shadow: none !important;
+      border-radius: 999px;
+      color: #ffffff !important;
     }
     .hero-search-bar input::placeholder {
-      color: #4b5563 !important;
+      color: rgba(255, 255, 255, 0.82) !important;
     }
 
     .modal-backdrop.open { display: flex; opacity: 1; pointer-events: auto; }
@@ -537,7 +542,7 @@
   <script src="./events.js?v=4"></script>
   <script src="./hero-slideshow.js?v=1"></script>
   <script src="./search-popup.js?v=2"></script>
-  <script src="./app.js?v=23"></script>
+  <script src="./app.js?v=24"></script>
   <script src="./monarch.js?v=12"></script>
 
   <!-- Safe fallback & diagnostic guard if app.js leaves #opportunitiesDisclosure empty -->
