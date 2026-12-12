@@ -1,1505 +1,1692 @@
-/* ================== 1. HERO PHOTO ROTATION ================== */
-const HERO_SCENES = [
-  { url: "./images/hero-graduates.jpg", position: "center 24%" },
-  { url: "./images/hero-researchers.jpg", position: "center 22%" },
-  { url: "./images/hero-fieldwork.jpg", position: "center 26%" }
-];
-let heroIndex = 0;
-
-function rotateHeroScene() {
-  const heroBg = document.getElementById("heroBg");
-  if (!heroBg || !HERO_SCENES.length) return;
-  const scene = HERO_SCENES[heroIndex % HERO_SCENES.length];
-  heroBg.style.backgroundImage = `url('${scene.url}')`;
-  heroBg.style.backgroundPosition = scene.position;
-  heroIndex += 1;
-}
-rotateHeroScene();
-setInterval(rotateHeroScene, 6000);
-
-/* ================== 2. VERIFIED SSD OPPORTUNITIES ================== */
-const OPPORTUNITIES = [
-  {
-    id: "maastricht-nl",
-    title: "Maastricht University NL-High Potential Scholarship",
-    category: "scholarship",
-    school: "All SSD Schools",
-    deadline: "1 February 2027 (Annual Cycle)",
-    status: "Open / Recurring",
-    funding: "Full Tuition + EUR 34,000 Living Allowance",
-    location: "Netherlands",
-    image: "./images/opp-maastricht.jpg",
-    summary: "Full master's scholarship for talented non-EU/EEA students admitted to Maastricht University programs in sustainability science, policy, and global development.",
-    link: "https://www.maastrichtuniversity.nl/support/your-studies-begin/coming-maastricht-university-abroad/scholarships/maastricht-university"
-  },
-  {
-    id: "daad-epos",
-    title: "DAAD EPOS Development-Related Postgraduate Courses",
-    category: "scholarship",
-    school: "All SSD Schools",
-    deadline: "August – October 2026 (Program-Specific)",
-    status: "Open Now",
-    funding: "EUR 992/month + Travel + Health Insurance",
-    location: "Germany",
-    image: "./images/opp-daad.jpg",
-    summary: "Fully funded German master's and doctoral degrees in sustainable development, hydrology, environmental governance, and renewable energy.",
-    link: "https://www.daad.de/en/studying-in-germany/scholarships/daad-funding-programmes/"
-  },
-  {
-    id: "chevening-uk",
-    title: "UK Chevening Master's Scholarships",
-    category: "scholarship",
-    school: "All SSD Schools",
-    deadline: "3 November 2026",
-    status: "Open Now",
-    funding: "100% Tuition, Flights & Monthly Stipend",
-    location: "United Kingdom",
-    image: "./images/opp-chevening.jpg",
-    summary: "UK government fully funded one-year master's awards for emerging Ghanaian leaders in climate policy, environmental law, and sustainable urban development.",
-    link: "https://www.chevening.org/scholarships/"
-  },
-  {
-    id: "mastercard-knust",
-    title: "Mastercard Foundation Scholars Program (KNUST & Regional Hubs)",
-    category: "scholarship",
-    school: "All SSD Schools",
-    deadline: "May – June 2026 (Annual Window)",
-    status: "Annual Cycle",
-    funding: "Full Tuition, Accommodation, Laptop & Stipend",
-    location: "Ghana & Africa",
-    image: "./images/opp-mastercard.jpg",
-    summary: "Comprehensive undergraduate and graduate support for young African scholars committed to ethical leadership and sustainable community transformation.",
-    link: "https://mcfsp.knust.edu.gh/"
-  },
-  {
-    id: "commonwealth-shared",
-    title: "Commonwealth Shared & Master's Scholarships",
-    category: "scholarship",
-    school: "All SSD Schools",
-    deadline: "October – December 2026",
-    status: "Open Cycle",
-    funding: "Full Tuition, Airfare & Living Allowance",
-    location: "United Kingdom",
-    image: "./images/opp-commonwealth.jpg",
-    summary: "Supports Ghanaian students pursuing UK master's programs in science and technology for development, climate resilience, and sustainable agriculture.",
-    link: "https://cscuk.fcdo.gov.uk/about-us/scholarships/"
-  },
-  {
-    id: "mext-japan",
-    title: "Japanese Government (MEXT) Research Scholarships",
-    category: "scholarship",
-    school: "All SSD Schools",
-    deadline: "May – June 2026 (Embassy Track)",
-    status: "Annual Cycle",
-    funding: "Full Tuition, Monthly Stipend & Round-Trip Flight",
-    location: "Japan",
-    image: "./images/opp-mext.jpg",
-    summary: "Fully funded master's and PhD research placements at Japanese universities specializing in disaster resilience, environmental engineering, and sustainability.",
-    link: "https://www.gh.emb-japan.go.jp/itpr_en/00_000186.html"
-  },
-  {
-    id: "erasmus-mundus",
-    title: "Erasmus Mundus Joint Master's (EMJM) Catalogue",
-    category: "scholarship",
-    school: "All SSD Schools",
-    deadline: "November 2026 – February 2027",
-    status: "Open Cycle",
-    funding: "EUR 1,400/month + Full Consortium Tuition",
-    location: "Europe (Multi-Country)",
-    image: "./images/opp-erasmus.jpg",
-    summary: "Study across two or more European universities in joint master's programs covering marine environment, forestry, environmental sciences, and sustainable cities.",
-    link: "https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en"
-  },
-  {
-    id: "australia-awards",
-    title: "Australia Awards Africa Scholarships",
-    category: "scholarship",
-    school: "All SSD Schools",
-    deadline: "30 April 2026 (Annual Window)",
-    status: "Annual Cycle",
-    funding: "Full Tuition, Flights, Establishment & Living Stipend",
-    location: "Australia",
-    image: "./images/opp-australia.jpg",
-    summary: "Prestigious Australian government postgraduate scholarships for Ghanaian professionals and graduates in agriculture, climate change, water, and mining governance.",
-    link: "https://www.australiaawardsafrica.org/"
-  },
-  {
-    id: "ruforum-carnegie",
-    title: "RUFORUM Graduate Research & Agroecology Grants",
-    category: "scholarship",
-    school: "Natural & Environmental Sciences",
-    deadline: "Rolling / Semester Calls",
-    status: "Open Calls",
-    funding: "Thesis Research Grants & MSc/PhD Fellowships",
-    location: "Africa",
-    image: "./images/opp-ruforum.jpg",
-    summary: "Supports African postgraduate researchers working on climate-smart agriculture, dryland resilience, soil health, and rural food systems.",
-    link: "https://www.ruforum.org/"
-  },
-  {
-    id: "gates-cambridge",
-    title: "Gates Cambridge Postgraduate Scholarships",
-    category: "scholarship",
-    school: "All SSD Schools",
-    deadline: "October – December 2026",
-    status: "Open Cycle",
-    funding: "Full Cost of Study + GBP 21,000+ Maintenance",
-    location: "United Kingdom",
-    image: "./images/opp-gates-cambridge.jpg",
-    summary: "Full-cost postgraduate awards at the University of Cambridge for outstanding international applicants committed to improving the lives of others.",
-    link: "https://www.gatescambridge.org/"
-  },
-  {
-    id: "rhodes-west-africa",
-    title: "Rhodes Scholarships for West Africa",
-    category: "scholarship",
-    school: "All SSD Schools",
-    deadline: "August 2026 (Annual Cycle)",
-    status: "Annual Cycle",
-    funding: "Full Oxford Fees + Living Stipend & Flights",
-    location: "United Kingdom",
-    image: "./images/opp-rhodes.jpg",
-    summary: "Fully funded postgraduate study at the University of Oxford for exceptional young leaders from Ghana and across West Africa.",
-    link: "https://www.rhodeshouse.ox.ac.uk/scholarships/applications/west-africa/"
-  },
-  {
-    id: "swiss-excellence",
-    title: "Swiss Government Excellence Scholarships",
-    category: "scholarship",
-    school: "All SSD Schools",
-    deadline: "October – November 2026",
-    status: "Open Cycle",
-    funding: "CHF 1,920/month + Tuition Waiver & Insurance",
-    location: "Switzerland",
-    image: "./images/opp-swiss.jpg",
-    summary: "Research fellowships, PhD, and postdoctoral scholarships at Swiss public universities and federal institutes of technology (ETH/EPFL).",
-    link: "https://www.sbfi.admin.ch/sbfi/en/home/education/scholarships-and-grants/swiss-government-excellence-scholarships.html"
-  },
-  {
-    id: "stipendium-hungaricum",
-    title: "Stipendium Hungaricum Full Degree Scholarships",
-    category: "scholarship",
-    school: "All SSD Schools",
-    deadline: "15 January 2027 (Annual Cycle)",
-    status: "Open Cycle",
-    funding: "Full Tuition, Dormitory/Housing & Monthly Stipend",
-    location: "Hungary",
-    image: "./images/opp-hungaricum.jpg",
-    summary: "Bilateral scholarship program open to Ghanaian students for BSc, MSc, and PhD degrees in environmental engineering, water management, and sustainable development.",
-    link: "https://stipendiumhungaricum.hu/"
-  },
-  {
-    id: "korean-gks",
-    title: "Global Korea Scholarship (GKS) Graduate Track",
-    category: "scholarship",
-    school: "All SSD Schools",
-    deadline: "February – March 2027",
-    status: "Annual Cycle",
-    funding: "Full Tuition, Korean Language Year, Airfare & Stipend",
-    location: "South Korea",
-    image: "./images/opp-gks.jpg",
-    summary: "South Korean government graduate awards supporting international scholars in green growth, urban planning, environmental science, and public policy.",
-    link: "https://www.studyinkorea.go.kr/"
-  },
-  {
-    id: "chinese-csc",
-    title: "Chinese Government Scholarship (CSC) Bilateral & University Tracks",
-    category: "scholarship",
-    school: "All SSD Schools",
-    deadline: "December 2026 – February 2027",
-    status: "Open Cycle",
-    funding: "Full Tuition, Accommodation, Medical & Monthly Stipend",
-    location: "China",
-    image: "./images/opp-csc.jpg",
-    summary: "Covers master's and doctoral studies in environmental science, ecological restoration, renewable energy, and sustainable infrastructure.",
-    link: "https://www.campuschina.org/"
-  },
-  {
-    id: "vanier-canada",
-    title: "Vanier Canada Graduate Scholarships (PhD)",
-    category: "scholarship",
-    school: "All SSD Schools",
-    deadline: "October 2026 (Institutional Nomination)",
-    status: "Open Cycle",
-    funding: "CAD 50,000 per year for 3 years",
-    location: "Canada",
-    image: "./images/opp-vanier.jpg",
-    summary: "Attracts world-class doctoral students to Canadian universities in natural sciences, engineering, health, and social sciences.",
-    link: "https://vanier.gc.ca/en/home-accueil.html"
-  },
-  {
-    id: "agropolis-france",
-    title: "Agropolis Fondation & French Research Fellowships",
-    category: "scholarship",
-    school: "Natural & Environmental Sciences",
-    deadline: "Rolling / Project Calls",
-    status: "Open Calls",
-    funding: "Research Mobility & PhD/Postdoc Grants",
-    location: "France",
-    image: "./images/opp-agropolis.jpg",
-    summary: "Supports collaborative agricultural and biodiversity research connecting African institutions with Montpellier research hubs.",
-    link: "https://www.agropolis-fondation.fr/"
-  },
-  {
-    id: "wascal-climate",
-    title: "WASCAL Graduate Studies Programme (West Africa)",
-    category: "scholarship",
-    school: "Natural & Environmental Sciences",
-    deadline: "February – April (Annual Cycle)",
-    status: "Annual Cycle",
-    funding: "Full Tuition, Monthly Stipend & Research Grant",
-    location: "West Africa",
-    image: "./images/opp-wascal.jpg",
-    summary: "Fully funded MSc and PhD programs across West African lead universities in climate change, informatics, land use, water resources, and green hydrogen.",
-    link: "https://wascal.org/"
-  },
-  {
-    id: "arua-fellowships",
-    title: "ARUA Early-Career Research Fellowships",
-    category: "scholarship",
-    school: "All SSD Schools",
-    deadline: "Rolling / Thematic Calls",
-    status: "Open Calls",
-    funding: "Research Exchange & Seed Grants",
-    location: "Africa",
-    image: "./images/opp-arua.jpg",
-    summary: "African Research Universities Alliance fellowships fostering cross-university collaboration on climate adaptation, food security, and sustainable cities.",
-    link: "https://arua.org/"
-  },
-  {
-    id: "world-bank-jjwbgsp",
-    title: "Joint Japan/World Bank Graduate Scholarship Program (JJ/WBGSP)",
-    category: "scholarship",
-    school: "Sustainable Development & Policy",
-    deadline: "January – May (Two Windows)",
-    status: "Annual Cycle",
-    funding: "Full Tuition, Monthly Living Stipend, Travel & Insurance",
-    location: "Global Participating Universities",
-    image: "./images/opp-worldbank.jpg",
-    summary: "Supports developing-country professionals with relevant development experience pursuing master's degrees in environment, natural resource management, and policy.",
-    link: "https://www.worldbank.org/en/programs/scholarships"
-  },
-  {
-    id: "rotary-peace",
-    title: "Rotary Peace Fellowships (Master's & Certificate)",
-    category: "scholarship",
-    school: "Sustainable Development & Policy",
-    deadline: "15 May 2026 (Annual Cycle)",
-    status: "Annual Cycle",
-    funding: "Full Tuition, Room & Board, Round-Trip Transportation",
-    location: "Global Peace Centers",
-    image: "./images/opp-rotary.jpg",
-    summary: "Trains leaders in conflict prevention, environmental peacebuilding, community development, and sustainable governance.",
-    link: "https://www.rotary.org/en/our-programs/peace-fellowships"
-  },
-
-  /* ---- COMPETITIONS (8) ---- */
-  {
-    id: "hult-prize",
-    title: "Hult Prize Global Student Social Entrepreneurship Challenge",
-    category: "competition",
-    school: "All SSD Schools",
-    deadline: "January – February 2027 (Campus & Open Track)",
-    status: "Annual Cycle",
-    funding: "USD 1,000,000 Grand Prize + Accelerator",
-    location: "Global / Campus",
-    image: "./images/opp-hult.jpg",
-    summary: "Student teams pitch scalable, UN SDG-aligned social enterprises tackling clean energy, waste recovery, sustainable food, and water access.",
-    link: "https://www.hultprize.org/"
-  },
-  {
-    id: "wegrow-unccd",
-    title: "UNCCD Land Heroes & Youth Innovation Challenge",
-    category: "competition",
-    school: "Natural & Environmental Sciences",
-    deadline: "Rolling / COP Cycle",
-    status: "Open Cycle",
-    funding: "Seed Grants, Mentorship & UN Delegation",
-    location: "Global",
-    image: "./images/opp-unccd.jpg",
-    summary: "Recognizes youth-led solutions combating desertification, land degradation, and drought across dryland ecosystems.",
-    link: "https://www.unccd.int/"
-  },
-  {
-    id: "totalenergies-startupper",
-    title: "TotalEnergies Startupper of the Year Challenge (Ghana)",
-    category: "competition",
-    school: "All SSD Schools",
-    deadline: "Periodic Cycles",
-    status: "Watch Cycle",
-    funding: "Cash Grants, Coaching & Media Visibility",
-    location: "Ghana",
-    image: "./images/opp-totalenergies.jpg",
-    summary: "Supports young Ghanaian entrepreneurs launching innovative projects in circular economy, clean mobility, and sustainable communities.",
-    link: "https://startupper.totalenergies.com/"
-  },
-  {
-    id: "african-youth-climate-hub",
-    title: "African Youth Climate Hub Incubation & Innovation Call",
-    category: "competition",
-    school: "All SSD Schools",
-    deadline: "Annual Call",
-    status: "Open Cycle",
-    funding: "Incubation, Seed Funding & Pan-African Network",
-    location: "Africa",
-    image: "./images/opp-aych.jpg",
-    summary: "Equips young African innovators with technical mentorship and funding to scale climate adaptation and green economy ventures.",
-    link: "https://www.youthclimatehub.org/"
-  },
-  {
-    id: "earth-prize",
-    title: "The Earth Prize Youth Environmental Innovation Competition",
-    category: "competition",
-    school: "Natural & Environmental Sciences",
-    deadline: "November 2026 – January 2027",
-    status: "Annual Cycle",
-    funding: "USD 100,000 Prize Pool",
-    location: "Global",
-    image: "./images/opp-earthprize.jpg",
-    summary: "Rewards student teams designing practical prototypes and community initiatives that accelerate environmental sustainability.",
-    link: "https://www.theearthprize.org/"
-  },
-  {
-    id: "gstep-ghana",
-    title: "Ghana Science & Tech Explorer Prize (GSTEP) & Youth STEM Calls",
-    category: "competition",
-    school: "Built Environment & Engineering",
-    deadline: "Annual Cycle",
-    status: "Annual Cycle",
-    funding: "Prototyping Grants, Mentorship & Awards",
-    location: "Ghana",
-    image: "./images/opp-gstep.jpg",
-    summary: "Encourages practical STEM prototyping and environmental problem-solving across Ghanaian educational communities.",
-    link: "https://www.gstep.org.gh/"
-  },
-  {
-    id: "fao-world-food-forum",
-    title: "FAO World Food Forum Startup & Transformative Research Challenge",
-    category: "competition",
-    school: "Natural & Environmental Sciences",
-    deadline: "May – June 2026",
-    status: "Annual Cycle",
-    funding: "Research Grants, Travel to Rome & Global Pitch",
-    location: "Rome, Italy / Hybrid",
-    image: "./images/opp-fao.jpg",
-    summary: "Supports young researchers and agrifood innovators transforming sustainable food systems and climate-resilient value chains.",
-    link: "https://www.world-food-forum.org/"
-  },
-  {
-    id: "solar-decathlon-africa",
-    title: "Sustainable Green Building & Clean Energy Design Challenges",
-    category: "competition",
-    school: "Built Environment & Engineering",
-    deadline: "Rolling / Biennial",
-    status: "Open Cycle",
-    funding: "Design Awards & Industry Mentorship",
-    location: "Africa / Global",
-    image: "./images/opp-greenbuilding.jpg",
-    summary: "Multidisciplinary student teams design net-zero, climate-adapted housing and resilient community infrastructure.",
-    link: "https://www.worldgbc.org/"
-  },
-
-  /* ---- CONFERENCES & WORKSHOPS (10) ---- */
-  {
-    id: "unfccc-cop",
-    title: "UNFCCC Climate Change Conferences (SBs & COP Youth Delegations)",
-    category: "conference",
-    school: "All SSD Schools",
-    deadline: "March – August (Observer & Youth Windows)",
-    status: "Annual Cycle",
-    funding: "YOUNGO / Observer Accreditation & Travel Fellowships",
-    location: "Bonn & COP Host City",
-    image: "./images/opp-unfccc.jpg",
-    summary: "Global climate negotiations and youth policy forums where student observers engage in adaptation, loss & damage, and climate finance tracks.",
-    link: "https://unfccc.int/"
-  },
-  {
-    id: "africa-climate-week",
-    title: "Africa Climate Week & Regional Climate Forums",
-    category: "conference",
-    school: "All SSD Schools",
-    deadline: "2–3 Months Before Forum",
-    status: "Annual Cycle",
-    funding: "Youth & Researcher Travel Grants",
-    location: "Africa",
-    image: "./images/opp-acw.jpg",
-    summary: "Brings together African policymakers, researchers, and youth leaders to accelerate regional climate action and NDC implementation.",
-    link: "https://unfccc.int/topics/regional-climate-weeks"
-  },
-  {
-    id: "stockholm-water",
-    title: "Stockholm World Water Week (Young Scientific Programme)",
-    category: "conference",
-    school: "Natural & Environmental Sciences",
-    deadline: "January – March (Abstracts & Fellowships)",
-    status: "Annual Cycle",
-    funding: "Sponsored Registration & Young Water Fellowships",
-    location: "Stockholm, Sweden / Online",
-    image: "./images/opp-waterweek.jpg",
-    summary: "Premier global conference on water governance, transboundary hydrology, sanitation, and climate-resilient water systems.",
-    link: "https://www.worldwaterweek.org/"
-  },
-  {
-    id: "global-landscapes-forum",
-    title: "Global Landscapes Forum (GLF) Youth & Restoration Workshops",
-    category: "conference",
-    school: "Natural & Environmental Sciences",
-    deadline: "Rolling Event Calls",
-    status: "Open Calls",
-    funding: "Free Digital Access & Youth Ambassador Grants",
-    location: "Global / Hybrid",
-    image: "./images/opp-glf.jpg",
-    summary: "Workshops and digital conferences focused on forest landscape restoration, agroforestry, biodiversity, and community land rights.",
-    link: "https://www.globallandscapesforum.org/"
-  },
-  {
-    id: "one-young-world",
-    title: "One Young World Summit (Partner & Sustainability Scholarships)",
-    category: "conference",
-    school: "All SSD Schools",
-    deadline: "January – April (Partner Windows)",
-    status: "Annual Cycle",
-    funding: "Full Summit Fee, Hotel & Flights via Partner Scholarships",
-    location: "Global Host City",
-    image: "./images/opp-oyw.jpg",
-    summary: "Global forum uniting young leaders working on climate action, sustainable development, education, and human rights.",
-    link: "https://www.oneyoungworld.com/scholarships"
-  },
-  {
-    id: "ghana-science-assoc",
-    title: "Ghana Science Association (GSA) Biennial Conferences & Workshops",
-    category: "conference",
-    school: "All SSD Schools",
-    deadline: "Periodic Calls for Abstracts",
-    status: "National Cycle",
-    funding: "Student Presenter Rates & Best Paper Awards",
-    location: "Ghana",
-    image: "./images/opp-gsa.jpg",
-    summary: "National scientific forum enabling UESD students and faculty to present original research on sustainable development in Ghana.",
-    link: "https://www.ghanascience.org.gh/"
-  },
-  {
-    id: "unep-tunza",
-    title: "UNEP Youth & Environment Assembly (UNEA) Consultations",
-    category: "conference",
-    school: "All SSD Schools",
-    deadline: "Ahead of UNEA Sessions",
-    status: "Biennial Cycle",
-    funding: "Accredited Youth Participation & Travel Support",
-    location: "Nairobi, Kenya / Online",
-    image: "./images/opp-unep.jpg",
-    summary: "Engages young environmental scientists and advocates in shaping global environmental resolutions at UNEP headquarters in Nairobi.",
-    link: "https://www.unep.org/"
-  },
-  {
-    id: "igs-geospatial-workshop",
-    title: "GIS, Remote Sensing & Earth Observation Training Workshops (SERVIR / AfriGEO)",
-    category: "conference",
-    school: "Natural & Environmental Sciences",
-    deadline: "Rolling Training Calls",
-    status: "Open Calls",
-    funding: "Free Technical Training & Certificates",
-    location: "West Africa / Online",
-    image: "./images/opp-gis.jpg",
-    summary: "Hands-on geospatial workshops on satellite land-cover mapping, flood early warning, and climate data analytics.",
-    link: "https://www.servirglobal.net/"
-  },
-  {
-    id: "africa-urban-forum",
-    title: "Africa Urban Forum & UN-Habitat Youth Assemblies",
-    category: "conference",
-    school: "Built Environment & Engineering",
-    deadline: "Periodic Calls",
-    status: "Open Cycle",
-    funding: "Youth Delegate Support",
-    location: "Africa",
-    image: "./images/opp-urban.jpg",
-    summary: "Focuses on sustainable urbanization, resilient housing, municipal waste management, and green infrastructure across African cities.",
-    link: "https://unhabitat.org/"
-  },
-  {
-    id: "sdg-youth-summer",
-    title: "UN SDSN Youth & SDG Academy Global Workshops",
-    category: "conference",
-    school: "All SSD Schools",
-    deadline: "Rolling Enrollment",
-    status: "Open Now",
-    funding: "Free Verified Courses & Fellowship Roles",
-    location: "Online / Global",
-    image: "./images/opp-sdsn.jpg",
-    summary: "Interactive workshops and leadership roles equipping university students to localize the UN Sustainable Development Goals on campus.",
-    link: "https://www.unsdsnyouth.org/"
-  }
-];
-
-/* ================== 3. GUIDES & EDITABLE DRAFTS ================== */
-const GUIDES = [
-  {
-    id: "guide-sop",
-    title: "HOW TO WRITE A STATEMENT OF PURPOSE (SOP)",
-    badge: "STEP-BY-STEP GUIDE",
-    summary: "Structure a compelling, evidence-led academic narrative linking your UESD training to global sustainability research.",
-    image: "./images/guide-sop.jpg",
-    sections: [
-      {
-        heading: "1. Opening Hook & Research Focus (Paragraph 1)",
-        points: [
-          "Open with a concrete sustainability challenge in Ghana or West Africa (e.g., peri-urban watershed degradation, climate-smart agriculture, or circular waste systems) and state the exact degree program you are applying for.",
-          "Avoid vague childhood quotes; establish immediate academic clarity."
-        ]
-      },
-      {
-        heading: "2. Academic Preparation at UESD (Paragraph 2)",
-        points: [
-          "Highlight relevant SSD coursework, laboratory/fieldwork practicums, GIS or statistical tools, and key findings from your undergraduate dissertation or capstone project.",
-          "Quantify your contributions wherever possible (sample sizes, study sites, methods used)."
-        ]
-      },
-      {
-        heading: "3. Leadership, Community & Field Impact (Paragraph 3)",
-        points: [
-          "Connect your academic skills to real-world stewardship—campus environmental initiatives, community sensitization, internships, or student leadership.",
-          "Show how collaboration shaped your problem-solving approach."
-        ]
-      },
-      {
-        heading: "4. Program Fit & Faculty Alignment (Paragraph 4)",
-        points: [
-          "Name 2–3 specific modules, research labs, or faculty members at the target university and explain why their methodologies match your research questions."
-        ]
-      },
-      {
-        heading: "5. Post-Graduation Career Trajectory (Paragraph 5)",
-        points: [
-          "Outline short-term (1–3 years) and long-term (5–10 years) goals demonstrating how you will translate your training into measurable sustainable development impact."
-        ]
-      }
-    ]
-  },
-  {
-    id: "guide-cold-email",
-    title: "SUPERVISOR COLD-EMAILING PLAYBOOK",
-    badge: "STEP-BY-STEP GUIDE",
-    summary: "How to identify potential MSc/PhD supervisors, read their recent papers, and send a concise, high-response inquiry.",
-    image: "./images/guide-cold-email.jpg",
-    sections: [
-      {
-        heading: "1. Before You Write: 20-Minute Faculty Audit",
-        points: [
-          "Read the professor's two most recent journal articles (2024–2026) and check whether their lab page lists open graduate positions.",
-          "Identify one clear methodological or regional bridge between their work and your UESD background."
-        ]
-      },
-      {
-        heading: "2. Subject Line Formula",
-        points: [
-          "Keep it specific and scannable: 'Prospective MSc/PhD Student (Fall 2027) – [Specific Topic, e.g., Urban Flood Resilience] | [Your Name]'.",
-          "Never use generic subjects like 'Hello Professor' or 'Seeking Supervision'."
-        ]
-      },
-      {
-        heading: "3. The 180-Word Email Structure",
-        points: [
-          "Paragraph 1 (3 lines): Who you are, your UESD degree/class, and the specific paper or project of theirs that inspired your inquiry.",
-          "Paragraph 2 (4 lines): Your relevant research/technical skills (e.g., QGIS, R/Python, water quality lab assays, policy analysis) and one concrete achievement.",
-          "Paragraph 3 (2 lines): Polite ask for a brief 15-minute call or confirmation on whether they are accepting new students, plus funding tracks you plan to pursue."
-        ]
-      },
-      {
-        heading: "4. Attachments & Follow-Up Etiquette",
-        points: [
-          "Attach a crisp 2-page Academic CV (PDF) and a 1-page Research Concept Note; compress files below 2 MB.",
-          "If there is no reply after 10 business days, send one polite, brief bump on the same email thread."
-        ]
-      }
-    ]
-  },
-  {
-    id: "guide-grant-budget",
-    title: "GRANT & CONFERENCE TRAVEL BUDGETING",
-    badge: "STEP-BY-STEP GUIDE",
-    summary: "Build transparent, realistic line-item budgets for student innovation grants, fieldwork proposals, and conference travel awards.",
-    image: "./images/guide-grant-budget.jpg",
-    sections: [
-      {
-        heading: "1. Core Cost Categories",
-        points: [
-          "Separate your budget into clear tables: (A) Travel & Visa, (B) Accommodation & Per Diem, (C) Field Materials / Lab Consumables, and (D) Dissemination / Registration.",
-          "Always verify whether the funder prohibits overhead, alcohol, or personal electronics."
-        ]
-      },
-      {
-        heading: "2. Evidence-Based Unit Costing",
-        points: [
-          "Base flight, bus, and hotel figures on actual screenshot quotes dated within 14 days of submission.",
-          "Include currency conversion rates (GHS to USD/EUR/GBP) with the exact Bank of Ghana or XE reference date."
-        ]
-      },
-      {
-        heading: "3. Budget Justification Narrative",
-        points: [
-          "For every line item above 10% of the total budget, write a 2-sentence justification tying the expense directly to a project deliverable or conference presentation role."
-        ]
-      }
-    ]
-  },
-  {
-    id: "guide-referee",
-    title: "RECOMMENDATION LETTER BRIEFING KIT",
-    badge: "STEP-BY-STEP GUIDE",
-    summary: "Help your UESD lecturers and internship supervisors write detailed, strong letters without missing portal deadlines.",
-    image: "./images/guide-referee.jpg",
-    sections: [
-      {
-        heading: "1. Timeline & Request Etiquette",
-        points: [
-          "Ask referees at least 3–4 weeks before the earliest deadline.",
-          "Always ask: 'Do you feel you know my work well enough to write a strong, supportive recommendation for [Program]?'—giving them a graceful exit if needed."
-        ]
-      },
-      {
-        heading: "2. The Referee Briefing Packet (Single PDF)",
-        points: [
-          "Include your updated CV, unofficial UESD transcript, final SOP draft, and a 1-page 'Memory Jogger' listing the courses you took with them, grades earned, and project titles.",
-          "List every portal deadline, institutional email requirement, and submission method in a clean table."
-        ]
-      },
-      {
-        heading: "3. Gentle Reminder Cadence",
-        points: [
-          "Send a polite check-in 7 days before the deadline and a final reminder 48 hours prior, thanking them immediately once each portal confirms receipt."
-        ]
-      }
-    ]
-  },
-  {
-    id: "guide-cv",
-    title: "ACADEMIC & SUSTAINABILITY CV CHECKLIST",
-    badge: "STEP-BY-STEP GUIDE",
-    summary: "Format a clean, ATS-readable academic CV highlighting research methods, field practicums, leadership, and technical skills.",
-    image: "./images/guide-cv.jpg",
-    sections: [
-      {
-        heading: "1. Layout & Length Rules",
-        points: [
-          "Use 1–2 pages max, clean sans-serif or serif typography (10.5–11 pt), consistent dates on the right margin, and zero decorative graphics or skill-bar charts.",
-          "Export as a selectable text PDF named 'FirstName_LastName_Academic_CV.pdf'."
-        ]
-      },
-      {
-        heading: "2. High-Impact Section Order",
-        points: [
-          "1) Header & Contact (Email, LinkedIn/ORCID, Location) → 2) Education & Dissertation → 3) Research & Field Experience → 4) Leadership & Community Impact → 5) Technical Skills & Certifications → 6) Awards & Conferences."
-        ]
-      },
-      {
-        heading: "3. Action-Result Bullet Formula",
-        points: [
-          "Start every bullet with a strong verb (Analyzed, Mapped, Facilitated, Designed) + tool/method + measurable outcome."
-        ]
-      }
-    ]
-  },
-  {
-    id: "guide-interview",
-    title: "SCHOLARSHIP & FELLOWSHIP INTERVIEW PREP",
-    badge: "STEP-BY-STEP GUIDE",
-    summary: "Prepare crisp, authentic answers for Chevening, Commonwealth, DAAD, and Mastercard Foundation selection panels.",
-    image: "./images/guide-interview.jpg",
-    sections: [
-      {
-        heading: "1. Master the STAR-L Framework",
-        points: [
-          "Structure behavioral answers around Situation, Task, Action, Result, and Learning (how you applied the lesson afterward).",
-          "Keep each answer between 90 seconds and 2 minutes so the panel can ask follow-up questions."
-        ]
-      },
-      {
-        heading: "2. Four Non-Negotiable Questions to Rehearse",
-        points: [
-          "Why this specific country, university, and degree over studying locally?",
-          "Tell us about a time you led a diverse team through resistance or resource constraints.",
-          "How does your proposed study connect to national development priorities in Ghana?",
-          "What is your concrete 2-year re-entry or impact plan after graduating?"
-        ]
-      },
-      {
-        heading: "3. Smart Closing Questions for the Panel",
-        points: [
-          "Ask about alumni mentorship networks, interdisciplinary research clusters, or community engagement initiatives connected to the award."
-        ]
-      }
-    ]
-  }
-];
-
-const DRAFTS = [
-  {
-    id: "draft-sop",
-    title: "Editable Statement of Purpose (SOP) Skeleton",
-    badge: "EDITABLE DRAFT",
-    summary: "Copy-ready 5-paragraph SOP template tailored for UESD School of Sustainable Development graduates.",
-    content: `[YOUR FULL NAME]
-BSc [Your Program], School of Sustainable Development, University of Environment and Sustainable Development (UESD), Somanya, Ghana
-Application for: [MSc / PhD Program Name] at [Target University]
-
-1. OPENING HOOK & RESEARCH OBJECTIVE
-Across rapidly urbanizing districts in Ghana, [describe specific sustainability challenge—e.g., peri-urban watershed degradation and climate-induced flooding] threatens both ecosystem integrity and community livelihoods. Witnessing these dynamics firsthand during my undergraduate training at the University of Environment and Sustainable Development (UESD) motivated me to pursue the [Program Name] at [Target University], where I aim to specialize in [Specific Research Area].
-
-2. ACADEMIC FOUNDATION & RESEARCH EXPERIENCE AT UESD
-My BSc training in [Program Name] equipped me with rigorous interdisciplinary grounding across [Course 1], [Course 2], and [Course 3]. For my final-year dissertation titled "[Dissertation Title]," supervised by [Supervisor Name], I [describe methodology—e.g., combined field water-quality sampling with GIS spatial analysis across X sites]. Our findings revealed [key result], demonstrating how [practical implication].
-
-3. PRACTICAL FIELDWORK, LEADERSHIP & COMMUNITY STEWARDSHIP
-Beyond coursework, I translated sustainability theory into action through [describe internship, community project, or student leadership role]. Working alongside [stakeholders/peers], I helped [specific measurable achievement, e.g., train 60 local farmers on composting / map 15 waste collection points], strengthening my ability to collaborate across diverse community and institutional settings.
-
-4. WHY [TARGET UNIVERSITY] & FACULTY ALIGNMENT
-[Target University] stands out for its integration of [mention specific lab, center, or methodological strength]. In particular, Prof. [Faculty Name]'s recent work on [mention specific paper or project] aligns directly with my interest in [your sub-topic]. Modules such as [Module 1] and [Module 2] will provide the advanced quantitative and policy frameworks I need to design scalable interventions.
-
-5. LONG-TERM SUSTAINABLE DEVELOPMENT IMPACT
-Upon completing my degree, I plan to [short-term goal: e.g., work with environmental research institutions / municipal climate resilience units in Ghana] before [long-term goal: e.g., leading evidence-based policy and sustainable infrastructure initiatives across West Africa]. With the training from [Target University], I am committed to advancing equitable, climate-resilient development.`
-  },
-  {
-    id: "draft-cold-email",
-    title: "Editable Prospective Supervisor Cold-Email Template",
-    badge: "EDITABLE DRAFT",
-    summary: "Polite, concise outreach template for contacting MSc/PhD advisors with your CV and concept note.",
-    content: `Subject: Prospective [MSc/PhD] Student (Fall 2027) – [Specific Research Topic] | [Your Full Name]
-
-Dear Prof. [Last Name],
-
-I hope this message finds you well. I am a [final-year student / graduate] in [BSc Program Name] at the School of Sustainable Development, University of Environment and Sustainable Development (UESD), Ghana. I recently read your [Year] paper in [Journal Name] on "[Paper Title]," and was particularly inspired by your approach to [specific method or finding].
-
-For my undergraduate research at UESD, I investigated [1-sentence summary of your thesis/project], using [tools/methods, e.g., QGIS, R, field surveys, lab water testing] to evaluate [outcome]. Building on this foundation, I am eager to explore [2-sentence description of your proposed graduate research question] for the [Fall 2027] intake.
-
-Are you currently accepting new [MSc/PhD] students into your research group? I intend to apply for [mention target scholarships, e.g., Commonwealth / DAAD / departmental funding] and have attached my 2-page CV and a brief 1-page research concept note for your consideration.
-
-Thank you very much for your time and guidance.
-
-Warm regards,
-[Your Full Name]
-BSc [Program Name], UESD (Somanya, Ghana)
-Email: [Your Email] | LinkedIn/Portfolio: [Link]`
-  },
-  {
-    id: "draft-referee",
-    title: "Editable Referee Recommendation Request & Memory Jogger",
-    badge: "EDITABLE DRAFT",
-    summary: "Send this email + summary sheet to lecturers or supervisors 3–4 weeks before your deadline.",
-    content: `Subject: Request for Academic Recommendation – [Scholarship/University Name] (Deadline: [Date])
-
-Dear [Dr. / Prof. / Mr. / Ms. Last Name],
-
-I hope you are doing wonderfully. I am writing to ask if you would feel comfortable providing a strong academic recommendation for my application to the [Program Name] at [Target University] (and the [Scholarship Name] award).
-
-Having taken [Course Code & Title] under your instruction and worked with you on [Dissertation / Project / Internship], I greatly value your perspective on my analytical rigor, fieldwork dedication, and commitment to sustainable development.
-
-To make the process as seamless as possible, I have attached a single briefing PDF containing:
-1. My updated Academic CV and unofficial UESD transcript
-2. My current Statement of Purpose draft
-3. A 1-page Memory Jogger summarizing our academic interactions and key project outputs
-
-Key Submission Details:
-• Portal Link / Method: [e.g., Automated email link from university portal]
-• Final Submission Deadline: [Day, Date, Year & Time Zone]
-
-Please let me know if you are able to support this application, and I will gladly trigger the portal link right away. Thank you sincerely for your mentorship.
-
-Respectfully,
-[Your Full Name]
-[Student ID / Contact Number]`
-  },
-  {
-    id: "draft-motivation",
-    title: "Editable Conference & Youth Fellowship Motivation Letter",
-    badge: "EDITABLE DRAFT",
-    summary: "Adaptable 350-word motivation statement for climate forums, workshops, and travel grant applications.",
-    content: `Dear Selection Committee,
-
-As a [student / graduate] of the School of Sustainable Development at the University of Environment and Sustainable Development (UESD) in Ghana, I am excited to apply for [Conference / Workshop Name] taking place in [Location / Online].
-
-Across West Africa, young researchers and practitioners are on the front lines of climate variability, land-use change, and sustainable resource governance. Through my academic training and hands-on work in [mention specific focus area, e.g., community waste recovery, GIS flood mapping, or climate-smart agriculture], I have seen how locally grounded data can transform environmental decision-making when paired with inclusive youth participation.
-
-Participating in [Conference / Workshop Name] will allow me to:
-• Share practical insights from Ghana's peri-urban sustainability initiatives during [mention specific session/track];
-• Gain hands-on technical skills in [mention workshop theme/tool] from global peers and mentors; and
-• Build cross-regional partnerships that I will bring back to the UESD student community through peer knowledge-sharing workshops.
-
-Thank you for considering my application. I look forward to contributing actively to the dialogue and translating the outcomes into measurable local action.
-
-Sincerely,
-[Your Full Name]
-School of Sustainable Development, UESD, Ghana`
-  }
-];
-
-/* ================== 4. STATE, RENDERING & DISCLOSURE ================== */
-let activeCategory = "all";
-let searchQuery = "";
-let activeSectionId = null;
-
-function countByCategory(cat) {
-  if (cat === "all") return OPPORTUNITIES.length;
-  if (cat === "resource") return GUIDES.length + DRAFTS.length;
-  return OPPORTUNITIES.filter(o => o.category === cat).length;
-}
-
-function updateCounts() {
-  const map = {
-    all: `${countByCategory("all")} Verified`,
-    scholarship: `${countByCategory("scholarship")} Awards`,
-    competition: `${countByCategory("competition")} Challenges`,
-    conference: `${countByCategory("conference")} Forums`,
-    resource: `Guides & Drafts`
+(function () {
+  "use strict";
+  const FALLBACK_IMAGE = "./images/campus-uesd.jpeg";
+  const SUBMIT_FORM_URL = "https://forms.gle/i3Zi9vHBMrDKo7V17";
+  const HERO_BACKGROUND_BASES = [
+    "ssd-grad-celebrate",
+    "ssd-grad-garden",
+    "campus-uesd",
+    "ssd-scholar-guide"
+  ];
+  const HERO_EXTENSIONS = [".jpg", ".jpeg", ".png", ".webp"];
+  const CATEGORY_META = {
+    ALL: {
+      badge: "All Verified Calls",
+      title: "All SSD Opportunities Directory",
+      subtitle: "Combined scholarships, innovation challenges, and funded conferences & workshops curated for UESD.",
+      tracks: "Interdisciplinary Sustainable Development, Environmental Management, Climate Policy, Water & Agribusiness.",
+      checklist: [
+        "Verify nationality, degree-level, and deadline cutoffs on the official portal.",
+        "Align CV, transcript, and statement with the specific host mandate.",
+        "Request referee letters at least 3–4 weeks ahead of submission."
+      ],
+      templateId: "res-scholarship-draft"
+    },
+    Scholarship: {
+      badge: "Scholarships",
+      title: "Scholarships & Fellowships Spotlight",
+      subtitle: "Fully and partially funded Master's, PhD, and research mobility opportunities.",
+      tracks: "Environmental Governance, Climate Adaptation, Water Resources, Energy Transitions, Agribusiness.",
+      checklist: [
+        "Prepare official or certified transcripts and degree certificates.",
+        "Draft a tailored Statement of Purpose or Research Concept Note.",
+        "Confirm tuition, stipend, health insurance, and travel coverage."
+      ],
+      templateId: "res-scholarship-draft"
+    },
+    Competitions: {
+      badge: "Challenges",
+      title: "Competitions & Innovation Challenges",
+      subtitle: "Hackathons, policy sprints, climate ventures, and sustainability grants.",
+      tracks: "Circular Economy, Clean Tech, Youth Entrepreneurship, Agri-Food Resilience.",
+      checklist: [
+        "Define a measurable local problem grounded in field evidence.",
+        "Validate team roles, pitch deck limits, and prototype criteria.",
+        "Check IP/ownership rules and submission time zones."
+      ],
+      templateId: "res-proposal-draft"
+    },
+    "Conferences and Workshops": {
+      badge: "Forums",
+      title: "Conferences, Summits & Workshops",
+      subtitle: "International research forums, summer schools, and funded training clinics.",
+      tracks: "Applied Sustainability Research, Policy Dialogue, Youth Leadership, Technical Workshops.",
+      checklist: [
+        "Confirm abstract/paper guidelines and travel grant eligibility.",
+        "Prepare a concise 2-minute summary of your UESD work.",
+        "Budget visa, insurance, and accommodation contingencies early."
+      ],
+      templateId: "res-email-draft"
+    }
   };
-  Object.entries(map).forEach(([key, text]) => {
-    const el = document.getElementById(`count-${key}`);
-    if (el) el.textContent = text;
-  });
-}
+  let selectedCategory = "ALL";
+  let selectedEventFilter = "ALL";
+  let activeOpportunity = null;
+  let activeResourceText = "";
+  let heroBgIndex = 0;
+  let heroRotationTimer = null;
+  let s3dIndex = 0;
+  let s3dTimer = null;
 
-function getFilteredOpportunities() {
-  const q = searchQuery.trim().toLowerCase();
-  return OPPORTUNITIES.filter(item => {
-    const catMatch = activeCategory === "all" || activeCategory === "resource" ? true : item.category === activeCategory;
-    if (!catMatch) return false;
-    if (!q) return true;
-    const hay = `${item.title} ${item.school} ${item.location} ${item.funding} ${item.summary} ${item.category}`.toLowerCase();
-    return hay.includes(q);
-  });
-}
-
-function renderOpportunities() {
-  const grid = document.getElementById("opportunitiesGrid");
-  const titleEl = document.getElementById("oppSectionTitle");
-  const subEl = document.getElementById("oppSectionSubtitle");
-  if (!grid) return;
-
-  const titles = {
-    all: "All Verified Opportunities for SSD Students",
-    scholarship: "Verified Global & Regional Scholarships",
-    competition: "Sustainability Competitions & Innovation Challenges",
-    conference: "Conferences, Climate Forums & Technical Workshops",
-    resource: "All Verified Opportunities for SSD Students"
-  };
-  if (titleEl) titleEl.textContent = titles[activeCategory] || titles.all;
-
-  const list = getFilteredOpportunities();
-  if (subEl) {
-    subEl.textContent = searchQuery
-      ? `Showing ${list.length} verified match(es) for "${searchQuery}".`
-      : `Showing ${list.length} verified opportunity listing(s). Click any card for full eligibility, funding, and official links.`;
+  function toggleMobileNav() {
+    const menu = document.getElementById("navLinksMenu");
+    const btn = document.getElementById("mobileMenuBtn");
+    if (!menu) return;
+    const isOpen = menu.classList.toggle("mobile-open");
+    if (btn) btn.setAttribute("aria-expanded", String(isOpen));
+  }
+  function closeMobileNav() {
+    const menu = document.getElementById("navLinksMenu");
+    const btn = document.getElementById("mobileMenuBtn");
+    if (menu) menu.classList.remove("mobile-open");
+    if (btn) btn.setAttribute("aria-expanded", "false");
+  }
+  function focusMobileSearch() {
+    closeMobileNav();
+    const input = document.getElementById("searchInput");
+    if (!input) return;
+    input.scrollIntoView({ behavior: "smooth", block: "center" });
+    setTimeout(() => input.focus(), 250);
   }
 
-  if (!list.length) {
-    grid.innerHTML = `<div class="compact-hub-card" style="grid-column: 1 / -1;">
-      <h3>No matching opportunities found</h3>
-      <p>Try clearing your search keyword or switching to <strong>All SSD Calls</strong> to view all ${OPPORTUNITIES.length} verified opportunities.</p>
-      <button class="btn-details" style="width:fit-content;" onclick="resetFilters()">Reset Search & Category</button>
-    </div>`;
-    return;
+  function getOpenDisclosurePanels() {
+    const ids = [
+      "opportunitiesDisclosure",
+      "eventsDisclosure",
+      "resourceDisclosure",
+      "aboutDisclosure"
+    ];
+    return ids
+      .map((id) => document.getElementById(id))
+      .filter((el) => el && el.classList.contains("revealed"));
   }
 
-  grid.innerHTML = list.map(item => `
-    <article class="opp-card" id="card-${item.id}">
-      <div class="opp-thumb">
-        <img src="${item.image}" alt="${item.title}" loading="lazy" />
-        <span class="opp-school-chip">${item.school}</span>
-        <div class="opp-floating-label">
-          <span>${item.status}</span>
-          <span>${item.location}</span>
-        </div>
-      </div>
-      <div class="opp-body">
-        <div>
-          <h3>${item.title}</h3>
-          <p>${item.summary}</p>
-        </div>
-        <div class="opp-footer">
-          <div class="opp-meta-stack">
-            <span class="opp-location-inline">📍 ${item.location}</span>
-            <span><strong>Deadline:</strong> ${item.deadline}</span>
-            <span><strong>Support:</strong> ${item.funding}</span>
-          </div>
-          <button class="btn-details" onclick="openOpportunityModal('${item.id}')">Details</button>
-        </div>
-      </div>
-    </article>
-  `).join("");
-}
-
-function renderResources() {
-  const guidesGrid = document.getElementById("guidesGrid");
-  const draftsGrid = document.getElementById("draftsGrid");
-  if (guidesGrid) {
-    guidesGrid.innerHTML = GUIDES.map(g => `
-      <button type="button" class="guide-glass-tile" onclick="openResourceModal('guide', '${g.id}')" aria-label="Open ${g.title}">
-        <img src="${g.image}" alt="${g.title}" loading="lazy" />
-        <div class="guide-glass-scrim">
-          <span class="guide-glass-title">${g.title}</span>
-        </div>
-      </button>
-    `).join("");
+  function findHideButtonForPanel(panel) {
+    if (!panel) return null;
+    const selectors = [
+      ".hide-panel-btn",
+      "[data-hide-panel]",
+      "#resourceToggleBtn",
+      "#aboutToggleBtn",
+      "#eventsToggleBtn"
+    ];
+    for (const sel of selectors) {
+      const btn = panel.querySelector(sel);
+      if (btn && btn.offsetParent !== null) return btn;
+    }
+    const id = panel.id;
+    if (id === "resourceDisclosure") return document.getElementById("resourceToggleBtn");
+    if (id === "aboutDisclosure") return document.getElementById("aboutToggleBtn");
+    if (id === "eventsDisclosure") return document.getElementById("eventsToggleBtn");
+    return null;
   }
-  if (draftsGrid) {
-    draftsGrid.innerHTML = DRAFTS.map(d => `
-      <div class="res-card" onclick="openResourceModal('draft', '${d.id}')">
-        <span class="res-badge draft">${d.badge}</span>
-        <h4>${d.title}</h4>
-        <p>${d.summary}</p>
-        <button class="res-btn" type="button">Open &amp; Copy Draft →</button>
-      </div>
-    `).join("");
+
+  function getActiveHideTarget() {
+    const openPanels = getOpenDisclosurePanels();
+    if (!openPanels.length) return null;
+
+    const viewportMid = window.scrollY + window.innerHeight * 0.45;
+    let bestPanel = openPanels[openPanels.length - 1];
+    let bestDist = Infinity;
+
+    for (const panel of openPanels) {
+      const rect = panel.getBoundingClientRect();
+      const top = rect.top + window.scrollY;
+      const bottom = rect.bottom + window.scrollY;
+      if (viewportMid >= top && viewportMid <= bottom) {
+        bestPanel = panel;
+        bestDist = 0;
+        break;
+      }
+      const dist = Math.min(Math.abs(top - viewportMid), Math.abs(bottom - viewportMid));
+      if (dist < bestDist) {
+        bestDist = dist;
+        bestPanel = panel;
+      }
+    }
+
+    const button = findHideButtonForPanel(bestPanel);
+    return { panel: bestPanel, button };
   }
-}
 
-function revealSection(sectionId, scrollIntoView = true) {
-  const target = document.getElementById(sectionId);
-  if (!target) return;
-  document.querySelectorAll(".disclosure-panel").forEach(p => {
-    if (p.id !== sectionId) p.classList.remove("revealed");
-  });
-  target.classList.add("revealed");
-  activeSectionId = sectionId;
-  if (scrollIntoView) {
-    const y = target.getBoundingClientRect().top + window.scrollY - 24;
-    window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
-  }
-  updateFloatingArrowVisibility();
-}
-
-function hideSection(sectionId) {
-  const target = document.getElementById(sectionId);
-  if (target) target.classList.remove("revealed");
-  if (activeSectionId === sectionId) activeSectionId = null;
-  updateFloatingArrowVisibility();
-  window.scrollTo({ top: 0, behavior: "smooth" });
-}
-
-function selectCategory(cat, scrollIntoView = true) {
-  activeCategory = cat;
-  document.querySelectorAll(".cat-tile").forEach(btn => {
-    btn.classList.toggle("active", btn.dataset.cat === cat);
-  });
-  if (cat === "resource") {
-    renderResources();
-    revealSection("resources", scrollIntoView);
-  } else {
-    renderOpportunities();
-    revealSection("opportunities", scrollIntoView);
-  }
-}
-
-function resetFilters() {
-  searchQuery = "";
-  activeCategory = "all";
-  const input = document.getElementById("heroSearchInput");
-  if (input) input.value = "";
-  updateSearchControlsState();
-  closeSearchPopover();
-  selectCategory("all", true);
-}
-
-/* ================== 5. LIVE HERO SEARCH POPOVER (POPUP ONLY) ================== */
-let searchPopoverHighlightIndex = -1;
-
-function escapeHtml(str) {
-  return String(str || "")
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
-}
-
-function highlightMatchText(text, query) {
-  const safeText = escapeHtml(text);
-  const q = query.trim();
-  if (!q) return safeText;
-  const escapedQ = q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  return safeText.replace(new RegExp(`(${escapedQ})`, "ig"), "<mark>$1</mark>");
-}
-
-function formatCategoryLabel(cat) {
-  const labels = {
-    scholarship: "Scholarship",
-    competition: "Competition",
-    conference: "Conference & Workshop"
-  };
-  return labels[cat] || "Opportunity";
-}
-
-function getSearchMatchesAllCategories(rawQuery) {
-  const q = rawQuery.trim().toLowerCase();
-  if (!q) return [];
-  const terms = q.split(/\s+/).filter(Boolean);
-  return OPPORTUNITIES.filter(item => {
-    const hay = `${item.title} ${item.school} ${item.location} ${item.funding} ${item.summary} ${item.category} ${item.deadline}`.toLowerCase();
-    return terms.every(t => hay.includes(t));
-  });
-}
-
-function updateSearchControlsState() {
-  const input = document.getElementById("heroSearchInput");
-  const clearBtn = document.getElementById("heroSearchClearBtn");
-  const countPill = document.getElementById("heroSearchCountPill");
-  const val = input ? input.value.trim() : "";
-
-  if (clearBtn) {
-    clearBtn.classList.toggle("visible", val.length > 0);
-  }
-  if (countPill) {
-    if (val.length > 0) {
-      const matches = getSearchMatchesAllCategories(val);
-      countPill.textContent = `${matches.length} found`;
-      countPill.classList.add("visible");
-    } else {
-      countPill.classList.remove("visible");
+  function scrollToActiveHideButton() {
+    const target = getActiveHideTarget();
+    if (!target) return;
+    const focusEl = target.button || target.panel;
+    focusEl.scrollIntoView({ behavior: "smooth", block: "center" });
+    if (target.button && typeof target.button.focus === "function") {
+      setTimeout(() => {
+        target.button.focus({ preventScroll: true });
+        target.button.classList.add("hide-btn-pulse");
+        setTimeout(() => target.button.classList.remove("hide-btn-pulse"), 1100);
+      }, 260);
     }
   }
-}
 
-function closeSearchPopover() {
-  const popover = document.getElementById("heroSearchPopover");
-  const bar = document.getElementById("heroSearchBar");
-  if (popover) popover.classList.remove("open");
-  if (bar) bar.classList.remove("has-popover");
-  searchPopoverHighlightIndex = -1;
-}
-
-function renderSearchPopover(rawQuery) {
-  const popover = document.getElementById("heroSearchPopover");
-  const bar = document.getElementById("heroSearchBar");
-  if (!popover || !bar) return;
-
-  const q = rawQuery.trim();
-  if (!q) {
-    closeSearchPopover();
-    return;
-  }
-
-  const matches = getSearchMatchesAllCategories(q);
-  searchPopoverHighlightIndex = -1;
-
-  if (!matches.length) {
-    popover.innerHTML = `
-      <div class="search-pop-header">
-        <span>0 matches for "${escapeHtml(q)}"</span>
-        <button type="button" class="search-pop-reset-cat" onclick="clearHeroSearch()">Clear</button>
-      </div>
-      <div class="search-pop-empty">
-        No verified listing matched <strong>"${escapeHtml(q)}"</strong>. Try keywords like <em>Chevening, DAAD, Ghana, Climate, Water, GIS, Hult,</em> or <em>UNFCCC</em>.
-      </div>
+  function initBackToTopButton() {
+    if (document.getElementById("backToTopBtn")) return;
+    const btn = document.createElement("button");
+    btn.id = "backToTopBtn";
+    btn.type = "button";
+    btn.className = "back-to-top-btn";
+    btn.setAttribute("aria-label", "Go to hide button for current open section");
+    btn.title = "Go to Hide button";
+    btn.innerHTML = `
+      <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 19V5" />
+        <path d="M6.5 10.5L12 5l5.5 5.5" />
+      </svg>
     `;
-  } else {
-    const itemsHtml = matches.map((item, idx) => `
-      <button type="button" class="search-pop-item" data-index="${idx}" onclick="selectSearchPopoverItem('${item.id}')">
-        <div class="search-pop-item-main">
-          <div class="search-pop-item-title">${highlightMatchText(item.title, q)}</div>
-          <div class="search-pop-item-meta">
-            <span class="search-pop-badge">${formatCategoryLabel(item.category)}</span>
-            <span>📍 ${highlightMatchText(item.location, q)}</span>
-            <span>• ${escapeHtml(item.deadline)}</span>
-          </div>
-        </div>
-        <span class="search-pop-open-tag">Details →</span>
-      </button>
-    `).join("");
+    btn.addEventListener("click", scrollToActiveHideButton);
+    document.body.appendChild(btn);
 
-    popover.innerHTML = `
-      <div class="search-pop-header">
-        <span>${matches.length} verified ${matches.length === 1 ? "match" : "matches"} for "${escapeHtml(q)}"</span>
-        <button type="button" class="search-pop-reset-cat" onclick="clearHeroSearch()">Clear</button>
-      </div>
-      <div class="search-pop-list">${itemsHtml}</div>
-    `;
+    const updateVisibility = () => {
+      const target = getActiveHideTarget();
+      const shouldShow = Boolean(target && window.scrollY > 260);
+      btn.classList.toggle("visible", shouldShow);
+      if (target?.panel?.id === "opportunitiesDisclosure") {
+        btn.title = "Jump to Hide Opportunities";
+        btn.setAttribute("aria-label", "Jump to Hide Opportunities button");
+      } else if (target?.panel?.id === "eventsDisclosure") {
+        btn.title = "Jump to Hide Events";
+        btn.setAttribute("aria-label", "Jump to Hide Events button");
+      } else if (target?.panel?.id === "resourceDisclosure") {
+        btn.title = "Jump to Hide Resource Center";
+        btn.setAttribute("aria-label", "Jump to Hide Resource Center button");
+      } else if (target?.panel?.id === "aboutDisclosure") {
+        btn.title = "Jump to Hide About Hub";
+        btn.setAttribute("aria-label", "Jump to Hide About Hub button");
+      }
+    };
+
+    window.addEventListener("scroll", updateVisibility, { passive: true });
+    document.addEventListener("click", () => setTimeout(updateVisibility, 60));
+    updateVisibility();
   }
 
-  popover.classList.add("open");
-  bar.classList.add("has-popover");
-}
-
-function selectSearchPopoverItem(oppId) {
-  closeSearchPopover();
-  openOpportunityModal(oppId);
-}
-
-function clearHeroSearch() {
-  const input = document.getElementById("heroSearchInput");
-  if (input) {
-    input.value = "";
-    input.focus();
-  }
-  searchQuery = "";
-  updateSearchControlsState();
-  closeSearchPopover();
-}
-
-function applyHeroSearch(openHighlighted = false) {
-  const input = document.getElementById("heroSearchInput");
-  const val = input ? input.value.trim() : "";
-  searchQuery = val;
-  updateSearchControlsState();
-
-  if (!val) {
-    closeSearchPopover();
-    if (input) input.focus();
-    return;
-  }
-
-  const matches = getSearchMatchesAllCategories(val);
-  if (openHighlighted && matches.length === 1) {
-    selectSearchPopoverItem(matches[0].id);
-    return;
-  }
-
-  renderSearchPopover(val);
-}
-
-/* ================== 6. MODALS ================== */
-function openOpportunityModal(id) {
-  const item = OPPORTUNITIES.find(o => o.id === id);
-  if (!item) return;
-  const modal = document.getElementById("detailModal");
-  const content = document.getElementById("modalContent");
-  content.innerHTML = `
-    <img src="${item.image}" alt="${item.title}" />
-    <div class="modal-inner">
-      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px;">
-        <span class="res-badge">${item.school} • ${item.status}</span>
-        <button class="hide-panel-btn" onclick="closeModal()">✕ Close</button>
-      </div>
-      <h2 style="font-family:'Outfit',sans-serif; font-size:1.38rem; margin-bottom:8px;">${item.title}</h2>
-      <p style="color:var(--muted); font-size:0.92rem; margin-bottom:14px;">${item.summary}</p>
-      <div style="background:#f0fdf4; border:1px solid #bbf7d0; border-radius:14px; padding:14px; font-size:0.86rem; display:grid; gap:6px; margin-bottom:18px;">
-        <div><strong>Location:</strong> ${item.location}</div>
-        <div><strong>Deadline Window:</strong> ${item.deadline}</div>
-        <div><strong>Funding / Support:</strong> ${item.funding}</div>
-      </div>
-      <div style="display:flex; gap:10px; flex-wrap:wrap;">
-        <a href="${item.link}" target="_blank" rel="noopener" class="btn-details" style="text-decoration:none;">Visit Official Portal ↗</a>
-        <button class="btn-outline-uesd" onclick="closeModal(); selectCategory('resource', true);">Open SOP &amp; Application Guides</button>
-      </div>
-    </div>
-  `;
-  modal.classList.add("open");
-}
-
-function openResourceModal(type, id) {
-  const modal = document.getElementById("detailModal");
-  const content = document.getElementById("modalContent");
-  if (type === "guide") {
-    const g = GUIDES.find(x => x.id === id);
-    if (!g) return;
-    content.innerHTML = `
-      <img src="${g.image}" alt="${g.title}" />
-      <div class="modal-inner">
-        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px;">
-          <span class="res-badge">${g.badge}</span>
-          <button class="hide-panel-btn" onclick="closeModal()">✕ Close</button>
-        </div>
-        <h2 style="font-family:'Outfit',sans-serif; font-size:1.34rem; margin-bottom:6px;">${g.title}</h2>
-        <p style="color:var(--muted); font-size:0.9rem;">${g.summary}</p>
-        <div class="guide-sections-view">
-          ${g.sections.map(s => `
-            <div class="guide-section-card">
-              <h4>${s.heading}</h4>
-              <ul>${s.points.map(pt => `<li>${pt}</li>`).join("")}</ul>
-            </div>
-          `).join("")}
-        </div>
-      </div>
-    `;
-  } else {
-    const d = DRAFTS.find(x => x.id === id);
-    if (!d) return;
-    content.innerHTML = `
-      <div class="modal-inner">
-        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px;">
-          <span class="res-badge draft">${d.badge}</span>
-          <button class="hide-panel-btn" onclick="closeModal()">✕ Close</button>
-        </div>
-        <h2 style="font-family:'Outfit',sans-serif; font-size:1.34rem; margin-bottom:6px;">${d.title}</h2>
-        <p style="color:var(--muted); font-size:0.88rem;">${d.summary}</p>
-        <pre class="draft-pre" id="draftCopyText">${d.content}</pre>
-        <div style="display:flex; gap:10px; flex-wrap:wrap;">
-          <button class="btn-details" id="copyDraftBtn" onclick="copyDraftContent()">Copy Editable Draft</button>
-          <button class="btn-outline-uesd" onclick="closeModal()">Done</button>
-        </div>
-      </div>
-    `;
-  }
-  modal.classList.add("open");
-}
-
-function copyDraftContent() {
-  const pre = document.getElementById("draftCopyText");
-  const btn = document.getElementById("copyDraftBtn");
-  if (!pre) return;
-  navigator.clipboard.writeText(pre.textContent).then(() => {
-    if (btn) {
-      btn.textContent = "✓ Copied to Clipboard";
-      setTimeout(() => { btn.textContent = "Copy Editable Draft"; }, 2200);
+  function initEventsSlider() {
+    const box = document.getElementById("uesd3dSlider");
+    if (!box) return;
+    const slides = Array.from(box.querySelectorAll(".s3d-slide"));
+    const dots = Array.from(box.querySelectorAll(".s3d-dot"));
+    const progress = document.getElementById("s3dProgressLine");
+    if (!slides.length) return;
+    function restartProgress() {
+      if (!progress) return;
+      progress.classList.remove("running");
+      void progress.offsetWidth;
+      progress.classList.add("running");
     }
-  });
-}
-
-function closeModal() {
-  const modal = document.getElementById("detailModal");
-  if (modal) modal.classList.remove("open");
-}
-
-/* ================== 7. FLOATING ARROW & NAVIGATION ================== */
-function updateFloatingArrowVisibility() {
-  const btn = document.getElementById("backToTopBtn");
-  if (!btn) return;
-  const hasOpenSection = !!document.querySelector(".disclosure-panel.revealed");
-  btn.classList.toggle("visible", hasOpenSection && window.scrollY > 140);
-}
-
-function jumpToActiveHideButton() {
-  const revealedPanel = document.querySelector(".disclosure-panel.revealed");
-  if (!revealedPanel) {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-    return;
-  }
-  const hideBtn = revealedPanel.querySelector(".hide-panel-btn");
-  const target = hideBtn || revealedPanel;
-  const y = target.getBoundingClientRect().top + window.scrollY - 28;
-  window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
-  if (hideBtn) {
-    hideBtn.classList.add("hide-btn-pulse");
-    setTimeout(() => hideBtn.classList.remove("hide-btn-pulse"), 1400);
-  }
-}
-
-/* ================== 8. MONARCH AI ASSISTANT (CLIENT-SIDE SMART ENGINE) ================== */
-const CHAT_STORAGE_KEY = "ssd_monarch_chat_v1";
-
-function toggleChatPanel(forceOpen) {
-  const panel = document.getElementById("chatPanel");
-  const toggleBtn = document.getElementById("chatToggleBtn");
-  if (!panel) return;
-  const willOpen = typeof forceOpen === "boolean" ? forceOpen : !panel.classList.contains("open");
-  panel.classList.toggle("open", willOpen);
-  if (toggleBtn) toggleBtn.setAttribute("aria-expanded", String(willOpen));
-  if (willOpen) {
-    const input = document.getElementById("chatInput");
-    if (input) setTimeout(() => input.focus(), 120);
-  }
-}
-
-function appendChatMessage(role, html) {
-  const box = document.getElementById("chatMessages");
-  if (!box) return;
-  const div = document.createElement("div");
-  div.className = `msg ${role}`;
-  div.innerHTML = html;
-  box.appendChild(div);
-  box.scrollTop = box.scrollHeight;
-  try {
-    sessionStorage.setItem(CHAT_STORAGE_KEY, box.innerHTML);
-  } catch (e) {}
-}
-
-function generateMonarchReply(prompt) {
-  const q = prompt.toLowerCase();
-
-  if (q.includes("sop") || q.includes("statement of purpose") || q.includes("motivation") || q.includes("cold") || q.includes("email") || q.includes("referee") || q.includes("cv") || q.includes("draft")) {
-    return `Here are our verified <strong>Application Guides &amp; Editable Drafts</strong> for SSD students:
-      <ul>
-        <li><a onclick="openResourceModal('guide','guide-sop')">How to Write a Statement of Purpose (SOP)</a></li>
-        <li><a onclick="openResourceModal('draft','draft-sop')">Editable SOP Skeleton (Copy-Ready)</a></li>
-        <li><a onclick="openResourceModal('guide','guide-cold-email')">Supervisor Cold-Emailing Playbook</a></li>
-        <li><a onclick="openResourceModal('draft','draft-cold-email')">Editable Supervisor Cold-Email Draft</a></li>
-        <li><a onclick="openResourceModal('guide','guide-referee')">Recommendation Letter Briefing Kit</a></li>
-      </ul>`;
+    function renderSlide(idx) {
+      s3dIndex = ((idx % slides.length) + slides.length) % slides.length;
+      slides.forEach((slide, i) => slide.classList.toggle("active", i === s3dIndex));
+      dots.forEach((dot, i) => dot.classList.toggle("active", i === s3dIndex));
+      restartProgress();
+    }
+    function scheduleNext() {
+      if (s3dTimer) clearInterval(s3dTimer);
+      s3dTimer = setInterval(() => renderSlide(s3dIndex + 1), 5500);
+    }
+    window.goS3d = function (idx) {
+      renderSlide(idx);
+      scheduleNext();
+    };
+    window.stepS3d = function (delta) {
+      renderSlide(s3dIndex + delta);
+      scheduleNext();
+    };
+    if (!box.dataset.s3dBound) {
+      box.dataset.s3dBound = "1";
+      box.addEventListener("mouseenter", () => {
+        if (s3dTimer) clearInterval(s3dTimer);
+        if (progress) progress.classList.remove("running");
+      });
+      box.addEventListener("mouseleave", () => {
+        restartProgress();
+        scheduleNext();
+      });
+    }
+    renderSlide(s3dIndex);
+    scheduleNext();
   }
 
-  let pool = OPPORTUNITIES;
-  if (q.includes("scholarship") || q.includes("masters") || q.includes("master's") || q.includes("phd") || q.includes("funded")) {
-    pool = OPPORTUNITIES.filter(o => o.category === "scholarship");
-  } else if (q.includes("competition") || q.includes("challenge") || q.includes("pitch") || q.includes("startup")) {
-    pool = OPPORTUNITIES.filter(o => o.category === "competition");
-  } else if (q.includes("conference") || q.includes("workshop") || q.includes("forum") || q.includes("cop") || q.includes("travel")) {
-    pool = OPPORTUNITIES.filter(o => o.category === "conference");
-  }
-
-  const keywords = q.split(/\W+/).filter(w => w.length > 3 && !["what", "which", "with", "from", "that", "have", "open", "opportunities", "students", "ssd", "uesd"].includes(w));
-  let matched = pool.filter(o => keywords.some(k => `${o.title} ${o.location} ${o.summary} ${o.school}`.toLowerCase().includes(k)));
-  if (!matched.length) matched = pool.slice(0, 5);
-  else matched = matched.slice(0, 5);
-
-  return `I found <strong>${matched.length} verified SSD opportunity match(es)</strong> for you:
-    <ul>
-      ${matched.map(m => `<li><a onclick="openOpportunityModal('${m.id}')">${m.title}</a> <span class="dl-badge dl-open">${m.location}</span><br><small>Deadline: ${m.deadline} • ${m.funding}</small></li>`).join("")}
-    </ul>`;
-}
-
-function sendQuickPrompt(text) {
-  toggleChatPanel(true);
-  appendChatMessage("user", text);
-  setTimeout(() => {
-    appendChatMessage("bot", generateMonarchReply(text));
-  }, 240);
-}
-
-function clearChatHistory() {
-  const box = document.getElementById("chatMessages");
-  if (!box) return;
-  box.innerHTML = `<div class="msg bot">Hello! I am <strong>Monarch</strong>, your SSD Opportunity Assistant at UESD. Ask me about scholarships, climate conferences, innovation competitions, or editable SOP and cold-email drafts.</div>`;
-  try {
-    sessionStorage.removeItem(CHAT_STORAGE_KEY);
-  } catch (e) {}
-}
-
-/* ================== 9. EVENT WIRING ================== */
-document.addEventListener("DOMContentLoaded", () => {
-  updateCounts();
-  renderOpportunities();
-  renderResources();
-
-  const searchInput = document.getElementById("heroSearchInput");
-  const searchBtn = document.getElementById("heroSearchBtn");
-  const searchClearBtn = document.getElementById("heroSearchClearBtn");
-  const searchBar = document.getElementById("heroSearchBar");
-
-  if (searchInput) {
-    searchInput.addEventListener("input", () => {
-      searchQuery = searchInput.value;
-      updateSearchControlsState();
-      renderSearchPopover(searchInput.value);
-    });
-
-    searchInput.addEventListener("focus", () => {
-      if (searchInput.value.trim()) {
-        renderSearchPopover(searchInput.value);
+  function injectHubDynamicStyles() {
+    const oldStyle = document.getElementById("draftsGlassStyles");
+    if (oldStyle) oldStyle.remove();
+    if (document.getElementById("vaporDraftsStyles")) return;
+    const style = document.createElement("style");
+    style.id = "vaporDraftsStyles";
+    style.textContent = `
+      .vapor-shelf-wrap {
+        position: relative;
+        padding: 22px;
+        border-radius: 28px;
+        overflow: hidden;
+        background:
+          radial-gradient(circle at 12% 18%, rgba(16, 185, 129, 0.22), transparent 44%),
+          radial-gradient(circle at 86% 14%, rgba(56, 189, 248, 0.18), transparent 42%),
+          radial-gradient(circle at 72% 88%, rgba(251, 191, 36, 0.18), transparent 46%),
+          linear-gradient(145deg, rgba(244, 251, 248, 0.72), rgba(232, 244, 250, 0.58));
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.85),
+          0 24px 60px rgba(8, 35, 28, 0.08);
       }
-    });
-
-    searchInput.addEventListener("keydown", e => {
-      const popover = document.getElementById("heroSearchPopover");
-      const items = popover ? Array.from(popover.querySelectorAll(".search-pop-item")) : [];
-
-      if (e.key === "ArrowDown" && items.length) {
-        e.preventDefault();
-        searchPopoverHighlightIndex = (searchPopoverHighlightIndex + 1) % items.length;
-        items.forEach((el, idx) => el.classList.toggle("highlighted", idx === searchPopoverHighlightIndex));
-        items[searchPopoverHighlightIndex].scrollIntoView({ block: "nearest" });
-        return;
+      .vapor-shelf-wrap::before,
+      .vapor-shelf-wrap::after {
+        content: "";
+        position: absolute;
+        border-radius: 999px;
+        filter: blur(48px);
+        pointer-events: none;
+        z-index: 0;
       }
-
-      if (e.key === "ArrowUp" && items.length) {
-        e.preventDefault();
-        searchPopoverHighlightIndex = (searchPopoverHighlightIndex - 1 + items.length) % items.length;
-        items.forEach((el, idx) => el.classList.toggle("highlighted", idx === searchPopoverHighlightIndex));
-        items[searchPopoverHighlightIndex].scrollIntoView({ block: "nearest" });
-        return;
+      .vapor-shelf-wrap::before {
+        width: 280px;
+        height: 280px;
+        top: -80px;
+        left: -60px;
+        background: conic-gradient(from 120deg, rgba(52, 211, 153, 0.45), rgba(34, 211, 238, 0.32), rgba(251, 191, 36, 0.25));
+        animation: vaporDriftA 14s ease-in-out infinite alternate;
       }
-
-      if (e.key === "Escape") {
-        closeSearchPopover();
-        return;
+      .vapor-shelf-wrap::after {
+        width: 300px;
+        height: 300px;
+        bottom: -100px;
+        right: -60px;
+        background: conic-gradient(from 240deg, rgba(251, 191, 36, 0.34), rgba(16, 185, 129, 0.34), rgba(99, 102, 241, 0.18));
+        animation: vaporDriftB 17s ease-in-out infinite alternate;
       }
-
-      if (e.key === "Enter") {
-        e.preventDefault();
-        if (searchPopoverHighlightIndex >= 0 && items[searchPopoverHighlightIndex]) {
-          items[searchPopoverHighlightIndex].click();
-        } else {
-          applyHeroSearch(true);
+      @keyframes vaporDriftA {
+        0% { transform: translate(0, 0) scale(1); }
+        100% { transform: translate(42px, 28px) scale(1.12); }
+      }
+      @keyframes vaporDriftB {
+        0% { transform: translate(0, 0) scale(1); }
+        100% { transform: translate(-38px, -24px) scale(1.08); }
+      }
+      #resourceGrid.vapor-glass-grid {
+        position: relative;
+        z-index: 1;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+      }
+      #eventsGrid.vapor-events-grid {
+        position: relative;
+        z-index: 1;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 22px;
+      }
+      #eventsGrid.vapor-events-grid.single-result {
+        grid-template-columns: minmax(0, 520px);
+        justify-content: center;
+      }
+      @media (max-width: 820px) {
+        #resourceGrid.vapor-glass-grid,
+        #eventsGrid.vapor-events-grid,
+        #eventsGrid.vapor-events-grid.single-result {
+          grid-template-columns: 1fr;
+        }
+        .vapor-shelf-wrap {
+          padding: 14px;
+          border-radius: 22px;
         }
       }
+      .vapor-pane {
+        --mx: 50%;
+        --my: 50%;
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 18px;
+        padding: 24px;
+        border-radius: 24px;
+        cursor: pointer;
+        overflow: hidden;
+        color: #0b241d;
+        background:
+          radial-gradient(420px circle at var(--mx) var(--my), rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.12) 48%, transparent 72%),
+          linear-gradient(160deg, rgba(255, 255, 255, 0.62), rgba(235, 250, 245, 0.34));
+        backdrop-filter: blur(26px) saturate(175%);
+        -webkit-backdrop-filter: blur(26px) saturate(175%);
+        border: 1px solid rgba(255, 255, 255, 0.78);
+        box-shadow:
+          inset 0 1.5px 1px rgba(255, 255, 255, 0.95),
+          inset 0 -1px 1px rgba(15, 118, 110, 0.14),
+          0 18px 44px rgba(11, 46, 36, 0.12);
+        transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+      }
+      .vapor-pane::before {
+        content: "";
+        position: absolute;
+        inset: -1px;
+        border-radius: 25px;
+        padding: 1.5px;
+        background: linear-gradient(
+          125deg,
+          rgba(255, 255, 255, 0.95),
+          rgba(52, 211, 153, 0.55) 28%,
+          rgba(56, 189, 248, 0.52) 58%,
+          rgba(251, 191, 36, 0.65) 85%,
+          rgba(255, 255, 255, 0.9)
+        );
+        -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+        -webkit-mask-composite: xor;
+        mask-composite: exclude;
+        opacity: 0.55;
+        pointer-events: none;
+        transition: opacity 0.28s ease;
+      }
+      .vapor-pane:hover {
+        transform: translateY(-6px) scale(1.008);
+        box-shadow:
+          inset 0 1.5px 1px rgba(255, 255, 255, 1),
+          0 28px 64px rgba(10, 56, 44, 0.18),
+          0 0 36px rgba(52, 211, 153, 0.2);
+      }
+      .vapor-pane:hover::before {
+        opacity: 1;
+      }
+      .vapor-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .vapor-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 5px 12px;
+        border-radius: 999px;
+        font-size: 0.7rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #064e3b;
+        background: rgba(255, 255, 255, 0.65);
+        border: 1px solid rgba(16, 185, 129, 0.35);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      }
+      .vapor-chip::before {
+        content: "";
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #10b981, #f59e0b);
+      }
+      .vapor-meta {
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: rgba(11, 36, 29, 0.68);
+        font-variant-numeric: tabular-nums;
+      }
+      .vapor-title {
+        margin: 14px 0 6px;
+        font-size: 1.14rem;
+        font-weight: 800;
+        letter-spacing: -0.015em;
+        line-height: 1.25;
+        color: #072920;
+      }
+      .vapor-desc {
+        margin: 0;
+        font-size: 0.89rem;
+        line-height: 1.55;
+        color: rgba(7, 41, 32, 0.78);
+      }
+      .vapor-excerpt {
+        position: relative;
+        padding: 13px 15px;
+        border-radius: 16px;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        font-size: 0.76rem;
+        line-height: 1.5;
+        color: #0c3b2e;
+        background: rgba(255, 255, 255, 0.48);
+        border: 1px solid rgba(255, 255, 255, 0.7);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .vapor-actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .vapor-open-btn {
+        flex: 1;
+        padding: 10px 16px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.85);
+        background: linear-gradient(135deg, rgba(6, 95, 70, 0.88), rgba(15, 118, 110, 0.82));
+        color: #f0fdf9;
+        font-size: 0.84rem;
+        font-weight: 700;
+        letter-spacing: 0.01em;
+        cursor: pointer;
+        box-shadow: 0 8px 22px rgba(6, 95, 70, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+        transition: transform 0.18s ease, filter 0.18s ease;
+      }
+      .vapor-open-btn:hover {
+        transform: translateY(-1px);
+        filter: brightness(1.08);
+      }
+
+      /* Borderless Portrait Cards Matching the Mint-Emerald Shelf Backdrop */
+      .vapor-photo-event {
+        --mx: 50%;
+        --my: 50%;
+        position: relative;
+        height: 465px;
+        border-radius: 26px;
+        overflow: hidden;
+        cursor: pointer;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 16px;
+        color: #ffffff;
+        border: none;
+        outline: none;
+        background:
+          radial-gradient(circle at 12% 18%, rgba(16, 185, 129, 0.22), transparent 44%),
+          radial-gradient(circle at 86% 14%, rgba(56, 189, 248, 0.18), transparent 42%),
+          radial-gradient(circle at 72% 88%, rgba(251, 191, 36, 0.18), transparent 46%),
+          linear-gradient(145deg, rgba(244, 251, 248, 0.85), rgba(232, 244, 250, 0.72));
+        box-shadow: 0 16px 38px rgba(8, 35, 28, 0.12);
+        transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease;
+      }
+      .vapor-photo-event:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 24px 52px rgba(8, 35, 28, 0.18);
+      }
+      .vapor-photo-bg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: top center;
+        image-rendering: auto;
+        opacity: 1;
+        filter: contrast(1.04) saturate(1.05);
+        transform: translateZ(0);
+        backface-visibility: hidden;
+        transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        z-index: 0;
+      }
+      .vapor-photo-event:hover .vapor-photo-bg {
+        transform: translateZ(0) scale(1.03);
+      }
+      .vapor-photo-scrim {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        pointer-events: none;
+        background:
+          radial-gradient(380px circle at var(--mx) var(--my), rgba(255, 255, 255, 0.16), transparent 58%),
+          linear-gradient(
+            180deg,
+            rgba(6, 46, 36, 0.14) 0%,
+            rgba(6, 46, 36, 0.0) 46%,
+            rgba(6, 46, 36, 0.42) 70%,
+            rgba(4, 24, 17, 0.78) 100%
+          );
+      }
+      .vapor-photo-top {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .vapor-photo-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 5px 11px;
+        border-radius: 999px;
+        font-size: 0.66rem;
+        font-weight: 800;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: #ffffff;
+        background: rgba(6, 78, 59, 0.64);
+        backdrop-filter: blur(14px) saturate(185%);
+        -webkit-backdrop-filter: blur(14px) saturate(185%);
+        border: none;
+        box-shadow: 0 6px 16px rgba(6, 43, 30, 0.22);
+      }
+      .vapor-photo-pill::before {
+        content: "";
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: #fbbf24;
+        box-shadow: 0 0 8px #fbbf24;
+      }
+      .vapor-photo-status {
+        padding: 4px 11px;
+        border-radius: 999px;
+        font-size: 0.68rem;
+        font-weight: 800;
+        color: #fef3c7;
+        background: rgba(180, 83, 9, 0.66);
+        backdrop-filter: blur(14px) saturate(180%);
+        -webkit-backdrop-filter: blur(14px) saturate(180%);
+        border: none;
+        box-shadow: 0 6px 16px rgba(6, 43, 30, 0.2);
+      }
+      .vapor-photo-glass-dock {
+        position: relative;
+        z-index: 2;
+        margin-top: auto;
+        padding: 14px 16px;
+        border-radius: 20px;
+        background: linear-gradient(
+          155deg,
+          rgba(220, 252, 231, 0.20) 0%,
+          rgba(6, 78, 59, 0.62) 100%
+        );
+        backdrop-filter: blur(16px) saturate(190%) brightness(0.95);
+        -webkit-backdrop-filter: blur(16px) saturate(190%) brightness(0.95);
+        border: none;
+        box-shadow: 0 12px 30px rgba(6, 43, 30, 0.28);
+        display: flex;
+        flex-direction: column;
+        gap: 9px;
+      }
+      .vapor-photo-title {
+        font-family: 'Outfit', sans-serif;
+        font-size: 1.04rem;
+        font-weight: 800;
+        line-height: 1.22;
+        color: #ffffff;
+        text-shadow: 0 1px 6px rgba(4, 24, 17, 0.72);
+      }
+      .vapor-photo-desc {
+        font-size: 0.79rem;
+        line-height: 1.42;
+        color: rgba(255, 255, 255, 0.96);
+        text-shadow: 0 1px 4px rgba(4, 24, 17, 0.68);
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+      .vapor-photo-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px 14px;
+        padding: 7px 10px;
+        border-radius: 12px;
+        background: rgba(6, 78, 59, 0.45);
+        border: none;
+        font-size: 0.73rem;
+        color: #ecfdf5;
+        text-shadow: 0 1px 3px rgba(4, 24, 17, 0.65);
+      }
+      .vapor-photo-btn {
+        width: 100%;
+        padding: 9px 14px;
+        border-radius: 999px;
+        border: none;
+        background: linear-gradient(135deg, #16a34a, #064e3b);
+        color: #ffffff;
+        font-size: 0.8rem;
+        font-weight: 800;
+        letter-spacing: 0.01em;
+        cursor: pointer;
+        text-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+        box-shadow: 0 8px 20px rgba(6, 43, 30, 0.26);
+        transition: transform 0.2s ease, filter 0.2s ease;
+      }
+      .vapor-photo-btn:hover {
+        transform: translateY(-1px);
+        filter: brightness(1.08);
+      }
+
+      .event-pill-btn {
+        padding: 7px 14px;
+        border-radius: 999px;
+        border: 1px solid rgba(6, 78, 59, 0.2);
+        background: rgba(255, 255, 255, 0.78);
+        color: #064e3b;
+        font-size: 0.8rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.18s ease;
+      }
+      .event-pill-btn.active,
+      .event-pill-btn:hover {
+        background: #065f46;
+        color: #ffffff;
+        border-color: #065f46;
+      }
+      #mNotes .notes-section + .notes-section {
+        margin-top: 14px;
+      }
+      #mNotes .notes-subtitle {
+        margin: 0 0 6px;
+        font-size: 0.9rem;
+        font-weight: 800;
+        color: #064e3b;
+        letter-spacing: 0.01em;
+      }
+      #mNotes p {
+        margin: 0;
+        line-height: 1.55;
+      }
+      #mNotes ul,
+      #mNotes ol.notes-steps {
+        margin: 0;
+        padding-left: 20px;
+        line-height: 1.55;
+      }
+      #mNotes li + li {
+        margin-top: 5px;
+      }
+      #mNotes a {
+        color: #0f766e;
+        font-weight: 600;
+        word-break: break-word;
+      }
+    `;
+    document.head.appendChild(style);
+  }
+  function escapeHtml(value) {
+    return String(value ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+  function upgradeNavbarSubmitCta() {
+    const candidates = document.querySelectorAll("header button, header a, nav button, nav a");
+    candidates.forEach((el) => {
+      const label = (el.textContent || "").trim();
+      if (/explore\s+all\s+\d*\s*calls/i.test(label) || /explore\s+all/i.test(label)) {
+        el.textContent = "+ Submit an Opportunity";
+        el.setAttribute("title", "Want to share an opportunity? Request contributor access here");
+        el.onclick = (e) => {
+          e.preventDefault();
+          openSubmitOpportunityModal();
+        };
+      }
     });
   }
-
-  if (searchClearBtn) {
-    searchClearBtn.addEventListener("click", clearHeroSearch);
-  }
-
-  if (searchBtn) {
-    searchBtn.addEventListener("click", () => applyHeroSearch(true));
-  }
-
-  document.addEventListener("click", e => {
-    if (searchBar && !searchBar.contains(e.target)) {
-      closeSearchPopover();
+  function openSubmitOpportunityModal() {
+    const modal = document.getElementById("submitOpportunityModal");
+    if (!modal) {
+      window.open(SUBMIT_FORM_URL, "_blank", "noopener,noreferrer");
+      return;
     }
-  });
-
-  const mobileMenuBtn = document.getElementById("mobileMenuBtn");
-  const navLinks = document.getElementById("primaryNavLinks");
-  if (mobileMenuBtn && navLinks) {
-    mobileMenuBtn.addEventListener("click", () => {
-      const open = navLinks.classList.toggle("mobile-open");
-      mobileMenuBtn.setAttribute("aria-expanded", String(open));
+    syncModalWithMonarch("submitOpportunityModal");
+    modal.classList.add("open");
+  }
+  function closeSubmitOpportunityModal() {
+    document.getElementById("submitOpportunityModal")?.classList.remove("open", "monarch-side-by-side");
+  }
+  function copySubmitFormLink() {
+    const btn = document.getElementById("copySubmitFormBtn");
+    if (!navigator.clipboard?.writeText) return;
+    navigator.clipboard.writeText(SUBMIT_FORM_URL).then(() => {
+      if (!btn) return;
+      btn.textContent = "Copied ✓";
+      setTimeout(() => {
+        btn.textContent = "Copy Link";
+      }, 1600);
     });
-    navLinks.querySelectorAll("a").forEach(a => {
-      a.addEventListener("click", () => {
-        navLinks.classList.remove("mobile-open");
-        mobileMenuBtn.setAttribute("aria-expanded", "false");
+  }
+  function pickArray(candidates) {
+    for (const name of candidates) {
+      const val = window[name];
+      if (Array.isArray(val) && val.length > 0) return val;
+    }
+    return [];
+  }
+  function normalizeCategory(item, fallbackCategory) {
+    const raw = String(item?.category || item?.type || fallbackCategory || "").toLowerCase();
+    if (raw.includes("comp") || raw.includes("challenge") || raw.includes("hackathon")) {
+      return "Competitions";
+    }
+    if (raw.includes("conf") || raw.includes("workshop") || raw.includes("forum") || raw.includes("summit")) {
+      return "Conferences and Workshops";
+    }
+    return "Scholarship";
+  }
+  function getAllOpportunities() {
+    const scholarships = pickArray(["SCHOLARSHIPS_DATA", "SCHOLARSHIPS", "SCHOLARSHIP_ITEMS"]);
+    const competitions = pickArray(["COMPETITIONS_DATA", "COMPETITIONS", "COMPETITION_ITEMS"]);
+    const conferences = pickArray(["CONFERENCES_DATA", "CONFERENCES", "CONFERENCE_ITEMS"]);
+    const tagged = [
+      ...scholarships.map((x) => ({ ...x, _cat: normalizeCategory(x, "Scholarship") })),
+      ...competitions.map((x) => ({ ...x, _cat: normalizeCategory(x, "Competitions") })),
+      ...conferences.map((x) => ({ ...x, _cat: normalizeCategory(x, "Conferences and Workshops") }))
+    ];
+    const fallback = tagged.length
+      ? tagged
+      : pickArray(["OPPORTUNITIES_DATA", "OPPORTUNITIES", "ALL_OPPORTUNITIES", "DATA"]).map((x) => ({
+          ...x,
+          _cat: normalizeCategory(x, "Scholarship")
+        }));
+    const source = fallback.length
+      ? fallback
+      : Object.keys(window)
+          .filter((k) => /opp|scholar|comp|conf/i.test(k) && Array.isArray(window[k]))
+          .flatMap((k) =>
+            window[k]
+              .filter((x) => x && typeof x === "object" && (x.title || x.name))
+              .map((x) => ({ ...x, _cat: normalizeCategory(x, k) }))
+          );
+    const seen = new Set();
+    return source.filter((item, idx) => {
+      const key = String(item.id || item.slug || `${item.title || item.name || "item"}-${idx}`).toLowerCase();
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    });
+  }
+  function getItemId(item, idx) {
+    return String(item.id || item.slug || `${item._cat || normalizeCategory(item)}-${idx}`);
+  }
+  function getFilteredOpportunities() {
+    const query = (document.getElementById("searchInput")?.value || "").trim().toLowerCase();
+    const all = getAllOpportunities();
+    return all.filter((item, idx) => {
+      const cat = item._cat || normalizeCategory(item);
+      const matchesCat = selectedCategory === "ALL" || cat === selectedCategory;
+      if (!matchesCat) return false;
+      if (!query) return true;
+      const haystack = [
+        item.title,
+        item.name,
+        item.organization,
+        item.school,
+        item.host,
+        item.country,
+        item.region,
+        item.deadline,
+        item.description,
+        item.summary,
+        item.notes,
+        item.eligibility,
+        cat,
+        getItemId(item, idx)
+      ]
+        .filter(Boolean)
+        .join(" ")
+        .toLowerCase();
+      return haystack.includes(query);
+    });
+  }
+  function setActiveDockTile(cat, explicitEl) {
+    document.querySelectorAll(".category-dock .cat-tile").forEach((tile) => {
+      tile.classList.remove("active");
+    });
+    if (explicitEl) {
+      explicitEl.classList.add("active");
+      return;
+    }
+    const match = document.querySelector(`.category-dock .cat-tile[data-cat="${CSS.escape(cat)}"]`);
+    if (match) match.classList.add("active");
+  }
+  function renderGrid(items) {
+    const grid = document.getElementById("oppGrid");
+    const heading = document.getElementById("gridHeading");
+    const summary = document.getElementById("resultsSummary");
+    if (!grid) return;
+    const list = Array.isArray(items) ? items : getFilteredOpportunities();
+    const labelMap = {
+      ALL: "All Verified SSD Opportunities",
+      Scholarship: "Scholarships & Fellowships",
+      Competitions: "Competitions & Challenges",
+      "Conferences and Workshops": "Conferences & Workshops"
+    };
+    if (heading) heading.textContent = labelMap[selectedCategory] || "Verified Opportunities";
+    if (summary) {
+      summary.textContent = list.length
+        ? `Showing ${list.length} verified call${list.length === 1 ? "" : "s"}, click Details for deadlines and official portals.`
+        : "No opportunities matched your current filter or search query.";
+    }
+    if (!list.length) {
+      grid.innerHTML = `
+        <div style="grid-column:1/-1;background:rgba(255,255,255,0.78);border-radius:18px;padding:24px;text-align:center;color:var(--muted);">
+          No matching calls found. Verify your data scripts expose arrays on <code>window</code> (such as <code>window.SCHOLARSHIPS_DATA</code>) and load before <code>app.js</code>.
+        </div>
+      `;
+      return;
+    }
+    grid.innerHTML = list
+      .map((item, idx) => {
+        const id = escapeHtml(getItemId(item, idx));
+        const cat = item._cat || normalizeCategory(item);
+        const title = escapeHtml(item.title || item.name || "Untitled Opportunity");
+        const org = escapeHtml(item.organization || item.school || item.host || cat);
+        const desc = escapeHtml(item.description || item.summary || "Verified opportunity curated for UESD SSD students.");
+        const deadline = escapeHtml(item.deadline || "Check official portal");
+        const country = escapeHtml(item.country || item.region || "Global");
+        const img = escapeHtml(item.image || item.img || FALLBACK_IMAGE);
+        const fundingTag = escapeHtml(item.funding || item.badge || cat);
+        return `
+          <article class="opp-card" data-opp-id="${id}">
+            <div class="opp-thumb">
+              <img src="${img}" alt="${title}" loading="lazy" onerror="this.onerror=null;this.src='${FALLBACK_IMAGE}';" />
+              <span class="opp-school-chip">${org}</span>
+              <div class="opp-floating-label">
+                <span>${org}</span>
+                <span>${fundingTag}</span>
+              </div>
+            </div>
+            <div class="opp-body">
+              <div>
+                <h3>${title}</h3>
+                <p>${desc}</p>
+              </div>
+              <div class="opp-footer">
+                <div class="opp-meta-stack">
+                  <span class="opp-location-inline">📍 ${country}</span>
+                  <span>⏳ ${deadline}</span>
+                </div>
+                <button type="button" class="btn-details" onclick="openOpportunityModal('${id}')">Details</button>
+              </div>
+            </div>
+          </article>
+        `;
+      })
+      .join("");
+  }
+  function revealCategory(cat, el) {
+    selectedCategory = cat || "ALL";
+    setActiveDockTile(selectedCategory, el);
+    const panel = document.getElementById("opportunitiesDisclosure");
+    if (panel) panel.classList.add("revealed");
+    renderGrid();
+    panel?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+  function hideOpportunities() {
+    document.getElementById("opportunitiesDisclosure")?.classList.remove("revealed");
+  }
+  function collapseAllSections() {
+    selectedCategory = "ALL";
+    setActiveDockTile("ALL");
+    const search = document.getElementById("searchInput");
+    if (search) search.value = "";
+    document.getElementById("opportunitiesDisclosure")?.classList.remove("revealed");
+    document.getElementById("eventsDisclosure")?.classList.remove("revealed");
+    document.getElementById("resourceDisclosure")?.classList.remove("revealed");
+    document.getElementById("aboutDisclosure")?.classList.remove("revealed");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+  function handleSearchInput() {
+    const panel = document.getElementById("opportunitiesDisclosure");
+    if (panel && !panel.classList.contains("revealed")) {
+      panel.classList.add("revealed");
+    }
+    renderGrid();
+  }
+  function toggleDisclosure(id, forceState, el) {
+    const panel = document.getElementById(id);
+    if (!panel) return;
+    const shouldOpen = typeof forceState === "boolean"
+      ? forceState
+      : !panel.classList.contains("revealed");
+    panel.classList.toggle("revealed", shouldOpen);
+    if (id === "resourceDisclosure" && shouldOpen) {
+      renderResourceCenter();
+      if (el) setActiveDockTile("Resource Center", el);
+    }
+    if (id === "eventsDisclosure" && shouldOpen) {
+      renderEventsSection();
+      initEventsSlider();
+    }
+    const resBtn = document.getElementById("resourceToggleBtn");
+    if (resBtn && id === "resourceDisclosure") {
+      resBtn.textContent = shouldOpen ? "Hide Resource Center ↑" : "Open Resource Center ↓";
+    }
+    const aboutBtn = document.getElementById("aboutToggleBtn");
+    if (aboutBtn && id === "aboutDisclosure") {
+      aboutBtn.textContent = shouldOpen ? "Hide About Hub ↑" : "Read About the Hub ↓";
+    }
+    const eventsBtn = document.getElementById("eventsToggleBtn");
+    if (eventsBtn && id === "eventsDisclosure") {
+      eventsBtn.textContent = shouldOpen ? "Hide Events ↑" : "Open Events ↓";
+    }
+    if (shouldOpen) {
+      panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+  }
+  function syncModalWithMonarch(modalId) {
+    const modal = document.getElementById(modalId);
+    const panel = document.getElementById("chatPanel");
+    if (!modal) return;
+    const isMonarchOpen = Boolean(panel?.classList.contains("open"));
+    modal.classList.toggle("monarch-side-by-side", isMonarchOpen);
+  }
+  function sanitizeExternalUrl(raw) {
+    const str = String(raw || "").trim().replace(/[.,;]+$/, "");
+    if (!str) return "";
+    if (/^(?:https?:\/\/|mailto:)/i.test(str)) return str;
+    if (/^www\./i.test(str)) return `https://${str}`;
+    return "";
+  }
+  function extractUrlFromText(text) {
+    const match = String(text || "").match(/(?:https?:\/\/|www\.)[^\s<>"')]+/i);
+    return match ? sanitizeExternalUrl(match[0]) : "";
+  }
+  function collectNestedUrls(obj, depth) {
+    if (!obj || typeof obj !== "object" || depth > 2) return [];
+    const found = [];
+    for (const [k, v] of Object.entries(obj)) {
+      if (typeof v === "string" && /(url|link|portal|website|apply|register|source|official|href)/i.test(k)) {
+        const clean = sanitizeExternalUrl(v);
+        if (clean) found.push(clean);
+      } else if (v && typeof v === "object" && !Array.isArray(v)) {
+        found.push(...collectNestedUrls(v, depth + 1));
+      }
+    }
+    return found;
+  }
+  function resolveOpportunityUrl(item) {
+    const directKeys = [
+      item?.url,
+      item?.link,
+      item?.portal,
+      item?.officialUrl,
+      item?.official_url,
+      item?.website,
+      item?.applyUrl,
+      item?.apply_url,
+      item?.registrationUrl,
+      item?.registration_url,
+      item?.eventUrl,
+      item?.event_url,
+      item?.sourceUrl,
+      item?.source_url,
+      item?.externalLink,
+      item?.external_link,
+      item?.href
+    ];
+    for (const val of directKeys) {
+      const clean = sanitizeExternalUrl(val);
+      if (clean) return clean;
+    }
+    const nested = collectNestedUrls(item, 0);
+    if (nested.length) return nested[0];
+    const fromText = extractUrlFromText(
+      `${item?.notes || ""} ${item?.eligibility || ""} ${item?.requirements || ""} ${item?.howToApply || ""} ${item?.description || ""}`
+    );
+    return fromText || "";
+  }
+  function buildNotesSourceText(item) {
+    const base = String(item?.notes || item?.eligibility || "").trim();
+    const extraParts = [];
+    if (item?.requirements && !/requirements/i.test(base)) {
+      extraParts.push(`Requirements - ${String(item.requirements).trim()}`);
+    }
+    if (item?.prize && !/budget|prize/i.test(base)) {
+      extraParts.push(`Budget - ${String(item.prize).trim()}`);
+    }
+    if (item?.howToApply && !/how to apply/i.test(base)) {
+      extraParts.push(`How to Apply - ${String(item.howToApply).trim()}`);
+    }
+    const resolvedUrl = resolveOpportunityUrl(item);
+    if (resolvedUrl && !base.includes(resolvedUrl) && !/for more information/i.test(base)) {
+      extraParts.push(`For More Information: Visit the Official Webpage: ${resolvedUrl}`);
+    }
+    return [base, ...extraParts].filter(Boolean).join("\n");
+  }
+  function cleanSectionHeadingLine(line) {
+    const trimmed = String(line || "").trim();
+    if (/^(?:requirements|eligibility(?:\s*&\s*requirements)?)\s*[:\-–—]?$/i.test(trimmed)) {
+      return "Requirements";
+    }
+    if (/^(?:budget(?:\s*&\s*coverage)?|prizes?(?:\s*&\s*awards)?|funding|stipend)\s*[:\-–—]?$/i.test(trimmed)) {
+      return "Budget";
+    }
+    if (/^(?:how\s+to\s+apply|application\s+process|registration|submission(?:\s+steps)?)\s*[:\-–—]?$/i.test(trimmed)) {
+      return "How to Apply";
+    }
+    if (/^(?:for\s+more\s+information|official\s+information|official\s+portal)\s*[:\-–—]?$/i.test(trimmed)) {
+      return "For More Information";
+    }
+    return null;
+  }
+  function linkifyEscapedText(raw) {
+    return escapeHtml(raw).replace(/(?:https?:\/\/|www\.)[^\s<>"')]+/gi, (url) => {
+      const cleanUrl = url.replace(/[.,;]+$/, "");
+      const href = /^www\./i.test(cleanUrl) ? `https://${cleanUrl}` : cleanUrl;
+      return `<a href="${href}" target="_blank" rel="noopener noreferrer">${cleanUrl}</a>`;
+    });
+  }
+  function formatStructuredNotesHtml(rawText) {
+    const text = String(rawText || "").trim();
+    if (!text) {
+      return "<p>Review official call requirements before submitting.</p>";
+    }
+    const normalized = text
+      .replace(/\s*((?:Requirements|Eligibility(?:\s*&\s*Requirements)?)\s*[-–—:]\s*)/gi, "\nRequirements\n")
+      .replace(/\s*((?:Budget(?:\s*&\s*Coverage)?|Prizes?(?:\s*&\s*Awards)?|Funding)\s*[-–—:]\s*)/gi, "\nBudget\n")
+      .replace(/\s*((?:How\s+to\s+Apply|Application\s+Process|Registration|Submission)\s*[-–—:]\s*)/gi, "\nHow to Apply\n")
+      .replace(/\s*((?:For\s+More\s+Information|Official\s+Information)\s*[-–—:]\s*)/gi, "\nFor More Information\n")
+      .replace(/\s+-\s+/g, "\n- ")
+      .replace(/\s+(?=\d+\.\s+)/g, "\n");
+    const rawLines = normalized
+      .split(/\n+/)
+      .map((l) => l.trim())
+      .filter(Boolean);
+    const sections = [];
+    let current = { heading: "", bullets: [], steps: [], paragraphs: [] };
+    const flushCurrent = () => {
+      if (current.heading || current.bullets.length || current.steps.length || current.paragraphs.length) {
+        sections.push(current);
+      }
+      current = { heading: "", bullets: [], steps: [], paragraphs: [] };
+    };
+    for (const line of rawLines) {
+      const heading = cleanSectionHeadingLine(line);
+      if (heading) {
+        flushCurrent();
+        current.heading = heading;
+        continue;
+      }
+      const infoInlineMatch = line.match(/^(?:For\s+More\s+Information|Official\s+Information)\s*[:\-–—]\s*(.+)$/i);
+      if (infoInlineMatch) {
+        flushCurrent();
+        current.heading = "For More Information";
+        current.paragraphs.push(infoInlineMatch[1].trim());
+        flushCurrent();
+        continue;
+      }
+      const stepMatch = line.match(/^\d+\.\s*(.+)$/);
+      if (stepMatch) {
+        if (!current.heading) current.heading = "How to Apply";
+        current.steps.push(stepMatch[1].trim());
+        continue;
+      }
+      const bulletMatch = line.match(/^[-•*]\s*(.+)$/);
+      if (bulletMatch) {
+        current.bullets.push(bulletMatch[1].trim());
+        continue;
+      }
+      if (current.heading === "For More Information" || /^(?:https?:\/\/|www\.)/i.test(line) || /visit the official webpage/i.test(line)) {
+        if (!current.heading) current.heading = "For More Information";
+        current.paragraphs.push(line);
+      } else {
+        current.bullets.push(line);
+      }
+    }
+    flushCurrent();
+    return sections
+      .map((sec) => {
+        const headingHtml = sec.heading
+          ? `<h4 class="notes-subtitle">${escapeHtml(sec.heading)}</h4>`
+          : "";
+        const bulletsHtml = sec.bullets.length
+          ? `<ul>${sec.bullets.map((b) => `<li>${linkifyEscapedText(b)}</li>`).join("")}</ul>`
+          : "";
+        const stepsHtml = sec.steps.length
+          ? `<ol class="notes-steps">${sec.steps.map((s) => `<li>${linkifyEscapedText(s)}</li>`).join("")}</ol>`
+          : "";
+        const paraHtml = sec.paragraphs.length
+          ? sec.paragraphs.map((p) => `<p>${linkifyEscapedText(p)}</p>`).join("")
+          : "";
+        return `<div class="notes-section">${headingHtml}${bulletsHtml}${stepsHtml}${paraHtml}</div>`;
+      })
+      .join("");
+  }
+  function openOpportunityModal(id) {
+    const all = getAllOpportunities();
+    const found = all.find((item, idx) => getItemId(item, idx) === String(id));
+    if (!found) return;
+    activeOpportunity = found;
+    const modal = document.getElementById("detailModal");
+    const imgEl = document.getElementById("mImg");
+    const schoolEl = document.getElementById("mSchool");
+    const titleEl = document.getElementById("mTitle");
+    const descEl = document.getElementById("mDesc");
+    const countryEl = document.getElementById("mCountry");
+    const deadlineEl = document.getElementById("mDeadline");
+    const notesEl = document.getElementById("mNotes");
+    const linkEl = document.getElementById("mOfficialLink");
+    const officialUrl = resolveOpportunityUrl(found);
+    if (imgEl) {
+      imgEl.src = found.image || found.img || FALLBACK_IMAGE;
+      imgEl.onerror = () => { imgEl.src = FALLBACK_IMAGE; };
+    }
+    if (schoolEl) schoolEl.textContent = found.organization || found.school || found.host || found._cat || normalizeCategory(found);
+    if (titleEl) titleEl.textContent = found.title || found.name || "Opportunity Details";
+    if (descEl) descEl.textContent = found.description || found.summary || "";
+    if (countryEl) countryEl.textContent = found.country || found.region || "Global";
+    if (deadlineEl) deadlineEl.textContent = found.deadline || "Check official portal";
+    if (notesEl) {
+      notesEl.innerHTML = formatStructuredNotesHtml(buildNotesSourceText(found));
+    }
+    if (linkEl) {
+      if (officialUrl) {
+        linkEl.href = officialUrl;
+        linkEl.target = "_blank";
+        linkEl.rel = "noopener noreferrer";
+        linkEl.removeAttribute("aria-disabled");
+        linkEl.style.opacity = "1";
+        linkEl.style.pointerEvents = "auto";
+        linkEl.onclick = (e) => {
+          if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+          const popup = window.open(officialUrl, "_blank", "noopener,noreferrer");
+          if (popup) e.preventDefault();
+        };
+      } else {
+        linkEl.href = "#";
+        linkEl.setAttribute("aria-disabled", "true");
+        linkEl.style.opacity = "0.55";
+        linkEl.style.pointerEvents = "auto";
+        linkEl.onclick = (e) => e.preventDefault();
+      }
+    }
+    syncModalWithMonarch("detailModal");
+    modal?.classList.add("open");
+  }
+  function closeModal() {
+    document.getElementById("detailModal")?.classList.remove("open", "monarch-side-by-side");
+    activeOpportunity = null;
+  }
+  function openCategoryBriefing(cat) {
+    const key = CATEGORY_META[cat] ? cat : "ALL";
+    const meta = CATEGORY_META[key];
+    const modal = document.getElementById("categoryBriefingModal");
+    if (!modal) return;
+    const badge = document.getElementById("cbBadge");
+    const title = document.getElementById("cbTitle");
+    const subtitle = document.getElementById("cbSubtitle");
+    const tracks = document.getElementById("cbTracks");
+    const checklist = document.getElementById("cbChecklist");
+    const listWrap = document.getElementById("cbDeadlineList");
+    const browseBtn = document.getElementById("cbBrowseBtn");
+    const templateBtn = document.getElementById("cbTemplateBtn");
+    const monarchBtn = document.getElementById("cbMonarchBtn");
+    if (badge) badge.textContent = meta.badge;
+    if (title) title.textContent = meta.title;
+    if (subtitle) subtitle.textContent = meta.subtitle;
+    if (tracks) tracks.textContent = meta.tracks;
+    if (checklist) {
+      checklist.innerHTML = meta.checklist.map((c) => `<li>${escapeHtml(c)}</li>`).join("");
+    }
+    const matching = getAllOpportunities()
+      .filter((item) => key === "ALL" || (item._cat || normalizeCategory(item)) === key)
+      .slice(0, 5);
+    if (listWrap) {
+      listWrap.innerHTML = matching.length
+        ? matching
+            .map((item, i) => {
+              const id = escapeHtml(getItemId(item, i));
+              const itemTitle = escapeHtml(item.title || item.name || "Call");
+              const dl = escapeHtml(item.deadline || "See portal");
+              return `
+                <button type="button" onclick="closeCategoryBriefing(); openOpportunityModal('${id}');"
+                  style="display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:left;background:#fff;border:1px solid #cbd5e1;border-radius:10px;padding:9px 12px;cursor:pointer;font-size:0.84rem;">
+                  <strong style="color:var(--ink);">${itemTitle}</strong>
+                  <span style="color:var(--uesd-green);font-weight:700;white-space:nowrap;">${dl}</span>
+                </button>
+              `;
+            })
+            .join("")
+        : `<div style="font-size:0.84rem;color:var(--muted);">Browse the directory to view all calls in this category.</div>`;
+    }
+    if (browseBtn) {
+      browseBtn.onclick = () => {
+        closeCategoryBriefing();
+        revealCategory(key);
+      };
+    }
+    if (templateBtn) {
+      templateBtn.onclick = () => {
+        closeCategoryBriefing();
+        toggleDisclosure("resourceDisclosure", true);
+        openResourceModal(meta.templateId);
+      };
+    }
+    if (monarchBtn) {
+      monarchBtn.onclick = () => {
+        closeCategoryBriefing();
+        const input = document.getElementById("chatInput");
+        const panel = document.getElementById("chatPanel");
+        const bubble = document.getElementById("toggleBubbleBtn");
+        if (panel && !panel.classList.contains("open")) {
+          bubble?.click();
+        }
+        if (input) {
+          input.value = key === "ALL"
+            ? "Show top SSD opportunities and deadlines"
+            : `Help me prepare for ${key} calls`;
+          input.focus();
+        }
+      };
+    }
+    modal.classList.add("open");
+  }
+  function closeCategoryBriefing() {
+    document.getElementById("categoryBriefingModal")?.classList.remove("open");
+  }
+  function bindVaporRefraction(container) {
+    container.querySelectorAll(".vapor-pane, .vapor-photo-event").forEach((pane) => {
+      pane.addEventListener("pointermove", (e) => {
+        const rect = pane.getBoundingClientRect();
+        const x = ((e.clientX - rect.left) / rect.width) * 100;
+        const y = ((e.clientY - rect.top) / rect.height) * 100;
+        pane.style.setProperty("--mx", `${x.toFixed(1)}%`);
+        pane.style.setProperty("--my", `${y.toFixed(1)}%`);
+      });
+      pane.addEventListener("pointerleave", () => {
+        pane.style.setProperty("--mx", "50%");
+        pane.style.setProperty("--my", "50%");
       });
     });
   }
-
-  const mobileSearchBtn = document.getElementById("mobileSearchBtn");
-  if (mobileSearchBtn && searchInput) {
-    mobileSearchBtn.addEventListener("click", () => {
-      window.scrollTo({ top: 0, behavior: "smooth" });
-      setTimeout(() => {
-        searchInput.focus();
-        if (searchInput.value.trim()) renderSearchPopover(searchInput.value);
-      }, 220);
+  function filterEvents(filterKey) {
+    selectedEventFilter = filterKey || "ALL";
+    renderEventsSection();
+  }
+  function isCampusOrPhysicalEvent(ev) {
+    const hay = `${ev?.category || ""} ${ev?.type || ""} ${ev?.tag || ""} ${ev?.title || ""}`.toLowerCase();
+    return hay.includes("campus") || hay.includes("physical") || hay.includes("meetup");
+  }
+  function renderEventsSection() {
+    injectHubDynamicStyles();
+    const filterBar = document.getElementById("eventsFilterBar");
+    const grid = document.getElementById("eventsGrid");
+    const rawEvents = Array.isArray(window.EVENTS_DATA) ? window.EVENTS_DATA : [];
+    const events = rawEvents.filter((ev) => !isCampusOrPhysicalEvent(ev));
+    if (!grid) return;
+    const filters = [
+      { key: "ALL", label: "All Events" },
+      { key: "Speaker", label: "Speaker Clinics & Webinars" },
+      { key: "Alumni", label: "Alumni & Senior Stories" }
+    ];
+    if (filterBar) {
+      filterBar.innerHTML = filters
+        .map(
+          (f) => `
+            <button type="button" class="event-pill-btn ${selectedEventFilter === f.key ? "active" : ""}" onclick="filterEvents('${f.key}')">
+              ${escapeHtml(f.label)}
+            </button>
+          `
+        )
+        .join("");
+    }
+    const filtered = events.filter((ev) => {
+      if (selectedEventFilter === "ALL") return true;
+      if (ev.filterGroup) return ev.filterGroup === selectedEventFilter;
+      const typeOnly = String(ev.type || "").toLowerCase();
+      if (selectedEventFilter === "Speaker") {
+        return typeOnly.includes("speaker") || typeOnly.includes("clinic") || typeOnly.includes("webinar");
+      }
+      if (selectedEventFilter === "Alumni") {
+        return typeOnly.includes("alumni") || typeOnly.includes("senior") || typeOnly.includes("spotlight");
+      }
+      return true;
+    });
+    let wrap = grid.parentElement?.classList.contains("vapor-shelf-wrap")
+      ? grid.parentElement
+      : null;
+    if (!wrap && grid.parentElement) {
+      wrap = document.createElement("div");
+      wrap.className = "vapor-shelf-wrap";
+      grid.parentElement.insertBefore(wrap, grid);
+      wrap.appendChild(grid);
+    }
+    grid.className = "vapor-events-grid";
+    grid.classList.toggle("single-result", filtered.length === 1);
+    if (!filtered.length) {
+      grid.innerHTML = `
+        <div style="grid-column:1/-1;background:rgba(255,255,255,0.78);border-radius:18px;padding:24px;text-align:center;color:var(--muted);">
+          No events found in this category. Add entries to <code>window.EVENTS_DATA</code> in <code>events.js</code>.
+        </div>
+      `;
+      return;
+    }
+    grid.innerHTML = filtered
+      .map((ev, i) => {
+        const id = escapeHtml(ev.id || `event-${i}`);
+        const type = escapeHtml(ev.type || "SSD Event");
+        const status = escapeHtml(ev.status || "Upcoming");
+        const title = escapeHtml(ev.title || `Event ${i + 1}`);
+        const summary = escapeHtml(ev.summary || "");
+        const date = escapeHtml(ev.date || "TBA");
+        const location = escapeHtml(ev.location || "UESD, Somanya");
+        const rawCardImg = ev.cardImage || ev.image || FALLBACK_IMAGE;
+        const cardImg = escapeHtml(rawCardImg);
+        const [pathPart, queryPart] = rawCardImg.split("?");
+        const querySuffix = queryPart ? `?${queryPart}` : "";
+        const altPath = /\.jpeg$/i.test(pathPart)
+          ? pathPart.replace(/\.jpeg$/i, ".jpg")
+          : pathPart.replace(/\.jpg$/i, ".jpeg");
+        const altExtImg = escapeHtml(`${altPath}${querySuffix}`);
+        return `
+          <article class="vapor-photo-event" data-event-id="${id}" onclick="openEventModal('${id}')">
+            <img class="vapor-photo-bg" src="${cardImg}" alt="${title}" loading="lazy" decoding="async" onerror="if(this.dataset.triedAlt!=='1'&&this.src!=='${altExtImg}'){this.dataset.triedAlt='1';this.src='${altExtImg}';return;}this.onerror=null;this.src='${FALLBACK_IMAGE}';" />
+            <div class="vapor-photo-scrim"></div>
+            <div class="vapor-photo-top">
+              <span class="vapor-photo-pill">${type}</span>
+              <span class="vapor-photo-status">${status}</span>
+            </div>
+            <div class="vapor-photo-glass-dock">
+              <h4 class="vapor-photo-title">${title}</h4>
+              <p class="vapor-photo-desc">${summary}</p>
+              <div class="vapor-photo-meta">
+                <span>📅 <strong>Schedule:</strong> ${date}</span>
+                <span>📍 <strong>Venue:</strong> ${location}</span>
+              </div>
+              <button type="button" class="vapor-photo-btn" onclick="event.stopPropagation(); openEventModal('${id}');">
+                View Event Details
+              </button>
+            </div>
+          </article>
+        `;
+      })
+      .join("");
+    bindVaporRefraction(grid);
+  }
+  function openEventModal(id) {
+    const events = Array.isArray(window.EVENTS_DATA) ? window.EVENTS_DATA : [];
+    const ev = events.find((item, i) => String(item.id || `event-${i}`) === String(id));
+    if (!ev) return;
+    const modal = document.getElementById("eventModal");
+    const imgEl = document.getElementById("evImg");
+    const typeEl = document.getElementById("evType");
+    const titleEl = document.getElementById("evTitle");
+    const summaryEl = document.getElementById("evSummary");
+    const dateEl = document.getElementById("evDate");
+    const locEl = document.getElementById("evLocation");
+    const speakerEl = document.getElementById("evSpeaker");
+    const highlightsWrap = document.getElementById("evHighlightsWrap");
+    const highlightsEl = document.getElementById("evHighlights");
+    const actionLink = document.getElementById("evActionLink");
+    if (imgEl) {
+      imgEl.src = ev.image || FALLBACK_IMAGE;
+      imgEl.onerror = () => { imgEl.src = FALLBACK_IMAGE; };
+    }
+    if (typeEl) typeEl.textContent = ev.type || "SSD Event";
+    if (titleEl) titleEl.textContent = ev.title || "Event Details";
+    if (summaryEl) summaryEl.textContent = ev.summary || "";
+    if (dateEl) dateEl.textContent = ev.date || "TBA";
+    if (locEl) locEl.textContent = ev.location || "UESD, Somanya";
+    if (speakerEl) speakerEl.textContent = ev.speaker || "SSD Community";
+    if (highlightsWrap && highlightsEl) {
+      const list = Array.isArray(ev.highlights) ? ev.highlights : [];
+      highlightsWrap.style.display = list.length ? "block" : "none";
+      highlightsEl.innerHTML = list.map((h) => `<li>${escapeHtml(h)}</li>`).join("");
+    }
+    if (actionLink) {
+      const isComingSoon = Boolean(ev.comingSoon) || !ev.link;
+      if (isComingSoon) {
+        actionLink.removeAttribute("href");
+        actionLink.removeAttribute("target");
+        actionLink.removeAttribute("rel");
+        actionLink.textContent = "Coming Soon";
+        actionLink.setAttribute("aria-disabled", "true");
+        actionLink.style.opacity = "0.84";
+        actionLink.style.cursor = "default";
+        actionLink.style.background = "linear-gradient(135deg, #334155, #1e293b)";
+        actionLink.style.color = "#ffffff";
+        actionLink.onclick = (e) => e.preventDefault();
+      } else {
+        const isMailto = /^mailto:/i.test(String(ev.link || ""));
+        actionLink.href = ev.link;
+        if (isMailto) {
+          actionLink.removeAttribute("target");
+          actionLink.removeAttribute("rel");
+        } else {
+          actionLink.target = "_blank";
+          actionLink.rel = "noopener noreferrer";
+        }
+        actionLink.textContent = ev.linkLabel || "Share Your Story / Nominate an Alumnus ✉";
+        actionLink.removeAttribute("aria-disabled");
+        actionLink.style.opacity = "1";
+        actionLink.style.cursor = "pointer";
+        actionLink.style.background = "linear-gradient(135deg, #0b6e4f, #065f46)";
+        actionLink.style.color = "#ffffff";
+        actionLink.onclick = null;
+      }
+    }
+    syncModalWithMonarch("eventModal");
+    modal?.classList.add("open");
+  }
+  function closeEventModal() {
+    document.getElementById("eventModal")?.classList.remove("open", "monarch-side-by-side");
+  }
+  function renderResourceCenter() {
+    injectHubDynamicStyles();
+    const guidesGrid = document.getElementById("guidesGrid");
+    const draftsGrid = document.getElementById("resourceGrid");
+    const guides = Array.isArray(window.GUIDE_ITEMS) ? window.GUIDE_ITEMS : [];
+    const drafts = Array.isArray(window.RESOURCE_ITEMS) ? window.RESOURCE_ITEMS : [];
+    if (guidesGrid) {
+      if (!guides.length) {
+        guidesGrid.innerHTML = `
+          <div style="grid-column:1/-1;background:#fffbeb;border:1px solid #f59e0b;border-radius:14px;padding:14px;font-size:0.86rem;color:#78350f;">
+            <strong>window.GUIDE_ITEMS is empty or missing.</strong> Verify <code>resources.js</code> loads before <code>app.js</code> with no syntax errors.
+          </div>
+        `;
+      } else {
+        guidesGrid.innerHTML = guides
+          .map((guide, i) => {
+            const id = escapeHtml(guide.id || `guide-${i}`);
+            const title = escapeHtml(guide.tileTitle || guide.title || `Guide ${i + 1}`);
+            const img = escapeHtml(guide.image || FALLBACK_IMAGE);
+            return `
+              <button type="button" class="guide-glass-tile" onclick="openResourceModal('${id}')">
+                <img src="${img}" alt="${title}" loading="lazy" onerror="this.onerror=null;this.src='${FALLBACK_IMAGE}';" />
+                <span class="guide-glass-scrim">
+                  <span class="guide-glass-title">${title}</span>
+                </span>
+              </button>
+            `;
+          })
+          .join("");
+      }
+    }
+    if (draftsGrid) {
+      let wrap = draftsGrid.parentElement?.classList.contains("vapor-shelf-wrap")
+        ? draftsGrid.parentElement
+        : null;
+      if (!wrap && draftsGrid.parentElement) {
+        wrap = document.createElement("div");
+        wrap.className = "vapor-shelf-wrap";
+        draftsGrid.parentElement.insertBefore(wrap, draftsGrid);
+        wrap.appendChild(draftsGrid);
+      }
+      draftsGrid.className = "vapor-glass-grid";
+      draftsGrid.innerHTML = drafts
+        .map((draft, i) => {
+          const id = escapeHtml(draft.id || `draft-${i}`);
+          const badge = escapeHtml(draft.badge || "Sample Draft");
+          const title = escapeHtml(draft.title || `Draft ${i + 1}`);
+          const summary = escapeHtml(draft.summary || "");
+          const words = String(draft.content || "").trim().split(/\s+/).filter(Boolean).length;
+          const firstLine = String(draft.content || "")
+            .split("\n")
+            .map((line) => line.trim())
+            .find(Boolean) || "Editable template snippet";
+          return `
+            <article class="vapor-pane" onclick="openResourceModal('${id}')">
+              <div>
+                <div class="vapor-head">
+                  <span class="vapor-chip">${badge}</span>
+                  <span class="vapor-meta">${words} words</span>
+                </div>
+                <h4 class="vapor-title">${title}</h4>
+                <p class="vapor-desc">${summary}</p>
+              </div>
+              <div class="vapor-excerpt">${escapeHtml(firstLine)}</div>
+              <div class="vapor-actions" onclick="event.stopPropagation();">
+                <button type="button" class="vapor-open-btn" onclick="openResourceModal('${id}')">Open</button>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+      bindVaporRefraction(draftsGrid);
+    }
+  }
+  function openResourceModal(id) {
+    const guides = Array.isArray(window.GUIDE_ITEMS) ? window.GUIDE_ITEMS : [];
+    const drafts = Array.isArray(window.RESOURCE_ITEMS) ? window.RESOURCE_ITEMS : [];
+    const guide = guides.find((g) => g.id === id);
+    const draft = drafts.find((r) => r.id === id);
+    const entry = guide || draft;
+    if (!entry) return;
+    const modal = document.getElementById("resourceModal");
+    const badgeEl = document.getElementById("rBadge");
+    const titleEl = document.getElementById("rTitle");
+    const summaryEl = document.getElementById("rSummary");
+    const contentEl = document.getElementById("rContent");
+    const copyBtn = document.getElementById("copyResourceBtn");
+    if (badgeEl) {
+      badgeEl.textContent = entry.badge || (guide ? "Application Guide" : "Sample Draft");
+      badgeEl.className = guide ? "res-badge" : "res-badge draft";
+    }
+    if (titleEl) titleEl.textContent = guide ? (entry.tileTitle || entry.title) : entry.title;
+    if (summaryEl) summaryEl.textContent = entry.summary || "";
+    if (contentEl) {
+      if (guide && Array.isArray(guide.sections) && guide.sections.length) {
+        contentEl.className = "guide-sections-view";
+        contentEl.innerHTML = guide.sections
+          .map(
+            (sec) => `
+              <section class="guide-section-card">
+                <h4>${escapeHtml(sec.heading)}</h4>
+                <ul>${(sec.items || []).map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul>
+              </section>
+            `
+          )
+          .join("");
+      } else {
+        contentEl.className = "draft-pre";
+        contentEl.textContent = entry.content || "";
+      }
+    }
+    activeResourceText = entry.content || "";
+    if (copyBtn) copyBtn.textContent = "Copy Text";
+    syncModalWithMonarch("resourceModal");
+    modal?.classList.add("open");
+  }
+  function closeResourceModal() {
+    document.getElementById("resourceModal")?.classList.remove("open", "monarch-side-by-side");
+  }
+  function copyResourceText() {
+    const text = activeResourceText || document.getElementById("rContent")?.innerText || "";
+    const btn = document.getElementById("copyResourceBtn");
+    if (!text) return;
+    if (navigator.clipboard?.writeText) {
+      navigator.clipboard
+        .writeText(text)
+        .then(() => {
+          if (btn) btn.textContent = "Copied ✓";
+        })
+        .catch(() => {
+          if (btn) btn.textContent = "Copy failed";
+        });
+    }
+  }
+  function probeImageUrl(url) {
+    return new Promise((resolve) => {
+      const img = new Image();
+      img.onload = () => resolve(url);
+      img.onerror = () => resolve(null);
+      img.src = url;
     });
   }
-
-  const modal = document.getElementById("detailModal");
-  if (modal) {
-    modal.addEventListener("click", e => {
-      if (e.target === modal) closeModal();
-    });
+  async function resolveHeroBackgrounds() {
+    const resolved = [];
+    for (const base of HERO_BACKGROUND_BASES) {
+      let found = null;
+      for (const ext of HERO_EXTENSIONS) {
+        const candidate = `./images/${base}${ext}`;
+        const ok = await probeImageUrl(candidate);
+        if (ok) {
+          found = ok;
+          break;
+        }
+      }
+      if (found) resolved.push(found);
+    }
+    if (!resolved.length) {
+      const fallbackOk = await probeImageUrl(FALLBACK_IMAGE);
+      if (fallbackOk) resolved.push(fallbackOk);
+    }
+    return resolved;
   }
-
-  const chatToggle = document.getElementById("chatToggleBtn");
-  const chatClose = document.getElementById("chatCloseBtn");
-  const chatClear = document.getElementById("chatClearBtn");
-  const chatForm = document.getElementById("chatForm");
-  const chatInput = document.getElementById("chatInput");
-  const chatSubmit = document.getElementById("chatSubmitBtn");
-  const chatBox = document.getElementById("chatMessages");
-
-  if (chatBox) {
-    try {
-      const saved = sessionStorage.getItem(CHAT_STORAGE_KEY);
-      if (saved) chatBox.innerHTML = saved;
-    } catch (e) {}
+  function applyHeroBackground(url) {
+    const heroBg = document.getElementById("heroBg");
+    if (!heroBg || !url) return;
+    heroBg.style.backgroundImage = `url('${url}')`;
   }
-
-  if (chatToggle) chatToggle.addEventListener("click", () => toggleChatPanel());
-  if (chatClose) chatClose.addEventListener("click", () => toggleChatPanel(false));
-  if (chatClear) chatClear.addEventListener("click", clearChatHistory);
-
-  if (chatInput && chatSubmit) {
-    chatInput.addEventListener("input", () => {
-      chatSubmit.classList.toggle("ready", chatInput.value.trim().length > 0);
-    });
+  async function startHeroRotation() {
+    const heroBg = document.getElementById("heroBg");
+    if (!heroBg) return;
+    const validImages = await resolveHeroBackgrounds();
+    if (!validImages.length) return;
+    heroBgIndex = 0;
+    applyHeroBackground(validImages[0]);
+    if (heroRotationTimer) clearInterval(heroRotationTimer);
+    if (validImages.length < 2) return;
+    heroRotationTimer = setInterval(() => {
+      heroBgIndex = (heroBgIndex + 1) % validImages.length;
+      applyHeroBackground(validImages[heroBgIndex]);
+    }, 9000);
   }
-
-  if (chatForm && chatInput) {
-    chatForm.addEventListener("submit", e => {
-      e.preventDefault();
-      const text = chatInput.value.trim();
-      if (!text) return;
-      chatInput.value = "";
-      if (chatSubmit) chatSubmit.classList.remove("ready");
-      appendChatMessage("user", text);
-      setTimeout(() => {
-        appendChatMessage("bot", generateMonarchReply(text));
-      }, 240);
-    });
-  }
-
-  const backToTopBtn = document.getElementById("backToTopBtn");
-  if (backToTopBtn) {
-    backToTopBtn.addEventListener("click", jumpToActiveHideButton);
-  }
-  window.addEventListener("scroll", updateFloatingArrowVisibility, { passive: true });
-});
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      closeModal();
+      closeResourceModal();
+      closeCategoryBriefing();
+      closeSubmitOpportunityModal();
+      closeEventModal();
+      closeMobileNav();
+    }
+  });
+  document.addEventListener("DOMContentLoaded", () => {
+    injectHubDynamicStyles();
+    upgradeNavbarSubmitCta();
+    startHeroRotation();
+    setActiveDockTile("ALL");
+    renderGrid();
+    renderResourceCenter();
+    renderEventsSection();
+    initEventsSlider();
+    initBackToTopButton();
+  });
+  window.toggleMobileNav = toggleMobileNav;
+  window.closeMobileNav = closeMobileNav;
+  window.focusMobileSearch = focusMobileSearch;
+  window.revealCategory = revealCategory;
+  window.hideOpportunities = hideOpportunities;
+  window.collapseAllSections = collapseAllSections;
+  window.handleSearchInput = handleSearchInput;
+  window.toggleDisclosure = toggleDisclosure;
+  window.openCategoryBriefing = openCategoryBriefing;
+  window.closeCategoryBriefing = closeCategoryBriefing;
+  window.openOpportunityModal = openOpportunityModal;
+  window.closeModal = closeModal;
+  window.renderResourceCenter = renderResourceCenter;
+  window.openResourceModal = openResourceModal;
+  window.closeResourceModal = closeResourceModal;
+  window.copyResourceText = copyResourceText;
+  window.openSubmitOpportunityModal = openSubmitOpportunityModal;
+  window.closeSubmitOpportunityModal = closeSubmitOpportunityModal;
+  window.copySubmitFormLink = copySubmitFormLink;
+  window.renderEventsSection = renderEventsSection;
+  window.filterEvents = filterEvents;
+  window.openEventModal = openEventModal;
+  window.closeEventModal = closeEventModal;
+  window.scrollToTopInstant = scrollToActiveHideButton;
+  window.scrollToActiveHideButton = scrollToActiveHideButton;
+})();
