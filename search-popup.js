@@ -2,11 +2,12 @@
   "use strict";
 
   const FALLBACK_IMAGE = "./images/campus-uesd.jpeg";
-  const MAX_POPUP_RESULTS = 8;
+  const MAX_POPUP_RESULTS = 10;
 
   let activeIndex = -1;
   let currentResults = [];
   let isOpen = false;
+  let repositionRaf = null;
 
   function escapeHtml(value) {
     return String(value ?? "")
@@ -22,276 +23,351 @@
     const style = document.createElement("style");
     style.id = "ssdSearchPopupStyles";
     style.textContent = `
-      .hero-search-bar {
-        position: relative;
-        z-index: 25;
-      }
-      .search-popup {
-        position: absolute;
-        top: calc(100% + 10px);
-        left: 0;
-        right: 0;
+      #searchPopup.ssd-liquid-popup {
+        position: fixed;
         display: none;
         flex-direction: column;
-        max-height: 430px;
+        max-height: min(460px, calc(100vh - 120px));
         overflow-y: auto;
-        padding: 10px;
-        border-radius: 22px;
-        background: linear-gradient(
-          160deg,
-          rgba(255, 255, 255, 0.94) 0%,
-          rgba(236, 253, 245, 0.92) 100%
-        );
-        backdrop-filter: blur(22px) saturate(185%);
-        -webkit-backdrop-filter: blur(22px) saturate(185%);
-        border: 1px solid rgba(255, 255, 255, 0.92);
+        padding: 12px;
+        border-radius: 26px;
+        background:
+          radial-gradient(120% 90% at 15% 0%, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.14) 55%, transparent 100%),
+          linear-gradient(155deg, rgba(240, 253, 244, 0.66) 0%, rgba(209, 250, 229, 0.44) 52%, rgba(254, 249, 195, 0.34) 100%);
+        backdrop-filter: blur(32px) saturate(210%) contrast(1.06);
+        -webkit-backdrop-filter: blur(32px) saturate(210%) contrast(1.06);
+        border: 1px solid rgba(255, 255, 255, 0.78);
         box-shadow:
-          0 24px 60px rgba(6, 43, 30, 0.28),
-          inset 0 1px 0 rgba(255, 255, 255, 0.95);
-        color: #07241a;
+          0 28px 70px rgba(4, 34, 24, 0.34),
+          0 8px 24px rgba(6, 78, 59, 0.16),
+          inset 0 1.5px 0 rgba(255, 255, 255, 0.92),
+          inset 0 -1px 0 rgba(255, 255, 255, 0.35);
+        color: #052218;
         text-align: left;
-        z-index: 900;
+        z-index: 4800;
+        isolation: isolate;
+        scrollbar-width: thin;
+        scrollbar-color: rgba(6, 78, 59, 0.32) transparent;
       }
-      .search-popup.open {
+      #searchPopup.ssd-liquid-popup::before {
+        content: "";
+        position: sticky;
+        top: -12px;
+        left: 0;
+        right: 0;
+        height: 2px;
+        margin: -12px -12px 10px;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.95), rgba(167, 243, 208, 0.9), transparent);
+        pointer-events: none;
+        z-index: 2;
+      }
+      #searchPopup.ssd-liquid-popup.open {
         display: flex;
-        animation: searchPopIn 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+        animation: ssdLiquidPopIn 0.2s cubic-bezier(0.16, 1, 0.3, 1);
       }
-      @keyframes searchPopIn {
-        from { opacity: 0; transform: translateY(-6px) scale(0.985); }
+      @keyframes ssdLiquidPopIn {
+        from { opacity: 0; transform: translateY(-8px) scale(0.975); }
         to { opacity: 1; transform: translateY(0) scale(1); }
       }
-      .search-popup-header {
+      #searchPopup.ssd-liquid-popup .search-popup-header {
         display: flex;
         align-items: center;
         justify-content: space-between;
         gap: 8px;
-        padding: 4px 10px 8px;
-        font-size: 0.74rem;
+        padding: 4px 10px 9px;
+        font-size: 0.73rem;
         font-weight: 800;
-        letter-spacing: 0.04em;
+        letter-spacing: 0.05em;
         text-transform: uppercase;
         color: #064e3b;
-        border-bottom: 1px solid rgba(6, 78, 59, 0.12);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.55);
         margin-bottom: 6px;
       }
-      .search-popup-clear {
-        border: none;
-        background: rgba(6, 78, 59, 0.08);
+      #searchPopup.ssd-liquid-popup .search-popup-clear {
+        border: 1px solid rgba(255, 255, 255, 0.7);
+        background: rgba(255, 255, 255, 0.45);
+        backdrop-filter: blur(10px);
         color: #064e3b;
         font-size: 0.72rem;
         font-weight: 700;
-        padding: 3px 9px;
+        padding: 3px 10px;
         border-radius: 999px;
         cursor: pointer;
+        transition: background 0.15s ease, color 0.15s ease;
       }
-      .search-popup-clear:hover {
-        background: #064e3b;
+      #searchPopup.ssd-liquid-popup .search-popup-clear:hover {
+        background: rgba(6, 78, 59, 0.88);
         color: #ffffff;
       }
-      .search-popup-item {
+      #searchPopup.ssd-liquid-popup .search-popup-item {
         display: flex;
         align-items: center;
         gap: 12px;
         width: 100%;
-        padding: 9px 10px;
+        padding: 9px 11px;
         border: 1px solid transparent;
-        border-radius: 15px;
-        background: transparent;
+        border-radius: 18px;
+        background: rgba(255, 255, 255, 0.18);
         color: inherit;
         text-align: left;
         cursor: pointer;
-        transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+        margin-bottom: 4px;
+        transition: background 0.16s ease, border-color 0.16s ease, transform 0.16s ease, box-shadow 0.16s ease;
       }
-      .search-popup-item:hover,
-      .search-popup-item.is-active {
-        background: rgba(220, 252, 231, 0.78);
-        border-color: rgba(11, 110, 67, 0.24);
-        transform: translateX(2px);
+      #searchPopup.ssd-liquid-popup .search-popup-item:hover,
+      #searchPopup.ssd-liquid-popup .search-popup-item.is-active {
+        background: linear-gradient(135deg, rgba(255, 255, 255, 0.68), rgba(209, 250, 229, 0.56));
+        border-color: rgba(255, 255, 255, 0.88);
+        box-shadow: 0 8px 20px rgba(6, 78, 59, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+        transform: translateY(-1px);
       }
-      .search-popup-thumb {
+      #searchPopup.ssd-liquid-popup .search-popup-thumb {
         width: 46px;
         height: 46px;
-        border-radius: 12px;
+        border-radius: 14px;
         object-fit: cover;
         object-position: center 20%;
         flex-shrink: 0;
-        background: #064e3b;
+        background: rgba(6, 78, 59, 0.25);
+        border: 1px solid rgba(255, 255, 255, 0.72);
       }
-      .search-popup-body {
+      #searchPopup.ssd-liquid-popup .search-popup-body {
         min-width: 0;
         flex: 1;
       }
-      .search-popup-title {
+      #searchPopup.ssd-liquid-popup .search-popup-title {
         font-family: 'Outfit', sans-serif;
         font-size: 0.92rem;
         font-weight: 800;
-        color: #07241a;
+        color: #052218;
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
       }
-      .search-popup-meta {
+      #searchPopup.ssd-liquid-popup .search-popup-meta {
         display: flex;
         flex-wrap: wrap;
+        align-items: center;
         gap: 6px;
-        margin-top: 2px;
+        margin-top: 3px;
         font-size: 0.75rem;
-        color: #29493d;
+        color: #184334;
       }
-      .search-popup-tag {
+      #searchPopup.ssd-liquid-popup .search-popup-tag {
         font-size: 0.68rem;
         font-weight: 800;
         padding: 2px 8px;
         border-radius: 999px;
-        background: rgba(11, 110, 67, 0.12);
+        background: rgba(255, 255, 255, 0.52);
+        border: 1px solid rgba(6, 78, 59, 0.18);
         color: #064e3b;
       }
-      .search-popup-tag.guide {
-        background: rgba(217, 119, 6, 0.16);
+      #searchPopup.ssd-liquid-popup .search-popup-tag.guide {
+        background: rgba(254, 243, 199, 0.72);
+        border-color: rgba(217, 119, 6, 0.28);
         color: #92400e;
       }
-      .search-popup-footer {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 10px;
+      #searchPopup.ssd-liquid-popup .search-popup-footer {
         margin-top: 6px;
-        padding: 8px 10px 4px;
-        border-top: 1px solid rgba(6, 78, 59, 0.12);
+        padding: 8px 4px 2px;
+        border-top: 1px solid rgba(255, 255, 255, 0.55);
       }
-      .search-popup-all-btn {
+      #searchPopup.ssd-liquid-popup .search-popup-all-btn {
         width: 100%;
-        padding: 9px 14px;
-        border: none;
-        border-radius: 12px;
-        background: linear-gradient(135deg, #0b6e43, #064e3b);
+        padding: 10px 14px;
+        border: 1px solid rgba(255, 255, 255, 0.55);
+        border-radius: 15px;
+        background: linear-gradient(135deg, rgba(11, 110, 67, 0.88), rgba(6, 78, 59, 0.92));
+        box-shadow: 0 8px 20px rgba(6, 78, 59, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.45);
         color: #ffffff;
         font-size: 0.82rem;
         font-weight: 700;
         cursor: pointer;
       }
-      .search-popup-empty {
+      #searchPopup.ssd-liquid-popup .search-popup-empty {
         padding: 18px 14px;
         text-align: center;
         font-size: 0.85rem;
-        color: #29493d;
+        color: #184334;
       }
     `;
     document.head.appendChild(style);
   }
 
   function ensurePopupElement() {
-    const bar = document.querySelector(".hero-search-bar");
-    if (!bar) return null;
     let popup = document.getElementById("searchPopup");
     if (!popup) {
       popup = document.createElement("div");
       popup.id = "searchPopup";
-      popup.className = "search-popup";
       popup.setAttribute("role", "listbox");
       popup.setAttribute("aria-label", "Search suggestions");
-      bar.appendChild(popup);
+    }
+    popup.className = "search-popup ssd-liquid-popup";
+    if (popup.parentElement !== document.body) {
+      document.body.appendChild(popup);
     }
     return popup;
   }
 
-  function gatherSearchableRecords() {
-    const records = [];
-    const pools = [
-      { arr: window.SCHOLARSHIPS_DATA, kind: "opportunity", label: "Scholarship" },
-      { arr: window.COMPETITIONS_DATA, kind: "opportunity", label: "Competition" },
-      { arr: window.CONFERENCES_DATA, kind: "opportunity", label: "Conference" },
-      { arr: window.OPPORTUNITIES_DATA, kind: "opportunity", label: "Opportunity" }
+  function positionPopup() {
+    const popup = document.getElementById("searchPopup");
+    const bar = document.querySelector(".hero-search-bar");
+    if (!popup || !bar || !isOpen) return;
+    const rect = bar.getBoundingClientRect();
+    const gap = 10;
+    const viewportW = window.innerWidth;
+    const margin = 12;
+    const width = Math.min(rect.width, viewportW - margin * 2);
+    const left = Math.max(margin, Math.min(rect.left, viewportW - width - margin));
+    const top = rect.bottom + gap;
+
+    popup.style.width = `${Math.round(width)}px`;
+    popup.style.left = `${Math.round(left)}px`;
+    popup.style.top = `${Math.round(top)}px`;
+  }
+
+  function scheduleReposition() {
+    if (!isOpen) return;
+    if (repositionRaf) cancelAnimationFrame(repositionRaf);
+    repositionRaf = requestAnimationFrame(() => {
+      positionPopup();
+      repositionRaf = null;
+    });
+  }
+
+  function collectArrayFromGlobals() {
+    const knownKeys = [
+      ["ALL_OPPORTUNITIES", "opportunity", "Opportunity"],
+      ["OPPORTUNITIES_DATA", "opportunity", "Opportunity"],
+      ["SCHOLARSHIPS_DATA", "opportunity", "Scholarship"],
+      ["FELLOWSHIPS_DATA", "opportunity", "Fellowship"],
+      ["GRANTS_DATA", "opportunity", "Grant"],
+      ["COMPETITIONS_DATA", "opportunity", "Competition"],
+      ["CONFERENCES_DATA", "opportunity", "Conference"],
+      ["WORKSHOPS_DATA", "opportunity", "Workshop"]
     ];
 
-    pools.forEach(({ arr, kind, label }) => {
-      if (!Array.isArray(arr)) return;
+    const out = [];
+    const seenArrays = new Set();
+
+    knownKeys.forEach(([key, kind, label]) => {
+      const val = window[key];
+      if (Array.isArray(val) && !seenArrays.has(val)) {
+        seenArrays.add(val);
+        out.push({ arr: val, kind, label });
+      }
+    });
+
+    // Catch any additional opportunity arrays attached to window by external scripts
+    Object.keys(window).forEach((key) => {
+      if (
+        /^(SCHOLARSHIPS|COMPETITIONS|CONFERENCES|OPPORTUNITIES|FELLOWSHIPS|GRANTS|INTERNSHIPS).*DATA$/i.test(key) ||
+        /^ALL_OPPORTUNITIES/i.test(key)
+      ) {
+        const val = window[key];
+        if (Array.isArray(val) && !seenArrays.has(val)) {
+          seenArrays.add(val);
+          out.push({ arr: val, kind: "opportunity", label: key.replace(/_DATA$/i, "") });
+        }
+      }
+    });
+
+    return out;
+  }
+
+  function gatherSearchableRecords() {
+    const records = [];
+    const seen = new Set();
+
+    function addRecord(rec) {
+      if (!rec || !rec.title) return;
+      const key = `${rec.kind}:${rec.id}::${rec.title}`.toLowerCase();
+      if (seen.has(key)) return;
+      seen.add(key);
+      records.push(rec);
+    }
+
+    collectArrayFromGlobals().forEach(({ arr, kind, label }) => {
       arr.forEach((item, idx) => {
         if (!item || typeof item !== "object") return;
         const id = String(item.id || item.slug || `${label}-${idx}`);
-        records.push({
+        const title = item.title || item.name || item.program || "Untitled Opportunity";
+        addRecord({
           id,
           kind,
-          label: item.category || label,
-          title: item.title || item.name || "Untitled Opportunity",
-          subtitle: [item.country || item.region, item.deadline].filter(Boolean).join(" • "),
-          image: item.image || item.img || FALLBACK_IMAGE,
-          haystack: [
-            item.title,
-            item.name,
-            item.organization,
-            item.school,
-            item.host,
-            item.country,
-            item.region,
-            item.deadline,
-            item.description,
-            item.summary,
-            item.notes,
-            item.eligibility,
-            label
+          label: item.category || item.type || label,
+          title,
+          subtitle: [
+            item.country || item.region || item.location || item.host,
+            item.deadline || item.dueDate
           ]
             .filter(Boolean)
-            .join(" ")
-            .toLowerCase()
+            .join(" • "),
+          image: item.image || item.img || item.thumbnail || FALLBACK_IMAGE,
+          haystack: JSON.stringify(item).toLowerCase()
         });
+      });
+    });
+
+    // Fallback/supplement: read any rendered cards in #oppGrid (even inside collapsed panels)
+    document.querySelectorAll("#oppGrid [data-opp-id], #oppGrid .opp-card").forEach((card, idx) => {
+      const id = card.getAttribute("data-opp-id") || `dom-opp-${idx}`;
+      const title =
+        card.querySelector("h3, h4, .opp-title, .card-title")?.textContent?.trim() || "";
+      if (!title) return;
+      const img = card.querySelector("img")?.getAttribute("src") || FALLBACK_IMAGE;
+      const text = (card.textContent || "").trim();
+      addRecord({
+        id,
+        kind: "opportunity",
+        label: card.getAttribute("data-category") || "Opportunity",
+        title,
+        subtitle: text.slice(0, 90),
+        image: img,
+        haystack: text.toLowerCase()
       });
     });
 
     const guides = Array.isArray(window.GUIDE_ITEMS) ? window.GUIDE_ITEMS : [];
     guides.forEach((g, idx) => {
-      const id = String(g.id || `guide-${idx}`);
-      records.push({
-        id,
+      addRecord({
+        id: String(g.id || `guide-${idx}`),
         kind: "guide",
         label: "Guide",
         title: g.tileTitle || g.title || `Guide ${idx + 1}`,
         subtitle: g.summary || "Application guide",
         image: g.image || FALLBACK_IMAGE,
-        haystack: [g.tileTitle, g.title, g.summary, JSON.stringify(g.sections || [])]
-          .join(" ")
-          .toLowerCase()
+        haystack: JSON.stringify(g).toLowerCase()
       });
     });
 
     const drafts = Array.isArray(window.RESOURCE_ITEMS) ? window.RESOURCE_ITEMS : [];
     drafts.forEach((d, idx) => {
-      const id = String(d.id || `draft-${idx}`);
-      records.push({
-        id,
+      addRecord({
+        id: String(d.id || `draft-${idx}`),
         kind: "draft",
         label: "Template",
         title: d.title || `Template ${idx + 1}`,
         subtitle: d.summary || "Sample draft",
         image: FALLBACK_IMAGE,
-        haystack: [d.title, d.badge, d.summary, d.content].filter(Boolean).join(" ").toLowerCase()
+        haystack: JSON.stringify(d).toLowerCase()
       });
     });
 
     const events = Array.isArray(window.EVENTS_DATA) ? window.EVENTS_DATA : [];
     events.forEach((ev, idx) => {
-      const id = String(ev.id || `event-${idx}`);
-      records.push({
-        id,
+      addRecord({
+        id: String(ev.id || `event-${idx}`),
         kind: "event",
         label: ev.type || "Event",
         title: ev.title || `Event ${idx + 1}`,
         subtitle: [ev.date, ev.location].filter(Boolean).join(" • "),
         image: ev.cardImage || ev.image || FALLBACK_IMAGE,
-        haystack: [ev.title, ev.type, ev.summary, ev.date, ev.location, ev.speaker]
-          .filter(Boolean)
-          .join(" ")
-          .toLowerCase()
+        haystack: JSON.stringify(ev).toLowerCase()
       });
     });
 
-    const seen = new Set();
-    return records.filter((r) => {
-      const key = `${r.kind}:${r.id}`.toLowerCase();
-      if (seen.has(key)) return false;
-      seen.add(key);
-      return true;
-    });
+    return records;
   }
 
   function scoreRecord(rec, terms) {
@@ -314,9 +390,10 @@
     const rawQuery = input.value.trim();
     const terms = rawQuery.toLowerCase().split(/\s+/).filter(Boolean);
     const all = gatherSearchableRecords();
+    const oppCount = all.filter((r) => r.kind === "opportunity").length;
 
     if (!terms.length) {
-      currentResults = all.filter((r) => r.kind === "opportunity").slice(0, 5);
+      currentResults = all.filter((r) => r.kind === "opportunity").slice(0, 6);
     } else {
       currentResults = all
         .map((rec) => ({ rec, score: scoreRecord(rec, terms) }))
@@ -331,7 +408,7 @@
     if (!currentResults.length) {
       popup.innerHTML = `
         <div class="search-popup-header">
-          <span>No matches for "${escapeHtml(rawQuery)}"</span>
+          <span>No matches for "${escapeHtml(rawQuery)}" (${oppCount} indexed)</span>
           <button type="button" class="search-popup-clear" id="popupClearBtn">Clear</button>
         </div>
         <div class="search-popup-empty">
@@ -340,13 +417,14 @@
       `;
       popup.classList.add("open");
       isOpen = true;
+      positionPopup();
       popup.querySelector("#popupClearBtn")?.addEventListener("click", clearSearch);
       return;
     }
 
     const headerText = terms.length
       ? `Matches for "${rawQuery}" (${currentResults.length})`
-      : "Featured SSD Calls";
+      : `Featured Calls (${oppCount} indexed)`;
 
     popup.innerHTML = `
       <div class="search-popup-header">
@@ -372,13 +450,14 @@
         .join("")}
       <div class="search-popup-footer">
         <button type="button" class="search-popup-all-btn" id="popupViewAllBtn">
-          ${rawQuery ? `Show all results in directory for "${escapeHtml(rawQuery)}" →` : "Browse all 39 SSD opportunities →"}
+          ${rawQuery ? `Show all results in directory for "${escapeHtml(rawQuery)}" →` : `Browse all ${oppCount} SSD opportunities →`}
         </button>
       </div>
     `;
 
     popup.classList.add("open");
     isOpen = true;
+    positionPopup();
 
     popup.querySelectorAll(".search-popup-item").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -453,13 +532,8 @@
 
     ensurePopupElement();
 
-    input.addEventListener("focus", () => {
-      renderPopup();
-    });
-
-    input.addEventListener("input", () => {
-      renderPopup();
-    });
+    input.addEventListener("focus", renderPopup);
+    input.addEventListener("input", renderPopup);
 
     input.addEventListener("keydown", (e) => {
       const popup = document.getElementById("searchPopup");
@@ -485,9 +559,15 @@
       }
     });
 
+    window.addEventListener("resize", scheduleReposition, { passive: true });
+    window.addEventListener("scroll", scheduleReposition, { passive: true });
+
     document.addEventListener("click", (e) => {
       const bar = document.querySelector(".hero-search-bar");
-      if (bar && !bar.contains(e.target)) {
+      const popup = document.getElementById("searchPopup");
+      const insideBar = bar && bar.contains(e.target);
+      const insidePopup = popup && popup.contains(e.target);
+      if (!insideBar && !insidePopup) {
         closePopup();
       }
     });
