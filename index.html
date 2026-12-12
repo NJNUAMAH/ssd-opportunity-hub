@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./style.css?v=24" />
+  <link rel="stylesheet" href="./style.css?v=25" />
   <style>
     :root {
       color-scheme: light only !important;
@@ -67,23 +67,63 @@
     #chatPanel { z-index: 3000 !important; }
     #eventModal img { object-fit: cover; object-position: 50% 20%; }
 
-    /* Ensure disclosure panels actually show when toggled open/revealed */
-    .disclosure-panel:not(.open):not(.revealed) {
+    /* Clean disclosure visibility controlled by .is-open / .open / .revealed */
+    .disclosure-panel {
       display: none;
     }
+    .disclosure-panel.is-open,
     .disclosure-panel.open,
     .disclosure-panel.revealed {
-      display: block !important;
-      opacity: 1 !important;
-      max-height: none !important;
-      overflow: visible !important;
-      visibility: visible !important;
+      display: block;
+      opacity: 1;
+      max-height: none;
+      overflow: visible;
+      visibility: visible;
     }
+    .disclosure-panel.is-closed {
+      display: none !important;
+    }
+
     #oppGrid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
       gap: 18px;
       min-height: 48px;
+    }
+    .ssd-fallback-card {
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(16, 138, 92, 0.18);
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: 0 8px 24px rgba(6, 28, 20, 0.06);
+    }
+    .ssd-fallback-card h4 {
+      margin: 0;
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.02rem;
+      color: #0b241d;
+    }
+    .ssd-fallback-card p {
+      margin: 0;
+      font-size: 0.86rem;
+      color: #4b5563;
+      line-height: 1.45;
+    }
+    .ssd-fallback-meta {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #047857;
+    }
+    .ssd-fallback-link {
+      margin-top: auto;
+      display: inline-block;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.84rem;
+      color: #065f46;
     }
 
     #detailModal.open,
@@ -542,38 +582,110 @@
   <script src="./events.js?v=4"></script>
   <script src="./hero-slideshow.js?v=1"></script>
   <script src="./search-popup.js?v=2"></script>
-  <script src="./app.js?v=24"></script>
+  <script src="./app.js?v=25"></script>
   <script src="./monarch.js?v=12"></script>
 
-  <!-- Safe fallback & diagnostic guard if app.js leaves #opportunitiesDisclosure empty -->
+  <!-- Unified Disclosure Controller & Laptop Fallback Renderer -->
   <script>
   (function () {
     "use strict";
-    function ensurePanelVisibleAndScroll() {
-      const panel = document.getElementById("opportunitiesDisclosure");
+
+    function setPanelVisibility(panel, isOpen) {
+      if (!panel) return;
+      panel.classList.toggle("is-open", isOpen);
+      panel.classList.toggle("is-closed", !isOpen);
+      if (!isOpen) {
+        panel.classList.remove("open", "revealed");
+      }
+    }
+
+    function getItemsForCategory(cat) {
+      const s = Array.isArray(window.SCHOLARSHIP_ITEMS) ? window.SCHOLARSHIP_ITEMS : [];
+      const c = Array.isArray(window.COMPETITION_ITEMS) ? window.COMPETITION_ITEMS : [];
+      const f = Array.isArray(window.CONFERENCE_ITEMS) ? window.CONFERENCE_ITEMS : [];
+      if (cat === "Scholarship") return s;
+      if (cat === "Competitions") return c;
+      if (cat === "Conferences and Workshops") return f;
+      return s.concat(c, f);
+    }
+
+    function renderFallbackGrid(cat) {
       const grid = document.getElementById("oppGrid");
-      if (!panel || !grid) return;
-      panel.classList.add("open", "revealed");
-      if (!grid.children.length) {
+      const heading = document.getElementById("gridHeading");
+      const summary = document.getElementById("resultsSummary");
+      if (!grid || grid.children.length > 0) return;
+
+      const items = getItemsForCategory(cat);
+      if (heading) {
+        heading.textContent = cat === "ALL" ? "All Verified Opportunities" : cat;
+      }
+
+      if (!items.length) {
         const errs = window.__SSD_SCRIPT_ERRORS__ || [];
         const errText = errs.length
           ? errs.map((e) => `${e.filename || "script"}:${e.lineno || "?"} — ${e.message}`).join(" | ")
-          : "No cards were rendered into #oppGrid. Check competitions.js / scholarships.js / app.js.";
-        grid.innerHTML = `<div style="grid-column:1/-1; background:#fffbeb; border:1px solid #f59e0b; border-radius:14px; padding:16px; color:#78350f; font-size:0.9rem;">
-          <strong>Opportunities panel opened, but no cards rendered.</strong>
-          <div style="margin-top:6px; font-family:monospace; font-size:0.8rem;">${errText}</div>
+          : "No items found in window.SCHOLARSHIP_ITEMS / COMPETITION_ITEMS / CONFERENCE_ITEMS.";
+        grid.innerHTML = `<div class="ssd-fallback-card" style="grid-column:1/-1;">
+          <h4>Unable to load opportunities</h4>
+          <p>${errText}</p>
         </div>`;
+        return;
       }
-      panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+
+      if (summary) summary.textContent = `Showing ${items.length} verified items`;
+      grid.innerHTML = items.map((item) => {
+        const title = item.title || item.name || "Opportunity";
+        const desc = item.description || item.summary || "";
+        const country = item.country || item.region || "Global";
+        const deadline = item.deadline || "Check official portal";
+        const link = item.url || item.link || "#";
+        return `<article class="ssd-fallback-card">
+          <div class="ssd-fallback-meta">${country} • Deadline: ${deadline}</div>
+          <h4>${title}</h4>
+          <p>${desc}</p>
+          ${link !== "#" ? `<a class="ssd-fallback-link" href="${link}" target="_blank" rel="noopener noreferrer">Visit Official Portal ↗</a>` : ""}
+        </article>`;
+      }).join("");
     }
-    const origReveal = window.revealCategory;
-    if (typeof origReveal === "function") {
-      window.revealCategory = function (cat, el) {
-        const res = origReveal.apply(this, arguments);
-        setTimeout(ensurePanelVisibleAndScroll, 60);
-        return res;
-      };
-    }
+
+    // Wrap hideOpportunities so it ALWAYS closes cleanly on phone & laptop
+    const origHideOpportunities = window.hideOpportunities;
+    window.hideOpportunities = function () {
+      if (typeof origHideOpportunities === "function") {
+        try { origHideOpportunities.apply(this, arguments); } catch (_) {}
+      }
+      setPanelVisibility(document.getElementById("opportunitiesDisclosure"), false);
+    };
+
+    // Wrap toggleDisclosure so Hide buttons always close cleanly
+    const origToggleDisclosure = window.toggleDisclosure;
+    window.toggleDisclosure = function (id, forceState, el) {
+      const panel = document.getElementById(id);
+      const currentlyOpen = panel ? (panel.classList.contains("is-open") || panel.classList.contains("open") || panel.classList.contains("revealed")) : false;
+      const nextOpen = typeof forceState === "boolean" ? forceState : !currentlyOpen;
+
+      if (typeof origToggleDisclosure === "function") {
+        try { origToggleDisclosure.apply(this, arguments); } catch (_) {}
+      }
+      setPanelVisibility(panel, nextOpen);
+    };
+
+    // Wrap revealCategory so it opens cleanly and falls back if app.js left #oppGrid empty
+    const origRevealCategory = window.revealCategory;
+    window.revealCategory = function (cat, el) {
+      const panel = document.getElementById("opportunitiesDisclosure");
+      setPanelVisibility(panel, true);
+
+      if (typeof origRevealCategory === "function") {
+        try { origRevealCategory.apply(this, arguments); } catch (_) {}
+      }
+
+      setTimeout(() => {
+        setPanelVisibility(panel, true);
+        renderFallbackGrid(cat || "ALL");
+        panel?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }, 80);
+    };
   })();
   </script>
 
