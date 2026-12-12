@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./style.css?v=35" />
+  <link rel="stylesheet" href="./style.css?v=36" />
   <style>
     :root {
       color-scheme: light only !important;
@@ -690,14 +690,14 @@
     </button>
   </div>
   <script src="./scholarships.js?v=8"></script>
-  <script src="./competitions.js?v=9"></script>
+  <script src="./competitions.js?v=10"></script>
   <script src="./conferences.js?v=9"></script>
   <script src="./resources.js?v=9"></script>
   <script src="./events.js?v=5"></script>
   <script src="./hero-slideshow.js?v=2"></script>
   <script src="./search-popup.js?v=3"></script>
-  <script src="./app.js?v=35"></script>
-  <script src="./monarch.js?v=21"></script>
+  <script src="./app.js?v=36"></script>
+  <script src="./monarch.js?v=22"></script>
   <!-- Unified Dock Bar, 3-Column Fallback, Scroll-to-Top & Details Modal Controller -->
   <script>
   (function () {
@@ -706,6 +706,13 @@
     let lockOppOpen = false;
     let lockResourceOpen = false;
     let lastHandledTs = 0;
+
+    // Normalize global aliases in case any script checks plural or unprefixed bindings
+    if (Array.isArray(window.COMPETITION_ITEMS) && !Array.isArray(window.COMPETITIONS_ITEMS)) {
+      window.COMPETITIONS_ITEMS = window.COMPETITION_ITEMS;
+    } else if (!Array.isArray(window.COMPETITION_ITEMS) && Array.isArray(window.COMPETITIONS_ITEMS)) {
+      window.COMPETITION_ITEMS = window.COMPETITIONS_ITEMS;
+    }
 
     function escapeHtml(str) {
       return String(str || "")
@@ -943,12 +950,28 @@
 
     function getItemsForCategory(cat) {
       const s = Array.isArray(window.SCHOLARSHIP_ITEMS) ? window.SCHOLARSHIP_ITEMS : [];
-      const c = Array.isArray(window.COMPETITION_ITEMS) ? window.COMPETITION_ITEMS : [];
+      const c = Array.isArray(window.COMPETITION_ITEMS)
+        ? window.COMPETITION_ITEMS
+        : (Array.isArray(window.COMPETITIONS_ITEMS) ? window.COMPETITIONS_ITEMS : []);
       const f = Array.isArray(window.CONFERENCE_ITEMS) ? window.CONFERENCE_ITEMS : [];
       if (cat === "Scholarship") return s;
       if (cat === "Competitions") return c;
       if (cat === "Conferences and Workshops") return f;
       return s.concat(c, f);
+    }
+
+    function isEmptyStateGrid(grid) {
+      if (!grid || grid.children.length === 0) return true;
+      const visibleChildren = Array.from(grid.children).filter(
+        (el) => getComputedStyle(el).display !== "none"
+      );
+      if (visibleChildren.length === 0) return true;
+      const text = (grid.textContent || "").toLowerCase();
+      return (
+        text.includes("no matching calls found") ||
+        text.includes("verify your data scripts") ||
+        text.includes("no opportunities matched")
+      );
     }
 
     function findOpportunityByKey(keyOrTitle) {
@@ -1175,19 +1198,22 @@
       const summary = document.getElementById("resultsSummary");
       if (!grid) return;
 
-      const visibleChildren = Array.from(grid.children).filter(
-        el => getComputedStyle(el).display !== "none"
-      );
-      if (grid.children.length > 0 && visibleChildren.length > 0) return;
+      if (!isEmptyStateGrid(grid)) return;
 
       const items = getItemsForCategory(cat);
       if (heading) {
         heading.textContent = cat === "ALL" ? "All Verified Opportunities" : cat;
       }
       if (!items.length) {
+        const scriptErr = (window.__SSD_SCRIPT_ERRORS__ || []).find((e) =>
+          String(e.filename || "").includes("competitions.js")
+        );
+        const detail = scriptErr
+          ? `competitions.js error: ${scriptErr.message}`
+          : "No items found in window.SCHOLARSHIP_ITEMS / COMPETITION_ITEMS / CONFERENCE_ITEMS.";
         grid.innerHTML = `<div class="ssd-fallback-card" style="grid-column:1/-1;">
           <h4>Unable to load opportunities</h4>
-          <p>No items found in window.SCHOLARSHIP_ITEMS / COMPETITION_ITEMS / CONFERENCE_ITEMS.</p>
+          <p>${escapeHtml(detail)}</p>
         </div>`;
         return;
       }
@@ -1198,13 +1224,13 @@
         const country = item.country || item.region || "Global";
         const deadline = item.deadline || "Check official portal";
         const link = item.officialLink || item.url || item.link || "#";
-        const safeTitle = title.replace(/"/g, "&quot;");
+        const safeTitle = String(title).replace(/"/g, "&quot;");
         return `<article class="ssd-fallback-card" data-opp-title="${safeTitle}">
-          <div class="ssd-fallback-meta">${country} • Deadline: ${deadline}</div>
-          <h4>${title}</h4>
-          <p>${desc}</p>
+          <div class="ssd-fallback-meta">${escapeHtml(country)} • Deadline: ${escapeHtml(deadline)}</div>
+          <h4>${escapeHtml(title)}</h4>
+          <p>${escapeHtml(desc)}</p>
           <div class="ssd-fallback-actions">
-            ${link !== "#" ? `<a class="ssd-fallback-link" href="${link}" target="_blank" rel="noopener noreferrer">Official Portal ↗</a>` : "<span></span>"}
+            ${link !== "#" ? `<a class="ssd-fallback-link" href="${escapeHtml(link)}" target="_blank" rel="noopener noreferrer">Official Portal ↗</a>` : "<span></span>"}
             <button type="button" class="btn-details" data-opp-title="${safeTitle}">Details</button>
           </div>
         </article>`;
