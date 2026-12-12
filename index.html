@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./style.css?v=29" />
+  <link rel="stylesheet" href="./style.css?v=30" />
   <style>
     :root {
       color-scheme: light only !important;
@@ -102,9 +102,19 @@
     }
     #oppGrid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
-      gap: 18px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
       min-height: 48px;
+    }
+    @media (max-width: 1024px) {
+      #oppGrid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @media (max-width: 640px) {
+      #oppGrid {
+        grid-template-columns: 1fr;
+      }
     }
     .ssd-fallback-card {
       background: rgba(255, 255, 255, 0.92);
@@ -133,9 +143,14 @@
       font-weight: 700;
       color: #047857;
     }
-    .ssd-fallback-link {
+    .ssd-fallback-actions {
       margin-top: auto;
-      display: inline-block;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .ssd-fallback-link {
       text-decoration: none;
       font-weight: 700;
       font-size: 0.84rem;
@@ -598,9 +613,9 @@
   <script src="./events.js?v=5"></script>
   <script src="./hero-slideshow.js?v=2"></script>
   <script src="./search-popup.js?v=3"></script>
-  <script src="./app.js?v=29"></script>
-  <script src="./monarch.js?v=15"></script>
-  <!-- Unified Dock Bar & Disclosure Controller (with Coordinate Hit-Test Fallback) -->
+  <script src="./app.js?v=30"></script>
+  <script src="./monarch.js?v=16"></script>
+  <!-- Unified Dock Bar, 3-Column Fallback & Details Modal Controller -->
   <script>
   (function () {
     "use strict";
@@ -608,6 +623,16 @@
     let lockOppOpen = false;
     let lockResourceOpen = false;
     let lastHandledTs = 0;
+
+    function clearDockActiveState() {
+      document.querySelectorAll(".category-dock .cat-tile").forEach((tile) => {
+        tile.classList.remove("active", "is-active", "selected");
+        tile.removeAttribute("aria-pressed");
+        tile.style.removeProperty("background");
+        tile.style.removeProperty("box-shadow");
+        tile.style.removeProperty("border-color");
+      });
+    }
 
     function applyPanelOpenState(panel, isOpen) {
       if (!panel) return;
@@ -633,6 +658,7 @@
     function closeOpportunitiesPanel() {
       lockOppOpen = false;
       applyPanelOpenState(document.getElementById("opportunitiesDisclosure"), false);
+      clearDockActiveState();
     }
 
     function openResourcePanel() {
@@ -643,6 +669,7 @@
     function closeResourcePanel() {
       lockResourceOpen = false;
       applyPanelOpenState(document.getElementById("resourceDisclosure"), false);
+      clearDockActiveState();
     }
 
     function getItemsForCategory(cat) {
@@ -653,6 +680,73 @@
       if (cat === "Competitions") return c;
       if (cat === "Conferences and Workshops") return f;
       return s.concat(c, f);
+    }
+
+    function findOpportunityByKey(keyOrTitle) {
+      if (!keyOrTitle) return null;
+      const needle = String(keyOrTitle).trim().toLowerCase();
+      const pools = [
+        { items: window.SCHOLARSHIP_ITEMS, label: "Scholarship" },
+        { items: window.COMPETITION_ITEMS, label: "Competitions" },
+        { items: window.CONFERENCE_ITEMS, label: "Conferences and Workshops" }
+      ];
+      for (const pool of pools) {
+        if (!Array.isArray(pool.items)) continue;
+        const exact = pool.items.find((item) => {
+          if (!item || typeof item !== "object") return false;
+          const candidates = [item.id, item.slug, item.title, item.name]
+            .filter(Boolean)
+            .map((v) => String(v).trim().toLowerCase());
+          return candidates.includes(needle);
+        });
+        if (exact) return { item: exact, category: pool.label };
+      }
+      for (const pool of pools) {
+        if (!Array.isArray(pool.items)) continue;
+        const partial = pool.items.find((item) => {
+          const title = String((item && (item.title || item.name)) || "").toLowerCase();
+          return title && (title.includes(needle) || needle.includes(title));
+        });
+        if (partial) return { item: partial, category: pool.label };
+      }
+      return null;
+    }
+
+    function populateAndShowDetailModal(entry) {
+      const modal = document.getElementById("detailModal");
+      if (!modal || !entry || !entry.item) return;
+      const item = entry.item;
+
+      const titleEl = document.getElementById("mTitle");
+      const descEl = document.getElementById("mDesc");
+      const schoolEl = document.getElementById("mSchool");
+      const countryEl = document.getElementById("mCountry");
+      const deadlineEl = document.getElementById("mDeadline");
+      const notesEl = document.getElementById("mNotes");
+      const imgEl = document.getElementById("mImg");
+      const linkEl = document.getElementById("mOfficialLink");
+
+      if (titleEl) titleEl.textContent = item.title || item.name || "Opportunity Details";
+      if (descEl) descEl.textContent = item.description || item.summary || "";
+      if (schoolEl) schoolEl.textContent = item.funding || item.badge || entry.category || "SSD";
+      if (countryEl) countryEl.textContent = item.country || item.region || "Global";
+      if (deadlineEl) deadlineEl.textContent = item.deadline || "Check official portal";
+      if (notesEl) {
+        notesEl.textContent =
+          item.eligibility || item.notes || item.requirements || "Refer to the official portal for full criteria.";
+      }
+      if (imgEl && (item.image || item.img)) {
+        imgEl.src = item.image || item.img;
+      }
+      const url = item.officialLink || item.url || item.link;
+      if (linkEl && url) {
+        linkEl.href = url;
+      }
+
+      modal.classList.add("open");
+      modal.style.setProperty("display", "flex", "important");
+      modal.style.setProperty("opacity", "1", "important");
+      modal.style.setProperty("visibility", "visible", "important");
     }
 
     function renderFallbackGrid(cat) {
@@ -684,11 +778,15 @@
         const country = item.country || item.region || "Global";
         const deadline = item.deadline || "Check official portal";
         const link = item.officialLink || item.url || item.link || "#";
-        return `<article class="ssd-fallback-card">
+        const safeTitle = title.replace(/"/g, "&quot;");
+        return `<article class="ssd-fallback-card" data-opp-title="${safeTitle}">
           <div class="ssd-fallback-meta">${country} • Deadline: ${deadline}</div>
           <h4>${title}</h4>
           <p>${desc}</p>
-          ${link !== "#" ? `<a class="ssd-fallback-link" href="${link}" target="_blank" rel="noopener noreferrer">Visit Official Portal ↗</a>` : ""}
+          <div class="ssd-fallback-actions">
+            ${link !== "#" ? `<a class="ssd-fallback-link" href="${link}" target="_blank" rel="noopener noreferrer">Official Portal ↗</a>` : "<span></span>"}
+            <button type="button" class="btn-details" data-opp-title="${safeTitle}">Details</button>
+          </div>
         </article>`;
       }).join("");
     }
@@ -740,6 +838,27 @@
       }, 60);
     };
 
+    const origOpenDetail = window.openDetailModal;
+    window.openDetailModal = function (arg) {
+      let handled = false;
+      if (typeof origOpenDetail === "function") {
+        try {
+          origOpenDetail.apply(this, arguments);
+          const titleText = document.getElementById("mTitle")?.textContent?.trim();
+          handled = Boolean(titleText);
+        } catch (_) {
+          handled = false;
+        }
+      }
+      if (!handled) {
+        const key = typeof arg === "object" && arg !== null
+          ? (arg.id || arg.title || arg.name || "")
+          : arg;
+        const found = findOpportunityByKey(key);
+        if (found) populateAndShowDetailModal(found);
+      }
+    };
+
     function activateDockTile(tile) {
       if (!tile) return;
       const now = Date.now();
@@ -749,7 +868,7 @@
       const cat = tile.getAttribute("data-cat");
       if (!cat) return;
 
-      document.querySelectorAll(".category-dock .cat-tile").forEach(t => t.classList.remove("active"));
+      clearDockActiveState();
       tile.classList.add("active");
 
       if (cat === "Resource Center") {
@@ -776,7 +895,6 @@
       }, 70);
     }
 
-    // Intercept both direct clicks AND coordinate-matched clicks on .cat-tile
     function handleGlobalPointerOrClick(e) {
       const directTile = e.target && e.target.closest ? e.target.closest(".category-dock .cat-tile[data-cat]") : null;
       if (directTile) {
@@ -799,6 +917,33 @@
 
     document.addEventListener("pointerdown", handleGlobalPointerOrClick, true);
     document.addEventListener("click", handleGlobalPointerOrClick, true);
+
+    document.addEventListener("click", function (e) {
+      const btn = e.target && e.target.closest ? e.target.closest("button, a") : null;
+      if (!btn) return;
+      const card = btn.closest(".opp-card, .ssd-fallback-card, article");
+      if (!card || !card.closest("#oppGrid")) return;
+      const isDetailBtn =
+        btn.matches(".btn-details, [data-action='details'], [data-opp-id], [data-opp-title]") ||
+        /details/i.test(btn.textContent || "");
+      if (!isDetailBtn) return;
+
+      setTimeout(() => {
+        const modal = document.getElementById("detailModal");
+        const titleText = document.getElementById("mTitle")?.textContent?.trim();
+        const isVisible = modal && getComputedStyle(modal).display !== "none" && titleText;
+        if (isVisible) return;
+
+        const lookupKey =
+          btn.getAttribute("data-opp-title") ||
+          btn.getAttribute("data-opp-id") ||
+          card.getAttribute("data-opp-title") ||
+          card.getAttribute("data-id") ||
+          card.querySelector("h3, h4")?.textContent?.trim();
+        const found = lookupKey && findOpportunityByKey(lookupKey);
+        if (found) populateAndShowDetailModal(found);
+      }, 60);
+    }, true);
 
     document.addEventListener("DOMContentLoaded", function () {
       const oppPanel = document.getElementById("opportunitiesDisclosure");
