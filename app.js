@@ -67,7 +67,6 @@
   let heroRotationTimer = null;
   let s3dIndex = 0;
   let s3dTimer = null;
-
   function toggleMobileNav() {
     const menu = document.getElementById("navLinksMenu");
     const btn = document.getElementById("mobileMenuBtn");
@@ -88,7 +87,6 @@
     input.scrollIntoView({ behavior: "smooth", block: "center" });
     setTimeout(() => input.focus(), 250);
   }
-
   function getOpenDisclosurePanels() {
     const ids = [
       "opportunitiesDisclosure",
@@ -100,7 +98,6 @@
       .map((id) => document.getElementById(id))
       .filter((el) => el && el.classList.contains("revealed"));
   }
-
   function findHideButtonForPanel(panel) {
     if (!panel) return null;
     const selectors = [
@@ -120,15 +117,12 @@
     if (id === "eventsDisclosure") return document.getElementById("eventsToggleBtn");
     return null;
   }
-
   function getActiveHideTarget() {
     const openPanels = getOpenDisclosurePanels();
     if (!openPanels.length) return null;
-
     const viewportMid = window.scrollY + window.innerHeight * 0.45;
     let bestPanel = openPanels[openPanels.length - 1];
     let bestDist = Infinity;
-
     for (const panel of openPanels) {
       const rect = panel.getBoundingClientRect();
       const top = rect.top + window.scrollY;
@@ -144,11 +138,9 @@
         bestPanel = panel;
       }
     }
-
     const button = findHideButtonForPanel(bestPanel);
     return { panel: bestPanel, button };
   }
-
   function scrollToActiveHideButton() {
     const target = getActiveHideTarget();
     if (!target) return;
@@ -162,7 +154,6 @@
       }, 260);
     }
   }
-
   function initBackToTopButton() {
     if (document.getElementById("backToTopBtn")) return;
     const btn = document.createElement("button");
@@ -179,7 +170,6 @@
     `;
     btn.addEventListener("click", scrollToActiveHideButton);
     document.body.appendChild(btn);
-
     const updateVisibility = () => {
       const target = getActiveHideTarget();
       const shouldShow = Boolean(target && window.scrollY > 260);
@@ -198,12 +188,10 @@
         btn.setAttribute("aria-label", "Jump to Hide About Hub button");
       }
     };
-
     window.addEventListener("scroll", updateVisibility, { passive: true });
     document.addEventListener("click", () => setTimeout(updateVisibility, 60));
     updateVisibility();
   }
-
   function initEventsSlider() {
     const box = document.getElementById("uesd3dSlider");
     if (!box) return;
@@ -249,7 +237,6 @@
     renderSlide(s3dIndex);
     scheduleNext();
   }
-
   function injectHubDynamicStyles() {
     const oldStyle = document.getElementById("draftsGlassStyles");
     if (oldStyle) oldStyle.remove();
@@ -476,8 +463,6 @@
         transform: translateY(-1px);
         filter: brightness(1.08);
       }
-
-      /* Borderless Portrait Cards Matching the Mint-Emerald Shelf Backdrop */
       .vapor-photo-event {
         --mx: 50%;
         --my: 50%;
@@ -652,7 +637,6 @@
         transform: translateY(-1px);
         filter: brightness(1.08);
       }
-
       .event-pill-btn {
         padding: 7px 14px;
         border-radius: 999px;
@@ -1159,8 +1143,11 @@
     const linkEl = document.getElementById("mOfficialLink");
     const officialUrl = resolveOpportunityUrl(found);
     if (imgEl) {
+      imgEl.onerror = () => {
+        imgEl.onerror = null;
+        imgEl.src = FALLBACK_IMAGE;
+      };
       imgEl.src = found.image || found.img || FALLBACK_IMAGE;
-      imgEl.onerror = () => { imgEl.src = FALLBACK_IMAGE; };
     }
     if (schoolEl) schoolEl.textContent = found.organization || found.school || found.host || found._cat || normalizeCategory(found);
     if (titleEl) titleEl.textContent = found.title || found.name || "Opportunity Details";
@@ -1362,6 +1349,7 @@
         const date = escapeHtml(ev.date || "TBA");
         const location = escapeHtml(ev.location || "UESD, Somanya");
         const rawCardImg = ev.cardImage || ev.image || FALLBACK_IMAGE;
+        const fallbackImg = escapeHtml(ev.fallbackImage || FALLBACK_IMAGE);
         const cardImg = escapeHtml(rawCardImg);
         const [pathPart, queryPart] = rawCardImg.split("?");
         const querySuffix = queryPart ? `?${queryPart}` : "";
@@ -1371,7 +1359,7 @@
         const altExtImg = escapeHtml(`${altPath}${querySuffix}`);
         return `
           <article class="vapor-photo-event" data-event-id="${id}" onclick="openEventModal('${id}')">
-            <img class="vapor-photo-bg" src="${cardImg}" alt="${title}" loading="lazy" decoding="async" onerror="if(this.dataset.triedAlt!=='1'&&this.src!=='${altExtImg}'){this.dataset.triedAlt='1';this.src='${altExtImg}';return;}this.onerror=null;this.src='${FALLBACK_IMAGE}';" />
+            <img class="vapor-photo-bg" src="${cardImg}" alt="${title}" loading="lazy" decoding="async" onerror="if(this.dataset.triedAlt!=='1'&&this.src!=='${altExtImg}'){this.dataset.triedAlt='1';this.src='${altExtImg}';return;}this.onerror=null;this.src='${fallbackImg}';" />
             <div class="vapor-photo-scrim"></div>
             <div class="vapor-photo-top">
               <span class="vapor-photo-pill">${type}</span>
@@ -1410,8 +1398,14 @@
     const highlightsEl = document.getElementById("evHighlights");
     const actionLink = document.getElementById("evActionLink");
     if (imgEl) {
-      imgEl.src = ev.image || FALLBACK_IMAGE;
-      imgEl.onerror = () => { imgEl.src = FALLBACK_IMAGE; };
+      const primaryImg = ev.image || ev.cardImage || FALLBACK_IMAGE;
+      const fallbackImg = ev.fallbackImage || FALLBACK_IMAGE;
+      imgEl.onerror = () => {
+        imgEl.onerror = null;
+        imgEl.src = fallbackImg;
+      };
+      imgEl.src = primaryImg;
+      imgEl.alt = `${ev.title || "Event"} preview`;
     }
     if (typeEl) typeEl.textContent = ev.type || "SSD Event";
     if (titleEl) titleEl.textContent = ev.title || "Event Details";
@@ -1690,3 +1684,4 @@
   window.scrollToTopInstant = scrollToActiveHideButton;
   window.scrollToActiveHideButton = scrollToActiveHideButton;
 })();
+```[cite: 6]
