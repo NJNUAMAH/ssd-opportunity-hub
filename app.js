@@ -1684,4 +1684,3 @@
   window.scrollToTopInstant = scrollToActiveHideButton;
   window.scrollToActiveHideButton = scrollToActiveHideButton;
 })();
-```[cite: 6]
