@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./style.css?v=34" />
+  <link rel="stylesheet" href="./style.css?v=35" />
   <style>
     :root {
       color-scheme: light only !important;
@@ -690,14 +690,14 @@
     </button>
   </div>
   <script src="./scholarships.js?v=8"></script>
-  <script src="./competitions.js?v=8"></script>
+  <script src="./competitions.js?v=9"></script>
   <script src="./conferences.js?v=9"></script>
   <script src="./resources.js?v=9"></script>
   <script src="./events.js?v=5"></script>
   <script src="./hero-slideshow.js?v=2"></script>
   <script src="./search-popup.js?v=3"></script>
-  <script src="./app.js?v=34"></script>
-  <script src="./monarch.js?v=20"></script>
+  <script src="./app.js?v=35"></script>
+  <script src="./monarch.js?v=21"></script>
   <!-- Unified Dock Bar, 3-Column Fallback, Scroll-to-Top & Details Modal Controller -->
   <script>
   (function () {
@@ -743,16 +743,16 @@
         .filter(Boolean);
     }
 
-    function parseScholarshipNotes(notesText) {
+    function parseStructuredNotes(notesText) {
       const text = String(notesText || "").trim();
       if (!text) return null;
 
-      const markerRegex = /(Requirements|Budget|How to Apply|For More Information)\s*[-:]?\s*/gi;
+      const markerRegex = /(Requirements|Budget|Prizes\s*&\s*Benefits|How to Apply|For More Information)\s*[-:]?\s*/gi;
       const matches = [];
       let m;
       while ((m = markerRegex.exec(text)) !== null) {
         matches.push({
-          label: m[1].toLowerCase(),
+          label: m[1].toLowerCase().replace(/\s+/g, " "),
           start: m.index,
           contentStart: markerRegex.lastIndex
         });
@@ -762,6 +762,7 @@
       const sections = {
         requirements: "",
         budget: "",
+        budgetLabel: "Budget",
         howToApply: "",
         forMoreInfo: ""
       };
@@ -770,25 +771,41 @@
         const cur = matches[i];
         const end = i + 1 < matches.length ? matches[i + 1].start : text.length;
         const slice = text.slice(cur.contentStart, end).trim();
-        if (cur.label === "requirements") sections.requirements = slice;
-        else if (cur.label === "budget") sections.budget = slice;
-        else if (cur.label === "how to apply") sections.howToApply = slice;
-        else if (cur.label === "for more information") sections.forMoreInfo = slice;
+        if (cur.label === "requirements") {
+          sections.requirements = slice;
+        } else if (cur.label === "budget") {
+          sections.budget = slice;
+          sections.budgetLabel = "Budget";
+        } else if (cur.label === "prizes & benefits") {
+          sections.budget = slice;
+          sections.budgetLabel = "Prizes & Benefits";
+        } else if (cur.label === "how to apply") {
+          sections.howToApply = slice;
+        } else if (cur.label === "for more information") {
+          sections.forMoreInfo = slice;
+        }
       }
       return sections;
     }
 
-    function renderScholarshipNotesHtml(item) {
+    function renderStructuredNotesHtml(item, category) {
       const rawNotes = formatFieldList(item.notes || item.tips || item.eligibility || item.requirements);
-      const parsed = parseScholarshipNotes(rawNotes);
+      const parsed = parseStructuredNotes(rawNotes);
 
       if (!parsed) {
         const bullets = splitBulletItems(rawNotes);
-        if (!bullets.length) return "";
-        return `<div class="ssd-detail-note-group">
-          <span class="ssd-detail-block-title">Requirements</span>
-          <ul class="ssd-detail-list">${bullets.map((b) => `<li>${escapeHtml(b)}</li>`).join("")}</ul>
-        </div>`;
+        const blocks = [];
+        if (bullets.length) {
+          blocks.push(`<div class="ssd-detail-note-group">
+            <span class="ssd-detail-block-title">Requirements</span>
+            <ul class="ssd-detail-list">${bullets.map((b) => `<li>${escapeHtml(b)}</li>`).join("")}</ul>
+          </div>`);
+        }
+        blocks.push(`<div class="ssd-detail-note-group">
+          <span class="ssd-detail-block-title">For More Information</span>
+          <div>Use the Visit Official Portal button below for full guidelines and application forms.</div>
+        </div>`);
+        return blocks.join("");
       }
 
       const blocks = [];
@@ -803,8 +820,12 @@
 
       if (parsed.budget) {
         const budgetItems = splitBulletItems(parsed.budget);
+        const label =
+          category === "Competitions" && parsed.budgetLabel === "Budget" && (item.prizes || item.prize)
+            ? "Prizes & Benefits"
+            : parsed.budgetLabel;
         blocks.push(`<div class="ssd-detail-note-group">
-          <span class="ssd-detail-block-title">Budget</span>
+          <span class="ssd-detail-block-title">${escapeHtml(label)}</span>
           <ul class="ssd-detail-list">${budgetItems.map((b) => `<li>${escapeHtml(b)}</li>`).join("")}</ul>
         </div>`);
       }
@@ -817,10 +838,9 @@
         </div>`);
       }
 
-      const infoClean = stripUrls(parsed.forMoreInfo);
       blocks.push(`<div class="ssd-detail-note-group">
         <span class="ssd-detail-block-title">For More Information</span>
-        <div>${escapeHtml(infoClean || "Use the Visit Official Portal button below for full guidelines and application forms.")}</div>
+        <div>Use the Visit Official Portal button below for full guidelines and application forms.</div>
       </div>`);
 
       return blocks.join("");
@@ -967,10 +987,10 @@
     }
 
     function buildStructuredNotes(item, category) {
-      if (category === "Scholarship") {
+      if (category === "Scholarship" || category === "Competitions") {
         const rows = [];
         const fundingInfo = formatFieldList(item.funding || item.badge || item.award || item.benefits);
-        const notesHtml = renderScholarshipNotesHtml(item);
+        const notesHtml = renderStructuredNotesHtml(item, category);
         if (fundingInfo) {
           rows.push(`<div class="ssd-detail-row"><strong>Funding, Prizes &amp; Benefits</strong>${escapeHtml(fundingInfo)}</div>`);
         }
@@ -995,7 +1015,7 @@
       if (fundingInfo) rows.push(`<div class="ssd-detail-row"><strong>Funding, Prizes &amp; Benefits</strong>${escapeHtml(fundingInfo)}</div>`);
       if (tracksInfo) rows.push(`<div class="ssd-detail-row"><strong>Focus Areas &amp; Tracks</strong>${escapeHtml(tracksInfo)}</div>`);
       if (eligibilityInfo) rows.push(`<div class="ssd-detail-row"><strong>Eligibility &amp; Requirements</strong>${escapeHtml(eligibilityInfo)}</div>`);
-      if (notesInfo) rows.push(`<div class="ssd-detail-row"><strong>Important Notes</strong>${escapeHtml(notesInfo)}</div>`);
+      if (notesInfo) rows.push(`<div class="ssd-detail-row"><strong>Important Notes</strong>${escapeHtml(stripUrls(notesInfo))}</div>`);
 
       if (!rows.length) {
         const fallbackText =
