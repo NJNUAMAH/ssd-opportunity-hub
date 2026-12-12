@@ -67,6 +67,7 @@
   let heroRotationTimer = null;
   let s3dIndex = 0;
   let s3dTimer = null;
+  let searchHighlightIdx = -1;
 
   function toggleMobileNav() {
     const menu = document.getElementById("navLinksMenu");
@@ -920,18 +921,260 @@
     setActiveDockTile("ALL");
     const search = document.getElementById("searchInput");
     if (search) search.value = "";
+    hideSearchPopover();
+    updateSearchInputControls("");
     document.getElementById("opportunitiesDisclosure")?.classList.remove("revealed");
     document.getElementById("eventsDisclosure")?.classList.remove("revealed");
     document.getElementById("resourceDisclosure")?.classList.remove("revealed");
     document.getElementById("aboutDisclosure")?.classList.remove("revealed");
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
+
+  /* Live Glass Search Popover (immediate feedback below the hero search bar) */
+  function hideSearchPopover() {
+    const pop = document.getElementById("heroSearchPopover");
+    const bar = document.querySelector(".hero-search-bar");
+    if (pop) pop.classList.remove("open");
+    if (bar) bar.classList.remove("has-popover");
+    searchHighlightIdx = -1;
+  }
+
+  function updateSearchInputControls(rawQuery) {
+    const clearBtn = document.getElementById("heroSearchClearBtn");
+    const countPill = document.getElementById("heroSearchCountPill");
+    const hasText = rawQuery.trim().length > 0;
+    if (clearBtn) clearBtn.classList.toggle("visible", hasText);
+    if (countPill) {
+      if (!hasText) {
+        countPill.classList.remove("visible");
+        countPill.textContent = "";
+      } else {
+        const total = getFilteredOpportunities().length;
+        countPill.textContent = `${total} match${total === 1 ? "" : "es"}`;
+        countPill.classList.add("visible");
+      }
+    }
+  }
+
+  function clearHeroSearch() {
+    const input = document.getElementById("searchInput");
+    if (input) {
+      input.value = "";
+      input.focus();
+    }
+    searchHighlightIdx = -1;
+    updateSearchInputControls("");
+    hideSearchPopover();
+    renderGrid();
+  }
+
+  function jumpToSearchResults() {
+    hideSearchPopover();
+    const panel = document.getElementById("opportunitiesDisclosure");
+    if (panel) {
+      panel.classList.add("revealed");
+      renderGrid();
+      panel.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }
+
+  function highlightMatchText(text, rawQuery) {
+    const safe = escapeHtml(text);
+    const q = rawQuery.trim();
+    if (!q) return safe;
+    const escapedRegex = q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    return safe.replace(new RegExp(`(${escapedRegex})`, "ig"), "<mark>$1</mark>");
+  }
+
+  function renderSearchPopover(rawQuery) {
+    const pop = document.getElementById("heroSearchPopover");
+    const bar = document.querySelector(".hero-search-bar");
+    if (!pop || !bar) return;
+
+    const q = rawQuery.trim();
+    if (!q) {
+      hideSearchPopover();
+      return;
+    }
+
+    const all = getAllOpportunities();
+    const matches = all
+      .map((item, idx) => ({ item, idx, id: getItemId(item, idx) }))
+      .filter(({ item, idx }) => {
+        const cat = item._cat || normalizeCategory(item);
+        const matchesCat = selectedCategory === "ALL" || cat === selectedCategory;
+        if (!matchesCat) return false;
+        const haystack = [
+          item.title,
+          item.name,
+          item.organization,
+          item.school,
+          item.host,
+          item.country,
+          item.region,
+          item.deadline,
+          item.description,
+          item.summary,
+          item.notes,
+          item.eligibility,
+          cat,
+          getItemId(item, idx)
+        ]
+          .filter(Boolean)
+          .join(" ")
+          .toLowerCase();
+        return haystack.includes(q.toLowerCase());
+      });
+
+    const preview = matches.slice(0, 5);
+    searchHighlightIdx = -1;
+
+    if (!matches.length) {
+      pop.innerHTML = `
+        <div class="search-pop-header">
+          <span>0 matching calls for <strong>"${escapeHtml(q)}"</strong></span>
+          ${selectedCategory !== "ALL" ? `<button type="button" class="search-pop-reset-cat" onclick="selectedCategory='ALL'; setActiveDockTile('ALL'); handleSearchInput();">Search all categories</button>` : ""}
+        </div>
+        <div class="search-pop-empty">
+          No verified calls matched <strong>"${escapeHtml(q)}"</strong>. Try a country, funding type, or keyword like <em>climate</em>, <em>Master's</em>, or <em>grant</em>.
+        </div>
+      `;
+    } else {
+      const itemsHtml = preview
+        .map(({ item, id }, i) => {
+          const safeId = escapeHtml(id);
+          const cat = item._cat || normalizeCategory(item);
+          const title = highlightMatchText(item.title || item.name || "Untitled Opportunity", q);
+          const org = escapeHtml(item.organization || item.school || item.host || cat);
+          const country = escapeHtml(item.country || item.region || "Global");
+          const deadline = escapeHtml(item.deadline || "Check portal");
+          return `
+            <button type="button" class="search-pop-item" data-pop-index="${i}" onclick="hideSearchPopover(); openOpportunityModal('${safeId}');">
+              <div class="search-pop-item-main">
+                <div class="search-pop-item-title">${title}</div>
+                <div class="search-pop-item-meta">
+                  <span class="search-pop-badge">${escapeHtml(cat)}</span>
+                  <span>${org}</span>
+                  <span>• 📍 ${country}</span>
+                  <span>• ⏳ ${deadline}</span>
+                </div>
+              </div>
+              <span class="search-pop-open-tag">Details →</span>
+            </button>
+          `;
+        })
+        .join("");
+
+      pop.innerHTML = `
+        <div class="search-pop-header">
+          <span>Showing ${preview.length} of <strong>${matches.length}</strong> match${matches.length === 1 ? "" : "es"}</span>
+          <span>Tap a call to view or jump below</span>
+        </div>
+        <div class="search-pop-list">${itemsHtml}</div>
+        <button type="button" class="search-pop-footer-btn" onclick="jumpToSearchResults()">
+          View all ${matches.length} matching result${matches.length === 1 ? "" : "s"} in directory ↓
+        </button>
+      `;
+    }
+
+    pop.classList.add("open");
+    bar.classList.add("has-popover");
+  }
+
+  function updateSearchPopoverHighlight() {
+    const items = document.querySelectorAll("#heroSearchPopover .search-pop-item");
+    items.forEach((el, idx) => {
+      el.classList.toggle("highlighted", idx === searchHighlightIdx);
+      if (idx === searchHighlightIdx) {
+        el.scrollIntoView({ block: "nearest" });
+      }
+    });
+  }
+
+  function initHeroSearchEnhancements() {
+    const bar = document.querySelector(".hero-search-bar");
+    const input = document.getElementById("searchInput");
+    if (!bar || !input || document.getElementById("heroSearchPopover")) return;
+
+    const searchBtn = bar.querySelector(".hero-search-btn");
+
+    const countPill = document.createElement("span");
+    countPill.id = "heroSearchCountPill";
+    countPill.className = "hero-search-count-pill";
+    countPill.setAttribute("aria-live", "polite");
+
+    const clearBtn = document.createElement("button");
+    clearBtn.id = "heroSearchClearBtn";
+    clearBtn.type = "button";
+    clearBtn.className = "hero-search-clear-btn";
+    clearBtn.setAttribute("aria-label", "Clear search query");
+    clearBtn.title = "Clear search";
+    clearBtn.innerHTML = "×";
+    clearBtn.addEventListener("click", clearHeroSearch);
+
+    if (searchBtn) {
+      bar.insertBefore(countPill, searchBtn);
+      bar.insertBefore(clearBtn, searchBtn);
+      searchBtn.addEventListener("click", (e) => {
+        e.preventDefault();
+        jumpToSearchResults();
+      });
+    } else {
+      bar.appendChild(countPill);
+      bar.appendChild(clearBtn);
+    }
+
+    const pop = document.createElement("div");
+    pop.id = "heroSearchPopover";
+    pop.className = "hero-search-popover";
+    pop.setAttribute("role", "listbox");
+    bar.appendChild(pop);
+
+    input.addEventListener("focus", () => {
+      if (input.value.trim()) {
+        renderSearchPopover(input.value);
+      }
+    });
+
+    input.addEventListener("keydown", (e) => {
+      const items = document.querySelectorAll("#heroSearchPopover .search-pop-item");
+      if (e.key === "ArrowDown" && items.length) {
+        e.preventDefault();
+        searchHighlightIdx = (searchHighlightIdx + 1) % items.length;
+        updateSearchPopoverHighlight();
+      } else if (e.key === "ArrowUp" && items.length) {
+        e.preventDefault();
+        searchHighlightIdx = (searchHighlightIdx - 1 + items.length) % items.length;
+        updateSearchPopoverHighlight();
+      } else if (e.key === "Enter") {
+        e.preventDefault();
+        if (searchHighlightIdx >= 0 && items[searchHighlightIdx]) {
+          items[searchHighlightIdx].click();
+        } else {
+          jumpToSearchResults();
+        }
+      } else if (e.key === "Escape") {
+        hideSearchPopover();
+      }
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!bar.contains(e.target)) {
+        hideSearchPopover();
+      }
+    });
+  }
+
   function handleSearchInput() {
+    const input = document.getElementById("searchInput");
+    const rawQuery = input?.value || "";
     const panel = document.getElementById("opportunitiesDisclosure");
     if (panel && !panel.classList.contains("revealed")) {
       panel.classList.add("revealed");
     }
     renderGrid();
+    updateSearchInputControls(rawQuery);
+    renderSearchPopover(rawQuery);
   }
   function toggleDisclosure(id, forceState, el) {
     const panel = document.getElementById(id);
@@ -1651,6 +1894,7 @@
       closeSubmitOpportunityModal();
       closeEventModal();
       closeMobileNav();
+      hideSearchPopover();
     }
   });
   document.addEventListener("DOMContentLoaded", () => {
@@ -1663,6 +1907,7 @@
     renderEventsSection();
     initEventsSlider();
     initBackToTopButton();
+    initHeroSearchEnhancements();
   });
   window.toggleMobileNav = toggleMobileNav;
   window.closeMobileNav = closeMobileNav;
@@ -1671,6 +1916,9 @@
   window.hideOpportunities = hideOpportunities;
   window.collapseAllSections = collapseAllSections;
   window.handleSearchInput = handleSearchInput;
+  window.clearHeroSearch = clearHeroSearch;
+  window.jumpToSearchResults = jumpToSearchResults;
+  window.hideSearchPopover = hideSearchPopover;
   window.toggleDisclosure = toggleDisclosure;
   window.openCategoryBriefing = openCategoryBriefing;
   window.closeCategoryBriefing = closeCategoryBriefing;
