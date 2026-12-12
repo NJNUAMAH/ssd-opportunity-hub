@@ -25,22 +25,27 @@
       return window.DIRECTORY_ITEMS;
     }
     return [
-      ...(window.SCHOLARSHIP_ITEMS || []),
-      ...(window.COMPETITION_ITEMS || []),
-      ...(window.CONFERENCE_ITEMS || [])
+      ...(Array.isArray(window.SCHOLARSHIP_ITEMS) ? window.SCHOLARSHIP_ITEMS : []),
+      ...(Array.isArray(window.COMPETITION_ITEMS) ? window.COMPETITION_ITEMS : []),
+      ...(Array.isArray(window.CONFERENCE_ITEMS) ? window.CONFERENCE_ITEMS : [])
     ];
   }
 
-  const OPPORTUNITIES = getDirectoryItems().map(d => ({
-    id: d.id,
-    title: d.title,
-    type: d.category === "Scholarship" ? "scholarship" : d.category === "Competitions" ? "competition" : "conference",
-    levelLabel: d.level,
-    deadlineText: d.deadline,
-    hostedCountries: d.country.split(/[,/()]+/).map(s => s.trim()).filter(Boolean),
-    focusSummary: d.description,
-    url: d.officialLink
-  }));
+  function getOpportunities() {
+    return getDirectoryItems().map(d => {
+      const countryStr = typeof d.country === "string" ? d.country : (d.region || "Global");
+      return {
+        id: d.id,
+        title: d.title,
+        type: d.category === "Scholarship" ? "scholarship" : d.category === "Competitions" ? "competition" : "conference",
+        levelLabel: d.level || "All Levels",
+        deadlineText: d.deadline || "Check official portal",
+        hostedCountries: countryStr.split(/[,/()]+/).map(s => s.trim()).filter(Boolean),
+        focusSummary: d.description || "",
+        url: d.officialLink || d.url || d.link || "#"
+      };
+    });
+  }
 
   function normalizeQuery(raw) {
     return (raw || "").toLowerCase().replace(/['’]/g, "").replace(/[^a-z0-9\s]/g, " ").replace(/\s+/g, " ").trim();
@@ -81,12 +86,13 @@
       const officialAnchor = o.url.startsWith("#")
         ? `<a onclick="toggleDisclosure('resourceDisclosure', true)">Open Guide</a>`
         : `<a href="${o.url}" target="_blank" rel="noopener noreferrer">Official Portal ↗</a>`;
-      return `<li><a onclick="openOpportunityModalById('${o.id}')">${o.title}</a> <span>(${o.levelLabel} | ${o.hostedCountries[0]})</span> — ${officialAnchor}<br><strong>Deadline:</strong> ${o.deadlineText} <span class="dl-badge dl-open">Active / Verify Date</span></li>`;
+      return `<li><a onclick="openOpportunityModalById('${o.id}')">${o.title}</a> <span>(${o.levelLabel} | ${o.hostedCountries[0] || "Global"})</span> — ${officialAnchor}<br><strong>Deadline:</strong> ${o.deadlineText} <span class="dl-badge dl-open">Active / Verify Date</span></li>`;
     }).join("");
     return `<div><strong>${heading}</strong><ul>${lis}</ul>${extraNote ? `<div style="margin-top:6px;">${extraNote}</div>` : ""}</div>`;
   }
 
   function generateLocalReply(rawQuestion) {
+    const opportunities = getOpportunities();
     const norm = normalizeQuery(rawQuestion);
     if (!norm) return "Please type a question about scholarships, competitions, conferences, deadlines, SSD departments, or application templates.";
     if (/^(hi|hello|hey|good\s+(morning|afternoon|evening))/.test(norm)) return INTRO_MESSAGE;
@@ -96,7 +102,7 @@
     }
     if (/\b(group|by\s+country|countries)\b/.test(norm)) {
       const map = new Map();
-      OPPORTUNITIES.forEach(o => {
+      opportunities.forEach(o => {
         const c = o.hostedCountries[0] || "Global";
         if (!map.has(c)) map.set(c, []);
         map.get(c).push(o);
@@ -118,21 +124,21 @@
       </ul>`;
     }
     if (/\b(deadline|deadlines)\b/.test(norm)) {
-      return formatOpportunityList(OPPORTUNITIES, `All ${OPPORTUNITIES.length} Verified Opportunities & Deadlines:`, "Always verify exact closing times on each official portal.");
+      return formatOpportunityList(opportunities, `All ${opportunities.length} Verified Opportunities & Deadlines:`, "Always verify exact closing times on each official portal.");
     }
     if (/\b(competition|competitions|challenge|hult|earth\s+prize|mit|cleantech|fao|prme|st\s+gallen)\b/.test(norm)) {
-      const comps = OPPORTUNITIES.filter(o => o.type === "competition");
+      const comps = opportunities.filter(o => o.type === "competition");
       return formatOpportunityList(comps, `All ${comps.length} Competitions & Student Challenges:`);
     }
     if (/\b(conference|conferences|workshop|workshops|summer\s+school|symposium|ecosoc|stockholm|wascal|cambridge|icfa|iphc|vienna|zurich)\b/.test(norm)) {
-      const confs = OPPORTUNITIES.filter(o => o.type === "conference");
+      const confs = opportunities.filter(o => o.type === "conference");
       return formatOpportunityList(confs, `All ${confs.length} Conferences, Summer Schools & Workshops:`);
     }
     if (/\b(scholarship|scholarships|fellowship|phd|master|masters|erasmus|oxford|cambridge|kaust|commonwealth|swedish|vlir|sydney|anso|wach)\b/.test(norm)) {
-      const schols = OPPORTUNITIES.filter(o => o.type === "scholarship");
+      const schols = opportunities.filter(o => o.type === "scholarship");
       return formatOpportunityList(schols, `All ${schols.length} Scholarships & Fellowships:`);
     }
-    const keywordMatches = OPPORTUNITIES.filter(o =>
+    const keywordMatches = opportunities.filter(o =>
       o.title.toLowerCase().includes(norm) ||
       o.focusSummary.toLowerCase().includes(norm) ||
       o.hostedCountries.some(c => c.toLowerCase().includes(norm))
