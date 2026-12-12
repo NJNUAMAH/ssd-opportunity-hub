@@ -8,11 +8,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./style.css?v=17" />
+  <link rel="stylesheet" href="./style.css?v=18" />
   <style>
     .modal-backdrop.open { display: flex; opacity: 1; pointer-events: auto; }
     .floating-chat-wrap,
-    #chatPanel { z-index: 6000 !important; }
+    #chatPanel { z-index: 3000 !important; }
     #detailModal.open,
     #resourceModal.open,
     #submitOpportunityModal.open,
@@ -577,7 +577,6 @@
       wireModalSync("detailModal", "mImg", "mTitle");
       wireModalSync("eventModal", "evImg", "evTitle");
 
-      // Subtle distinct glass tints for text-only modals
       const resCard = document.querySelector("#resourceModal .modal-card");
       if (resCard) applyPalette(resCard, [14, 116, 144], [207, 250, 254]);
 
@@ -597,3 +596,4 @@
   </script>
 </body>
 </html>
+```[cite: 4]
