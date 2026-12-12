@@ -67,6 +67,8 @@
   let heroRotationTimer = null;
   let s3dIndex = 0;
   let s3dTimer = null;
+  let dockSyncFn = null;
+
   function toggleMobileNav() {
     const menu = document.getElementById("navLinksMenu");
     const btn = document.getElementById("mobileMenuBtn");
@@ -813,16 +815,273 @@
     });
   }
   function setActiveDockTile(cat, explicitEl) {
-    document.querySelectorAll(".category-dock .cat-tile").forEach((tile) => {
-      tile.classList.remove("active");
-    });
-    if (explicitEl) {
-      explicitEl.classList.add("active");
-      return;
+    const dock = document.querySelector(".category-dock");
+    const tiles = Array.from(document.querySelectorAll(".category-dock .cat-tile"));
+    tiles.forEach((tile) => tile.classList.remove("active"));
+    let targetTile = explicitEl || null;
+    if (!targetTile) {
+      targetTile =
+        document.querySelector(`.category-dock .cat-tile[data-cat="${CSS.escape(cat)}"]`) ||
+        tiles[0] ||
+        null;
     }
-    const match = document.querySelector(`.category-dock .cat-tile[data-cat="${CSS.escape(cat)}"]`);
-    if (match) match.classList.add("active");
+    if (targetTile) targetTile.classList.add("active");
+    if (dock && targetTile && typeof dockSyncFn === "function") {
+      dockSyncFn(targetTile, false);
+    }
   }
+  function initLiquidCategoryDock() {
+    const dock = document.querySelector(".category-dock");
+    if (!dock) return;
+    const tiles = Array.from(dock.querySelectorAll(".cat-tile"));
+    if (!tiles.length) return;
+
+    let lens = dock.querySelector(".liquid-dock-lens");
+    if (!lens) {
+      lens = document.createElement("div");
+      lens.className = "liquid-dock-lens";
+      lens.setAttribute("aria-hidden", "true");
+      dock.insertBefore(lens, dock.firstChild);
+    }
+
+    const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    const isStackedGrid = () =>
+      window.getComputedStyle(dock).gridTemplateColumns.split(" ").filter(Boolean).length <= 2;
+
+    let currentX = 0;
+    let currentY = 0;
+    let currentW = 0;
+    let currentH = 0;
+    let targetX = 0;
+    let targetY = 0;
+    let targetW = 0;
+    let targetH = 0;
+    let scaleX = 1;
+    let scaleY = 1;
+    let rafId = null;
+    let initialized = false;
+    let activePointerId = null;
+    let isScrubbing = false;
+    let lastClientX = 0;
+    let lastTime = 0;
+    let velocityX = 0;
+    let pointerDownTime = 0;
+    let movedDistance = 0;
+    let suppressClickTile = null;
+
+    function measureTile(tile) {
+      const dockRect = dock.getBoundingClientRect();
+      const tileRect = tile.getBoundingClientRect();
+      return {
+        x: tileRect.left - dockRect.left,
+        y: tileRect.top - dockRect.top,
+        w: tileRect.width,
+        h: tileRect.height
+      };
+    }
+
+    function applyLensTransform() {
+      const stacked = isStackedGrid();
+      lens.style.width = `${Math.max(48, currentW)}px`;
+      lens.style.height = stacked ? `${Math.max(40, currentH)}px` : "";
+      lens.style.top = stacked ? "0px" : "";
+      lens.style.borderRadius = stacked ? "22px" : "";
+      lens.style.transform = `translate3d(${currentX.toFixed(2)}px, ${currentY.toFixed(2)}px, 0) scale(${scaleX.toFixed(3)}, ${scaleY.toFixed(3)})`;
+    }
+
+    function updateNeighborMagnification(centerX) {
+      tiles.forEach((tile) => {
+        if (!isScrubbing || reduceMotion || isStackedGrid()) {
+          tile.classList.remove("lens-near");
+          return;
+        }
+        const rect = tile.getBoundingClientRect();
+        const dockRect = dock.getBoundingClientRect();
+        const tileCenter = rect.left - dockRect.left + rect.width / 2;
+        const dist = Math.abs(tileCenter - centerX);
+        tile.classList.toggle("lens-near", dist < rect.width * 0.68);
+      });
+    }
+
+    function tick() {
+      const stiffness = isScrubbing ? 0.34 : 0.22;
+      currentX += (targetX - currentX) * stiffness;
+      currentY += (targetY - currentY) * stiffness;
+      currentW += (targetW - currentW) * stiffness;
+      currentH += (targetH - currentH) * stiffness;
+
+      const absVx = Math.min(Math.abs(velocityX), 2.4);
+      const desiredScaleX = isScrubbing && !reduceMotion ? 1 + absVx * 0.14 : 1;
+      const desiredScaleY = isScrubbing && !reduceMotion ? Math.max(0.88, 1 - absVx * 0.05) : 1;
+      scaleX += (desiredScaleX - scaleX) * 0.25;
+      scaleY += (desiredScaleY - scaleY) * 0.25;
+      velocityX *= 0.82;
+
+      applyLensTransform();
+      updateNeighborMagnification(currentX + currentW / 2);
+
+      const settled =
+        Math.abs(targetX - currentX) < 0.35 &&
+        Math.abs(targetY - currentY) < 0.35 &&
+        Math.abs(targetW - currentW) < 0.35 &&
+        Math.abs(targetH - currentH) < 0.35 &&
+        Math.abs(desiredScaleX - scaleX) < 0.015 &&
+        !isScrubbing;
+
+      if (settled) {
+        currentX = targetX;
+        currentY = targetY;
+        currentW = targetW;
+        currentH = targetH;
+        scaleX = 1;
+        scaleY = 1;
+        applyLensTransform();
+        rafId = null;
+        return;
+      }
+      rafId = requestAnimationFrame(tick);
+    }
+
+    function scheduleTick() {
+      if (rafId == null) rafId = requestAnimationFrame(tick);
+    }
+
+    function syncToTile(tile, animate) {
+      if (!tile) return;
+      const m = measureTile(tile);
+      targetX = m.x;
+      targetY = m.y;
+      targetW = m.w;
+      targetH = m.h;
+      if (!initialized || !animate || reduceMotion) {
+        currentX = targetX;
+        currentY = targetY;
+        currentW = targetW;
+        currentH = targetH;
+        scaleX = 1;
+        scaleY = 1;
+        initialized = true;
+        applyLensTransform();
+      } else {
+        scheduleTick();
+      }
+    }
+
+    function findClosestTile(clientX, clientY) {
+      let best = tiles[0];
+      let bestDist = Infinity;
+      tiles.forEach((tile) => {
+        const r = tile.getBoundingClientRect();
+        const cx = r.left + r.width / 2;
+        const cy = r.top + r.height / 2;
+        const d = Math.hypot(clientX - cx, clientY - cy);
+        if (d < bestDist) {
+          bestDist = d;
+          best = tile;
+        }
+      });
+      return best;
+    }
+
+    dockSyncFn = (tile, animate = true) => syncToTile(tile, animate);
+
+    dock.addEventListener("pointerdown", (e) => {
+      if (e.button !== 0 && e.pointerType === "mouse") return;
+      const tile = e.target.closest(".cat-tile");
+      if (!tile) return;
+      activePointerId = e.pointerId;
+      isScrubbing = true;
+      pointerDownTime = performance.now();
+      lastClientX = e.clientX;
+      lastTime = pointerDownTime;
+      movedDistance = 0;
+      velocityX = 0;
+      dock.classList.add("is-scrubbing");
+      try {
+        dock.setPointerCapture(e.pointerId);
+      } catch (_) {}
+      const m = measureTile(tile);
+      targetX = m.x;
+      targetY = m.y;
+      targetW = m.w;
+      targetH = m.h;
+      scheduleTick();
+    });
+
+    dock.addEventListener("pointermove", (e) => {
+      if (!isScrubbing || e.pointerId !== activePointerId) return;
+      const now = performance.now();
+      const dt = Math.max(8, now - lastTime);
+      const dx = e.clientX - lastClientX;
+      movedDistance += Math.abs(dx);
+      velocityX = dx / dt;
+      lastClientX = e.clientX;
+      lastTime = now;
+
+      const dockRect = dock.getBoundingClientRect();
+      const hoverTile = findClosestTile(e.clientX, e.clientY);
+      const m = measureTile(hoverTile);
+      const clampedCenter = Math.max(
+        m.w / 2,
+        Math.min(dockRect.width - m.w / 2, e.clientX - dockRect.left)
+      );
+      targetX = clampedCenter - m.w / 2;
+      targetY = m.y;
+      targetW = m.w;
+      targetH = m.h;
+      scheduleTick();
+    });
+
+    function finishScrub(e) {
+      if (!isScrubbing || (e && e.pointerId !== activePointerId)) return;
+      const elapsed = performance.now() - pointerDownTime;
+      const wasDrag = movedDistance > 10 || elapsed > 260;
+      const targetTile = e ? findClosestTile(e.clientX, e.clientY) : dock.querySelector(".cat-tile.active") || tiles[0];
+
+      isScrubbing = false;
+      activePointerId = null;
+      dock.classList.remove("is-scrubbing");
+      tiles.forEach((t) => t.classList.remove("lens-near"));
+
+      if (wasDrag && targetTile) {
+        suppressClickTile = targetTile;
+        targetTile.click();
+        setTimeout(() => {
+          if (suppressClickTile === targetTile) suppressClickTile = null;
+        }, 120);
+      }
+      syncToTile(targetTile, true);
+    }
+
+    dock.addEventListener("pointerup", finishScrub);
+    dock.addEventListener("pointercancel", finishScrub);
+
+    dock.addEventListener(
+      "click",
+      (e) => {
+        const tile = e.target.closest(".cat-tile");
+        if (tile && suppressClickTile === tile) {
+          e.preventDefault();
+          e.stopPropagation();
+          suppressClickTile = null;
+        }
+      },
+      true
+    );
+
+    const activeOnInit = dock.querySelector(".cat-tile.active") || tiles[0];
+    syncToTile(activeOnInit, false);
+
+    window.addEventListener(
+      "resize",
+      () => {
+        const currentTile = dock.querySelector(".cat-tile.active") || tiles[0];
+        syncToTile(currentTile, false);
+      },
+      { passive: true }
+    );
+  }
+
   function renderGrid(items) {
     const grid = document.getElementById("oppGrid");
     const heading = document.getElementById("gridHeading");
@@ -1652,6 +1911,7 @@
     upgradeNavbarSubmitCta();
     startHeroRotation();
     setActiveDockTile("ALL");
+    initLiquidCategoryDock();
     renderGrid();
     renderResourceCenter();
     renderEventsSection();
