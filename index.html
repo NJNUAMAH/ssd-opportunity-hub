@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./style.css?v=25" />
+  <link rel="stylesheet" href="./style.css?v=26" />
   <style>
     :root {
       color-scheme: light only !important;
@@ -23,7 +23,6 @@
       background-color: #edf7f2 !important;
       color: #0b241d !important;
     }
-    /* Lock category dock & inputs to light glass even under iOS/Android/browser dark overrides */
     .category-dock,
     .category-dock .cat-tile,
     .hero-search-bar,
@@ -67,7 +66,6 @@
     #chatPanel { z-index: 3000 !important; }
     #eventModal img { object-fit: cover; object-position: 50% 20%; }
 
-    /* Clean disclosure visibility controlled by .is-open / .open / .revealed */
     .disclosure-panel {
       display: none;
     }
@@ -161,12 +159,13 @@
   <script>
     window.__SSD_SCRIPT_ERRORS__ = [];
     window.addEventListener("error", function (ev) {
+      const src = (ev.target && (ev.target.src || ev.target.href)) || ev.filename || "script";
       window.__SSD_SCRIPT_ERRORS__.push({
-        message: ev.message,
-        filename: ev.filename,
-        lineno: ev.lineno
+        message: ev.message || "Failed to load resource",
+        filename: src,
+        lineno: ev.lineno || 0
       });
-    });
+    }, true);
   </script>
 </head>
 <body>
@@ -582,13 +581,14 @@
   <script src="./events.js?v=4"></script>
   <script src="./hero-slideshow.js?v=1"></script>
   <script src="./search-popup.js?v=2"></script>
-  <script src="./app.js?v=25"></script>
+  <script src="./app.js?v=26"></script>
   <script src="./monarch.js?v=12"></script>
 
   <!-- Unified Disclosure Controller & Laptop Fallback Renderer -->
   <script>
   (function () {
     "use strict";
+    let activeCategory = "ALL";
 
     function setPanelVisibility(panel, isOpen) {
       if (!panel) return;
@@ -648,7 +648,6 @@
       }).join("");
     }
 
-    // Wrap hideOpportunities so it ALWAYS closes cleanly on phone & laptop
     const origHideOpportunities = window.hideOpportunities;
     window.hideOpportunities = function () {
       if (typeof origHideOpportunities === "function") {
@@ -657,7 +656,6 @@
       setPanelVisibility(document.getElementById("opportunitiesDisclosure"), false);
     };
 
-    // Wrap toggleDisclosure so Hide buttons always close cleanly
     const origToggleDisclosure = window.toggleDisclosure;
     window.toggleDisclosure = function (id, forceState, el) {
       const panel = document.getElementById(id);
@@ -670,9 +668,9 @@
       setPanelVisibility(panel, nextOpen);
     };
 
-    // Wrap revealCategory so it opens cleanly and falls back if app.js left #oppGrid empty
     const origRevealCategory = window.revealCategory;
     window.revealCategory = function (cat, el) {
+      activeCategory = cat || "ALL";
       const panel = document.getElementById("opportunitiesDisclosure");
       setPanelVisibility(panel, true);
 
@@ -682,10 +680,26 @@
 
       setTimeout(() => {
         setPanelVisibility(panel, true);
-        renderFallbackGrid(cat || "ALL");
+        renderFallbackGrid(activeCategory);
         panel?.scrollIntoView({ behavior: "smooth", block: "nearest" });
       }, 80);
     };
+
+    document.addEventListener("DOMContentLoaded", function () {
+      document.querySelectorAll(".category-dock .cat-tile[data-cat]").forEach((tile) => {
+        const cat = tile.getAttribute("data-cat");
+        if (!cat || cat === "Resource Center") return;
+        tile.addEventListener("click", function () {
+          setTimeout(() => {
+            const panel = document.getElementById("opportunitiesDisclosure");
+            if (panel && !panel.classList.contains("is-closed")) {
+              setPanelVisibility(panel, true);
+              renderFallbackGrid(cat);
+            }
+          }, 140);
+        });
+      });
+    });
   })();
   </script>
 
