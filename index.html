@@ -92,8 +92,8 @@
         Verified fully funded scholarships, competitions, conferences &amp; workshops, speaker clinics, and application templates curated for UESD students and alumni.
       </p>
       <div class="hero-search-bar">
-        <input type="text" id="searchInput" placeholder="Search Oxford, Erasmus, Hult Prize, ETH Zurich, water, climate..." oninput="handleSearchInput()" />
-        <button type="button" class="hero-search-btn" onclick="revealCategory(selectedCategory || 'ALL')">Search</button>
+        <input type="text" id="searchInput" placeholder="Search Oxford, Erasmus, Hult Prize, ETH Zurich, water, climate..." oninput="handleSearchInput()" autocomplete="off" />
+        <button type="button" class="hero-search-btn" onclick="openSearchPopup()">Search</button>
       </div>
     </div>
     <svg class="hero-treeline" viewBox="0 0 1440 90" preserveAspectRatio="none">
@@ -456,6 +456,7 @@
   <script src="./conferences.js?v=8"></script>
   <script src="./resources.js?v=8"></script>
   <script src="./events.js?v=3"></script>
+  <script src="./search-popup.js?v=1"></script>
   <script src="./app.js?v=20"></script>
   <script src="./monarch.js?v=12"></script>
 </body>
