@@ -769,9 +769,9 @@
     return "Scholarship";
   }
   function getAllOpportunities() {
-    const scholarships = pickArray(["SCHOLARSHIPS_DATA", "SCHOLARSHIPS", "SCHOLARSHIP_ITEMS"]);
-    const competitions = pickArray(["COMPETITIONS_DATA", "COMPETITIONS", "COMPETITION_ITEMS"]);
-    const conferences = pickArray(["CONFERENCES_DATA", "CONFERENCES", "CONFERENCE_ITEMS"]);
+    const scholarships = pickArray(["SCHOLARSHIP_ITEMS", "SCHOLARSHIPS_DATA", "SCHOLARSHIPS"]);
+    const competitions = pickArray(["COMPETITION_ITEMS", "COMPETITIONS_DATA", "COMPETITIONS"]);
+    const conferences = pickArray(["CONFERENCE_ITEMS", "CONFERENCES_DATA", "CONFERENCES"]);
     const tagged = [
       ...scholarships.map((x) => ({ ...x, _cat: normalizeCategory(x, "Scholarship") })),
       ...competitions.map((x) => ({ ...x, _cat: normalizeCategory(x, "Competitions") })),
@@ -827,6 +827,8 @@
         item.country,
         item.region,
         item.deadline,
+        item.funding,
+        item.level,
         item.description,
         item.summary,
         item.notes,
@@ -1135,7 +1137,7 @@
     if (!list.length) {
       grid.innerHTML = `
         <div style="grid-column:1/-1;background:rgba(255,255,255,0.78);border-radius:18px;padding:24px;text-align:center;color:var(--muted);">
-          No matching calls found. Verify your data scripts expose arrays on <code>window</code> (such as <code>window.SCHOLARSHIPS_DATA</code>) and load before <code>app.js</code>.
+          No matching calls found. Verify your data scripts expose arrays on <code>window</code> (such as <code>window.SCHOLARSHIP_ITEMS</code>) and load before <code>app.js</code>.
         </div>
       `;
       return;
@@ -1149,12 +1151,13 @@
         const desc = escapeHtml(item.description || item.summary || "Verified opportunity curated for UESD SSD students.");
         const deadline = escapeHtml(item.deadline || "Check official portal");
         const country = escapeHtml(item.country || item.region || "Global");
-        const img = escapeHtml(item.image || item.img || FALLBACK_IMAGE);
+        const img = escapeHtml(item.image || item.img || item.fallback || FALLBACK_IMAGE);
+        const fallbackImg = escapeHtml(item.fallback || FALLBACK_IMAGE);
         const fundingTag = escapeHtml(item.funding || item.badge || cat);
         return `
           <article class="opp-card" data-opp-id="${id}">
             <div class="opp-thumb">
-              <img src="${img}" alt="${title}" loading="lazy" onerror="this.onerror=null;this.src='${FALLBACK_IMAGE}';" />
+              <img src="${img}" alt="${title}" loading="lazy" onerror="this.onerror=null;this.src='${fallbackImg}';" />
               <span class="opp-school-chip">${org}</span>
               <div class="opp-floating-label">
                 <span>${org}</span>
@@ -1251,6 +1254,7 @@
   function sanitizeExternalUrl(raw) {
     const str = String(raw || "").trim().replace(/[.,;]+$/, "");
     if (!str) return "";
+    if (/^#[A-Za-z][\w-]*$/.test(str)) return str;
     if (/^(?:https?:\/\/|mailto:)/i.test(str)) return str;
     if (/^www\./i.test(str)) return `https://${str}`;
     return "";
@@ -1274,11 +1278,12 @@
   }
   function resolveOpportunityUrl(item) {
     const directKeys = [
+      item?.officialLink,
+      item?.official_url,
+      item?.officialUrl,
       item?.url,
       item?.link,
       item?.portal,
-      item?.officialUrl,
-      item?.official_url,
       item?.website,
       item?.applyUrl,
       item?.apply_url,
@@ -1316,7 +1321,7 @@
       extraParts.push(`How to Apply - ${String(item.howToApply).trim()}`);
     }
     const resolvedUrl = resolveOpportunityUrl(item);
-    if (resolvedUrl && !base.includes(resolvedUrl) && !/for more information/i.test(base)) {
+    if (resolvedUrl && !resolvedUrl.startsWith("#") && !base.includes(resolvedUrl) && !/for more information/i.test(base)) {
       extraParts.push(`For More Information: Visit the Official Webpage: ${resolvedUrl}`);
     }
     return [base, ...extraParts].filter(Boolean).join("\n");
@@ -1435,12 +1440,13 @@
     const notesEl = document.getElementById("mNotes");
     const linkEl = document.getElementById("mOfficialLink");
     const officialUrl = resolveOpportunityUrl(found);
+    const fallbackImg = found.fallback || FALLBACK_IMAGE;
     if (imgEl) {
       imgEl.onerror = () => {
         imgEl.onerror = null;
-        imgEl.src = FALLBACK_IMAGE;
+        imgEl.src = fallbackImg;
       };
-      imgEl.src = found.image || found.img || FALLBACK_IMAGE;
+      imgEl.src = found.image || found.img || fallbackImg;
     }
     if (schoolEl) schoolEl.textContent = found.organization || found.school || found.host || found._cat || normalizeCategory(found);
     if (titleEl) titleEl.textContent = found.title || found.name || "Opportunity Details";
@@ -1451,10 +1457,25 @@
       notesEl.innerHTML = formatStructuredNotesHtml(buildNotesSourceText(found));
     }
     if (linkEl) {
-      if (officialUrl) {
+      if (officialUrl && officialUrl.startsWith("#")) {
+        const targetId = officialUrl.slice(1);
+        linkEl.href = officialUrl;
+        linkEl.removeAttribute("target");
+        linkEl.removeAttribute("rel");
+        linkEl.textContent = "Open Resource Center";
+        linkEl.removeAttribute("aria-disabled");
+        linkEl.style.opacity = "1";
+        linkEl.style.pointerEvents = "auto";
+        linkEl.onclick = (e) => {
+          e.preventDefault();
+          closeModal();
+          toggleDisclosure(targetId, true);
+        };
+      } else if (officialUrl) {
         linkEl.href = officialUrl;
         linkEl.target = "_blank";
         linkEl.rel = "noopener noreferrer";
+        linkEl.textContent = "Visit Official Portal";
         linkEl.removeAttribute("aria-disabled");
         linkEl.style.opacity = "1";
         linkEl.style.pointerEvents = "auto";
