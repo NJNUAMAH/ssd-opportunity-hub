@@ -13,6 +13,7 @@
     .modal-backdrop.open { display: flex; opacity: 1; pointer-events: auto; }
     .floating-chat-wrap,
     #chatPanel { z-index: 3000 !important; }
+    #eventModal img { object-fit: cover; object-position: 50% 20%; }
     #detailModal.open,
     #resourceModal.open,
     #submitOpportunityModal.open,
@@ -300,7 +301,7 @@
   </footer>
   <div class="modal-backdrop" id="eventModal" onclick="closeEventModal()">
     <div class="modal-card" style="max-width:680px;" onclick="event.stopPropagation()">
-      <img id="evImg" src="./images/campus-uesd.jpeg" alt="Event preview" onerror="this.onerror=null;this.src='./images/campus-uesd.jpeg';" />
+      <img id="evImg" src="./images/prof-amoah.jpg?v=3" alt="Event preview" onerror="this.onerror=null;this.src='./images/campus-uesd.jpeg';" />
       <div class="modal-inner">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px;">
           <span id="evType" class="res-badge">Event</span>
@@ -456,10 +457,10 @@
   <script src="./competitions.js?v=7"></script>
   <script src="./conferences.js?v=8"></script>
   <script src="./resources.js?v=8"></script>
-  <script src="./events.js?v=3"></script>
+  <script src="./events.js?v=4"></script>
   <script src="./hero-slideshow.js?v=1"></script>
   <script src="./search-popup.js?v=2"></script>
-  <script src="./app.js?v=20"></script>
+  <script src="./app.js?v=21"></script>
   <script src="./monarch.js?v=12"></script>
 
   <!-- Image-Adaptive Liquid Glass Engine for All Opportunity & Event Popups -->
@@ -468,12 +469,12 @@
     "use strict";
 
     const PALETTES = [
-      { p1: [29, 98, 168],  p2: [186, 230, 253] }, // Oxford / Sky Gothic Blue
-      { p1: [16, 138, 92],  p2: [209, 250, 229] }, // Emerald Forest & Mint
-      { p1: [180, 108, 22], p2: [254, 243, 199] }, // Warm Amber & Sandstone
-      { p1: [14, 116, 144], p2: [207, 250, 254] }, // Glacial Teal & Aqua
-      { p1: [109, 64, 168], p2: [237, 233, 254] }, // Royal Plum & Lavender Glass
-      { p1: [190, 75, 58],  p2: [255, 228, 230] }  // Terracotta & Rose Quartz
+      { p1: [29, 98, 168],  p2: [186, 230, 253] },
+      { p1: [16, 138, 92],  p2: [209, 250, 229] },
+      { p1: [180, 108, 22], p2: [254, 243, 199] },
+      { p1: [14, 116, 144], p2: [207, 250, 254] },
+      { p1: [109, 64, 168], p2: [237, 233, 254] },
+      { p1: [190, 75, 58],  p2: [255, 228, 230] }
     ];
 
     function hashTitle(str) {
@@ -550,9 +551,7 @@
             ];
             applyPalette(card, p1, p2);
           }
-        } catch (_) {
-          // Cross-origin image uses deterministic per-title palette automatically
-        }
+        } catch (_) {}
       };
 
       if (imgEl.complete && imgEl.naturalWidth > 0) sample();
@@ -596,4 +595,3 @@
   </script>
 </body>
 </html>
-```[cite: 4]
