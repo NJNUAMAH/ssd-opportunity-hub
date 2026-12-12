@@ -722,6 +722,10 @@
         color: #ffffff;
         border-color: #065f46;
       }
+      #mNotes {
+        max-height: none;
+        overflow: visible;
+      }
       #mNotes .notes-section + .notes-section {
         margin-top: 14px;
       }
@@ -1381,17 +1385,17 @@
     const base = String(item?.notes || item?.eligibility || "").trim();
     const extraParts = [];
     if (item?.requirements && !/requirements/i.test(base)) {
-      extraParts.push(`Requirements - ${String(item.requirements).trim()}`);
+      extraParts.push(`Requirements\n- ${String(item.requirements).trim()}`);
     }
     if (item?.prize && !/budget|prize/i.test(base)) {
-      extraParts.push(`Budget - ${String(item.prize).trim()}`);
+      extraParts.push(`Budget\n- ${String(item.prize).trim()}`);
     }
     if (item?.howToApply && !/how to apply/i.test(base)) {
-      extraParts.push(`How to Apply - ${String(item.howToApply).trim()}`);
+      extraParts.push(`How to Apply\n1. ${String(item.howToApply).trim()}`);
     }
     const resolvedUrl = resolveOpportunityUrl(item);
     if (resolvedUrl && !resolvedUrl.startsWith("#") && !base.includes(resolvedUrl) && !/for more information/i.test(base)) {
-      extraParts.push(`For More Information: Visit the Official Webpage: ${resolvedUrl}`);
+      extraParts.push(`For More Information\nVisit the Official Webpage: ${resolvedUrl}`);
     }
     return [base, ...extraParts].filter(Boolean).join("\n");
   }
@@ -1419,37 +1423,37 @@
     });
   }
   function formatStructuredNotesHtml(rawText) {
-    const text = String(rawText || "").trim();
+    const text = String(rawText || "").replace(/\r\n?/g, "\n").trim();
     if (!text) {
       return "<p>Review official call requirements before submitting.</p>";
     }
-    const normalized = text
-      .replace(/\s*((?:Requirements|Eligibility(?:\s*&\s*Requirements)?)\s*[-–—:]\s*)/gi, "\nRequirements\n")
-      .replace(/\s*((?:Budget(?:\s*&\s*Coverage)?|Prizes?(?:\s*&\s*Awards)?|Funding)\s*[-–—:]\s*)/gi, "\nBudget\n")
-      .replace(/\s*((?:How\s+to\s+Apply|Application\s+Process|Registration|Submission)\s*[-–—:]\s*)/gi, "\nHow to Apply\n")
-      .replace(/\s*((?:For\s+More\s+Information|Official\s+Information)\s*[-–—:]\s*)/gi, "\nFor More Information\n")
-      .replace(/\s+-\s+/g, "\n- ")
-      .replace(/\s+(?=\d+\.\s+)/g, "\n");
-    const rawLines = normalized
-      .split(/\n+/)
+    const lines = text
+      .split("\n")
       .map((l) => l.trim())
       .filter(Boolean);
     const sections = [];
     let current = { heading: "", bullets: [], steps: [], paragraphs: [] };
     const flushCurrent = () => {
-      if (current.heading || current.bullets.length || current.steps.length || current.paragraphs.length) {
+      if (
+        current.heading ||
+        current.bullets.length ||
+        current.steps.length ||
+        current.paragraphs.length
+      ) {
         sections.push(current);
       }
       current = { heading: "", bullets: [], steps: [], paragraphs: [] };
     };
-    for (const line of rawLines) {
+    for (const line of lines) {
       const heading = cleanSectionHeadingLine(line);
       if (heading) {
         flushCurrent();
         current.heading = heading;
         continue;
       }
-      const infoInlineMatch = line.match(/^(?:For\s+More\s+Information|Official\s+Information)\s*[:\-–—]\s*(.+)$/i);
+      const infoInlineMatch = line.match(
+        /^(?:For\s+More\s+Information|Official\s+Information)\s*[:\-–—]\s*(.+)$/i
+      );
       if (infoInlineMatch) {
         flushCurrent();
         current.heading = "For More Information";
@@ -1457,19 +1461,20 @@
         flushCurrent();
         continue;
       }
-      const stepMatch = line.match(/^\d+\.\s*(.+)$/);
+      const stepMatch = line.match(/^\d+\.\s+(.+)$/);
       if (stepMatch) {
         if (!current.heading) current.heading = "How to Apply";
         current.steps.push(stepMatch[1].trim());
         continue;
       }
-      const bulletMatch = line.match(/^[-•*]\s*(.+)$/);
+      const bulletMatch = line.match(/^(?:[-•*])\s+(.+)$/);
       if (bulletMatch) {
         current.bullets.push(bulletMatch[1].trim());
         continue;
       }
-      if (current.heading === "For More Information" || /^(?:https?:\/\/|www\.)/i.test(line) || /visit the official webpage/i.test(line)) {
-        if (!current.heading) current.heading = "For More Information";
+      if (current.heading === "Budget" || current.heading === "For More Information") {
+        current.paragraphs.push(line);
+      } else if (!current.heading) {
         current.paragraphs.push(line);
       } else {
         current.bullets.push(line);
