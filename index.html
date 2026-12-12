@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./style.css?v=27" />
+  <link rel="stylesheet" href="./style.css?v=28" />
   <style>
     :root {
       color-scheme: light only !important;
@@ -88,11 +88,11 @@
     .disclosure-panel.is-open,
     .disclosure-panel.open,
     .disclosure-panel.revealed {
-      display: block;
-      opacity: 1;
-      max-height: none;
-      overflow: visible;
-      visibility: visible;
+      display: block !important;
+      opacity: 1 !important;
+      max-height: none !important;
+      overflow: visible !important;
+      visibility: visible !important;
     }
     .disclosure-panel.is-closed {
       display: none !important;
@@ -595,23 +595,52 @@
   <script src="./events.js?v=5"></script>
   <script src="./hero-slideshow.js?v=2"></script>
   <script src="./search-popup.js?v=3"></script>
-  <script src="./app.js?v=27"></script>
-  <script src="./monarch.js?v=13"></script>
-  <!-- Unified Disclosure Controller & Laptop Fallback Renderer -->
+  <script src="./app.js?v=28"></script>
+  <script src="./monarch.js?v=14"></script>
+  <!-- Unified Dock Bar & Disclosure Controller -->
   <script>
   (function () {
     "use strict";
     let activeCategory = "ALL";
-    function setPanelVisibility(panel, isOpen) {
+    let lockOppOpen = false;
+    let lockResourceOpen = false;
+
+    function applyPanelOpenState(panel, isOpen) {
       if (!panel) return;
-      panel.classList.toggle("is-open", isOpen);
-      panel.classList.toggle("is-closed", !isOpen);
-      if (!isOpen) {
-        panel.classList.remove("open", "revealed");
+      if (isOpen) {
+        panel.classList.remove("is-closed");
+        panel.classList.add("is-open", "open", "revealed");
+        panel.style.setProperty("display", "block", "important");
+        panel.style.setProperty("opacity", "1", "important");
+        panel.style.setProperty("visibility", "visible", "important");
+        panel.style.setProperty("max-height", "none", "important");
       } else {
-        panel.classList.add("revealed");
+        panel.classList.remove("is-open", "open", "revealed");
+        panel.classList.add("is-closed");
+        panel.style.setProperty("display", "none", "important");
       }
     }
+
+    function openOpportunitiesPanel() {
+      lockOppOpen = true;
+      applyPanelOpenState(document.getElementById("opportunitiesDisclosure"), true);
+    }
+
+    function closeOpportunitiesPanel() {
+      lockOppOpen = false;
+      applyPanelOpenState(document.getElementById("opportunitiesDisclosure"), false);
+    }
+
+    function openResourcePanel() {
+      lockResourceOpen = true;
+      applyPanelOpenState(document.getElementById("resourceDisclosure"), true);
+    }
+
+    function closeResourcePanel() {
+      lockResourceOpen = false;
+      applyPanelOpenState(document.getElementById("resourceDisclosure"), false);
+    }
+
     function getItemsForCategory(cat) {
       const s = Array.isArray(window.SCHOLARSHIP_ITEMS) ? window.SCHOLARSHIP_ITEMS : [];
       const c = Array.isArray(window.COMPETITION_ITEMS) ? window.COMPETITION_ITEMS : [];
@@ -621,23 +650,26 @@
       if (cat === "Conferences and Workshops") return f;
       return s.concat(c, f);
     }
+
     function renderFallbackGrid(cat) {
       const grid = document.getElementById("oppGrid");
       const heading = document.getElementById("gridHeading");
       const summary = document.getElementById("resultsSummary");
-      if (!grid || grid.children.length > 0) return;
+      if (!grid) return;
+
+      const visibleChildren = Array.from(grid.children).filter(
+        el => getComputedStyle(el).display !== "none"
+      );
+      if (grid.children.length > 0 && visibleChildren.length > 0) return;
+
       const items = getItemsForCategory(cat);
       if (heading) {
         heading.textContent = cat === "ALL" ? "All Verified Opportunities" : cat;
       }
       if (!items.length) {
-        const errs = window.__SSD_SCRIPT_ERRORS__ || [];
-        const errText = errs.length
-          ? errs.map((e) => `${e.filename || "script"}:${e.lineno || "?"} — ${e.message}`).join(" | ")
-          : "No items found in window.SCHOLARSHIP_ITEMS / COMPETITION_ITEMS / CONFERENCE_ITEMS.";
         grid.innerHTML = `<div class="ssd-fallback-card" style="grid-column:1/-1;">
           <h4>Unable to load opportunities</h4>
-          <p>${errText}</p>
+          <p>No items found in window.SCHOLARSHIP_ITEMS / COMPETITION_ITEMS / CONFERENCE_ITEMS.</p>
         </div>`;
         return;
       }
@@ -656,53 +688,100 @@
         </article>`;
       }).join("");
     }
+
     const origHideOpportunities = window.hideOpportunities;
     window.hideOpportunities = function () {
       if (typeof origHideOpportunities === "function") {
         try { origHideOpportunities.apply(this, arguments); } catch (_) {}
       }
-      setPanelVisibility(document.getElementById("opportunitiesDisclosure"), false);
+      closeOpportunitiesPanel();
     };
+
+    const origCollapseAllSections = window.collapseAllSections;
+    window.collapseAllSections = function () {
+      closeOpportunitiesPanel();
+      closeResourcePanel();
+      if (typeof origCollapseAllSections === "function") {
+        try { origCollapseAllSections.apply(this, arguments); } catch (_) {}
+      }
+    };
+
     const origToggleDisclosure = window.toggleDisclosure;
     window.toggleDisclosure = function (id, forceState, el) {
       const panel = document.getElementById(id);
-      const currentlyOpen = panel ? (panel.classList.contains("is-open") || panel.classList.contains("open") || panel.classList.contains("revealed")) : false;
+      const currentlyOpen = panel ? getComputedStyle(panel).display !== "none" : false;
       const nextOpen = typeof forceState === "boolean" ? forceState : !currentlyOpen;
+      if (id === "resourceDisclosure") {
+        nextOpen ? openResourcePanel() : closeResourcePanel();
+      } else if (id === "opportunitiesDisclosure") {
+        nextOpen ? openOpportunitiesPanel() : closeOpportunitiesPanel();
+      }
       if (typeof origToggleDisclosure === "function") {
         try { origToggleDisclosure.apply(this, arguments); } catch (_) {}
       }
-      setPanelVisibility(panel, nextOpen);
+      applyPanelOpenState(panel, nextOpen);
     };
+
     const origRevealCategory = window.revealCategory;
     window.revealCategory = function (cat, el) {
       activeCategory = cat || "ALL";
-      const panel = document.getElementById("opportunitiesDisclosure");
-      panel?.classList.remove("is-closed");
-      setPanelVisibility(panel, true);
+      openOpportunitiesPanel();
       if (typeof origRevealCategory === "function") {
         try { origRevealCategory.apply(this, arguments); } catch (_) {}
       }
       setTimeout(() => {
-        panel?.classList.remove("is-closed");
-        setPanelVisibility(panel, true);
+        openOpportunitiesPanel();
         renderFallbackGrid(activeCategory);
-        panel?.scrollIntoView({ behavior: "smooth", block: "nearest" });
-      }, 80);
+        document.getElementById("opportunitiesDisclosure")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }, 60);
     };
+
+    // Capture-phase handler intercepts every dock tile click before app.js can toggle it shut
+    document.addEventListener("click", function (e) {
+      const tile = e.target.closest(".category-dock .cat-tile[data-cat]");
+      if (!tile) return;
+      const cat = tile.getAttribute("data-cat");
+      if (!cat) return;
+
+      document.querySelectorAll(".category-dock .cat-tile").forEach(t => t.classList.remove("active"));
+      tile.classList.add("active");
+
+      if (cat === "Resource Center") {
+        openResourcePanel();
+        setTimeout(() => {
+          openResourcePanel();
+          document.getElementById("resourceDisclosure")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }, 70);
+        return;
+      }
+
+      activeCategory = cat;
+      openOpportunitiesPanel();
+      setTimeout(() => {
+        openOpportunitiesPanel();
+        renderFallbackGrid(activeCategory);
+        document.getElementById("opportunitiesDisclosure")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }, 70);
+    }, true);
+
+    // Watch both panels so app.js cannot silently hide them right after opening
     document.addEventListener("DOMContentLoaded", function () {
-      document.querySelectorAll(".category-dock .cat-tile[data-cat]").forEach((tile) => {
-        const cat = tile.getAttribute("data-cat");
-        if (!cat || cat === "Resource Center") return;
-        tile.addEventListener("click", function () {
-          setTimeout(() => {
-            const panel = document.getElementById("opportunitiesDisclosure");
-            if (panel && !panel.classList.contains("is-closed")) {
-              setPanelVisibility(panel, true);
-              renderFallbackGrid(cat);
-            }
-          }, 140);
-        });
-      });
+      const oppPanel = document.getElementById("opportunitiesDisclosure");
+      const resPanel = document.getElementById("resourceDisclosure");
+      if (oppPanel) {
+        new MutationObserver(() => {
+          if (lockOppOpen && getComputedStyle(oppPanel).display === "none") {
+            applyPanelOpenState(oppPanel, true);
+          }
+        }).observe(oppPanel, { attributes: true, attributeFilter: ["class", "style"] });
+      }
+      if (resPanel) {
+        new MutationObserver(() => {
+          if (lockResourceOpen && getComputedStyle(resPanel).display === "none") {
+            applyPanelOpenState(resPanel, true);
+          }
+        }).observe(resPanel, { attributes: true, attributeFilter: ["class", "style"] });
+      }
     });
   })();
   </script>
