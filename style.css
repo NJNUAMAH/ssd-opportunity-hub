@@ -17,7 +17,45 @@
   --glass-shadow-hover:
     0 34px 68px rgba(6, 43, 30, 0.24),
     inset 0 1px 0 rgba(255, 255, 255, 0.85);
+
+  /* Adaptive Liquid Dock tokens (Light mode default) */
+  --dock-shell-bg: linear-gradient(155deg, rgba(255, 255, 255, 0.76) 0%, rgba(237, 247, 242, 0.60) 55%, rgba(255, 255, 255, 0.66) 100%);
+  --dock-shell-border: rgba(255, 255, 255, 0.82);
+  --dock-shell-shadow: 0 18px 42px rgba(15, 23, 28, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  --dock-lens-rest-bg: radial-gradient(125% 145% at 50% 15%, rgba(255, 255, 255, 0.90), rgba(220, 252, 231, 0.62) 66%, rgba(16, 185, 129, 0.24) 100%);
+  --dock-lens-rest-border: rgba(255, 255, 255, 0.90);
+  --dock-lens-rest-shadow: 0 8px 22px rgba(6, 78, 59, 0.16), inset 0 1.5px 1px rgba(255, 255, 255, 0.96);
+  --dock-lens-cyan: rgba(14, 165, 233, 0.34);
+  --dock-lens-amber: rgba(245, 158, 11, 0.34);
+  --dock-lens-pink: rgba(236, 72, 153, 0.28);
+  --dock-lens-rim-a: rgba(14, 165, 233, 0.92);
+  --dock-lens-rim-b: rgba(245, 158, 11, 0.84);
+  --dock-lens-rim-c: rgba(236, 72, 153, 0.90);
+  --dock-tile-hover: rgba(255, 255, 255, 0.36);
+  --dock-tile-active-ink: var(--uesd-forest);
+  --dock-lens-text-glow: rgba(255, 255, 255, 0.75);
 }
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --dock-shell-bg: rgba(34, 35, 37, 0.88);
+    --dock-shell-border: rgba(255, 255, 255, 0.15);
+    --dock-shell-shadow: 0 18px 42px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    --dock-lens-rest-bg: radial-gradient(125% 145% at 50% 15%, rgba(255, 255, 255, 0.20), rgba(255, 255, 255, 0.07) 68%, rgba(6, 78, 59, 0.24) 100%);
+    --dock-lens-rest-border: rgba(255, 255, 255, 0.20);
+    --dock-lens-rest-shadow: 0 6px 18px rgba(0, 0, 0, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.28);
+    --dock-lens-cyan: rgba(56, 189, 248, 0.36);
+    --dock-lens-amber: rgba(251, 146, 60, 0.34);
+    --dock-lens-pink: rgba(244, 114, 182, 0.32);
+    --dock-lens-rim-a: rgba(56, 189, 248, 0.94);
+    --dock-lens-rim-b: rgba(251, 191, 36, 0.80);
+    --dock-lens-rim-c: rgba(244, 63, 94, 0.92);
+    --dock-tile-hover: rgba(255, 255, 255, 0.08);
+    --dock-tile-active-ink: #ffffff;
+    --dock-lens-text-glow: rgba(255, 255, 255, 0.58);
+  }
+}
+
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
 body {
@@ -238,6 +276,10 @@ body {
   white-space: nowrap;
 }
 .hero-search-btn:hover { filter: brightness(1.06); transform: translateY(-1px); }
+
+/* =========================================================
+   ADAPTIVE LIQUID GLASS CATEGORY DOCK (REST + SCRUBBING LENS)
+   ========================================================= */
 .category-dock-wrap {
   max-width: 1080px;
   margin: -52px auto 0;
@@ -246,36 +288,115 @@ body {
   z-index: 10;
 }
 .category-dock {
-  background: linear-gradient(155deg, rgba(255, 255, 255, 0.62) 0%, rgba(255, 255, 255, 0.42) 55%, rgba(255, 255, 255, 0.48) 100%);
-  backdrop-filter: blur(14px) saturate(175%) contrast(1.04);
-  -webkit-backdrop-filter: blur(14px) saturate(175%) contrast(1.04);
-  border-radius: 26px;
-  box-shadow: 0 18px 42px rgba(15, 23, 28, 0.14);
+  position: relative;
+  background: var(--dock-shell-bg);
+  backdrop-filter: blur(18px) saturate(180%) contrast(1.04);
+  -webkit-backdrop-filter: blur(18px) saturate(180%) contrast(1.04);
+  border: 1px solid var(--dock-shell-border);
+  border-radius: 999px;
+  box-shadow: var(--dock-shell-shadow);
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  overflow: hidden;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  padding: 6px;
+  gap: 4px;
+  overflow: visible;
+  touch-action: pan-y;
 }
 .cat-tile {
+  position: relative;
+  z-index: 2;
   background: transparent;
   border: none;
-  padding: 18px 10px;
+  border-radius: 999px;
+  padding: 14px 10px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
+  gap: 4px;
   cursor: pointer;
-  transition: all 0.22s ease;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), color 0.18s ease, background 0.2s ease;
   font-family: inherit;
   color: var(--ink);
+  user-select: none;
+  -webkit-user-select: none;
 }
-.cat-tile:hover { background: rgba(255, 255, 255, 0.36); color: var(--uesd-forest); }
-.cat-tile.active {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.78), rgba(220, 252, 231, 0.54));
-  color: var(--uesd-forest);
+.cat-tile:hover { background: var(--dock-tile-hover); color: var(--dock-tile-active-ink); }
+.cat-tile.active { color: var(--dock-tile-active-ink); }
+.cat-icon { font-size: 1.45rem; line-height: 1; }
+.cat-label { font-size: 0.82rem; font-weight: 800; }
+.cat-count { font-size: 0.7rem; font-weight: 700; color: var(--uesd-green); }
+
+/* Sliding liquid lens pill (rests in Pic 1, stretches + refracts in Pic 2) */
+.liquid-dock-lens {
+  position: absolute;
+  top: 6px;
+  left: 0;
+  height: calc(100% - 12px);
+  width: 120px;
+  z-index: 1;
+  pointer-events: none;
+  border-radius: 999px;
+  transform: translate3d(0, 0, 0) scale(1, 1);
+  transform-origin: center center;
+  will-change: transform, width, border-radius;
+  background: var(--dock-lens-rest-bg);
+  border: 1px solid var(--dock-lens-rest-border);
+  box-shadow: var(--dock-lens-rest-shadow);
+  transition:
+    top 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    height 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    border-radius 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    background 0.26s ease,
+    box-shadow 0.26s ease,
+    border-color 0.26s ease;
 }
-.cat-icon { font-size: 1.5rem; line-height: 1; }
-.cat-label { font-size: 0.84rem; font-weight: 800; }
-.cat-count { font-size: 0.72rem; font-weight: 700; color: var(--uesd-green); }
+.category-dock.is-scrubbing .liquid-dock-lens {
+  top: -5px;
+  height: calc(100% + 10px);
+  border-radius: 999px / 52%;
+  background:
+    radial-gradient(circle at 18% 50%, var(--dock-lens-cyan), transparent 36%),
+    radial-gradient(circle at 84% 50%, var(--dock-lens-amber), transparent 36%),
+    radial-gradient(circle at 50% 24%, rgba(255, 255, 255, 0.36), rgba(255, 255, 255, 0.06) 64%, transparent 100%);
+  backdrop-filter: blur(5px) contrast(1.18) brightness(1.12) saturate(1.48);
+  -webkit-backdrop-filter: blur(5px) contrast(1.18) brightness(1.12) saturate(1.48);
+  border: 1.5px solid rgba(255, 255, 255, 0.72);
+  box-shadow:
+    inset 0 0 0 1.5px rgba(255, 255, 255, 0.48),
+    inset 11px 0 19px -6px var(--dock-lens-cyan),
+    inset -11px 0 19px -6px var(--dock-lens-pink),
+    inset 0 8px 14px -6px rgba(255, 255, 255, 0.68),
+    0 16px 36px rgba(0, 0, 0, 0.36);
+}
+.category-dock.is-scrubbing .liquid-dock-lens::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  padding: 2px;
+  background: linear-gradient(
+    90deg,
+    var(--dock-lens-rim-a),
+    rgba(167, 243, 208, 0.48) 24%,
+    rgba(255, 255, 255, 0.9) 50%,
+    var(--dock-lens-rim-b) 76%,
+    var(--dock-lens-rim-c)
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+.category-dock.is-scrubbing .cat-tile.lens-near {
+  transform: scale(1.12);
+  text-shadow: 0 0 12px var(--dock-lens-text-glow);
+}
+
+@media (prefers-color-scheme: dark) {
+  .category-dock .cat-tile { color: rgba(255, 255, 255, 0.88); }
+  .category-dock .cat-count { color: #6ee7b7; }
+}
+
 .section-wrap {
   position: relative;
   z-index: 2;
@@ -597,7 +718,6 @@ body {
 .footer-glass-contact { font-size: 0.94rem; font-weight: 700; color: var(--uesd-mint); text-shadow: 0 2px 12px rgba(4, 24, 17, 0.72); }
 .footer-glass-contact a { color: var(--uesd-gold-bright); font-weight: 800; text-decoration: none; border-bottom: 1.5px solid rgba(251, 191, 36, 0.78); }
 .footer-bottom-copyright { position: relative; z-index: 7; margin-top: 2px; padding: 8px 22px; border-radius: 999px; background: rgba(255, 255, 255, 0.94); border: none; font-size: 0.85rem; font-weight: 700; color: var(--uesd-forest); box-shadow: 0 6px 18px rgba(4, 24, 17, 0.16); }
-
 /* =========================================================
    IMAGE-ADAPTIVE LIQUID GLASS MODALS (BORDERLESS) & NO-ARROW SCROLLBARS
    ========================================================= */
@@ -618,13 +738,11 @@ body {
   opacity: 1;
   pointer-events: auto;
 }
-
 /* Keep Monarch AI cleanly behind open modals (same layer depth as the back-to-top arrow) */
 .floating-chat-wrap,
 #chatPanel {
   z-index: 3000 !important;
 }
-
 @media (min-width: 900px) {
   #detailModal.open.monarch-side-by-side,
   #resourceModal.open.monarch-side-by-side,
@@ -643,7 +761,6 @@ body {
     margin: 0;
   }
 }
-
 /* Liquid Glass Modal Shell — borderless, seamless, driven by per-image CSS variables */
 .modal-card {
   --mg-r: 16;
@@ -652,7 +769,6 @@ body {
   --mg2-r: 220;
   --mg2-g: 252;
   --mg2-b: 231;
-
   position: relative;
   max-width: 660px;
   width: 100%;
@@ -674,12 +790,10 @@ body {
     inset 0 1px 0 rgba(255, 255, 255, 0.70),
     inset 0 -18px 36px rgba(var(--mg-r), var(--mg-g), var(--mg-b), 0.10) !important;
   transition: background 0.35s ease, box-shadow 0.35s ease;
-
   /* Firefox clean thin scrollbar with zero arrows */
   scrollbar-width: thin;
   scrollbar-color: rgba(var(--mg-r), var(--mg-g), var(--mg-b), 0.38) transparent;
 }
-
 /* Remove native scrollbar up/down arrows completely on Chrome/Edge/Safari */
 .modal-card::-webkit-scrollbar,
 .draft-pre::-webkit-scrollbar,
@@ -709,7 +823,6 @@ body {
 .modal-card::-webkit-scrollbar-thumb:hover {
   background: rgba(var(--mg-r, 11), var(--mg-g, 110), var(--mg-b, 67), 0.62);
 }
-
 /* Header Image with soft liquid dissolve into the glass body — no border line */
 .modal-card > img {
   width: 100%;
@@ -722,12 +835,10 @@ body {
   -webkit-mask-image: linear-gradient(180deg, #000 76%, rgba(0, 0, 0, 0.88) 92%, transparent 100%);
   mask-image: linear-gradient(180deg, #000 76%, rgba(0, 0, 0, 0.88) 92%, transparent 100%);
 }
-
 .modal-inner {
   position: relative;
   padding: 20px 26px 28px;
 }
-
 /* Borderless Frosted Inner Metadata & Eligibility Containers */
 .modal-inner > div[style*="background:#f8fafc"],
 .modal-inner > div[style*="background:#f0fdf4"],
@@ -737,7 +848,6 @@ body {
   border: none !important;
   outline: none !important;
 }
-
 .modal-inner > div[style*="background:#f8fafc"],
 .modal-inner > div[style*="background:#f0fdf4"],
 .modal-inner > div[style*="background:#fffbeb"],
@@ -753,7 +863,6 @@ body {
   box-shadow: 0 10px 26px rgba(6, 43, 30, 0.06) !important;
   color: #07241a !important;
 }
-
 .draft-pre {
   padding: 16px;
   font-family: 'Plus Jakarta Sans', sans-serif;
@@ -762,7 +871,6 @@ body {
   white-space: pre-wrap;
   margin: 12px 0 16px;
 }
-
 /* Adaptive Badge & Close Pill inside Modals — borderless */
 #mSchool,
 .modal-inner .res-badge {
@@ -772,7 +880,6 @@ body {
   outline: none !important;
   backdrop-filter: blur(8px);
 }
-
 .modal-inner button[onclick*="close"] {
   background: rgba(255, 255, 255, 0.72) !important;
   border: none !important;
@@ -786,7 +893,6 @@ body {
   background: #ffffff !important;
   transform: scale(1.06);
 }
-
 /* Primary Portal Button tinted smoothly to match the image palette */
 #mOfficialLink,
 #evActionLink {
@@ -805,7 +911,6 @@ body {
   filter: brightness(1.08);
   transform: translateY(-1px);
 }
-
 /* =========================================================
    THE MONARCH FLOATING AI CHAT WIDGET
    ========================================================= */
@@ -952,12 +1057,13 @@ body {
   .hero-search-bar { flex-direction: column; align-items: stretch; }
   .category-dock {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 2px;
-    background: rgba(237, 247, 242, 0.94);
-    border: none;
+    border-radius: 26px;
+    gap: 4px;
+    background: var(--dock-shell-bg);
+    border: 1px solid var(--dock-shell-border);
   }
   .cat-tile {
-    padding: 16px 12px;
+    padding: 14px 10px;
   }
   .cat-tile:last-child { grid-column: span 2; }
   .section-wrap {
@@ -1003,3 +1109,8 @@ body {
   .liquid-forest-footer { min-height: 410px; }
   .footer-forest-stage { padding: 48px 18px 66px !important; }
 }
+```[cite: 2, 3, 5]
+
+### Quick wiring checklist
+* **In `app.js`:** Ensure `initLiquidCategoryDock()` is called inside `DOMContentLoaded` right after `setActiveDockTile("ALL")` so `.liquid-dock-lens` is created and responds to drag/scrub events.
+* **In `index.html`:** Bump `style.css` (for example `./style.css?v=20`) so GitHub Pages and mobile browsers pick up the new adaptive dock tokens.
