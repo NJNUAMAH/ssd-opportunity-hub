@@ -6,11 +6,11 @@
   <meta name="color-scheme" content="light only" />
   <meta name="supported-color-schemes" content="light" />
   <title>SSD Opportunity Hub | School of Sustainable Development — UESD</title>
-  <link rel="icon" type="image/png" href="./images/logo.png?v=7" />
+  <link rel="icon" type="image/png" href="./images/logo.png?v=8" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./style.css?v=26" />
+  <link rel="stylesheet" href="./style.css?v=27" />
   <style>
     :root {
       color-scheme: light only !important;
@@ -60,12 +60,10 @@
     .hero-search-bar input::placeholder {
       color: rgba(255, 255, 255, 0.82) !important;
     }
-
     .modal-backdrop.open { display: flex; opacity: 1; pointer-events: auto; }
     .floating-chat-wrap,
     #chatPanel { z-index: 3000 !important; }
     #eventModal img { object-fit: cover; object-position: 50% 20%; }
-
     .disclosure-panel {
       display: none;
     }
@@ -81,7 +79,6 @@
     .disclosure-panel.is-closed {
       display: none !important;
     }
-
     #oppGrid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
@@ -123,7 +120,6 @@
       font-size: 0.84rem;
       color: #065f46;
     }
-
     #detailModal.open,
     #resourceModal.open,
     #submitOpportunityModal.open,
@@ -186,7 +182,7 @@
         </button>
         <a href="#" class="brand" onclick="collapseAllSections(); closeMobileNav();">
           <span class="brand-logo-wrap">
-            <img src="./images/logo.png?v=7" alt="SSD Opportunity Hub Crest" onerror="this.onerror=null;this.src='./images/campus-uesd.jpeg';" />
+            <img src="./images/logo.png?v=8" alt="SSD Opportunity Hub Crest" onerror="this.onerror=null;this.src='./images/campus-uesd.jpeg';" />
           </span>
           <span class="brand-text">SSD <span>Opportunity Hub</span></span>
         </a>
@@ -574,31 +570,30 @@
       </svg>
     </button>
   </div>
-  <script src="./scholarships.js?v=7"></script>
-  <script src="./competitions.js?v=7"></script>
-  <script src="./conferences.js?v=8"></script>
-  <script src="./resources.js?v=8"></script>
-  <script src="./events.js?v=4"></script>
-  <script src="./hero-slideshow.js?v=1"></script>
-  <script src="./search-popup.js?v=2"></script>
-  <script src="./app.js?v=26"></script>
-  <script src="./monarch.js?v=12"></script>
-
+  <script src="./scholarships.js?v=8"></script>
+  <script src="./competitions.js?v=8"></script>
+  <script src="./conferences.js?v=9"></script>
+  <script src="./resources.js?v=9"></script>
+  <script src="./events.js?v=5"></script>
+  <script src="./hero-slideshow.js?v=2"></script>
+  <script src="./search-popup.js?v=3"></script>
+  <script src="./app.js?v=27"></script>
+  <script src="./monarch.js?v=13"></script>
   <!-- Unified Disclosure Controller & Laptop Fallback Renderer -->
   <script>
   (function () {
     "use strict";
     let activeCategory = "ALL";
-
     function setPanelVisibility(panel, isOpen) {
       if (!panel) return;
       panel.classList.toggle("is-open", isOpen);
       panel.classList.toggle("is-closed", !isOpen);
       if (!isOpen) {
         panel.classList.remove("open", "revealed");
+      } else {
+        panel.classList.add("revealed");
       }
     }
-
     function getItemsForCategory(cat) {
       const s = Array.isArray(window.SCHOLARSHIP_ITEMS) ? window.SCHOLARSHIP_ITEMS : [];
       const c = Array.isArray(window.COMPETITION_ITEMS) ? window.COMPETITION_ITEMS : [];
@@ -608,18 +603,15 @@
       if (cat === "Conferences and Workshops") return f;
       return s.concat(c, f);
     }
-
     function renderFallbackGrid(cat) {
       const grid = document.getElementById("oppGrid");
       const heading = document.getElementById("gridHeading");
       const summary = document.getElementById("resultsSummary");
       if (!grid || grid.children.length > 0) return;
-
       const items = getItemsForCategory(cat);
       if (heading) {
         heading.textContent = cat === "ALL" ? "All Verified Opportunities" : cat;
       }
-
       if (!items.length) {
         const errs = window.__SSD_SCRIPT_ERRORS__ || [];
         const errText = errs.length
@@ -631,14 +623,13 @@
         </div>`;
         return;
       }
-
       if (summary) summary.textContent = `Showing ${items.length} verified items`;
       grid.innerHTML = items.map((item) => {
         const title = item.title || item.name || "Opportunity";
         const desc = item.description || item.summary || "";
         const country = item.country || item.region || "Global";
         const deadline = item.deadline || "Check official portal";
-        const link = item.url || item.link || "#";
+        const link = item.officialLink || item.url || item.link || "#";
         return `<article class="ssd-fallback-card">
           <div class="ssd-fallback-meta">${country} • Deadline: ${deadline}</div>
           <h4>${title}</h4>
@@ -647,7 +638,6 @@
         </article>`;
       }).join("");
     }
-
     const origHideOpportunities = window.hideOpportunities;
     window.hideOpportunities = function () {
       if (typeof origHideOpportunities === "function") {
@@ -655,36 +645,32 @@
       }
       setPanelVisibility(document.getElementById("opportunitiesDisclosure"), false);
     };
-
     const origToggleDisclosure = window.toggleDisclosure;
     window.toggleDisclosure = function (id, forceState, el) {
       const panel = document.getElementById(id);
       const currentlyOpen = panel ? (panel.classList.contains("is-open") || panel.classList.contains("open") || panel.classList.contains("revealed")) : false;
       const nextOpen = typeof forceState === "boolean" ? forceState : !currentlyOpen;
-
       if (typeof origToggleDisclosure === "function") {
         try { origToggleDisclosure.apply(this, arguments); } catch (_) {}
       }
       setPanelVisibility(panel, nextOpen);
     };
-
     const origRevealCategory = window.revealCategory;
     window.revealCategory = function (cat, el) {
       activeCategory = cat || "ALL";
       const panel = document.getElementById("opportunitiesDisclosure");
+      panel?.classList.remove("is-closed");
       setPanelVisibility(panel, true);
-
       if (typeof origRevealCategory === "function") {
         try { origRevealCategory.apply(this, arguments); } catch (_) {}
       }
-
       setTimeout(() => {
+        panel?.classList.remove("is-closed");
         setPanelVisibility(panel, true);
         renderFallbackGrid(activeCategory);
         panel?.scrollIntoView({ behavior: "smooth", block: "nearest" });
       }, 80);
     };
-
     document.addEventListener("DOMContentLoaded", function () {
       document.querySelectorAll(".category-dock .cat-tile[data-cat]").forEach((tile) => {
         const cat = tile.getAttribute("data-cat");
@@ -702,7 +688,6 @@
     });
   })();
   </script>
-
   <!-- Image-Adaptive Liquid Glass Engine for All Opportunity & Event Popups -->
   <script>
   (function () {
