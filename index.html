@@ -1,19 +1,86 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" style="color-scheme: light only;">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light only" />
+  <meta name="supported-color-schemes" content="light" />
   <title>SSD Opportunity Hub | School of Sustainable Development — UESD</title>
   <link rel="icon" type="image/png" href="./images/logo.png?v=7" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./style.css?v=22" />
+  <link rel="stylesheet" href="./style.css?v=23" />
   <style>
+    :root {
+      color-scheme: light only !important;
+      forced-color-adjust: none;
+    }
+    html,
+    body {
+      color-scheme: light only !important;
+      forced-color-adjust: none;
+      background-color: #edf7f2 !important;
+      color: #0b241d !important;
+    }
+    /* Lock category dock & inputs to light glass even under iOS/Android/browser dark overrides */
+    .category-dock,
+    .category-dock .cat-tile,
+    .hero-search-bar,
+    .hero-search-bar input,
+    .compact-hub-card,
+    .resource-panel,
+    .crafted-split,
+    .modal-card,
+    .chat-panel,
+    .panel-input-form,
+    .panel-input-form input {
+      color-scheme: light only !important;
+      forced-color-adjust: none;
+    }
+    .category-dock {
+      background: rgba(244, 251, 248, 0.92) !important;
+      color: #0b241d !important;
+      border-color: rgba(255, 255, 255, 0.85) !important;
+    }
+    .category-dock .cat-label {
+      color: #0b241d !important;
+    }
+    .category-dock .cat-count {
+      color: #047857 !important;
+    }
+    .hero-search-bar input {
+      background: rgba(255, 255, 255, 0.88) !important;
+      color: #0b241d !important;
+    }
+    .hero-search-bar input::placeholder {
+      color: #4b5563 !important;
+    }
+
     .modal-backdrop.open { display: flex; opacity: 1; pointer-events: auto; }
     .floating-chat-wrap,
     #chatPanel { z-index: 3000 !important; }
     #eventModal img { object-fit: cover; object-position: 50% 20%; }
+
+    /* Ensure disclosure panels actually show when toggled open/revealed */
+    .disclosure-panel:not(.open):not(.revealed) {
+      display: none;
+    }
+    .disclosure-panel.open,
+    .disclosure-panel.revealed {
+      display: block !important;
+      opacity: 1 !important;
+      max-height: none !important;
+      overflow: visible !important;
+      visibility: visible !important;
+    }
+    #oppGrid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 18px;
+      min-height: 48px;
+    }
+
     #detailModal.open,
     #resourceModal.open,
     #submitOpportunityModal.open,
@@ -46,6 +113,16 @@
       }
     }
   </style>
+  <script>
+    window.__SSD_SCRIPT_ERRORS__ = [];
+    window.addEventListener("error", function (ev) {
+      window.__SSD_SCRIPT_ERRORS__.push({
+        message: ev.message,
+        filename: ev.filename,
+        lineno: ev.lineno
+      });
+    });
+  </script>
 </head>
 <body>
   <div class="glass-orb orb-green" aria-hidden="true"></div>
@@ -460,8 +537,41 @@
   <script src="./events.js?v=4"></script>
   <script src="./hero-slideshow.js?v=1"></script>
   <script src="./search-popup.js?v=2"></script>
-  <script src="./app.js?v=22"></script>
+  <script src="./app.js?v=23"></script>
   <script src="./monarch.js?v=12"></script>
+
+  <!-- Safe fallback & diagnostic guard if app.js leaves #opportunitiesDisclosure empty -->
+  <script>
+  (function () {
+    "use strict";
+    function ensurePanelVisibleAndScroll() {
+      const panel = document.getElementById("opportunitiesDisclosure");
+      const grid = document.getElementById("oppGrid");
+      if (!panel || !grid) return;
+      panel.classList.add("open", "revealed");
+      if (!grid.children.length) {
+        const errs = window.__SSD_SCRIPT_ERRORS__ || [];
+        const errText = errs.length
+          ? errs.map((e) => `${e.filename || "script"}:${e.lineno || "?"} — ${e.message}`).join(" | ")
+          : "No cards were rendered into #oppGrid. Check competitions.js / scholarships.js / app.js.";
+        grid.innerHTML = `<div style="grid-column:1/-1; background:#fffbeb; border:1px solid #f59e0b; border-radius:14px; padding:16px; color:#78350f; font-size:0.9rem;">
+          <strong>Opportunities panel opened, but no cards rendered.</strong>
+          <div style="margin-top:6px; font-family:monospace; font-size:0.8rem;">${errText}</div>
+        </div>`;
+      }
+      panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+    const origReveal = window.revealCategory;
+    if (typeof origReveal === "function") {
+      window.revealCategory = function (cat, el) {
+        const res = origReveal.apply(this, arguments);
+        setTimeout(ensurePanelVisibleAndScroll, 60);
+        return res;
+      };
+    }
+  })();
+  </script>
+
   <!-- Image-Adaptive Liquid Glass Engine for All Opportunity & Event Popups -->
   <script>
   (function () {
