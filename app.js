@@ -4,39 +4,16 @@ const HERO_SCENES = [
   { url: "./images/hero-researchers.jpg", position: "center 22%" },
   { url: "./images/hero-fieldwork.jpg", position: "center 26%" }
 ];
-const FALLBACK_IMAGES = [
-  "./images/campus-uesd.jpeg",
-  "./images/hero-graduates.jpg",
-  "./images/hero-researchers.jpg",
-  "./images/hero-fieldwork.jpg"
-];
 let heroIndex = 0;
-
-function onPortalImgError(img, attempt = 0) {
-  if (!img) return;
-  if (attempt < FALLBACK_IMAGES.length) {
-    img.onerror = () => onPortalImgError(img, attempt + 1);
-    img.src = FALLBACK_IMAGES[attempt];
-  } else {
-    img.onerror = null;
-    img.style.display = "none";
-  }
-}
 
 function rotateHeroScene() {
   const heroBg = document.getElementById("heroBg");
   if (!heroBg || !HERO_SCENES.length) return;
   const scene = HERO_SCENES[heroIndex % HERO_SCENES.length];
+  heroBg.style.backgroundImage = `url('${scene.url}')`;
+  heroBg.style.backgroundPosition = scene.position;
   heroIndex += 1;
-
-  const probe = new Image();
-  probe.onload = () => {
-    heroBg.style.backgroundImage = `url('${scene.url}')`;
-    heroBg.style.backgroundPosition = scene.position;
-  };
-  probe.src = scene.url;
 }
-
 rotateHeroScene();
 setInterval(rotateHeroScene, 6000);
 
@@ -315,6 +292,7 @@ const OPPORTUNITIES = [
     summary: "Trains leaders in conflict prevention, environmental peacebuilding, community development, and sustainable governance.",
     link: "https://www.rotary.org/en/our-programs/peace-fellowships"
   },
+
   /* ---- COMPETITIONS (8) ---- */
   {
     id: "hult-prize",
@@ -420,6 +398,7 @@ const OPPORTUNITIES = [
     summary: "Multidisciplinary student teams design net-zero, climate-adapted housing and resilient community infrastructure.",
     link: "https://www.worldgbc.org/"
   },
+
   /* ---- CONFERENCES & WORKSHOPS (10) ---- */
   {
     id: "unfccc-cop",
@@ -763,14 +742,19 @@ const DRAFTS = [
     content: `[YOUR FULL NAME]
 BSc [Your Program], School of Sustainable Development, University of Environment and Sustainable Development (UESD), Somanya, Ghana
 Application for: [MSc / PhD Program Name] at [Target University]
+
 1. OPENING HOOK & RESEARCH OBJECTIVE
 Across rapidly urbanizing districts in Ghana, [describe specific sustainability challenge—e.g., peri-urban watershed degradation and climate-induced flooding] threatens both ecosystem integrity and community livelihoods. Witnessing these dynamics firsthand during my undergraduate training at the University of Environment and Sustainable Development (UESD) motivated me to pursue the [Program Name] at [Target University], where I aim to specialize in [Specific Research Area].
+
 2. ACADEMIC FOUNDATION & RESEARCH EXPERIENCE AT UESD
 My BSc training in [Program Name] equipped me with rigorous interdisciplinary grounding across [Course 1], [Course 2], and [Course 3]. For my final-year dissertation titled "[Dissertation Title]," supervised by [Supervisor Name], I [describe methodology—e.g., combined field water-quality sampling with GIS spatial analysis across X sites]. Our findings revealed [key result], demonstrating how [practical implication].
+
 3. PRACTICAL FIELDWORK, LEADERSHIP & COMMUNITY STEWARDSHIP
 Beyond coursework, I translated sustainability theory into action through [describe internship, community project, or student leadership role]. Working alongside [stakeholders/peers], I helped [specific measurable achievement, e.g., train 60 local farmers on composting / map 15 waste collection points], strengthening my ability to collaborate across diverse community and institutional settings.
+
 4. WHY [TARGET UNIVERSITY] & FACULTY ALIGNMENT
 [Target University] stands out for its integration of [mention specific lab, center, or methodological strength]. In particular, Prof. [Faculty Name]'s recent work on [mention specific paper or project] aligns directly with my interest in [your sub-topic]. Modules such as [Module 1] and [Module 2] will provide the advanced quantitative and policy frameworks I need to design scalable interventions.
+
 5. LONG-TERM SUSTAINABLE DEVELOPMENT IMPACT
 Upon completing my degree, I plan to [short-term goal: e.g., work with environmental research institutions / municipal climate resilience units in Ghana] before [long-term goal: e.g., leading evidence-based policy and sustainable infrastructure initiatives across West Africa]. With the training from [Target University], I am committed to advancing equitable, climate-resilient development.`
   },
@@ -780,11 +764,17 @@ Upon completing my degree, I plan to [short-term goal: e.g., work with environme
     badge: "EDITABLE DRAFT",
     summary: "Polite, concise outreach template for contacting MSc/PhD advisors with your CV and concept note.",
     content: `Subject: Prospective [MSc/PhD] Student (Fall 2027) – [Specific Research Topic] | [Your Full Name]
+
 Dear Prof. [Last Name],
+
 I hope this message finds you well. I am a [final-year student / graduate] in [BSc Program Name] at the School of Sustainable Development, University of Environment and Sustainable Development (UESD), Ghana. I recently read your [Year] paper in [Journal Name] on "[Paper Title]," and was particularly inspired by your approach to [specific method or finding].
+
 For my undergraduate research at UESD, I investigated [1-sentence summary of your thesis/project], using [tools/methods, e.g., QGIS, R, field surveys, lab water testing] to evaluate [outcome]. Building on this foundation, I am eager to explore [2-sentence description of your proposed graduate research question] for the [Fall 2027] intake.
+
 Are you currently accepting new [MSc/PhD] students into your research group? I intend to apply for [mention target scholarships, e.g., Commonwealth / DAAD / departmental funding] and have attached my 2-page CV and a brief 1-page research concept note for your consideration.
+
 Thank you very much for your time and guidance.
+
 Warm regards,
 [Your Full Name]
 BSc [Program Name], UESD (Somanya, Ghana)
@@ -796,17 +786,24 @@ Email: [Your Email] | LinkedIn/Portfolio: [Link]`
     badge: "EDITABLE DRAFT",
     summary: "Send this email + summary sheet to lecturers or supervisors 3–4 weeks before your deadline.",
     content: `Subject: Request for Academic Recommendation – [Scholarship/University Name] (Deadline: [Date])
+
 Dear [Dr. / Prof. / Mr. / Ms. Last Name],
+
 I hope you are doing wonderfully. I am writing to ask if you would feel comfortable providing a strong academic recommendation for my application to the [Program Name] at [Target University] (and the [Scholarship Name] award).
+
 Having taken [Course Code & Title] under your instruction and worked with you on [Dissertation / Project / Internship], I greatly value your perspective on my analytical rigor, fieldwork dedication, and commitment to sustainable development.
+
 To make the process as seamless as possible, I have attached a single briefing PDF containing:
 1. My updated Academic CV and unofficial UESD transcript
 2. My current Statement of Purpose draft
 3. A 1-page Memory Jogger summarizing our academic interactions and key project outputs
+
 Key Submission Details:
 • Portal Link / Method: [e.g., Automated email link from university portal]
 • Final Submission Deadline: [Day, Date, Year & Time Zone]
+
 Please let me know if you are able to support this application, and I will gladly trigger the portal link right away. Thank you sincerely for your mentorship.
+
 Respectfully,
 [Your Full Name]
 [Student ID / Contact Number]`
@@ -817,13 +814,18 @@ Respectfully,
     badge: "EDITABLE DRAFT",
     summary: "Adaptable 350-word motivation statement for climate forums, workshops, and travel grant applications.",
     content: `Dear Selection Committee,
+
 As a [student / graduate] of the School of Sustainable Development at the University of Environment and Sustainable Development (UESD) in Ghana, I am excited to apply for [Conference / Workshop Name] taking place in [Location / Online].
+
 Across West Africa, young researchers and practitioners are on the front lines of climate variability, land-use change, and sustainable resource governance. Through my academic training and hands-on work in [mention specific focus area, e.g., community waste recovery, GIS flood mapping, or climate-smart agriculture], I have seen how locally grounded data can transform environmental decision-making when paired with inclusive youth participation.
+
 Participating in [Conference / Workshop Name] will allow me to:
 • Share practical insights from Ghana's peri-urban sustainability initiatives during [mention specific session/track];
 • Gain hands-on technical skills in [mention workshop theme/tool] from global peers and mentors; and
 • Build cross-regional partnerships that I will bring back to the UESD student community through peer knowledge-sharing workshops.
+
 Thank you for considering my application. I look forward to contributing actively to the dialogue and translating the outcomes into measurable local action.
+
 Sincerely,
 [Your Full Name]
 School of Sustainable Development, UESD, Ghana`
@@ -871,6 +873,7 @@ function renderOpportunities() {
   const titleEl = document.getElementById("oppSectionTitle");
   const subEl = document.getElementById("oppSectionSubtitle");
   if (!grid) return;
+
   const titles = {
     all: "All Verified Opportunities for SSD Students",
     scholarship: "Verified Global & Regional Scholarships",
@@ -879,12 +882,14 @@ function renderOpportunities() {
     resource: "All Verified Opportunities for SSD Students"
   };
   if (titleEl) titleEl.textContent = titles[activeCategory] || titles.all;
+
   const list = getFilteredOpportunities();
   if (subEl) {
     subEl.textContent = searchQuery
       ? `Showing ${list.length} verified match(es) for "${searchQuery}".`
       : `Showing ${list.length} verified opportunity listing(s). Click any card for full eligibility, funding, and official links.`;
   }
+
   if (!list.length) {
     grid.innerHTML = `<div class="compact-hub-card" style="grid-column: 1 / -1;">
       <h3>No matching opportunities found</h3>
@@ -893,10 +898,11 @@ function renderOpportunities() {
     </div>`;
     return;
   }
+
   grid.innerHTML = list.map(item => `
     <article class="opp-card" id="card-${item.id}">
       <div class="opp-thumb">
-        <img src="${item.image}" alt="${item.title}" loading="lazy" onerror="onPortalImgError(this)" />
+        <img src="${item.image}" alt="${item.title}" loading="lazy" />
         <span class="opp-school-chip">${item.school}</span>
         <div class="opp-floating-label">
           <span>${item.status}</span>
@@ -927,7 +933,7 @@ function renderResources() {
   if (guidesGrid) {
     guidesGrid.innerHTML = GUIDES.map(g => `
       <button type="button" class="guide-glass-tile" onclick="openResourceModal('guide', '${g.id}')" aria-label="Open ${g.title}">
-        <img src="${g.image}" alt="${g.title}" loading="lazy" onerror="onPortalImgError(this)" />
+        <img src="${g.image}" alt="${g.title}" loading="lazy" />
         <div class="guide-glass-scrim">
           <span class="guide-glass-title">${g.title}</span>
         </div>
@@ -1036,7 +1042,10 @@ function updateSearchControlsState() {
   const clearBtn = document.getElementById("heroSearchClearBtn");
   const countPill = document.getElementById("heroSearchCountPill");
   const val = input ? input.value.trim() : "";
-  if (clearBtn) clearBtn.classList.toggle("visible", val.length > 0);
+
+  if (clearBtn) {
+    clearBtn.classList.toggle("visible", val.length > 0);
+  }
   if (countPill) {
     if (val.length > 0) {
       const matches = getSearchMatchesAllCategories(val);
@@ -1060,13 +1069,16 @@ function renderSearchPopover(rawQuery) {
   const popover = document.getElementById("heroSearchPopover");
   const bar = document.getElementById("heroSearchBar");
   if (!popover || !bar) return;
+
   const q = rawQuery.trim();
   if (!q) {
     closeSearchPopover();
     return;
   }
+
   const matches = getSearchMatchesAllCategories(q);
   searchPopoverHighlightIndex = -1;
+
   if (!matches.length) {
     popover.innerHTML = `
       <div class="search-pop-header">
@@ -1091,6 +1103,7 @@ function renderSearchPopover(rawQuery) {
         <span class="search-pop-open-tag">Details →</span>
       </button>
     `).join("");
+
     popover.innerHTML = `
       <div class="search-pop-header">
         <span>${matches.length} verified ${matches.length === 1 ? "match" : "matches"} for "${escapeHtml(q)}"</span>
@@ -1099,6 +1112,7 @@ function renderSearchPopover(rawQuery) {
       <div class="search-pop-list">${itemsHtml}</div>
     `;
   }
+
   popover.classList.add("open");
   bar.classList.add("has-popover");
 }
@@ -1124,16 +1138,19 @@ function applyHeroSearch(openHighlighted = false) {
   const val = input ? input.value.trim() : "";
   searchQuery = val;
   updateSearchControlsState();
+
   if (!val) {
     closeSearchPopover();
     if (input) input.focus();
     return;
   }
+
   const matches = getSearchMatchesAllCategories(val);
   if (openHighlighted && matches.length === 1) {
     selectSearchPopoverItem(matches[0].id);
     return;
   }
+
   renderSearchPopover(val);
 }
 
@@ -1144,7 +1161,7 @@ function openOpportunityModal(id) {
   const modal = document.getElementById("detailModal");
   const content = document.getElementById("modalContent");
   content.innerHTML = `
-    <img src="${item.image}" alt="${item.title}" onerror="onPortalImgError(this)" />
+    <img src="${item.image}" alt="${item.title}" />
     <div class="modal-inner">
       <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px;">
         <span class="res-badge">${item.school} • ${item.status}</span>
@@ -1173,7 +1190,7 @@ function openResourceModal(type, id) {
     const g = GUIDES.find(x => x.id === id);
     if (!g) return;
     content.innerHTML = `
-      <img src="${g.image}" alt="${g.title}" onerror="onPortalImgError(this)" />
+      <img src="${g.image}" alt="${g.title}" />
       <div class="modal-inner">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px;">
           <span class="res-badge">${g.badge}</span>
@@ -1285,6 +1302,7 @@ function appendChatMessage(role, html) {
 
 function generateMonarchReply(prompt) {
   const q = prompt.toLowerCase();
+
   if (q.includes("sop") || q.includes("statement of purpose") || q.includes("motivation") || q.includes("cold") || q.includes("email") || q.includes("referee") || q.includes("cv") || q.includes("draft")) {
     return `Here are our verified <strong>Application Guides &amp; Editable Drafts</strong> for SSD students:
       <ul>
@@ -1295,6 +1313,7 @@ function generateMonarchReply(prompt) {
         <li><a onclick="openResourceModal('guide','guide-referee')">Recommendation Letter Briefing Kit</a></li>
       </ul>`;
   }
+
   let pool = OPPORTUNITIES;
   if (q.includes("scholarship") || q.includes("masters") || q.includes("master's") || q.includes("phd") || q.includes("funded")) {
     pool = OPPORTUNITIES.filter(o => o.category === "scholarship");
@@ -1303,9 +1322,12 @@ function generateMonarchReply(prompt) {
   } else if (q.includes("conference") || q.includes("workshop") || q.includes("forum") || q.includes("cop") || q.includes("travel")) {
     pool = OPPORTUNITIES.filter(o => o.category === "conference");
   }
+
   const keywords = q.split(/\W+/).filter(w => w.length > 3 && !["what", "which", "with", "from", "that", "have", "open", "opportunities", "students", "ssd", "uesd"].includes(w));
   let matched = pool.filter(o => keywords.some(k => `${o.title} ${o.location} ${o.summary} ${o.school}`.toLowerCase().includes(k)));
-  matched = matched.length ? matched.slice(0, 5) : pool.slice(0, 5);
+  if (!matched.length) matched = pool.slice(0, 5);
+  else matched = matched.slice(0, 5);
+
   return `I found <strong>${matched.length} verified SSD opportunity match(es)</strong> for you:
     <ul>
       ${matched.map(m => `<li><a onclick="openOpportunityModal('${m.id}')">${m.title}</a> <span class="dl-badge dl-open">${m.location}</span><br><small>Deadline: ${m.deadline} • ${m.funding}</small></li>`).join("")}
@@ -1329,26 +1351,7 @@ function clearChatHistory() {
   } catch (e) {}
 }
 
-/* ================== 9. GLOBAL EXPORTS & EVENT WIRING ================== */
-window.OPPORTUNITIES = OPPORTUNITIES;
-window.GUIDES = GUIDES;
-window.DRAFTS = DRAFTS;
-window.onPortalImgError = onPortalImgError;
-window.openOpportunityModal = openOpportunityModal;
-window.openResourceModal = openResourceModal;
-window.closeModal = closeModal;
-window.selectCategory = selectCategory;
-window.revealSection = revealSection;
-window.hideSection = hideSection;
-window.resetFilters = resetFilters;
-window.clearHeroSearch = clearHeroSearch;
-window.selectSearchPopoverItem = selectSearchPopoverItem;
-window.applyHeroSearch = applyHeroSearch;
-window.copyDraftContent = copyDraftContent;
-window.toggleChatPanel = toggleChatPanel;
-window.sendQuickPrompt = sendQuickPrompt;
-window.clearChatHistory = clearChatHistory;
-
+/* ================== 9. EVENT WIRING ================== */
 document.addEventListener("DOMContentLoaded", () => {
   updateCounts();
   renderOpportunities();
@@ -1365,12 +1368,17 @@ document.addEventListener("DOMContentLoaded", () => {
       updateSearchControlsState();
       renderSearchPopover(searchInput.value);
     });
+
     searchInput.addEventListener("focus", () => {
-      if (searchInput.value.trim()) renderSearchPopover(searchInput.value);
+      if (searchInput.value.trim()) {
+        renderSearchPopover(searchInput.value);
+      }
     });
+
     searchInput.addEventListener("keydown", e => {
       const popover = document.getElementById("heroSearchPopover");
       const items = popover ? Array.from(popover.querySelectorAll(".search-pop-item")) : [];
+
       if (e.key === "ArrowDown" && items.length) {
         e.preventDefault();
         searchPopoverHighlightIndex = (searchPopoverHighlightIndex + 1) % items.length;
@@ -1378,6 +1386,7 @@ document.addEventListener("DOMContentLoaded", () => {
         items[searchPopoverHighlightIndex].scrollIntoView({ block: "nearest" });
         return;
       }
+
       if (e.key === "ArrowUp" && items.length) {
         e.preventDefault();
         searchPopoverHighlightIndex = (searchPopoverHighlightIndex - 1 + items.length) % items.length;
@@ -1385,10 +1394,12 @@ document.addEventListener("DOMContentLoaded", () => {
         items[searchPopoverHighlightIndex].scrollIntoView({ block: "nearest" });
         return;
       }
+
       if (e.key === "Escape") {
         closeSearchPopover();
         return;
       }
+
       if (e.key === "Enter") {
         e.preventDefault();
         if (searchPopoverHighlightIndex >= 0 && items[searchPopoverHighlightIndex]) {
@@ -1400,11 +1411,18 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  if (searchClearBtn) searchClearBtn.addEventListener("click", clearHeroSearch);
-  if (searchBtn) searchBtn.addEventListener("click", () => applyHeroSearch(true));
+  if (searchClearBtn) {
+    searchClearBtn.addEventListener("click", clearHeroSearch);
+  }
+
+  if (searchBtn) {
+    searchBtn.addEventListener("click", () => applyHeroSearch(true));
+  }
 
   document.addEventListener("click", e => {
-    if (searchBar && !searchBar.contains(e.target)) closeSearchPopover();
+    if (searchBar && !searchBar.contains(e.target)) {
+      closeSearchPopover();
+    }
   });
 
   const mobileMenuBtn = document.getElementById("mobileMenuBtn");
@@ -1480,6 +1498,8 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   const backToTopBtn = document.getElementById("backToTopBtn");
-  if (backToTopBtn) backToTopBtn.addEventListener("click", jumpToActiveHideButton);
+  if (backToTopBtn) {
+    backToTopBtn.addEventListener("click", jumpToActiveHideButton);
+  }
   window.addEventListener("scroll", updateFloatingArrowVisibility, { passive: true });
 });
