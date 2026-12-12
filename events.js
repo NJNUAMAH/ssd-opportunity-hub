@@ -10,14 +10,17 @@ window.EVENTS_DATA = [
     date: "Coming Soon • Live Online Webinar",
     location: "Online (Zoom / Google Meet)",
     speaker: "SSD Fellowship Alumni & Guest Scholars",
-    image: "./images/campus-uesd.jpeg",
+    image: "./images/prof-amoah.jpg?v=3",
     cardImage: "./images/prof-amoah.jpg?v=3",
+    fallbackImage: "./images/campus-uesd.jpeg",
     comingSoon: true,
     highlights: [
       "Step-by-step breakdown of winning Statements of Purpose and Research Concept Notes.",
       "How to contact prospective MSc/PhD supervisors and secure strong academic references.",
       "Live Q&A with SSD alumni studying and researching abroad."
-    ]
+    ],
+    link: "https://forms.gle/i3Zi9vHBMrDKo7V17",
+    linkLabel: "Request Clinic Invite ↗"
   },
   {
     id: "ssd-senior-stories",
@@ -30,8 +33,9 @@ window.EVENTS_DATA = [
     date: "Ongoing Digital Series",
     location: "SSD Opportunity Hub • Online",
     speaker: "UESD SSD Alumni & Graduate Scholars",
-    image: "./images/campus-uesd.jpeg",
+    image: "./images/ssd-senior-stories.jpeg?v=3",
     cardImage: "./images/ssd-senior-stories.jpeg?v=3",
+    fallbackImage: "./images/campus-uesd.jpeg",
     comingSoon: false,
     highlights: [
       "First-hand timelines from final-year SSD projects to international graduate offers.",
@@ -42,3 +46,5 @@ window.EVENTS_DATA = [
     linkLabel: "Share Your Story / Nominate an Alumnus ✉"
   }
 ];
+
+window.SSD_EVENTS = window.EVENTS_DATA;
