@@ -8,7 +8,7 @@ window.COMPETITION_ITEMS = [
     deadline: "7 January 2027 (23:59 CET)",
     funding: "USD 1,000+ Ambassador Grant & UNU FLY Certification",
     level: "Undergraduate & Youth",
-    img: "https://commons.wikimedia.org/wiki/Special:FilePath/Commons:Lingua_Libre/Apps?width=1000",
+    img: "./images/learning-planet-youth-design-challenge.png",
     fallback: "./images/ssd-grad-garden.jpg",
     description: "The Learning Planet Youth Design Challenge invites young changemakers worldwide to pitch practical, youth-led solutions addressing climate, environment, and social impact challenges, offering an accessible entry point for UESD undergraduate and early postgraduate students developing sustainability or community projects.",
     notes: [
