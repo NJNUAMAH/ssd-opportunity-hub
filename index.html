@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./style.css?v=31" />
+  <link rel="stylesheet" href="./style.css?v=32" />
   <style>
     :root {
       color-scheme: light only !important;
@@ -81,12 +81,31 @@
     .category-dock .cat-count {
       color: #047857 !important;
     }
-    /* Explicit inactive state so hiding always strips active highlight */
+    /* Strip any active glow, pill, ring, or pseudo-element trace after hiding */
     .category-dock .cat-tile.ssd-cleared,
+    .category-dock .cat-tile.ssd-cleared:hover,
+    .category-dock .cat-tile.ssd-cleared:focus,
+    .category-dock .cat-tile.ssd-cleared:focus-visible,
     .category-dock .cat-tile:not(.active):not(.is-active):not(.selected) {
       background: transparent !important;
+      background-color: transparent !important;
+      background-image: none !important;
       box-shadow: none !important;
       border-color: transparent !important;
+      outline: none !important;
+      transform: none !important;
+    }
+    .category-dock .cat-tile.ssd-cleared::before,
+    .category-dock .cat-tile.ssd-cleared::after {
+      opacity: 0 !important;
+      transform: scale(0) !important;
+      background: transparent !important;
+      box-shadow: none !important;
+    }
+    .category-dock .ssd-dock-indicator.ssd-hidden {
+      opacity: 0 !important;
+      width: 0 !important;
+      transform: translateX(0) scaleX(0) !important;
     }
     .hero-search-bar input {
       background: transparent !important;
@@ -632,9 +651,9 @@
   <script src="./events.js?v=5"></script>
   <script src="./hero-slideshow.js?v=2"></script>
   <script src="./search-popup.js?v=3"></script>
-  <script src="./app.js?v=31"></script>
-  <script src="./monarch.js?v=17"></script>
-  <!-- Unified Dock Bar, 3-Column Fallback & Details Modal Controller -->
+  <script src="./app.js?v=32"></script>
+  <script src="./monarch.js?v=18"></script>
+  <!-- Unified Dock Bar, 3-Column Fallback, Scroll-to-Top & Details Modal Controller -->
   <script>
   (function () {
     "use strict";
@@ -645,23 +664,57 @@
 
     function clearDockActiveState() {
       document.querySelectorAll(".category-dock .cat-tile").forEach((tile) => {
-        tile.classList.remove("active", "is-active", "selected");
+        tile.classList.remove("active", "is-active", "selected", "current");
         tile.classList.add("ssd-cleared");
         tile.removeAttribute("aria-pressed");
         tile.removeAttribute("aria-selected");
+        tile.removeAttribute("aria-current");
         tile.removeAttribute("data-active");
+        tile.removeAttribute("data-selected");
         tile.style.removeProperty("background");
         tile.style.removeProperty("background-color");
         tile.style.removeProperty("background-image");
         tile.style.removeProperty("box-shadow");
         tile.style.removeProperty("border-color");
+        tile.style.removeProperty("outline");
+        tile.style.removeProperty("transform");
+        if (document.activeElement === tile) {
+          tile.blur();
+        }
+      });
+      document.querySelectorAll(".category-dock [class*='indicator'], .category-dock [class*='slider'], .category-dock [class*='pill']").forEach((el) => {
+        if (!el.closest(".cat-tile")) {
+          el.classList.add("ssd-dock-indicator", "ssd-hidden");
+        }
       });
     }
 
     function sweepDockClear() {
       clearDockActiveState();
+      requestAnimationFrame(clearDockActiveState);
       setTimeout(clearDockActiveState, 40);
       setTimeout(clearDockActiveState, 160);
+      setTimeout(clearDockActiveState, 320);
+    }
+
+    function isPanelVisible(panel) {
+      if (!panel) return false;
+      if (panel.classList.contains("is-closed")) return false;
+      const style = getComputedStyle(panel);
+      return style.display !== "none" && style.visibility !== "hidden" && Number(style.opacity || 1) > 0;
+    }
+
+    function hasAnyOpenDisclosurePanel() {
+      const ids = ["opportunitiesDisclosure", "eventsDisclosure", "resourceDisclosure", "aboutDisclosure"];
+      return ids.some((id) => isPanelVisible(document.getElementById(id)));
+    }
+
+    function scrollToTopIfNoPanelsOpen() {
+      requestAnimationFrame(() => {
+        if (!hasAnyOpenDisclosurePanel()) {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+      });
     }
 
     function applyPanelOpenState(panel, isOpen) {
@@ -689,6 +742,7 @@
       lockOppOpen = false;
       applyPanelOpenState(document.getElementById("opportunitiesDisclosure"), false);
       sweepDockClear();
+      scrollToTopIfNoPanelsOpen();
     }
 
     function openResourcePanel() {
@@ -700,6 +754,7 @@
       lockResourceOpen = false;
       applyPanelOpenState(document.getElementById("resourceDisclosure"), false);
       sweepDockClear();
+      scrollToTopIfNoPanelsOpen();
     }
 
     function getItemsForCategory(cat) {
@@ -831,11 +886,15 @@
 
     const origCollapseAllSections = window.collapseAllSections;
     window.collapseAllSections = function () {
-      closeOpportunitiesPanel();
-      closeResourcePanel();
+      lockOppOpen = false;
+      lockResourceOpen = false;
+      applyPanelOpenState(document.getElementById("opportunitiesDisclosure"), false);
+      applyPanelOpenState(document.getElementById("resourceDisclosure"), false);
       if (typeof origCollapseAllSections === "function") {
         try { origCollapseAllSections.apply(this, arguments); } catch (_) {}
       }
+      sweepDockClear();
+      scrollToTopIfNoPanelsOpen();
     };
 
     const origToggleDisclosure = window.toggleDisclosure;
@@ -844,14 +903,18 @@
       const currentlyOpen = panel ? getComputedStyle(panel).display !== "none" : false;
       const nextOpen = typeof forceState === "boolean" ? forceState : !currentlyOpen;
       if (id === "resourceDisclosure") {
-        nextOpen ? openResourcePanel() : closeResourcePanel();
+        lockResourceOpen = nextOpen;
       } else if (id === "opportunitiesDisclosure") {
-        nextOpen ? openOpportunitiesPanel() : closeOpportunitiesPanel();
+        lockOppOpen = nextOpen;
       }
       if (typeof origToggleDisclosure === "function") {
         try { origToggleDisclosure.apply(this, arguments); } catch (_) {}
       }
       applyPanelOpenState(panel, nextOpen);
+      if (!nextOpen) {
+        sweepDockClear();
+        scrollToTopIfNoPanelsOpen();
+      }
     };
 
     const origRevealCategory = window.revealCategory;
@@ -936,7 +999,11 @@
         if (panel && panel.id === "resourceDisclosure") {
           lockResourceOpen = false;
         }
+        if (document.activeElement instanceof HTMLElement) {
+          document.activeElement.blur();
+        }
         sweepDockClear();
+        setTimeout(scrollToTopIfNoPanelsOpen, 80);
         return;
       }
 
