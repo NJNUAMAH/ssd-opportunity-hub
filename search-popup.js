@@ -258,7 +258,6 @@
       }
     });
 
-    // Catch any additional opportunity arrays attached to window by external scripts
     Object.keys(window).forEach((key) => {
       if (
         /^(SCHOLARSHIPS|COMPETITIONS|CONFERENCES|OPPORTUNITIES|FELLOWSHIPS|GRANTS|INTERNSHIPS).*DATA$/i.test(key) ||
@@ -309,7 +308,6 @@
       });
     });
 
-    // Fallback/supplement: read any rendered cards in #oppGrid (even inside collapsed panels)
     document.querySelectorAll("#oppGrid [data-opp-id], #oppGrid .opp-card").forEach((card, idx) => {
       const id = card.getAttribute("data-opp-id") || `dom-opp-${idx}`;
       const title =
@@ -450,7 +448,7 @@
         .join("")}
       <div class="search-popup-footer">
         <button type="button" class="search-popup-all-btn" id="popupViewAllBtn">
-          ${rawQuery ? `Show all results in directory for "${escapeHtml(rawQuery)}" →` : `Browse all ${oppCount} SSD opportunities →`}
+          ${rawQuery ? `Open full directory for "${escapeHtml(rawQuery)}" →` : `Browse all ${oppCount} SSD opportunities →`}
         </button>
       </div>
     `;
@@ -511,9 +509,6 @@
       input.value = "";
       input.focus();
     }
-    if (typeof window.handleSearchInput === "function") {
-      window.handleSearchInput();
-    }
     renderPopup();
   }
 
@@ -530,6 +525,8 @@
     const input = document.getElementById("searchInput");
     if (!input) return;
 
+    // Neutralize inline oninput="handleSearchInput()" so typing never dumps the grid below
+    input.removeAttribute("oninput");
     ensurePopupElement();
 
     input.addEventListener("focus", renderPopup);
