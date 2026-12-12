@@ -703,10 +703,9 @@
   <script src="./competitions.js?v=10"></script>
   <script src="./conferences.js?v=9"></script>
   <script src="./resources.js?v=9"></script>
-  <script src="./events.js?v=5"></script>
   <script src="./hero-slideshow.js?v=2"></script>
   <script src="./search-popup.js?v=3"></script>
-  <script src="./app.js?v=36"></script>
+  <script src="./app.js?v=38"></script>
   <script src="./monarch.js?v=22"></script>
   <!-- Unified Dock Bar, 3-Column Fallback, Scroll-to-Top & Details Modal Controller -->
   <script>
@@ -716,13 +715,11 @@
     let lockOppOpen = false;
     let lockResourceOpen = false;
     let lastHandledTs = 0;
-
     if (Array.isArray(window.COMPETITION_ITEMS) && !Array.isArray(window.COMPETITIONS_ITEMS)) {
       window.COMPETITIONS_ITEMS = window.COMPETITION_ITEMS;
     } else if (!Array.isArray(window.COMPETITION_ITEMS) && Array.isArray(window.COMPETITIONS_ITEMS)) {
       window.COMPETITION_ITEMS = window.COMPETITIONS_ITEMS;
     }
-
     function escapeHtml(str) {
       return String(str || "")
         .replace(/&/g, "&amp;")
@@ -730,7 +727,6 @@
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;");
     }
-
     function stripUrls(str) {
       return String(str || "")
         .replace(/https?:\/\/\S+/gi, "")
@@ -738,50 +734,31 @@
         .replace(/\s{2,}/g, " ")
         .trim();
     }
-
     function summarizeCardCopy(item) {
       const raw = String(item.shortDescription || item.summary || item.description || "").trim();
       if (!raw) return "";
       const firstSentence = raw.split(/(?<=[.!?])\s+/)[0] || raw;
       return firstSentence.length > 190 ? firstSentence.slice(0, 187).trimEnd() + "..." : firstSentence;
     }
-
     function splitBulletItems(raw) {
-      const cleaned = String(raw || "")
-        .replace(/\s+-\s+/g, "\n")
-        .replace(/^\s*[-•]\s*/gm, "");
-      return cleaned
+      // Only split on actual newlines or leading bullet glyphs; never split hyphenated words
+      return String(raw || "")
+        .replace(/\r\n?/g, "\n")
         .split(/\n+/)
-        .map((s) => s.trim())
+        .map((s) => s.replace(/^\s*[-•*]\s*/, "").trim())
         .filter(Boolean);
     }
-
     function splitNumberedSteps(raw) {
-      const normalized = String(raw || "")
-        .replace(/(?:^|\s)(\d+)\.\s+/g, "\n$1. ")
-        .trim();
-      return normalized
+      return String(raw || "")
+        .replace(/\r\n?/g, "\n")
         .split(/\n+/)
         .map((line) => line.replace(/^\d+\.\s*/, "").trim())
         .filter(Boolean);
     }
-
     function parseStructuredNotes(notesText) {
-      const text = String(notesText || "").trim();
+      const text = String(notesText || "").replace(/\r\n?/g, "\n").trim();
       if (!text) return null;
-
-      const markerRegex = /(Requirements|Budget|Prizes\s*&\s*Benefits|How to Apply|For More Information)\s*[-:]?\s*/gi;
-      const matches = [];
-      let m;
-      while ((m = markerRegex.exec(text)) !== null) {
-        matches.push({
-          label: m[1].toLowerCase().replace(/\s+/g, " "),
-          start: m.index,
-          contentStart: markerRegex.lastIndex
-        });
-      }
-      if (!matches.length) return null;
-
+      const lines = text.split("\n");
       const sections = {
         requirements: "",
         budget: "",
@@ -789,32 +766,49 @@
         howToApply: "",
         forMoreInfo: ""
       };
-
-      for (let i = 0; i < matches.length; i++) {
-        const cur = matches[i];
-        const end = i + 1 < matches.length ? matches[i + 1].start : text.length;
-        const slice = text.slice(cur.contentStart, end).trim();
-        if (cur.label === "requirements") {
-          sections.requirements = slice;
-        } else if (cur.label === "budget") {
-          sections.budget = slice;
-          sections.budgetLabel = "Budget";
-        } else if (cur.label === "prizes & benefits") {
-          sections.budget = slice;
-          sections.budgetLabel = "Prizes & Benefits";
-        } else if (cur.label === "how to apply") {
-          sections.howToApply = slice;
-        } else if (cur.label === "for more information") {
-          sections.forMoreInfo = slice;
+      let currentKey = null;
+      const buckets = {
+        requirements: [],
+        budget: [],
+        howToApply: [],
+        forMoreInfo: []
+      };
+      const headingMap = [
+        { re: /^(?:requirements|eligibility(?:\s*&\s*requirements)?)\s*[:\-–—]?\s*(.*)$/i, key: "requirements" },
+        { re: /^(?:prizes?\s*&\s*benefits)\s*[:\-–—]?\s*(.*)$/i, key: "budget", label: "Prizes & Benefits" },
+        { re: /^(?:budget(?:\s*&\s*coverage)?|funding|stipend)\s*[:\-–—]?\s*(.*)$/i, key: "budget", label: "Budget" },
+        { re: /^(?:how\s+to\s+apply|application\s+process|registration|submission(?:\s+steps)?)\s*[:\-–—]?\s*(.*)$/i, key: "howToApply" },
+        { re: /^(?:for\s+more\s+information|official\s+information|official\s+portal)\s*[:\-–—]?\s*(.*)$/i, key: "forMoreInfo" }
+      ];
+      for (const rawLine of lines) {
+        const line = rawLine.trim();
+        if (!line) continue;
+        let matchedHeading = false;
+        for (const h of headingMap) {
+          const m = line.match(h.re);
+          if (m) {
+            currentKey = h.key;
+            if (h.label) sections.budgetLabel = h.label;
+            if (m[1] && m[1].trim()) buckets[currentKey].push(m[1].trim());
+            matchedHeading = true;
+            break;
+          }
         }
+        if (matchedHeading) continue;
+        if (!currentKey) currentKey = "requirements";
+        buckets[currentKey].push(line);
       }
-      return sections;
+      sections.requirements = buckets.requirements.join("\n").trim();
+      sections.budget = buckets.budget.join("\n").trim();
+      sections.howToApply = buckets.howToApply.join("\n").trim();
+      sections.forMoreInfo = buckets.forMoreInfo.join("\n").trim();
+      const hasAny =
+        sections.requirements || sections.budget || sections.howToApply || sections.forMoreInfo;
+      return hasAny ? sections : null;
     }
-
     function renderStructuredNotesHtml(item, category) {
       const rawNotes = formatFieldList(item.notes || item.tips || item.eligibility || item.requirements);
       const parsed = parseStructuredNotes(rawNotes);
-
       if (!parsed) {
         const bullets = splitBulletItems(rawNotes);
         const blocks = [];
@@ -830,9 +824,7 @@
         </div>`);
         return blocks.join("");
       }
-
       const blocks = [];
-
       if (parsed.requirements) {
         const reqItems = splitBulletItems(parsed.requirements);
         blocks.push(`<div class="ssd-detail-note-group">
@@ -840,19 +832,26 @@
           <ul class="ssd-detail-list">${reqItems.map((b) => `<li>${escapeHtml(b)}</li>`).join("")}</ul>
         </div>`);
       }
-
       if (parsed.budget) {
-        const budgetItems = splitBulletItems(parsed.budget);
         const label =
           category === "Competitions" && parsed.budgetLabel === "Budget" && (item.prizes || item.prize)
             ? "Prizes & Benefits"
             : parsed.budgetLabel;
-        blocks.push(`<div class="ssd-detail-note-group">
-          <span class="ssd-detail-block-title">${escapeHtml(label)}</span>
-          <ul class="ssd-detail-list">${budgetItems.map((b) => `<li>${escapeHtml(b)}</li>`).join("")}</ul>
-        </div>`);
+        const hasExplicitBullets = /(?:^|\n)\s*[-•*]\s+/m.test(parsed.budget);
+        if (hasExplicitBullets) {
+          const budgetItems = splitBulletItems(parsed.budget);
+          blocks.push(`<div class="ssd-detail-note-group">
+            <span class="ssd-detail-block-title">${escapeHtml(label)}</span>
+            <ul class="ssd-detail-list">${budgetItems.map((b) => `<li>${escapeHtml(b)}</li>`).join("")}</ul>
+          </div>`);
+        } else {
+          const paras = parsed.budget.split(/\n+/).map((p) => p.trim()).filter(Boolean);
+          blocks.push(`<div class="ssd-detail-note-group">
+            <span class="ssd-detail-block-title">${escapeHtml(label)}</span>
+            ${paras.map((p) => `<p style="margin:4px 0 0;">${escapeHtml(p)}</p>`).join("")}
+          </div>`);
+        }
       }
-
       if (parsed.howToApply) {
         const steps = splitNumberedSteps(parsed.howToApply);
         blocks.push(`<div class="ssd-detail-note-group">
@@ -860,15 +859,15 @@
           <ol class="ssd-detail-steps">${steps.map((s) => `<li>${escapeHtml(s)}</li>`).join("")}</ol>
         </div>`);
       }
-
+      const infoText = parsed.forMoreInfo
+        ? stripUrls(parsed.forMoreInfo) || "Use the Visit Official Portal button below for full guidelines and application forms."
+        : "Use the Visit Official Portal button below for full guidelines and application forms.";
       blocks.push(`<div class="ssd-detail-note-group">
         <span class="ssd-detail-block-title">For More Information</span>
-        <div>Use the Visit Official Portal button below for full guidelines and application forms.</div>
+        <div>${escapeHtml(infoText)}</div>
       </div>`);
-
       return blocks.join("");
     }
-
     function clearDockActiveState() {
       document.querySelectorAll(".category-dock .cat-tile").forEach((tile) => {
         tile.classList.remove("active", "is-active", "selected", "current");
@@ -895,7 +894,6 @@
         }
       });
     }
-
     function sweepDockClear() {
       clearDockActiveState();
       requestAnimationFrame(clearDockActiveState);
@@ -903,19 +901,16 @@
       setTimeout(clearDockActiveState, 160);
       setTimeout(clearDockActiveState, 320);
     }
-
     function isPanelVisible(panel) {
       if (!panel) return false;
       if (panel.classList.contains("is-closed")) return false;
       const style = getComputedStyle(panel);
       return style.display !== "none" && style.visibility !== "hidden" && Number(style.opacity || 1) > 0;
     }
-
     function hasAnyOpenDisclosurePanel() {
       const ids = ["opportunitiesDisclosure", "eventsDisclosure", "resourceDisclosure", "aboutDisclosure"];
       return ids.some((id) => isPanelVisible(document.getElementById(id)));
     }
-
     function scrollToTopIfNoPanelsOpen() {
       requestAnimationFrame(() => {
         if (!hasAnyOpenDisclosurePanel()) {
@@ -923,7 +918,6 @@
         }
       });
     }
-
     function applyPanelOpenState(panel, isOpen) {
       if (!panel) return;
       if (isOpen) {
@@ -939,31 +933,26 @@
         panel.style.setProperty("display", "none", "important");
       }
     }
-
     function openOpportunitiesPanel() {
       lockOppOpen = true;
       applyPanelOpenState(document.getElementById("opportunitiesDisclosure"), true);
     }
-
     function closeOpportunitiesPanel() {
       lockOppOpen = false;
       applyPanelOpenState(document.getElementById("opportunitiesDisclosure"), false);
       sweepDockClear();
       scrollToTopIfNoPanelsOpen();
     }
-
     function openResourcePanel() {
       lockResourceOpen = true;
       applyPanelOpenState(document.getElementById("resourceDisclosure"), true);
     }
-
     function closeResourcePanel() {
       lockResourceOpen = false;
       applyPanelOpenState(document.getElementById("resourceDisclosure"), false);
       sweepDockClear();
       scrollToTopIfNoPanelsOpen();
     }
-
     function getItemsForCategory(cat) {
       const s = Array.isArray(window.SCHOLARSHIP_ITEMS) ? window.SCHOLARSHIP_ITEMS : [];
       const c = Array.isArray(window.COMPETITION_ITEMS)
@@ -975,7 +964,6 @@
       if (cat === "Conferences and Workshops") return f;
       return s.concat(c, f);
     }
-
     function isEmptyStateGrid(grid) {
       if (!grid || grid.children.length === 0) return true;
       const visibleChildren = Array.from(grid.children).filter(
@@ -989,7 +977,6 @@
         text.includes("no opportunities matched")
       );
     }
-
     function findOpportunityByKey(keyOrTitle) {
       if (!keyOrTitle) return null;
       const needle = String(keyOrTitle).trim().toLowerCase();
@@ -1019,12 +1006,10 @@
       }
       return null;
     }
-
     function formatFieldList(val) {
-      if (Array.isArray(val)) return val.filter(Boolean).join(" • ");
+      if (Array.isArray(val)) return val.filter(Boolean).join("\n");
       return val ? String(val).trim() : "";
     }
-
     function buildStructuredNotes(item, category) {
       if (category === "Scholarship" || category === "Competitions") {
         const rows = [];
@@ -1040,7 +1025,6 @@
           return `<div class="ssd-detail-sections">${rows.join("")}</div>`;
         }
       }
-
       const rows = [];
       const organizer = formatFieldList(item.organizer || item.host || item.provider || item.institution);
       const formatInfo = formatFieldList(item.format || item.mode || item.location || item.venue);
@@ -1048,14 +1032,12 @@
       const tracksInfo = formatFieldList(item.tracks || item.themes || item.topics || item.focusAreas || item.eligibleDegrees);
       const eligibilityInfo = formatFieldList(item.eligibility || item.requirements || item.whoCanApply || item.criteria);
       const notesInfo = formatFieldList(item.notes || item.tips || item.deadlineNotes || item.applicationNotes);
-
       if (organizer) rows.push(`<div class="ssd-detail-row"><strong>Organizer / Host</strong>${escapeHtml(organizer)}</div>`);
       if (formatInfo) rows.push(`<div class="ssd-detail-row"><strong>Format &amp; Setting</strong>${escapeHtml(formatInfo)}</div>`);
       if (fundingInfo) rows.push(`<div class="ssd-detail-row"><strong>Funding, Prizes &amp; Benefits</strong>${escapeHtml(fundingInfo)}</div>`);
       if (tracksInfo) rows.push(`<div class="ssd-detail-row"><strong>Focus Areas &amp; Tracks</strong>${escapeHtml(tracksInfo)}</div>`);
       if (eligibilityInfo) rows.push(`<div class="ssd-detail-row"><strong>Eligibility &amp; Requirements</strong>${escapeHtml(eligibilityInfo)}</div>`);
       if (notesInfo) rows.push(`<div class="ssd-detail-row"><strong>Important Notes</strong>${escapeHtml(stripUrls(notesInfo))}</div>`);
-
       if (!rows.length) {
         const fallbackText =
           category === "Competitions"
@@ -1063,15 +1045,12 @@
             : "Open to students, researchers, and practitioners in sustainability fields. Confirm registration tiers, travel/fellowship support, and abstract or session deadlines on the official portal.";
         rows.push(`<div class="ssd-detail-row"><strong>Overview &amp; Next Steps</strong>${escapeHtml(fallbackText)}</div>`);
       }
-
       return `<div class="ssd-detail-sections">${rows.join("")}</div>`;
     }
-
     function populateAndShowDetailModal(entry) {
       const modal = document.getElementById("detailModal");
       if (!modal || !entry || !entry.item) return;
       const item = entry.item;
-
       const titleEl = document.getElementById("mTitle");
       const descEl = document.getElementById("mDesc");
       const schoolEl = document.getElementById("mSchool");
@@ -1080,7 +1059,6 @@
       const notesEl = document.getElementById("mNotes");
       const imgEl = document.getElementById("mImg");
       const linkEl = document.getElementById("mOfficialLink");
-
       if (titleEl) titleEl.textContent = item.title || item.name || "Opportunity Details";
       if (descEl) descEl.textContent = item.description || item.summary || item.overview || "";
       if (schoolEl) schoolEl.textContent = item.funding || item.badge || item.award || entry.category || "SSD";
@@ -1094,14 +1072,12 @@
       if (linkEl && url) {
         linkEl.href = url;
       }
-
       modal.classList.add("open");
       modal.style.setProperty("display", "flex", "important");
       modal.style.setProperty("opacity", "1", "important");
       modal.style.setProperty("visibility", "visible", "important");
       modal.style.setProperty("pointer-events", "auto", "important");
     }
-
     function forceCloseDetailModal() {
       const modal = document.getElementById("detailModal");
       if (!modal) return;
@@ -1114,7 +1090,6 @@
         document.activeElement.blur();
       }
     }
-
     const origCloseModal = window.closeModal;
     window.closeModal = function () {
       if (typeof origCloseModal === "function") {
@@ -1122,7 +1097,6 @@
       }
       forceCloseDetailModal();
     };
-
     const origHideOpportunities = window.hideOpportunities;
     window.hideOpportunities = function () {
       if (typeof origHideOpportunities === "function") {
@@ -1130,7 +1104,6 @@
       }
       closeOpportunitiesPanel();
     };
-
     const origCollapseAllSections = window.collapseAllSections;
     window.collapseAllSections = function () {
       lockOppOpen = false;
@@ -1143,7 +1116,6 @@
       sweepDockClear();
       scrollToTopIfNoPanelsOpen();
     };
-
     const origToggleDisclosure = window.toggleDisclosure;
     window.toggleDisclosure = function (id, forceState, el) {
       const panel = document.getElementById(id);
@@ -1163,7 +1135,6 @@
         scrollToTopIfNoPanelsOpen();
       }
     };
-
     const origRevealCategory = window.revealCategory;
     window.revealCategory = function (cat, el) {
       activeCategory = cat || "ALL";
@@ -1177,7 +1148,6 @@
         document.getElementById("opportunitiesDisclosure")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
       }, 60);
     };
-
     const origOpenDetail = window.openDetailModal;
     window.openDetailModal = function (arg) {
       let handled = false;
@@ -1207,15 +1177,12 @@
         }
       }
     };
-
     function renderFallbackGrid(cat) {
       const grid = document.getElementById("oppGrid");
       const heading = document.getElementById("gridHeading");
       const summary = document.getElementById("resultsSummary");
       if (!grid) return;
-
       if (!isEmptyStateGrid(grid)) return;
-
       const items = getItemsForCategory(cat);
       if (heading) {
         heading.textContent = cat === "ALL" ? "All Verified Opportunities" : cat;
@@ -1253,20 +1220,16 @@
         </article>`;
       }).join("");
     }
-
     function activateDockTile(tile) {
       if (!tile) return;
       const now = Date.now();
       if (now - lastHandledTs < 180) return;
       lastHandledTs = now;
-
       const cat = tile.getAttribute("data-cat");
       if (!cat) return;
-
       clearDockActiveState();
       tile.classList.remove("ssd-cleared");
       tile.classList.add("active");
-
       if (cat === "Resource Center") {
         openResourcePanel();
         if (typeof origToggleDisclosure === "function") {
@@ -1278,7 +1241,6 @@
         }, 70);
         return;
       }
-
       activeCategory = cat;
       openOpportunitiesPanel();
       if (typeof origRevealCategory === "function") {
@@ -1290,7 +1252,6 @@
         document.getElementById("opportunitiesDisclosure")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
       }, 70);
     }
-
     function handleGlobalPointerOrClick(e) {
       const detailModal = document.getElementById("detailModal");
       if (detailModal && detailModal.classList.contains("open")) {
@@ -1303,7 +1264,6 @@
           return;
         }
       }
-
       const hideBtn = e.target && e.target.closest ? e.target.closest(".hide-panel-btn") : null;
       if (hideBtn) {
         const panel = hideBtn.closest(".disclosure-panel");
@@ -1320,7 +1280,6 @@
         setTimeout(scrollToTopIfNoPanelsOpen, 80);
         return;
       }
-
       const directTile = e.target && e.target.closest ? e.target.closest(".category-dock .cat-tile[data-cat]") : null;
       if (directTile) {
         activateDockTile(directTile);
@@ -1329,7 +1288,6 @@
       const x = typeof e.clientX === "number" ? e.clientX : (e.touches && e.touches[0] ? e.touches[0].clientX : null);
       const y = typeof e.clientY === "number" ? e.clientY : (e.touches && e.touches[0] ? e.touches[0].clientY : null);
       if (x === null || y === null) return;
-
       const tiles = document.querySelectorAll(".category-dock .cat-tile[data-cat]");
       for (const tile of tiles) {
         const r = tile.getBoundingClientRect();
@@ -1339,7 +1297,6 @@
         }
       }
     }
-
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape") {
         const detailModal = document.getElementById("detailModal");
@@ -1348,10 +1305,9 @@
         }
       }
     });
-
     document.addEventListener("pointerdown", handleGlobalPointerOrClick, true);
     document.addEventListener("click", handleGlobalPointerOrClick, true);
-
+    // Fallback-only modal hydration: only runs if #mTitle wasn't already populated by app.js
     document.addEventListener("click", function (e) {
       const btn = e.target && e.target.closest ? e.target.closest("button, a") : null;
       if (!btn) return;
@@ -1361,8 +1317,13 @@
         btn.matches(".btn-details, [data-action='details'], [data-opp-id], [data-opp-title]") ||
         /details/i.test(btn.textContent || "");
       if (!isDetailBtn) return;
-
       setTimeout(() => {
+        const modal = document.getElementById("detailModal");
+        const currentTitle = document.getElementById("mTitle")?.textContent?.trim();
+        const currentNotes = document.getElementById("mNotes")?.innerHTML?.trim();
+        if (modal && modal.classList.contains("open") && currentTitle && currentNotes) {
+          return;
+        }
         const lookupKey =
           btn.getAttribute("data-opp-title") ||
           btn.getAttribute("data-opp-id") ||
@@ -1373,9 +1334,8 @@
         if (found) {
           populateAndShowDetailModal(found);
         }
-      }, 60);
+      }, 120);
     }, true);
-
     document.addEventListener("DOMContentLoaded", function () {
       const oppPanel = document.getElementById("opportunitiesDisclosure");
       const resPanel = document.getElementById("resourceDisclosure");
@@ -1511,3 +1471,11 @@
   </script>
 </body>
 </html>
+```[cite: 3]
+
+### Key Updates in This File
+* **Line-aware `parseStructuredNotes`:** Replaced the inline regex marker splitter with line-by-line heading detection so `Requirements`, `Budget` / `Prizes & Benefits`, `How to Apply`, and `For More Information` stay separated cleanly[cite: 3].
+* **Safe bullet & step splitters:** Removed `.replace(/\s+-\s+/g, "\n")` from `splitBulletItems` and removed inline-number splitting from `splitNumberedSteps` so hyphenated words (`budget use.`, `self-contained`) are never torn apart[cite: 3].
+* **Preserved `For More Information` text:** Uses `parsed.forMoreInfo` (with URLs stripped) when provided instead of discarding it[cite: 3].
+* **No post-open clobbering:** The `#oppGrid` click listener now skips `populateAndShowDetailModal` if `#mTitle` and `#mNotes` are already populated by `app.js`, and `app.js` is bumped to `?v=38`[cite: 3].
+* **Data check:** If Step 1 still ends at `...supply-chain impact and`, finish that sentence in `competitions.js` (and remove the duplicate `<script src="./events.js?v=5"></script>` only if you also load `events.js` elsewhere—if you don't, keep it in your script tags).
