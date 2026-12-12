@@ -4,15 +4,39 @@ const HERO_SCENES = [
   { url: "./images/hero-researchers.jpg", position: "center 22%" },
   { url: "./images/hero-fieldwork.jpg", position: "center 26%" }
 ];
+const FALLBACK_IMAGES = [
+  "./images/campus-uesd.jpeg",
+  "./images/hero-graduates.jpg",
+  "./images/hero-researchers.jpg",
+  "./images/hero-fieldwork.jpg"
+];
 let heroIndex = 0;
+
+function onPortalImgError(img, attempt = 0) {
+  if (!img) return;
+  if (attempt < FALLBACK_IMAGES.length) {
+    img.onerror = () => onPortalImgError(img, attempt + 1);
+    img.src = FALLBACK_IMAGES[attempt];
+  } else {
+    img.onerror = null;
+    img.style.display = "none";
+  }
+}
+
 function rotateHeroScene() {
   const heroBg = document.getElementById("heroBg");
   if (!heroBg || !HERO_SCENES.length) return;
   const scene = HERO_SCENES[heroIndex % HERO_SCENES.length];
-  heroBg.style.backgroundImage = `url('${scene.url}')`;
-  heroBg.style.backgroundPosition = scene.position;
   heroIndex += 1;
+
+  const probe = new Image();
+  probe.onload = () => {
+    heroBg.style.backgroundImage = `url('${scene.url}')`;
+    heroBg.style.backgroundPosition = scene.position;
+  };
+  probe.src = scene.url;
 }
+
 rotateHeroScene();
 setInterval(rotateHeroScene, 6000);
 
@@ -816,6 +840,7 @@ function countByCategory(cat) {
   if (cat === "resource") return GUIDES.length + DRAFTS.length;
   return OPPORTUNITIES.filter(o => o.category === cat).length;
 }
+
 function updateCounts() {
   const map = {
     all: `${countByCategory("all")} Verified`,
@@ -829,6 +854,7 @@ function updateCounts() {
     if (el) el.textContent = text;
   });
 }
+
 function getFilteredOpportunities() {
   const q = searchQuery.trim().toLowerCase();
   return OPPORTUNITIES.filter(item => {
@@ -839,6 +865,7 @@ function getFilteredOpportunities() {
     return hay.includes(q);
   });
 }
+
 function renderOpportunities() {
   const grid = document.getElementById("opportunitiesGrid");
   const titleEl = document.getElementById("oppSectionTitle");
@@ -869,7 +896,7 @@ function renderOpportunities() {
   grid.innerHTML = list.map(item => `
     <article class="opp-card" id="card-${item.id}">
       <div class="opp-thumb">
-        <img src="${item.image}" alt="${item.title}" loading="lazy" />
+        <img src="${item.image}" alt="${item.title}" loading="lazy" onerror="onPortalImgError(this)" />
         <span class="opp-school-chip">${item.school}</span>
         <div class="opp-floating-label">
           <span>${item.status}</span>
@@ -893,13 +920,14 @@ function renderOpportunities() {
     </article>
   `).join("");
 }
+
 function renderResources() {
   const guidesGrid = document.getElementById("guidesGrid");
   const draftsGrid = document.getElementById("draftsGrid");
   if (guidesGrid) {
     guidesGrid.innerHTML = GUIDES.map(g => `
       <button type="button" class="guide-glass-tile" onclick="openResourceModal('guide', '${g.id}')" aria-label="Open ${g.title}">
-        <img src="${g.image}" alt="${g.title}" loading="lazy" />
+        <img src="${g.image}" alt="${g.title}" loading="lazy" onerror="onPortalImgError(this)" />
         <div class="guide-glass-scrim">
           <span class="guide-glass-title">${g.title}</span>
         </div>
@@ -917,6 +945,7 @@ function renderResources() {
     `).join("");
   }
 }
+
 function revealSection(sectionId, scrollIntoView = true) {
   const target = document.getElementById(sectionId);
   if (!target) return;
@@ -931,6 +960,7 @@ function revealSection(sectionId, scrollIntoView = true) {
   }
   updateFloatingArrowVisibility();
 }
+
 function hideSection(sectionId) {
   const target = document.getElementById(sectionId);
   if (target) target.classList.remove("revealed");
@@ -938,6 +968,7 @@ function hideSection(sectionId) {
   updateFloatingArrowVisibility();
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
+
 function selectCategory(cat, scrollIntoView = true) {
   activeCategory = cat;
   document.querySelectorAll(".cat-tile").forEach(btn => {
@@ -951,6 +982,7 @@ function selectCategory(cat, scrollIntoView = true) {
     revealSection("opportunities", scrollIntoView);
   }
 }
+
 function resetFilters() {
   searchQuery = "";
   activeCategory = "all";
@@ -963,6 +995,7 @@ function resetFilters() {
 
 /* ================== 5. LIVE HERO SEARCH POPOVER (POPUP ONLY) ================== */
 let searchPopoverHighlightIndex = -1;
+
 function escapeHtml(str) {
   return String(str || "")
     .replace(/&/g, "&amp;")
@@ -970,6 +1003,7 @@ function escapeHtml(str) {
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;");
 }
+
 function highlightMatchText(text, query) {
   const safeText = escapeHtml(text);
   const q = query.trim();
@@ -977,6 +1011,7 @@ function highlightMatchText(text, query) {
   const escapedQ = q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   return safeText.replace(new RegExp(`(${escapedQ})`, "ig"), "<mark>$1</mark>");
 }
+
 function formatCategoryLabel(cat) {
   const labels = {
     scholarship: "Scholarship",
@@ -985,6 +1020,7 @@ function formatCategoryLabel(cat) {
   };
   return labels[cat] || "Opportunity";
 }
+
 function getSearchMatchesAllCategories(rawQuery) {
   const q = rawQuery.trim().toLowerCase();
   if (!q) return [];
@@ -994,14 +1030,13 @@ function getSearchMatchesAllCategories(rawQuery) {
     return terms.every(t => hay.includes(t));
   });
 }
+
 function updateSearchControlsState() {
   const input = document.getElementById("heroSearchInput");
   const clearBtn = document.getElementById("heroSearchClearBtn");
   const countPill = document.getElementById("heroSearchCountPill");
   const val = input ? input.value.trim() : "";
-  if (clearBtn) {
-    clearBtn.classList.toggle("visible", val.length > 0);
-  }
+  if (clearBtn) clearBtn.classList.toggle("visible", val.length > 0);
   if (countPill) {
     if (val.length > 0) {
       const matches = getSearchMatchesAllCategories(val);
@@ -1012,6 +1047,7 @@ function updateSearchControlsState() {
     }
   }
 }
+
 function closeSearchPopover() {
   const popover = document.getElementById("heroSearchPopover");
   const bar = document.getElementById("heroSearchBar");
@@ -1019,6 +1055,7 @@ function closeSearchPopover() {
   if (bar) bar.classList.remove("has-popover");
   searchPopoverHighlightIndex = -1;
 }
+
 function renderSearchPopover(rawQuery) {
   const popover = document.getElementById("heroSearchPopover");
   const bar = document.getElementById("heroSearchBar");
@@ -1065,10 +1102,12 @@ function renderSearchPopover(rawQuery) {
   popover.classList.add("open");
   bar.classList.add("has-popover");
 }
+
 function selectSearchPopoverItem(oppId) {
   closeSearchPopover();
   openOpportunityModal(oppId);
 }
+
 function clearHeroSearch() {
   const input = document.getElementById("heroSearchInput");
   if (input) {
@@ -1079,6 +1118,7 @@ function clearHeroSearch() {
   updateSearchControlsState();
   closeSearchPopover();
 }
+
 function applyHeroSearch(openHighlighted = false) {
   const input = document.getElementById("heroSearchInput");
   const val = input ? input.value.trim() : "";
@@ -1104,7 +1144,7 @@ function openOpportunityModal(id) {
   const modal = document.getElementById("detailModal");
   const content = document.getElementById("modalContent");
   content.innerHTML = `
-    <img src="${item.image}" alt="${item.title}" />
+    <img src="${item.image}" alt="${item.title}" onerror="onPortalImgError(this)" />
     <div class="modal-inner">
       <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px;">
         <span class="res-badge">${item.school} • ${item.status}</span>
@@ -1125,6 +1165,7 @@ function openOpportunityModal(id) {
   `;
   modal.classList.add("open");
 }
+
 function openResourceModal(type, id) {
   const modal = document.getElementById("detailModal");
   const content = document.getElementById("modalContent");
@@ -1132,7 +1173,7 @@ function openResourceModal(type, id) {
     const g = GUIDES.find(x => x.id === id);
     if (!g) return;
     content.innerHTML = `
-      <img src="${g.image}" alt="${g.title}" />
+      <img src="${g.image}" alt="${g.title}" onerror="onPortalImgError(this)" />
       <div class="modal-inner">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px;">
           <span class="res-badge">${g.badge}</span>
@@ -1171,6 +1212,7 @@ function openResourceModal(type, id) {
   }
   modal.classList.add("open");
 }
+
 function copyDraftContent() {
   const pre = document.getElementById("draftCopyText");
   const btn = document.getElementById("copyDraftBtn");
@@ -1182,6 +1224,7 @@ function copyDraftContent() {
     }
   });
 }
+
 function closeModal() {
   const modal = document.getElementById("detailModal");
   if (modal) modal.classList.remove("open");
@@ -1194,6 +1237,7 @@ function updateFloatingArrowVisibility() {
   const hasOpenSection = !!document.querySelector(".disclosure-panel.revealed");
   btn.classList.toggle("visible", hasOpenSection && window.scrollY > 140);
 }
+
 function jumpToActiveHideButton() {
   const revealedPanel = document.querySelector(".disclosure-panel.revealed");
   if (!revealedPanel) {
@@ -1212,6 +1256,7 @@ function jumpToActiveHideButton() {
 
 /* ================== 8. MONARCH AI ASSISTANT (CLIENT-SIDE SMART ENGINE) ================== */
 const CHAT_STORAGE_KEY = "ssd_monarch_chat_v1";
+
 function toggleChatPanel(forceOpen) {
   const panel = document.getElementById("chatPanel");
   const toggleBtn = document.getElementById("chatToggleBtn");
@@ -1224,6 +1269,7 @@ function toggleChatPanel(forceOpen) {
     if (input) setTimeout(() => input.focus(), 120);
   }
 }
+
 function appendChatMessage(role, html) {
   const box = document.getElementById("chatMessages");
   if (!box) return;
@@ -1236,6 +1282,7 @@ function appendChatMessage(role, html) {
     sessionStorage.setItem(CHAT_STORAGE_KEY, box.innerHTML);
   } catch (e) {}
 }
+
 function generateMonarchReply(prompt) {
   const q = prompt.toLowerCase();
   if (q.includes("sop") || q.includes("statement of purpose") || q.includes("motivation") || q.includes("cold") || q.includes("email") || q.includes("referee") || q.includes("cv") || q.includes("draft")) {
@@ -1258,13 +1305,13 @@ function generateMonarchReply(prompt) {
   }
   const keywords = q.split(/\W+/).filter(w => w.length > 3 && !["what", "which", "with", "from", "that", "have", "open", "opportunities", "students", "ssd", "uesd"].includes(w));
   let matched = pool.filter(o => keywords.some(k => `${o.title} ${o.location} ${o.summary} ${o.school}`.toLowerCase().includes(k)));
-  if (!matched.length) matched = pool.slice(0, 5);
-  else matched = matched.slice(0, 5);
+  matched = matched.length ? matched.slice(0, 5) : pool.slice(0, 5);
   return `I found <strong>${matched.length} verified SSD opportunity match(es)</strong> for you:
     <ul>
       ${matched.map(m => `<li><a onclick="openOpportunityModal('${m.id}')">${m.title}</a> <span class="dl-badge dl-open">${m.location}</span><br><small>Deadline: ${m.deadline} • ${m.funding}</small></li>`).join("")}
     </ul>`;
 }
+
 function sendQuickPrompt(text) {
   toggleChatPanel(true);
   appendChatMessage("user", text);
@@ -1272,6 +1319,7 @@ function sendQuickPrompt(text) {
     appendChatMessage("bot", generateMonarchReply(text));
   }, 240);
 }
+
 function clearChatHistory() {
   const box = document.getElementById("chatMessages");
   if (!box) return;
@@ -1285,6 +1333,7 @@ function clearChatHistory() {
 window.OPPORTUNITIES = OPPORTUNITIES;
 window.GUIDES = GUIDES;
 window.DRAFTS = DRAFTS;
+window.onPortalImgError = onPortalImgError;
 window.openOpportunityModal = openOpportunityModal;
 window.openResourceModal = openResourceModal;
 window.closeModal = closeModal;
@@ -1317,9 +1366,7 @@ document.addEventListener("DOMContentLoaded", () => {
       renderSearchPopover(searchInput.value);
     });
     searchInput.addEventListener("focus", () => {
-      if (searchInput.value.trim()) {
-        renderSearchPopover(searchInput.value);
-      }
+      if (searchInput.value.trim()) renderSearchPopover(searchInput.value);
     });
     searchInput.addEventListener("keydown", e => {
       const popover = document.getElementById("heroSearchPopover");
@@ -1352,16 +1399,12 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
   }
-  if (searchClearBtn) {
-    searchClearBtn.addEventListener("click", clearHeroSearch);
-  }
-  if (searchBtn) {
-    searchBtn.addEventListener("click", () => applyHeroSearch(true));
-  }
+
+  if (searchClearBtn) searchClearBtn.addEventListener("click", clearHeroSearch);
+  if (searchBtn) searchBtn.addEventListener("click", () => applyHeroSearch(true));
+
   document.addEventListener("click", e => {
-    if (searchBar && !searchBar.contains(e.target)) {
-      closeSearchPopover();
-    }
+    if (searchBar && !searchBar.contains(e.target)) closeSearchPopover();
   });
 
   const mobileMenuBtn = document.getElementById("mobileMenuBtn");
@@ -1411,14 +1454,17 @@ document.addEventListener("DOMContentLoaded", () => {
       if (saved) chatBox.innerHTML = saved;
     } catch (e) {}
   }
+
   if (chatToggle) chatToggle.addEventListener("click", () => toggleChatPanel());
   if (chatClose) chatClose.addEventListener("click", () => toggleChatPanel(false));
   if (chatClear) chatClear.addEventListener("click", clearChatHistory);
+
   if (chatInput && chatSubmit) {
     chatInput.addEventListener("input", () => {
       chatSubmit.classList.toggle("ready", chatInput.value.trim().length > 0);
     });
   }
+
   if (chatForm && chatInput) {
     chatForm.addEventListener("submit", e => {
       e.preventDefault();
@@ -1434,8 +1480,6 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   const backToTopBtn = document.getElementById("backToTopBtn");
-  if (backToTopBtn) {
-    backToTopBtn.addEventListener("click", jumpToActiveHideButton);
-  }
+  if (backToTopBtn) backToTopBtn.addEventListener("click", jumpToActiveHideButton);
   window.addEventListener("scroll", updateFloatingArrowVisibility, { passive: true });
 });
