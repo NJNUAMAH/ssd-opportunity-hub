@@ -8,22 +8,23 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./style.css?v=14" />
+  <link rel="stylesheet" href="./style.css?v=17" />
   <style>
     .modal-backdrop.open { display: flex; opacity: 1; pointer-events: auto; }
-    #categoryBriefingModal, #resourceModal, #submitOpportunityModal, #eventModal { z-index: 1950; }
     .floating-chat-wrap,
-    #chatPanel { z-index: 3000; }
+    #chatPanel { z-index: 6000 !important; }
     #detailModal.open,
     #resourceModal.open,
     #submitOpportunityModal.open,
-    #eventModal.open {
+    #eventModal.open,
+    #categoryBriefingModal.open {
       display: flex;
       align-items: center;
       justify-content: center;
-      z-index: 5000 !important;
-      background: rgba(15, 23, 42, 0.35);
-      backdrop-filter: blur(4px);
+      z-index: 4200 !important;
+      background: rgba(6, 28, 20, 0.44);
+      backdrop-filter: blur(14px) saturate(145%);
+      -webkit-backdrop-filter: blur(14px) saturate(145%);
     }
     @media (min-width: 900px) {
       #detailModal.open.monarch-side-by-side,
@@ -460,5 +461,139 @@
   <script src="./search-popup.js?v=2"></script>
   <script src="./app.js?v=20"></script>
   <script src="./monarch.js?v=12"></script>
+
+  <!-- Image-Adaptive Liquid Glass Engine for All Opportunity & Event Popups -->
+  <script>
+  (function () {
+    "use strict";
+
+    const PALETTES = [
+      { p1: [29, 98, 168],  p2: [186, 230, 253] }, // Oxford / Sky Gothic Blue
+      { p1: [16, 138, 92],  p2: [209, 250, 229] }, // Emerald Forest & Mint
+      { p1: [180, 108, 22], p2: [254, 243, 199] }, // Warm Amber & Sandstone
+      { p1: [14, 116, 144], p2: [207, 250, 254] }, // Glacial Teal & Aqua
+      { p1: [109, 64, 168], p2: [237, 233, 254] }, // Royal Plum & Lavender Glass
+      { p1: [190, 75, 58],  p2: [255, 228, 230] }  // Terracotta & Rose Quartz
+    ];
+
+    function hashTitle(str) {
+      let h = 0;
+      for (let i = 0; i < str.length; i++) {
+        h = (h * 31 + str.charCodeAt(i)) | 0;
+      }
+      return Math.abs(h);
+    }
+
+    function boostSaturation(r, g, b) {
+      const avg = (r + g + b) / 3;
+      const boost = 1.38;
+      return [
+        Math.max(18, Math.min(220, Math.round(avg + (r - avg) * boost))),
+        Math.max(18, Math.min(220, Math.round(avg + (g - avg) * boost))),
+        Math.max(18, Math.min(220, Math.round(avg + (b - avg) * boost)))
+      ];
+    }
+
+    function applyPalette(card, p1, p2) {
+      if (!card) return;
+      card.style.setProperty("--mg-r", p1[0]);
+      card.style.setProperty("--mg-g", p1[1]);
+      card.style.setProperty("--mg-b", p1[2]);
+      card.style.setProperty("--mg2-r", p2[0]);
+      card.style.setProperty("--mg2-g", p2[1]);
+      card.style.setProperty("--mg2-b", p2[2]);
+    }
+
+    function syncModalGlassFromImage(imgEl, titleText) {
+      const card = imgEl ? imgEl.closest(".modal-card") : null;
+      if (!card) return;
+
+      const fallback = PALETTES[hashTitle(titleText || imgEl.src || "ssd") % PALETTES.length];
+      applyPalette(card, fallback.p1, fallback.p2);
+
+      const sample = () => {
+        try {
+          if (!imgEl.naturalWidth || !imgEl.naturalHeight) return;
+          const canvas = document.createElement("canvas");
+          const size = 28;
+          canvas.width = size;
+          canvas.height = size;
+          const ctx = canvas.getContext("2d", { willReadFrequently: true });
+          ctx.drawImage(imgEl, 0, 0, size, size);
+          const data = ctx.getImageData(0, 0, size, size).data;
+
+          let rTop = 0, gTop = 0, bTop = 0, cTop = 0;
+          let rBot = 0, gBot = 0, bBot = 0, cBot = 0;
+
+          for (let y = 0; y < size; y++) {
+            for (let x = 0; x < size; x++) {
+              const i = (y * size + x) * 4;
+              const r = data[i], g = data[i + 1], b = data[i + 2];
+              const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+              if (lum < 28 || lum > 242) continue;
+
+              if (y < size / 2) {
+                rTop += r; gTop += g; bTop += b; cTop++;
+              } else {
+                rBot += r; gBot += g; bBot += b; cBot++;
+              }
+            }
+          }
+
+          if (cTop > 10) {
+            const p1 = boostSaturation(rTop / cTop, gTop / cTop, bTop / cTop);
+            const raw2 = cBot > 10 ? [rBot / cBot, gBot / cBot, bBot / cBot] : p1;
+            const p2 = [
+              Math.min(252, Math.round(raw2[0] * 0.35 + 172)),
+              Math.min(252, Math.round(raw2[1] * 0.35 + 178)),
+              Math.min(252, Math.round(raw2[2] * 0.35 + 174))
+            ];
+            applyPalette(card, p1, p2);
+          }
+        } catch (_) {
+          // Cross-origin image uses deterministic per-title palette automatically
+        }
+      };
+
+      if (imgEl.complete && imgEl.naturalWidth > 0) sample();
+      imgEl.onload = sample;
+    }
+
+    function wireModalSync(modalId, imgId, titleId) {
+      const modal = document.getElementById(modalId);
+      const img = document.getElementById(imgId);
+      const title = document.getElementById(titleId);
+      if (!modal || !img) return;
+
+      const obs = new MutationObserver(() => {
+        if (modal.classList.contains("open")) {
+          syncModalGlassFromImage(img, title ? title.textContent : "");
+        }
+      });
+      obs.observe(modal, { attributes: true, attributeFilter: ["class", "style"] });
+    }
+
+    function initAdaptiveLiquidModals() {
+      wireModalSync("detailModal", "mImg", "mTitle");
+      wireModalSync("eventModal", "evImg", "evTitle");
+
+      // Subtle distinct glass tints for text-only modals
+      const resCard = document.querySelector("#resourceModal .modal-card");
+      if (resCard) applyPalette(resCard, [14, 116, 144], [207, 250, 254]);
+
+      const catCard = document.querySelector("#categoryBriefingModal .modal-card");
+      if (catCard) applyPalette(catCard, [16, 138, 92], [254, 243, 199]);
+
+      const subCard = document.querySelector("#submitOpportunityModal .modal-card");
+      if (subCard) applyPalette(subCard, [180, 108, 22], [254, 243, 199]);
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", initAdaptiveLiquidModals);
+    } else {
+      initAdaptiveLiquidModals();
+    }
+  })();
+  </script>
 </body>
 </html>
