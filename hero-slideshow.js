@@ -1,23 +1,59 @@
 (function () {
   "use strict";
 
-  const TRANSITIONS = ["wind", "gallery", "bind", "curtain"];
   const INTERVAL_MS = 6500;
-  const DURATION_MS = 1150;
+  const DURATION_MS = 1250;
 
-  // Existing hero images + conferences-workshops, proposal, and iphc
   const SLIDES = [
-    { src: "./images/campus-uesd.jpeg", alt: "UESD campus" },
-    { src: "./images/ssd-scholar-guide.jpg", alt: "SSD scholar guidance" },
-    { src: "./images/conferences-workshops.jpg", alt: "Conferences and workshops" },
-    { src: "./images/proposal.jpg", alt: "Research and project proposal" },
-    { src: "./images/iphc.jpg", alt: "IPHC forum" }
+    {
+      id: "ssd-grad-celebrate",
+      src: "./images/ssd-grad-celebrate.jpg",
+      alt: "SSD graduation celebration",
+      transition: "orbit"
+    },
+    {
+      id: "ssd-scholar-guide",
+      src: "./images/ssd-scholar-guide.jpg",
+      alt: "SSD scholar guidance",
+      transition: "bind"
+    },
+    {
+      id: "ssd-grad-garden",
+      src: "./images/ssd-grad-garden.jpg",
+      alt: "SSD graduates in the campus garden",
+      transition: "wind"
+    },
+    {
+      id: "conferences-workshops",
+      src: "./images/conferences-workshops.jpg",
+      alt: "Conferences and workshops",
+      transition: "gallery"
+    },
+    {
+      id: "campus-uesd",
+      src: "./images/campus-uesd.jpeg",
+      alt: "UESD campus",
+      transition: "curtain"
+    },
+    {
+      id: "proposal",
+      src: "./images/proposal.jpg",
+      alt: "Research and project proposal",
+      transition: "prism"
+    },
+    {
+      id: "iphc",
+      src: "./images/iphc.jpg",
+      alt: "IPHC forum",
+      transition: "drift"
+    }
   ];
+
+  const TRANSITIONS = SLIDES.map((s) => s.transition);
 
   let layers = [];
   let activeLayerIdx = 0;
   let currentSlideIdx = 0;
-  let transitionStep = 0;
   let timerId = null;
   let settleTimerId = null;
   let isTransitioning = false;
@@ -56,34 +92,54 @@
         opacity: 1;
         z-index: 2;
       }
+
+      /* 1. Wind (ssd-grad-garden) */
       @keyframes heroWindIn {
         0% {
-          opacity: 0;
-          transform: translateX(7%) scale(1.08) skewX(-3deg);
-          filter: blur(6px);
+          opacity: 0.15;
+          transform: translateX(7.5%) scale(1.09) skewX(-3.5deg);
+          filter: blur(7px) brightness(1.06);
         }
         100% {
           opacity: 1;
           transform: translateX(0) scale(1) skewX(0deg);
-          filter: blur(0);
+          filter: blur(0) brightness(1);
         }
       }
+
+      /* 2. Gallery (conferences-workshops) */
       @keyframes heroGalleryIn {
         0% {
           opacity: 0;
-          transform: scale(0.92) translateY(18px);
-          filter: saturate(0.75);
+          transform: scale(0.91) translateY(20px);
+          filter: saturate(0.72) contrast(0.96);
         }
         100% {
           opacity: 1;
           transform: scale(1) translateY(0);
-          filter: saturate(1);
+          filter: saturate(1.04) contrast(1);
         }
       }
+
+      /* 3. Bind (ssd-scholar-guide) */
       @keyframes heroBindIn {
         0% {
-          opacity: 0.25;
-          clip-path: inset(0 50% 0 50%);
+          opacity: 0.3;
+          clip-path: inset(0 50% 0 50% round 28px);
+          transform: scale(1.05);
+        }
+        100% {
+          opacity: 1;
+          clip-path: inset(0 0 0 0 round 0px);
+          transform: scale(1);
+        }
+      }
+
+      /* 4. Curtain (campus-uesd) */
+      @keyframes heroCurtainIn {
+        0% {
+          opacity: 0.45;
+          clip-path: inset(0 0 100% 0);
           transform: scale(1.04);
         }
         100% {
@@ -92,18 +148,57 @@
           transform: scale(1);
         }
       }
-      @keyframes heroCurtainIn {
+
+      /* 5. Orbit (ssd-grad-celebrate) */
+      @keyframes heroOrbitIn {
         0% {
-          opacity: 0.4;
-          clip-path: inset(0 0 100% 0);
-          transform: scale(1.03);
+          opacity: 0;
+          transform: scale(1.14) rotate(-2.2deg);
+          filter: blur(5px) brightness(1.1);
+        }
+        65% {
+          opacity: 1;
         }
         100% {
           opacity: 1;
-          clip-path: inset(0 0 0 0);
-          transform: scale(1);
+          transform: scale(1) rotate(0deg);
+          filter: blur(0) brightness(1);
         }
       }
+
+      /* 6. Prism (proposal) */
+      @keyframes heroPrismIn {
+        0% {
+          opacity: 0.2;
+          clip-path: polygon(0 0, 0 0, 0 100%, 0 100%);
+          transform: scale(1.06);
+          filter: hue-rotate(-14deg) brightness(1.12);
+        }
+        60% {
+          clip-path: polygon(0 0, 100% 0, 82% 100%, 0 100%);
+        }
+        100% {
+          opacity: 1;
+          clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+          transform: scale(1);
+          filter: hue-rotate(0deg) brightness(1);
+        }
+      }
+
+      /* 7. Drift (iphc) */
+      @keyframes heroDriftIn {
+        0% {
+          opacity: 0.1;
+          transform: translateX(-6%) translateY(-1.5%) scale(1.08);
+          filter: blur(4px);
+        }
+        100% {
+          opacity: 1;
+          transform: translateX(0) translateY(0) scale(1);
+          filter: blur(0);
+        }
+      }
+
       #heroBg .hero-slide-layer.anim-wind {
         animation: heroWindIn ${DURATION_MS}ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
       }
@@ -115,6 +210,15 @@
       }
       #heroBg .hero-slide-layer.anim-curtain {
         animation: heroCurtainIn ${DURATION_MS}ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      }
+      #heroBg .hero-slide-layer.anim-orbit {
+        animation: heroOrbitIn ${DURATION_MS}ms cubic-bezier(0.19, 1, 0.22, 1) forwards;
+      }
+      #heroBg .hero-slide-layer.anim-prism {
+        animation: heroPrismIn ${DURATION_MS}ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      }
+      #heroBg .hero-slide-layer.anim-drift {
+        animation: heroDriftIn ${DURATION_MS}ms cubic-bezier(0.2, 0.9, 0.3, 1) forwards;
       }
     `;
     document.head.appendChild(style);
@@ -162,6 +266,20 @@
     return ((index % len) + len) % len;
   }
 
+  function clearAnimationClasses(el) {
+    el.classList.remove(
+      "is-base",
+      "is-incoming",
+      "anim-wind",
+      "anim-gallery",
+      "anim-bind",
+      "anim-curtain",
+      "anim-orbit",
+      "anim-prism",
+      "anim-drift"
+    );
+  }
+
   async function showSlide(requestedIdx, forcedTransition) {
     if (!layers.length || SLIDES.length < 2) return;
 
@@ -185,30 +303,20 @@
     const baseLayer = layers[activeLayerIdx];
     const incomingLayer = layers[1 - activeLayerIdx];
 
-    transitionStep += 1;
     const transitionName =
       forcedTransition && TRANSITIONS.includes(forcedTransition)
         ? forcedTransition
-        : TRANSITIONS[(transitionStep - 1) % TRANSITIONS.length];
+        : target.transition;
 
-    // Ensure outgoing layer stays solidly visible underneath
     baseLayer.style.opacity = "1";
     baseLayer.style.zIndex = "1";
 
-    incomingLayer.classList.remove(
-      "is-base",
-      "is-incoming",
-      "anim-wind",
-      "anim-gallery",
-      "anim-bind",
-      "anim-curtain"
-    );
+    clearAnimationClasses(incomingLayer);
     incomingLayer.style.backgroundImage = `url("${resolvedSrc}")`;
     incomingLayer.style.opacity = "1";
     incomingLayer.style.zIndex = "2";
     incomingLayer.classList.add("is-incoming");
 
-    // Restart animation cleanly
     void incomingLayer.offsetWidth;
     incomingLayer.classList.add(`anim-${transitionName}`);
 
@@ -217,24 +325,11 @@
     }
 
     settleTimerId = window.setTimeout(() => {
-      baseLayer.classList.remove(
-        "is-base",
-        "is-incoming",
-        "anim-wind",
-        "anim-gallery",
-        "anim-bind",
-        "anim-curtain"
-      );
+      clearAnimationClasses(baseLayer);
       baseLayer.style.opacity = "0";
       baseLayer.style.zIndex = "1";
 
-      incomingLayer.classList.remove(
-        "is-incoming",
-        "anim-wind",
-        "anim-gallery",
-        "anim-bind",
-        "anim-curtain"
-      );
+      clearAnimationClasses(incomingLayer);
       incomingLayer.classList.add("is-base");
       incomingLayer.style.opacity = "1";
       incomingLayer.style.zIndex = "1";
@@ -258,7 +353,6 @@
     injectStyles();
     buildLayers(container);
 
-    // Warm the cache for all slides including conferences-workshops, proposal, and iphc
     SLIDES.forEach((s) => {
       preloadSlide(s);
     });
@@ -291,6 +385,7 @@
     next: (transition) => showSlide(currentSlideIdx + 1, transition),
     goTo: (index, transition) => showSlide(index, transition),
     getCurrentIndex: () => currentSlideIdx,
+    getCurrentSlide: () => SLIDES[currentSlideIdx],
     slides: SLIDES
   };
 })();
