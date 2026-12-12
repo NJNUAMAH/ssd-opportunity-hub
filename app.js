@@ -69,7 +69,6 @@
   let s3dTimer = null;
   let dockSyncFn = null;
   let dockClearFn = null;
-
   function toggleMobileNav() {
     const menu = document.getElementById("navLinksMenu");
     const btn = document.getElementById("mobileMenuBtn");
@@ -247,6 +246,65 @@
     const style = document.createElement("style");
     style.id = "vaporDraftsStyles";
     style.textContent = `
+      #oppGrid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px;
+        align-items: stretch;
+        padding-bottom: 84px;
+      }
+      @media (max-width: 1024px) {
+        #oppGrid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+      @media (max-width: 640px) {
+        #oppGrid {
+          grid-template-columns: 1fr;
+        }
+      }
+      #oppGrid .opp-card {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+      }
+      #oppGrid .opp-body {
+        display: flex;
+        flex-direction: column;
+        flex: 1 1 auto;
+      }
+      #oppGrid .opp-body p {
+        display: -webkit-box;
+        -webkit-line-clamp: 4;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        margin: 0;
+        line-height: 1.5;
+      }
+      #oppGrid .opp-footer {
+        margin-top: auto;
+        padding-top: 12px;
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      #oppGrid .opp-meta-stack {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        min-width: 0;
+        flex: 1 1 auto;
+      }
+      #oppGrid .opp-meta-stack span {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      #oppGrid .opp-footer .btn-details {
+        flex-shrink: 0;
+        white-space: nowrap;
+      }
       .category-dock .liquid-dock-lens {
         opacity: 0;
         transition: opacity 0.22s ease;
@@ -703,6 +761,18 @@
       .replace(/"/g, "&quot;")
       .replace(/'/g, "&#39;");
   }
+  function getCardSummary(item) {
+    const raw = String(item?.shortDescription || item?.summary || item?.description || "").trim();
+    if (!raw) return "Verified opportunity curated for UESD SSD students.";
+    const sentences = raw.match(/[^.!?]+[.!?]+(?=\s|$)/g) || [raw];
+    const concise = sentences.slice(0, 2).join(" ").trim();
+    return concise.length > 220 ? concise.slice(0, 217).trimEnd() + "..." : concise;
+  }
+  function getCompactLocation(item) {
+    const raw = String(item?.country || item?.region || item?.location || "Global").trim();
+    const cleaned = raw.replace(/\s*\([^)]*\)\s*/g, " ").replace(/\s{2,}/g, " ").trim();
+    return cleaned || "Global";
+  }
   function upgradeNavbarSubmitCta() {
     const candidates = document.querySelectorAll("header button, header a, nav button, nav a");
     candidates.forEach((el) => {
@@ -907,7 +977,6 @@
     let pointerDownTime = 0;
     let movedDistance = 0;
     let suppressClickTile = null;
-
     function measureTile(tile) {
       const dockRect = dock.getBoundingClientRect();
       const tileRect = tile.getBoundingClientRect();
@@ -1025,7 +1094,6 @@
     }
     dockSyncFn = (tile, animate = true) => syncToTile(tile, animate);
     dockClearFn = clearLens;
-
     dock.addEventListener("pointerdown", (e) => {
       if (e.button !== 0 && e.pointerType === "mouse") return;
       const tile = e.target.closest(".cat-tile");
@@ -1148,9 +1216,10 @@
         const cat = item._cat || normalizeCategory(item);
         const title = escapeHtml(item.title || item.name || "Untitled Opportunity");
         const org = escapeHtml(item.organization || item.school || item.host || cat);
-        const desc = escapeHtml(item.description || item.summary || "Verified opportunity curated for UESD SSD students.");
+        const desc = escapeHtml(getCardSummary(item));
         const deadline = escapeHtml(item.deadline || "Check official portal");
-        const country = escapeHtml(item.country || item.region || "Global");
+        const country = escapeHtml(getCompactLocation(item));
+        const fullCountry = escapeHtml(item.country || item.region || "Global");
         const img = escapeHtml(item.image || item.img || item.fallback || FALLBACK_IMAGE);
         const fallbackImg = escapeHtml(item.fallback || FALLBACK_IMAGE);
         const fundingTag = escapeHtml(item.funding || item.badge || cat);
@@ -1171,8 +1240,8 @@
               </div>
               <div class="opp-footer">
                 <div class="opp-meta-stack">
-                  <span class="opp-location-inline">📍 ${country}</span>
-                  <span>⏳ ${deadline}</span>
+                  <span class="opp-location-inline" title="${fullCountry}">📍 ${country}</span>
+                  <span title="${deadline}">⏳ ${deadline}</span>
                 </div>
                 <button type="button" class="btn-details" onclick="openOpportunityModal('${id}')">Details</button>
               </div>
