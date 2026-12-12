@@ -68,6 +68,7 @@
   let s3dIndex = 0;
   let s3dTimer = null;
   let dockSyncFn = null;
+  let dockClearFn = null;
 
   function toggleMobileNav() {
     const menu = document.getElementById("navLinksMenu");
@@ -246,6 +247,13 @@
     const style = document.createElement("style");
     style.id = "vaporDraftsStyles";
     style.textContent = `
+      .category-dock .liquid-dock-lens {
+        opacity: 0;
+        transition: opacity 0.22s ease;
+      }
+      .category-dock.lens-engaged .liquid-dock-lens {
+        opacity: 1;
+      }
       .vapor-shelf-wrap {
         position: relative;
         padding: 22px;
@@ -732,15 +740,26 @@
       }, 1600);
     });
   }
+  function extractArrayCandidate(val) {
+    if (Array.isArray(val) && val.length > 0) return val;
+    if (val && typeof val === "object") {
+      for (const k of ["items", "data", "list", "scholarships", "competitions", "conferences"]) {
+        if (Array.isArray(val[k]) && val[k].length > 0) return val[k];
+      }
+    }
+    return [];
+  }
   function pickArray(candidates) {
     for (const name of candidates) {
-      const val = window[name];
-      if (Array.isArray(val) && val.length > 0) return val;
+      const arr = extractArrayCandidate(window[name]);
+      if (arr.length > 0) return arr;
     }
     return [];
   }
   function normalizeCategory(item, fallbackCategory) {
-    const raw = String(item?.category || item?.type || fallbackCategory || "").toLowerCase();
+    const raw = String(
+      item?.category || item?.type || item?.tab || item?.section || item?.group || fallbackCategory || ""
+    ).toLowerCase();
     if (raw.includes("comp") || raw.includes("challenge") || raw.includes("hackathon")) {
       return "Competitions";
     }
@@ -775,17 +794,24 @@
           );
     const seen = new Set();
     return source.filter((item, idx) => {
-      const key = String(item.id || item.slug || `${item.title || item.name || "item"}-${idx}`).toLowerCase();
+      if (!item || typeof item !== "object") return false;
+      const cat = item._cat || normalizeCategory(item);
+      const baseId = String(item.id || item.slug || item.title || item.name || "item").toLowerCase();
+      const key = `${cat}::${baseId}::${idx}`;
       if (seen.has(key)) return false;
       seen.add(key);
       return true;
     });
   }
   function getItemId(item, idx) {
-    return String(item.id || item.slug || `${item._cat || normalizeCategory(item)}-${idx}`);
+    const cat = item._cat || normalizeCategory(item);
+    const rawId = item.id || item.slug || `${cat}-${idx}`;
+    return `${cat}__${String(rawId)}__${idx}`;
   }
-  function getFilteredOpportunities() {
-    const query = (document.getElementById("searchInput")?.value || "").trim().toLowerCase();
+  function getFilteredOpportunities(ignoreSearch = false) {
+    const query = ignoreSearch
+      ? ""
+      : (document.getElementById("searchInput")?.value || "").trim().toLowerCase();
     const all = getAllOpportunities();
     return all.filter((item, idx) => {
       const cat = item._cat || normalizeCategory(item);
@@ -814,20 +840,33 @@
       return haystack.includes(query);
     });
   }
-  function setActiveDockTile(cat, explicitEl) {
+  function clearDockSelection() {
+    const dock = document.querySelector(".category-dock");
+    const tiles = Array.from(document.querySelectorAll(".category-dock .cat-tile"));
+    tiles.forEach((tile) => tile.classList.remove("active", "lens-near"));
+    if (dock) {
+      dock.classList.remove("lens-engaged", "is-scrubbing");
+    }
+    if (typeof dockClearFn === "function") {
+      dockClearFn();
+    }
+  }
+  function setActiveDockTile(cat, explicitEl, engage = true) {
     const dock = document.querySelector(".category-dock");
     const tiles = Array.from(document.querySelectorAll(".category-dock .cat-tile"));
     tiles.forEach((tile) => tile.classList.remove("active"));
     let targetTile = explicitEl || null;
-    if (!targetTile) {
+    if (!targetTile && cat) {
       targetTile =
         document.querySelector(`.category-dock .cat-tile[data-cat="${CSS.escape(cat)}"]`) ||
-        tiles[0] ||
         null;
     }
-    if (targetTile) targetTile.classList.add("active");
-    if (dock && targetTile && typeof dockSyncFn === "function") {
-      dockSyncFn(targetTile, false);
+    if (targetTile) {
+      targetTile.classList.add("active");
+      if (dock && engage) dock.classList.add("lens-engaged");
+      if (dock && typeof dockSyncFn === "function") {
+        dockSyncFn(targetTile, engage);
+      }
     }
   }
   function initLiquidCategoryDock() {
@@ -835,7 +874,6 @@
     if (!dock) return;
     const tiles = Array.from(dock.querySelectorAll(".cat-tile"));
     if (!tiles.length) return;
-
     let lens = dock.querySelector(".liquid-dock-lens");
     if (!lens) {
       lens = document.createElement("div");
@@ -843,11 +881,10 @@
       lens.setAttribute("aria-hidden", "true");
       dock.insertBefore(lens, dock.firstChild);
     }
-
+    lens.style.opacity = "0";
     const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
     const isStackedGrid = () =>
       window.getComputedStyle(dock).gridTemplateColumns.split(" ").filter(Boolean).length <= 2;
-
     let currentX = 0;
     let currentY = 0;
     let currentW = 0;
@@ -879,7 +916,6 @@
         h: tileRect.height
       };
     }
-
     function applyLensTransform() {
       const stacked = isStackedGrid();
       lens.style.width = `${Math.max(48, currentW)}px`;
@@ -888,7 +924,6 @@
       lens.style.borderRadius = stacked ? "22px" : "";
       lens.style.transform = `translate3d(${currentX.toFixed(2)}px, ${currentY.toFixed(2)}px, 0) scale(${scaleX.toFixed(3)}, ${scaleY.toFixed(3)})`;
     }
-
     function updateNeighborMagnification(centerX) {
       tiles.forEach((tile) => {
         if (!isScrubbing || reduceMotion || isStackedGrid()) {
@@ -902,24 +937,20 @@
         tile.classList.toggle("lens-near", dist < rect.width * 0.68);
       });
     }
-
     function tick() {
       const stiffness = isScrubbing ? 0.34 : 0.22;
       currentX += (targetX - currentX) * stiffness;
       currentY += (targetY - currentY) * stiffness;
       currentW += (targetW - currentW) * stiffness;
       currentH += (targetH - currentH) * stiffness;
-
       const absVx = Math.min(Math.abs(velocityX), 2.4);
       const desiredScaleX = isScrubbing && !reduceMotion ? 1 + absVx * 0.14 : 1;
       const desiredScaleY = isScrubbing && !reduceMotion ? Math.max(0.88, 1 - absVx * 0.05) : 1;
       scaleX += (desiredScaleX - scaleX) * 0.25;
       scaleY += (desiredScaleY - scaleY) * 0.25;
       velocityX *= 0.82;
-
       applyLensTransform();
       updateNeighborMagnification(currentX + currentW / 2);
-
       const settled =
         Math.abs(targetX - currentX) < 0.35 &&
         Math.abs(targetY - currentY) < 0.35 &&
@@ -927,7 +958,6 @@
         Math.abs(targetH - currentH) < 0.35 &&
         Math.abs(desiredScaleX - scaleX) < 0.015 &&
         !isScrubbing;
-
       if (settled) {
         currentX = targetX;
         currentY = targetY;
@@ -941,11 +971,9 @@
       }
       rafId = requestAnimationFrame(tick);
     }
-
     function scheduleTick() {
       if (rafId == null) rafId = requestAnimationFrame(tick);
     }
-
     function syncToTile(tile, animate) {
       if (!tile) return;
       const m = measureTile(tile);
@@ -953,6 +981,8 @@
       targetY = m.y;
       targetW = m.w;
       targetH = m.h;
+      dock.classList.add("lens-engaged");
+      lens.style.opacity = "1";
       if (!initialized || !animate || reduceMotion) {
         currentX = targetX;
         currentY = targetY;
@@ -966,7 +996,16 @@
         scheduleTick();
       }
     }
-
+    function clearLens() {
+      if (rafId != null) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+      initialized = false;
+      isScrubbing = false;
+      dock.classList.remove("lens-engaged", "is-scrubbing");
+      lens.style.opacity = "0";
+    }
     function findClosestTile(clientX, clientY) {
       let best = tiles[0];
       let bestDist = Infinity;
@@ -982,8 +1021,8 @@
       });
       return best;
     }
-
     dockSyncFn = (tile, animate = true) => syncToTile(tile, animate);
+    dockClearFn = clearLens;
 
     dock.addEventListener("pointerdown", (e) => {
       if (e.button !== 0 && e.pointerType === "mouse") return;
@@ -996,7 +1035,8 @@
       lastTime = pointerDownTime;
       movedDistance = 0;
       velocityX = 0;
-      dock.classList.add("is-scrubbing");
+      dock.classList.add("is-scrubbing", "lens-engaged");
+      lens.style.opacity = "1";
       try {
         dock.setPointerCapture(e.pointerId);
       } catch (_) {}
@@ -1007,7 +1047,6 @@
       targetH = m.h;
       scheduleTick();
     });
-
     dock.addEventListener("pointermove", (e) => {
       if (!isScrubbing || e.pointerId !== activePointerId) return;
       const now = performance.now();
@@ -1017,7 +1056,6 @@
       velocityX = dx / dt;
       lastClientX = e.clientX;
       lastTime = now;
-
       const dockRect = dock.getBoundingClientRect();
       const hoverTile = findClosestTile(e.clientX, e.clientY);
       const m = measureTile(hoverTile);
@@ -1031,18 +1069,17 @@
       targetH = m.h;
       scheduleTick();
     });
-
     function finishScrub(e) {
       if (!isScrubbing || (e && e.pointerId !== activePointerId)) return;
       const elapsed = performance.now() - pointerDownTime;
       const wasDrag = movedDistance > 10 || elapsed > 260;
-      const targetTile = e ? findClosestTile(e.clientX, e.clientY) : dock.querySelector(".cat-tile.active") || tiles[0];
-
+      const targetTile = e
+        ? findClosestTile(e.clientX, e.clientY)
+        : dock.querySelector(".cat-tile.active") || tiles[0];
       isScrubbing = false;
       activePointerId = null;
       dock.classList.remove("is-scrubbing");
       tiles.forEach((t) => t.classList.remove("lens-near"));
-
       if (wasDrag && targetTile) {
         suppressClickTile = targetTile;
         targetTile.click();
@@ -1052,10 +1089,8 @@
       }
       syncToTile(targetTile, true);
     }
-
     dock.addEventListener("pointerup", finishScrub);
     dock.addEventListener("pointercancel", finishScrub);
-
     dock.addEventListener(
       "click",
       (e) => {
@@ -1068,20 +1103,17 @@
       },
       true
     );
-
-    const activeOnInit = dock.querySelector(".cat-tile.active") || tiles[0];
-    syncToTile(activeOnInit, false);
-
     window.addEventListener(
       "resize",
       () => {
-        const currentTile = dock.querySelector(".cat-tile.active") || tiles[0];
-        syncToTile(currentTile, false);
+        const currentTile = dock.querySelector(".cat-tile.active");
+        if (currentTile && dock.classList.contains("lens-engaged")) {
+          syncToTile(currentTile, false);
+        }
       },
       { passive: true }
     );
   }
-
   function renderGrid(items) {
     const grid = document.getElementById("oppGrid");
     const heading = document.getElementById("gridHeading");
@@ -1149,10 +1181,12 @@
   }
   function revealCategory(cat, el) {
     selectedCategory = cat || "ALL";
-    setActiveDockTile(selectedCategory, el);
+    const search = document.getElementById("searchInput");
+    if (search) search.value = "";
+    setActiveDockTile(selectedCategory, el, true);
     const panel = document.getElementById("opportunitiesDisclosure");
     if (panel) panel.classList.add("revealed");
-    renderGrid();
+    renderGrid(getFilteredOpportunities(true));
     panel?.scrollIntoView({ behavior: "smooth", block: "nearest" });
   }
   function hideOpportunities() {
@@ -1160,7 +1194,7 @@
   }
   function collapseAllSections() {
     selectedCategory = "ALL";
-    setActiveDockTile("ALL");
+    clearDockSelection();
     const search = document.getElementById("searchInput");
     if (search) search.value = "";
     document.getElementById("opportunitiesDisclosure")?.classList.remove("revealed");
@@ -1185,7 +1219,7 @@
     panel.classList.toggle("revealed", shouldOpen);
     if (id === "resourceDisclosure" && shouldOpen) {
       renderResourceCenter();
-      if (el) setActiveDockTile("Resource Center", el);
+      setActiveDockTile("Resource Center", el, true);
     }
     if (id === "eventsDisclosure" && shouldOpen) {
       renderEventsSection();
@@ -1910,9 +1944,11 @@
     injectHubDynamicStyles();
     upgradeNavbarSubmitCta();
     startHeroRotation();
-    setActiveDockTile("ALL");
     initLiquidCategoryDock();
-    renderGrid();
+    clearDockSelection();
+    const search = document.getElementById("searchInput");
+    if (search) search.addEventListener("input", handleSearchInput);
+    renderGrid(getFilteredOpportunities(true));
     renderResourceCenter();
     renderEventsSection();
     initEventsSlider();
