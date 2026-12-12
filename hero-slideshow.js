@@ -60,6 +60,13 @@
   let queuedTargetIdx = null;
   const readySet = new Set();
 
+  function prefersReducedMotion() {
+    return (
+      typeof window.matchMedia === "function" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    );
+  }
+
   function injectStyles() {
     if (document.getElementById("ssdHeroSlideshowStyles")) return;
     const style = document.createElement("style");
@@ -199,6 +206,12 @@
         }
       }
 
+      /* Reduced-motion fallback */
+      @keyframes heroFadeIn {
+        0% { opacity: 0; }
+        100% { opacity: 1; }
+      }
+
       #heroBg .hero-slide-layer.anim-wind {
         animation: heroWindIn ${DURATION_MS}ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
       }
@@ -219,6 +232,12 @@
       }
       #heroBg .hero-slide-layer.anim-drift {
         animation: heroDriftIn ${DURATION_MS}ms cubic-bezier(0.2, 0.9, 0.3, 1) forwards;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        #heroBg .hero-slide-layer[class*="anim-"] {
+          animation: heroFadeIn 450ms ease forwards;
+        }
       }
     `;
     document.head.appendChild(style);
@@ -303,6 +322,7 @@
     const baseLayer = layers[activeLayerIdx];
     const incomingLayer = layers[1 - activeLayerIdx];
 
+    const effectiveDuration = prefersReducedMotion() ? 450 : DURATION_MS;
     const transitionName =
       forcedTransition && TRANSITIONS.includes(forcedTransition)
         ? forcedTransition
@@ -344,7 +364,7 @@
         queuedTargetIdx = null;
         showSlide(nextQueued);
       }
-    }, DURATION_MS + 40);
+    }, effectiveDuration + 40);
   }
 
   function start() {
@@ -384,8 +404,10 @@
   window.ssdHeroSlideshow = {
     next: (transition) => showSlide(currentSlideIdx + 1, transition),
     goTo: (index, transition) => showSlide(index, transition),
+    stop,
+    restart: start,
     getCurrentIndex: () => currentSlideIdx,
-    getCurrentSlide: () => SLIDES[currentSlideIdx],
-    slides: SLIDES
+    getCurrentSlide: () => ({ ...SLIDES[currentSlideIdx] }),
+    getSlides: () => SLIDES.map((s) => ({ ...s }))
   };
 })();
