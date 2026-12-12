@@ -237,4 +237,5 @@ window.COMPETITION_ITEMS = [
     officialLink: "https://thecleantechchallenge.uk/"
   }
 ];
-```[cite: 5]
+
+window.COMPETITIONS_ITEMS = window.COMPETITION_ITEMS;
