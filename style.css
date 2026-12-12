@@ -18,10 +18,8 @@
     0 34px 68px rgba(6, 43, 30, 0.24),
     inset 0 1px 0 rgba(255, 255, 255, 0.98);
 }
-
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
-
 body {
   font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
   background:
@@ -35,7 +33,6 @@ body {
   position: relative;
   padding-bottom: 0;
 }
-
 .glass-orb {
   position: fixed;
   border-radius: 50%;
@@ -46,7 +43,6 @@ body {
 .orb-green { width: 420px; height: 420px; top: 56%; left: -120px; background: rgba(22, 163, 74, 0.22); }
 .orb-gold { width: 380px; height: 380px; top: 68%; right: -110px; background: rgba(245, 158, 11, 0.20); }
 .orb-mint { width: 460px; height: 460px; bottom: -140px; left: 32%; background: rgba(16, 185, 129, 0.16); }
-
 .hero {
   position: relative;
   min-height: 620px;
@@ -90,7 +86,6 @@ body {
   pointer-events: none;
   display: block;
 }
-
 .navbar {
   position: relative;
   z-index: 5;
@@ -165,7 +160,6 @@ body {
   transition: all 0.2s;
 }
 .nav-cta:hover { background: var(--uesd-gold-bright); color: var(--ink) !important; }
-
 .hero-center {
   position: relative;
   z-index: 4;
@@ -244,7 +238,6 @@ body {
   white-space: nowrap;
 }
 .hero-search-btn:hover { filter: brightness(1.06); transform: translateY(-1px); }
-
 .category-dock-wrap {
   max-width: 1080px;
   margin: -52px auto 0;
@@ -283,7 +276,6 @@ body {
 .cat-icon { font-size: 1.5rem; line-height: 1; }
 .cat-label { font-size: 0.84rem; font-weight: 800; }
 .cat-count { font-size: 0.72rem; font-weight: 700; color: var(--uesd-green); }
-
 .section-wrap {
   position: relative;
   z-index: 2;
@@ -291,7 +283,6 @@ body {
   margin: 44px auto;
   padding: 0 24px;
 }
-
 .welcome-glass-banner {
   position: relative;
   display: grid;
@@ -336,7 +327,6 @@ body {
 .welcome-glass-content h3 { font-family: 'Outfit', sans-serif; font-size: clamp(1.45rem, 2.5vw, 1.95rem); font-weight: 800; color: var(--ink); line-height: 1.15; }
 .welcome-glass-lead { font-size: 0.98rem; font-weight: 700; color: var(--uesd-green); }
 .welcome-glass-copy { font-size: 0.92rem; color: var(--muted); max-width: 72ch; }
-
 .disclosure-panel { display: none; animation: fadeSlideDown 0.28s ease; }
 .disclosure-panel.revealed { display: block; }
 @keyframes fadeSlideDown {
@@ -368,7 +358,6 @@ body {
 }
 .hide-panel-btn:hover { background: var(--uesd-forest); color: #ffffff; }
 .hide-btn-pulse { outline: 3px solid var(--uesd-gold-bright) !important; box-shadow: 0 0 0 6px rgba(251, 191, 36, 0.28) !important; }
-
 .compact-hub-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
 .compact-hub-card {
   background: var(--glass-bg-strong);
@@ -385,7 +374,6 @@ body {
 }
 .compact-hub-card h3 { font-family: 'Outfit', sans-serif; font-size: 1.2rem; font-weight: 800; }
 .compact-hub-card p { font-size: 0.88rem; color: var(--muted); }
-
 .opp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(335px, 1fr)); gap: 24px; }
 .opp-card {
   background: var(--glass-bg);
@@ -469,7 +457,6 @@ body {
   transition: transform 0.2s, filter 0.2s;
 }
 .btn-details:hover { filter: brightness(1.08); transform: translateY(-1px); }
-
 .resource-panel {
   background: var(--glass-bg-strong);
   backdrop-filter: blur(18px) saturate(175%);
@@ -525,7 +512,6 @@ body {
 .guide-section-card h4 { font-family: 'Outfit', sans-serif; font-size: 0.94rem; font-weight: 800; color: var(--uesd-forest); margin-bottom: 6px; }
 .guide-section-card ul { margin-left: 18px; font-size: 0.86rem; color: var(--ink); line-height: 1.58; }
 .guide-section-card li { margin-bottom: 4px; }
-
 .resource-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(275px, 1fr)); gap: 18px; margin-top: 12px; }
 .res-card {
   background: rgba(255, 255, 255, 0.76);
@@ -549,7 +535,6 @@ body {
 .ethics-box { margin-top: 24px; background: rgba(220, 252, 231, 0.55); border-left: 4px solid var(--uesd-green); border-radius: 14px; padding: 18px 20px; font-size: 0.86rem; }
 .ethics-box ul { margin: 8px 0 10px 20px; }
 .ethics-box li { margin-bottom: 4px; }
-
 .crafted-split {
   position: relative;
   background: var(--glass-bg-strong);
@@ -579,7 +564,6 @@ body {
 .stat-card-mini a:hover, .crafted-right a:hover { color: #ffffff !important; }
 .vapor-photo-event { border: none !important; outline: none !important; }
 .vapor-photo-event::after { display: none !important; }
-
 .liquid-forest-footer {
   position: relative;
   z-index: 2;
@@ -607,14 +591,12 @@ body {
 .footer-glass-contact { font-size: 0.94rem; font-weight: 700; color: var(--uesd-mint); text-shadow: 0 2px 12px rgba(4, 24, 17, 0.72); }
 .footer-glass-contact a { color: var(--uesd-gold-bright); font-weight: 800; text-decoration: none; border-bottom: 1.5px solid rgba(251, 191, 36, 0.78); }
 .footer-bottom-copyright { position: relative; z-index: 7; margin-top: 2px; padding: 8px 22px; border-radius: 999px; background: rgba(255, 255, 255, 0.94); border: 1px solid rgba(255, 255, 255, 0.98); font-size: 0.85rem; font-weight: 700; color: var(--uesd-forest); box-shadow: 0 6px 18px rgba(4, 24, 17, 0.16); }
-
 .modal-backdrop { position: fixed; inset: 0; background: rgba(7, 36, 26, 0.52); backdrop-filter: blur(12px); display: none; place-items: center; padding: 18px; z-index: 10000; }
 .modal-backdrop.open { display: grid; }
 .modal-card { background: rgba(255, 255, 255, 0.96); border: 1px solid #ffffff; border-radius: 24px; max-width: 640px; width: 100%; max-height: 88vh; overflow-y: auto; box-shadow: 0 30px 76px rgba(0, 0, 0, 0.28); }
 .modal-card img { width: 100%; height: 185px; object-fit: cover; object-position: center 20%; }
 .modal-inner { padding: 22px 26px 26px; }
 .draft-pre { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 14px; padding: 16px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.86rem; line-height: 1.65; white-space: pre-wrap; color: #0f172a; margin: 12px 0 16px; }
-
 .floating-chat-wrap { position: fixed; left: 20px; bottom: 20px; z-index: 9999; max-width: calc(100vw - 40px); max-height: calc(100vh - 32px); display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; gap: 12px; pointer-events: none; }
 .floating-chat-wrap > * { pointer-events: auto; }
 .chat-panel {
@@ -660,7 +642,6 @@ body {
 .arrow-submit-btn.ready, .arrow-submit-btn:hover { background: #0b6e43; color: #ffffff; border-color: #fbbf24; }
 .yellow-bubble-btn { width: 60px; height: 60px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, 0.88); background: radial-gradient(circle at 30% 25%, #fde047, #f59e0b 78%); color: #111827; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 12px 28px rgba(245, 158, 11, 0.48), inset 0 2px 3px rgba(255, 255, 255, 0.85); animation: gentleFloat 3.2s ease-in-out infinite; }
 @keyframes gentleFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
-
 .back-to-top-btn {
   position: fixed;
   left: 50%;
@@ -690,13 +671,12 @@ body {
 .back-to-top-btn.visible { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
 .back-to-top-btn:hover { color: var(--uesd-gold); transform: translate(-50%, -3px); }
 .back-to-top-btn:focus-visible { outline: 2px solid var(--uesd-gold); outline-offset: 6px; }
-
 @media (max-width: 1120px) { .navbar { flex-wrap: wrap; } .nav-links { flex-wrap: wrap; justify-content: flex-start; } }
 @media (max-width: 900px) {
   .crafted-split { grid-template-columns: 1fr; }
   .welcome-glass-banner { grid-template-columns: 1fr; }
-  .welcome-glass-media { max-height: 220px; }
-  .welcome-glass-content { padding: 22px 20px; }
+  .welcome-glass-media { max-height: 240px; }
+  .welcome-glass-content { padding: 24px 22px; }
   .guides-glass-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 768px) {
@@ -749,18 +729,48 @@ body {
     display: none;
   }
   .category-dock-wrap {
-    margin-top: -36px;
+    max-width: 100%;
+    margin: -34px auto 0;
+    padding: 0 12px;
     position: relative;
     z-index: 12;
   }
   .navbar { padding: 14px 16px; }
   .hero-search-bar { flex-direction: column; align-items: stretch; }
   .category-dock {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2px;
     background: rgba(237, 247, 242, 0.94);
     border: 1px solid rgba(255, 255, 255, 0.92);
   }
+  .cat-tile {
+    padding: 16px 12px;
+  }
   .cat-tile:last-child { grid-column: span 2; }
+  .section-wrap {
+    max-width: 100%;
+    margin: 24px auto;
+    padding: 0 12px;
+  }
+  .welcome-glass-banner {
+    border-radius: 22px;
+  }
+  .welcome-glass-media {
+    min-height: 210px;
+    max-height: 250px;
+  }
+  .welcome-glass-content {
+    padding: 22px 18px;
+    gap: 10px;
+  }
+  .compact-hub-row {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .compact-hub-card {
+    padding: 20px 18px;
+    border-radius: 20px;
+  }
   .opp-grid { grid-template-columns: 1fr; }
   .guides-glass-grid { grid-template-columns: 1fr; gap: 12px; }
   .guide-glass-tile { aspect-ratio: 16 / 9; }
@@ -770,3 +780,6 @@ body {
   .liquid-forest-footer { min-height: 410px; }
   .footer-forest-stage { padding: 48px 18px 66px !important; }
 }
+```[cite: 3]
+
+Remember to bump `./style.css?v=15` in `index.html` after committing so mobile browsers don't serve the cached file.
