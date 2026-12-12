@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./style.css?v=28" />
+  <link rel="stylesheet" href="./style.css?v=29" />
   <style>
     :root {
       color-scheme: light only !important;
@@ -24,6 +24,7 @@
       color: #0b241d !important;
     }
     .glass-orb,
+    .hero-bg,
     .hero-gradient,
     .hero-treeline,
     .welcome-glass-media {
@@ -31,13 +32,15 @@
     }
     .category-dock-wrap {
       position: relative !important;
-      z-index: 50 !important;
+      z-index: 9999 !important;
+      isolation: isolate !important;
       pointer-events: auto !important;
     }
     .category-dock,
-    .category-dock .cat-tile {
+    .category-dock .cat-tile,
+    .category-dock .cat-tile * {
       position: relative !important;
-      z-index: 51 !important;
+      z-index: 10000 !important;
       pointer-events: auto !important;
       cursor: pointer !important;
     }
@@ -80,7 +83,7 @@
     }
     .modal-backdrop.open { display: flex; opacity: 1; pointer-events: auto; }
     .floating-chat-wrap,
-    #chatPanel { z-index: 3000 !important; }
+    #chatPanel { z-index: 11000 !important; }
     #eventModal img { object-fit: cover; object-position: 50% 20%; }
     .disclosure-panel {
       display: none;
@@ -146,7 +149,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      z-index: 4200 !important;
+      z-index: 12000 !important;
       background: rgba(6, 28, 20, 0.44);
       backdrop-filter: blur(14px) saturate(145%);
       -webkit-backdrop-filter: blur(14px) saturate(145%);
@@ -595,15 +598,16 @@
   <script src="./events.js?v=5"></script>
   <script src="./hero-slideshow.js?v=2"></script>
   <script src="./search-popup.js?v=3"></script>
-  <script src="./app.js?v=28"></script>
-  <script src="./monarch.js?v=14"></script>
-  <!-- Unified Dock Bar & Disclosure Controller -->
+  <script src="./app.js?v=29"></script>
+  <script src="./monarch.js?v=15"></script>
+  <!-- Unified Dock Bar & Disclosure Controller (with Coordinate Hit-Test Fallback) -->
   <script>
   (function () {
     "use strict";
     let activeCategory = "ALL";
     let lockOppOpen = false;
     let lockResourceOpen = false;
+    let lastHandledTs = 0;
 
     function applyPanelOpenState(panel, isOpen) {
       if (!panel) return;
@@ -736,10 +740,12 @@
       }, 60);
     };
 
-    // Capture-phase handler intercepts every dock tile click before app.js can toggle it shut
-    document.addEventListener("click", function (e) {
-      const tile = e.target.closest(".category-dock .cat-tile[data-cat]");
+    function activateDockTile(tile) {
       if (!tile) return;
+      const now = Date.now();
+      if (now - lastHandledTs < 180) return;
+      lastHandledTs = now;
+
       const cat = tile.getAttribute("data-cat");
       if (!cat) return;
 
@@ -748,6 +754,9 @@
 
       if (cat === "Resource Center") {
         openResourcePanel();
+        if (typeof origToggleDisclosure === "function") {
+          try { origToggleDisclosure("resourceDisclosure", true, tile); } catch (_) {}
+        }
         setTimeout(() => {
           openResourcePanel();
           document.getElementById("resourceDisclosure")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
@@ -757,14 +766,40 @@
 
       activeCategory = cat;
       openOpportunitiesPanel();
+      if (typeof origRevealCategory === "function") {
+        try { origRevealCategory(cat, tile); } catch (_) {}
+      }
       setTimeout(() => {
         openOpportunitiesPanel();
         renderFallbackGrid(activeCategory);
         document.getElementById("opportunitiesDisclosure")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
       }, 70);
-    }, true);
+    }
 
-    // Watch both panels so app.js cannot silently hide them right after opening
+    // Intercept both direct clicks AND coordinate-matched clicks on .cat-tile
+    function handleGlobalPointerOrClick(e) {
+      const directTile = e.target && e.target.closest ? e.target.closest(".category-dock .cat-tile[data-cat]") : null;
+      if (directTile) {
+        activateDockTile(directTile);
+        return;
+      }
+      const x = typeof e.clientX === "number" ? e.clientX : (e.touches && e.touches[0] ? e.touches[0].clientX : null);
+      const y = typeof e.clientY === "number" ? e.clientY : (e.touches && e.touches[0] ? e.touches[0].clientY : null);
+      if (x === null || y === null) return;
+
+      const tiles = document.querySelectorAll(".category-dock .cat-tile[data-cat]");
+      for (const tile of tiles) {
+        const r = tile.getBoundingClientRect();
+        if (r.width > 0 && r.height > 0 && x >= r.left && x <= r.right && y >= r.top && y <= r.bottom) {
+          activateDockTile(tile);
+          break;
+        }
+      }
+    }
+
+    document.addEventListener("pointerdown", handleGlobalPointerOrClick, true);
+    document.addEventListener("click", handleGlobalPointerOrClick, true);
+
     document.addEventListener("DOMContentLoaded", function () {
       const oppPanel = document.getElementById("opportunitiesDisclosure");
       const resPanel = document.getElementById("resourceDisclosure");
