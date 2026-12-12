@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./style.css?v=33" />
+  <link rel="stylesheet" href="./style.css?v=34" />
   <style>
     :root {
       color-scheme: light only !important;
@@ -213,6 +213,31 @@
       text-transform: uppercase;
       letter-spacing: 0.04em;
       margin-bottom: 2px;
+    }
+    .ssd-detail-list,
+    .ssd-detail-steps {
+      margin: 4px 0 0 18px;
+      padding: 0;
+      display: grid;
+      gap: 4px;
+    }
+    .ssd-detail-list {
+      list-style: disc;
+    }
+    .ssd-detail-steps {
+      list-style: decimal;
+    }
+    .ssd-detail-block-title {
+      display: block;
+      font-weight: 800;
+      color: #065f46;
+      font-size: 0.84rem;
+      margin-bottom: 4px;
+    }
+    .ssd-detail-note-group + .ssd-detail-note-group {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed #cbd5e1;
     }
     #detailModal.open,
     #resourceModal.open,
@@ -671,8 +696,8 @@
   <script src="./events.js?v=5"></script>
   <script src="./hero-slideshow.js?v=2"></script>
   <script src="./search-popup.js?v=3"></script>
-  <script src="./app.js?v=33"></script>
-  <script src="./monarch.js?v=19"></script>
+  <script src="./app.js?v=34"></script>
+  <script src="./monarch.js?v=20"></script>
   <!-- Unified Dock Bar, 3-Column Fallback, Scroll-to-Top & Details Modal Controller -->
   <script>
   (function () {
@@ -681,6 +706,125 @@
     let lockOppOpen = false;
     let lockResourceOpen = false;
     let lastHandledTs = 0;
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function stripUrls(str) {
+      return String(str || "")
+        .replace(/https?:\/\/\S+/gi, "")
+        .replace(/\bVisit the Official Webpage\s*:?\s*/gi, "")
+        .replace(/\s{2,}/g, " ")
+        .trim();
+    }
+
+    function splitBulletItems(raw) {
+      const cleaned = String(raw || "")
+        .replace(/\s+-\s+/g, "\n")
+        .replace(/^\s*[-•]\s*/gm, "");
+      return cleaned
+        .split(/\n+/)
+        .map((s) => s.trim())
+        .filter(Boolean);
+    }
+
+    function splitNumberedSteps(raw) {
+      const normalized = String(raw || "")
+        .replace(/(?:^|\s)(\d+)\.\s+/g, "\n$1. ")
+        .trim();
+      return normalized
+        .split(/\n+/)
+        .map((line) => line.replace(/^\d+\.\s*/, "").trim())
+        .filter(Boolean);
+    }
+
+    function parseScholarshipNotes(notesText) {
+      const text = String(notesText || "").trim();
+      if (!text) return null;
+
+      const markerRegex = /(Requirements|Budget|How to Apply|For More Information)\s*[-:]?\s*/gi;
+      const matches = [];
+      let m;
+      while ((m = markerRegex.exec(text)) !== null) {
+        matches.push({
+          label: m[1].toLowerCase(),
+          start: m.index,
+          contentStart: markerRegex.lastIndex
+        });
+      }
+      if (!matches.length) return null;
+
+      const sections = {
+        requirements: "",
+        budget: "",
+        howToApply: "",
+        forMoreInfo: ""
+      };
+
+      for (let i = 0; i < matches.length; i++) {
+        const cur = matches[i];
+        const end = i + 1 < matches.length ? matches[i + 1].start : text.length;
+        const slice = text.slice(cur.contentStart, end).trim();
+        if (cur.label === "requirements") sections.requirements = slice;
+        else if (cur.label === "budget") sections.budget = slice;
+        else if (cur.label === "how to apply") sections.howToApply = slice;
+        else if (cur.label === "for more information") sections.forMoreInfo = slice;
+      }
+      return sections;
+    }
+
+    function renderScholarshipNotesHtml(item) {
+      const rawNotes = formatFieldList(item.notes || item.tips || item.eligibility || item.requirements);
+      const parsed = parseScholarshipNotes(rawNotes);
+
+      if (!parsed) {
+        const bullets = splitBulletItems(rawNotes);
+        if (!bullets.length) return "";
+        return `<div class="ssd-detail-note-group">
+          <span class="ssd-detail-block-title">Requirements</span>
+          <ul class="ssd-detail-list">${bullets.map((b) => `<li>${escapeHtml(b)}</li>`).join("")}</ul>
+        </div>`;
+      }
+
+      const blocks = [];
+
+      if (parsed.requirements) {
+        const reqItems = splitBulletItems(parsed.requirements);
+        blocks.push(`<div class="ssd-detail-note-group">
+          <span class="ssd-detail-block-title">Requirements</span>
+          <ul class="ssd-detail-list">${reqItems.map((b) => `<li>${escapeHtml(b)}</li>`).join("")}</ul>
+        </div>`);
+      }
+
+      if (parsed.budget) {
+        const budgetItems = splitBulletItems(parsed.budget);
+        blocks.push(`<div class="ssd-detail-note-group">
+          <span class="ssd-detail-block-title">Budget</span>
+          <ul class="ssd-detail-list">${budgetItems.map((b) => `<li>${escapeHtml(b)}</li>`).join("")}</ul>
+        </div>`);
+      }
+
+      if (parsed.howToApply) {
+        const steps = splitNumberedSteps(parsed.howToApply);
+        blocks.push(`<div class="ssd-detail-note-group">
+          <span class="ssd-detail-block-title">How to Apply</span>
+          <ol class="ssd-detail-steps">${steps.map((s) => `<li>${escapeHtml(s)}</li>`).join("")}</ol>
+        </div>`);
+      }
+
+      const infoClean = stripUrls(parsed.forMoreInfo);
+      blocks.push(`<div class="ssd-detail-note-group">
+        <span class="ssd-detail-block-title">For More Information</span>
+        <div>${escapeHtml(infoClean || "Use the Visit Official Portal button below for full guidelines and application forms.")}</div>
+      </div>`);
+
+      return blocks.join("");
+    }
 
     function clearDockActiveState() {
       document.querySelectorAll(".category-dock .cat-tile").forEach((tile) => {
@@ -823,6 +967,21 @@
     }
 
     function buildStructuredNotes(item, category) {
+      if (category === "Scholarship") {
+        const rows = [];
+        const fundingInfo = formatFieldList(item.funding || item.badge || item.award || item.benefits);
+        const notesHtml = renderScholarshipNotesHtml(item);
+        if (fundingInfo) {
+          rows.push(`<div class="ssd-detail-row"><strong>Funding, Prizes &amp; Benefits</strong>${escapeHtml(fundingInfo)}</div>`);
+        }
+        if (notesHtml) {
+          rows.push(`<div class="ssd-detail-row">${notesHtml}</div>`);
+        }
+        if (rows.length) {
+          return `<div class="ssd-detail-sections">${rows.join("")}</div>`;
+        }
+      }
+
       const rows = [];
       const organizer = formatFieldList(item.organizer || item.host || item.provider || item.institution);
       const formatInfo = formatFieldList(item.format || item.mode || item.location || item.venue);
@@ -831,19 +990,19 @@
       const eligibilityInfo = formatFieldList(item.eligibility || item.requirements || item.whoCanApply || item.criteria);
       const notesInfo = formatFieldList(item.notes || item.tips || item.deadlineNotes || item.applicationNotes);
 
-      if (organizer) rows.push(`<div class="ssd-detail-row"><strong>Organizer / Host</strong>${organizer}</div>`);
-      if (formatInfo) rows.push(`<div class="ssd-detail-row"><strong>Format &amp; Setting</strong>${formatInfo}</div>`);
-      if (fundingInfo) rows.push(`<div class="ssd-detail-row"><strong>Funding, Prizes &amp; Benefits</strong>${fundingInfo}</div>`);
-      if (tracksInfo) rows.push(`<div class="ssd-detail-row"><strong>Focus Areas &amp; Tracks</strong>${tracksInfo}</div>`);
-      if (eligibilityInfo) rows.push(`<div class="ssd-detail-row"><strong>Eligibility &amp; Requirements</strong>${eligibilityInfo}</div>`);
-      if (notesInfo) rows.push(`<div class="ssd-detail-row"><strong>Important Notes</strong>${notesInfo}</div>`);
+      if (organizer) rows.push(`<div class="ssd-detail-row"><strong>Organizer / Host</strong>${escapeHtml(organizer)}</div>`);
+      if (formatInfo) rows.push(`<div class="ssd-detail-row"><strong>Format &amp; Setting</strong>${escapeHtml(formatInfo)}</div>`);
+      if (fundingInfo) rows.push(`<div class="ssd-detail-row"><strong>Funding, Prizes &amp; Benefits</strong>${escapeHtml(fundingInfo)}</div>`);
+      if (tracksInfo) rows.push(`<div class="ssd-detail-row"><strong>Focus Areas &amp; Tracks</strong>${escapeHtml(tracksInfo)}</div>`);
+      if (eligibilityInfo) rows.push(`<div class="ssd-detail-row"><strong>Eligibility &amp; Requirements</strong>${escapeHtml(eligibilityInfo)}</div>`);
+      if (notesInfo) rows.push(`<div class="ssd-detail-row"><strong>Important Notes</strong>${escapeHtml(notesInfo)}</div>`);
 
       if (!rows.length) {
         const fallbackText =
           category === "Competitions"
             ? "Open to student and early-career innovators aligned with sustainability tracks. Review team size, pitch/proposal deliverables, and judging rubrics on the official portal before submitting."
             : "Open to students, researchers, and practitioners in sustainability fields. Confirm registration tiers, travel/fellowship support, and abstract or session deadlines on the official portal.";
-        rows.push(`<div class="ssd-detail-row"><strong>Overview &amp; Next Steps</strong>${fallbackText}</div>`);
+        rows.push(`<div class="ssd-detail-row"><strong>Overview &amp; Next Steps</strong>${escapeHtml(fallbackText)}</div>`);
       }
 
       return `<div class="ssd-detail-sections">${rows.join("")}</div>`;
