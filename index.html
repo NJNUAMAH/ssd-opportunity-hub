@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./style.css?v=30" />
+  <link rel="stylesheet" href="./style.css?v=31" />
   <style>
     :root {
       color-scheme: light only !important;
@@ -44,6 +44,18 @@
       pointer-events: auto !important;
       cursor: pointer !important;
     }
+    /* Keep search dropdown / popup above the category dock */
+    .search-results-dropdown,
+    .search-popup,
+    .hero-search-results,
+    #searchResults,
+    #searchDropdown,
+    [id*="searchPopup"],
+    [id*="searchResults"],
+    [class*="search-dropdown"],
+    [class*="search-popup"] {
+      z-index: 10600 !important;
+    }
     .category-dock,
     .category-dock .cat-tile,
     .hero-search-bar,
@@ -68,6 +80,13 @@
     }
     .category-dock .cat-count {
       color: #047857 !important;
+    }
+    /* Explicit inactive state so hiding always strips active highlight */
+    .category-dock .cat-tile.ssd-cleared,
+    .category-dock .cat-tile:not(.active):not(.is-active):not(.selected) {
+      background: transparent !important;
+      box-shadow: none !important;
+      border-color: transparent !important;
     }
     .hero-search-bar input {
       background: transparent !important;
@@ -613,8 +632,8 @@
   <script src="./events.js?v=5"></script>
   <script src="./hero-slideshow.js?v=2"></script>
   <script src="./search-popup.js?v=3"></script>
-  <script src="./app.js?v=30"></script>
-  <script src="./monarch.js?v=16"></script>
+  <script src="./app.js?v=31"></script>
+  <script src="./monarch.js?v=17"></script>
   <!-- Unified Dock Bar, 3-Column Fallback & Details Modal Controller -->
   <script>
   (function () {
@@ -627,11 +646,22 @@
     function clearDockActiveState() {
       document.querySelectorAll(".category-dock .cat-tile").forEach((tile) => {
         tile.classList.remove("active", "is-active", "selected");
+        tile.classList.add("ssd-cleared");
         tile.removeAttribute("aria-pressed");
+        tile.removeAttribute("aria-selected");
+        tile.removeAttribute("data-active");
         tile.style.removeProperty("background");
+        tile.style.removeProperty("background-color");
+        tile.style.removeProperty("background-image");
         tile.style.removeProperty("box-shadow");
         tile.style.removeProperty("border-color");
       });
+    }
+
+    function sweepDockClear() {
+      clearDockActiveState();
+      setTimeout(clearDockActiveState, 40);
+      setTimeout(clearDockActiveState, 160);
     }
 
     function applyPanelOpenState(panel, isOpen) {
@@ -658,7 +688,7 @@
     function closeOpportunitiesPanel() {
       lockOppOpen = false;
       applyPanelOpenState(document.getElementById("opportunitiesDisclosure"), false);
-      clearDockActiveState();
+      sweepDockClear();
     }
 
     function openResourcePanel() {
@@ -669,7 +699,7 @@
     function closeResourcePanel() {
       lockResourceOpen = false;
       applyPanelOpenState(document.getElementById("resourceDisclosure"), false);
-      clearDockActiveState();
+      sweepDockClear();
     }
 
     function getItemsForCategory(cat) {
@@ -869,6 +899,7 @@
       if (!cat) return;
 
       clearDockActiveState();
+      tile.classList.remove("ssd-cleared");
       tile.classList.add("active");
 
       if (cat === "Resource Center") {
@@ -896,6 +927,19 @@
     }
 
     function handleGlobalPointerOrClick(e) {
+      const hideBtn = e.target && e.target.closest ? e.target.closest(".hide-panel-btn") : null;
+      if (hideBtn) {
+        const panel = hideBtn.closest(".disclosure-panel");
+        if (panel && panel.id === "opportunitiesDisclosure") {
+          lockOppOpen = false;
+        }
+        if (panel && panel.id === "resourceDisclosure") {
+          lockResourceOpen = false;
+        }
+        sweepDockClear();
+        return;
+      }
+
       const directTile = e.target && e.target.closest ? e.target.closest(".category-dock .cat-tile[data-cat]") : null;
       if (directTile) {
         activateDockTile(directTile);
@@ -952,6 +996,8 @@
         new MutationObserver(() => {
           if (lockOppOpen && getComputedStyle(oppPanel).display === "none") {
             applyPanelOpenState(oppPanel, true);
+          } else if (!lockOppOpen && getComputedStyle(oppPanel).display === "none") {
+            clearDockActiveState();
           }
         }).observe(oppPanel, { attributes: true, attributeFilter: ["class", "style"] });
       }
