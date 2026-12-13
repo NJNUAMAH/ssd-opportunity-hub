@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./style.css?v=36" />
+  <link rel="stylesheet" href="./style.css?v=37" />
   <style>
     :root {
       color-scheme: light only !important;
@@ -291,7 +291,7 @@
       cursor: pointer;
     }
 
-    /* Borderless Image-Adaptive Liquid Glass Modals */
+    /* Borderless Image-Adaptive Liquid Glass Modals (Fixed layer stacking & no fixed-inset bleed) */
     #detailModal.open,
     #resourceModal.open,
     #submitOpportunityModal.open,
@@ -338,7 +338,7 @@
           180deg,
           rgba(var(--mg2-r), var(--mg2-g), var(--mg2-b), 0.34) 0%,
           rgba(var(--mg-r), var(--mg-g), var(--mg-b), 0.28) 52%,
-          rgba(244, 249, 246, 0.72) 100%
+          rgba(244, 249, 246, 0.76) 100%
         ) !important;
       backdrop-filter: blur(28px) saturate(175%) !important;
       -webkit-backdrop-filter: blur(28px) saturate(175%) !important;
@@ -346,37 +346,36 @@
     .modal-backdrop .modal-card::-webkit-scrollbar {
       display: none;
     }
-    /* Ambient blurred wash of the exact opportunity photo behind all content */
+    /* Scoped to the modal-card bounds (not fixed to viewport) */
     .modal-backdrop .modal-card::before {
       content: "";
-      position: fixed;
-      inset: 0;
-      z-index: -2;
+      position: absolute;
+      inset: -16px;
+      z-index: 0;
       pointer-events: none;
       background-image: var(--ssd-bg-img);
       background-size: cover;
       background-position: center;
       filter: blur(44px) saturate(1.55) brightness(1.14);
-      transform: scale(1.18);
+      transform: scale(1.14);
       opacity: 0.52;
     }
-    /* Soft liquid-glass scrim so every line of text stays sharp & legible */
     .modal-backdrop .modal-card::after {
       content: "";
-      position: fixed;
+      position: absolute;
       inset: 0;
-      z-index: -1;
+      z-index: 1;
       pointer-events: none;
       background: linear-gradient(
         180deg,
         rgba(255, 255, 255, 0.44) 0%,
         rgba(248, 252, 250, 0.68) 45%,
-        rgba(244, 250, 247, 0.80) 100%
+        rgba(244, 250, 247, 0.82) 100%
       );
     }
     .modal-backdrop .modal-card > img {
       position: relative;
-      z-index: 1;
+      z-index: 2;
       width: 100%;
       flex: 0 0 auto;
       min-height: 200px;
@@ -389,7 +388,7 @@
     }
     .modal-backdrop .modal-card .modal-inner {
       position: relative;
-      z-index: 1;
+      z-index: 2;
       flex: 1 0 auto;
       background: transparent !important;
       border: none !important;
@@ -403,7 +402,7 @@
       color: #0c261f !important;
     }
     .modal-backdrop .modal-card .ssd-detail-row {
-      background: rgba(255, 255, 255, 0.54) !important;
+      background: rgba(255, 255, 255, 0.56) !important;
       backdrop-filter: blur(14px) saturate(140%);
       -webkit-backdrop-filter: blur(14px) saturate(140%);
       border: none !important;
@@ -419,7 +418,7 @@
       max-height: 44vh;
       overflow-y: auto;
       white-space: pre-wrap;
-      background: rgba(255, 255, 255, 0.56) !important;
+      background: rgba(255, 255, 255, 0.58) !important;
       backdrop-filter: blur(14px) saturate(140%);
       -webkit-backdrop-filter: blur(14px) saturate(140%);
       border: none !important;
@@ -430,7 +429,7 @@
     }
     .modal-backdrop .modal-card .res-badge,
     .modal-backdrop .modal-card #mSchool {
-      background: rgba(255, 255, 255, 0.68) !important;
+      background: rgba(255, 255, 255, 0.72) !important;
       color: rgb(var(--ssd-tint-ink)) !important;
       border: none !important;
       box-shadow: none !important;
@@ -438,7 +437,7 @@
       -webkit-backdrop-filter: blur(10px);
     }
     .modal-backdrop .modal-card .btn-outline-uesd {
-      background: rgba(255, 255, 255, 0.58) !important;
+      background: rgba(255, 255, 255, 0.62) !important;
       border: none !important;
       color: #091d17 !important;
     }
@@ -886,8 +885,8 @@
   <script src="./events.js?v=5"></script>
   <script src="./hero-slideshow.js?v=2"></script>
   <script src="./search-popup.js?v=13"></script>
-  <script src="./app.js?v=38"></script>
-  <script src="./monarch.js?v=22"></script>
+  <script src="./app.js?v=39"></script>
+  <script src="./monarch.js?v=23"></script>
   <!-- Unified Dock Bar, 3-Column Fallback, Scroll-to-Top & Details Modal Controller -->
   <script>
   (function () {
@@ -896,6 +895,7 @@
     let lockOppOpen = false;
     let lockResourceOpen = false;
     let lastDetailTriggerTs = 0;
+
     function getDataPools() {
       const s = typeof SCHOLARSHIP_ITEMS !== "undefined" && Array.isArray(SCHOLARSHIP_ITEMS)
         ? SCHOLARSHIP_ITEMS
@@ -919,6 +919,7 @@
         { items: f, label: "Conferences and Workshops" }
       ];
     }
+
     function resolveItemImage(item) {
       if (!item || typeof item !== "object") return "./images/campus-uesd.jpeg";
       const candidates = [item.image, item.img, item.photo, item.cover, item.banner, item.thumbnail];
@@ -927,6 +928,7 @@
       }
       return "./images/campus-uesd.jpeg";
     }
+
     function escapeHtml(str) {
       return String(str || "")
         .replace(/&/g, "&amp;")
@@ -934,6 +936,7 @@
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;");
     }
+
     function stripUrls(str) {
       return String(str || "")
         .replace(/https?:\/\/\S+/gi, "")
@@ -941,6 +944,7 @@
         .replace(/\s{2,}/g, " ")
         .trim();
     }
+
     function isSafeHttpUrl(raw) {
       const val = String(raw || "").trim();
       if (!val || val === "#") return false;
@@ -951,6 +955,7 @@
         return false;
       }
     }
+
     function setOfficialLinkState(linkEl, rawUrl) {
       if (!linkEl) return;
       if (isSafeHttpUrl(rawUrl)) {
@@ -965,12 +970,14 @@
         linkEl.style.opacity = "0.5";
       }
     }
+
     function summarizeCardCopy(item) {
       const raw = String(item.shortDescription || item.summary || item.description || "").trim();
       if (!raw) return "";
       const firstSentence = raw.split(/(?<=[.!?])\s+/)[0] || raw;
       return firstSentence.length > 190 ? firstSentence.slice(0, 187).trimEnd() + "..." : firstSentence;
     }
+
     function splitBulletItems(raw) {
       return String(raw || "")
         .replace(/\r\n?/g, "\n")
@@ -978,6 +985,7 @@
         .map((s) => s.replace(/^\s*[-•*]\s*/, "").trim())
         .filter(Boolean);
     }
+
     function splitNumberedSteps(raw) {
       return String(raw || "")
         .replace(/\r\n?/g, "\n")
@@ -985,10 +993,12 @@
         .map((line) => line.replace(/^\d+\.\s*/, "").trim())
         .filter(Boolean);
     }
+
     function formatFieldList(val) {
       if (Array.isArray(val)) return val.filter(Boolean).join("\n");
       return val ? String(val).trim() : "";
     }
+
     function parseStructuredNotes(notesText) {
       const text = String(notesText || "").replace(/\r\n?/g, "\n").trim();
       if (!text) return null;
@@ -1040,6 +1050,7 @@
         sections.requirements || sections.budget || sections.howToApply || sections.forMoreInfo;
       return hasAny ? sections : null;
     }
+
     function renderStructuredNotesHtml(item, category) {
       const rawNotes = formatFieldList(item.notes || item.tips || item.eligibility || item.requirements);
       const parsed = parseStructuredNotes(rawNotes);
@@ -1102,6 +1113,7 @@
       </div>`);
       return blocks.join("");
     }
+
     function hideStrayDockIndicators() {
       const dock = document.querySelector(".category-dock");
       if (!dock) return;
@@ -1114,6 +1126,7 @@
         el.style.setProperty("pointer-events", "none", "important");
       });
     }
+
     function clearDockActiveState() {
       document.querySelectorAll(".category-dock .cat-tile").forEach((tile) => {
         tile.classList.remove("active", "is-active", "selected", "current");
@@ -1136,6 +1149,7 @@
       });
       hideStrayDockIndicators();
     }
+
     function sweepDockClear() {
       clearDockActiveState();
       requestAnimationFrame(clearDockActiveState);
@@ -1143,16 +1157,19 @@
       setTimeout(clearDockActiveState, 160);
       setTimeout(clearDockActiveState, 320);
     }
+
     function isPanelVisible(panel) {
       if (!panel) return false;
       if (panel.classList.contains("is-closed")) return false;
       const style = getComputedStyle(panel);
       return style.display !== "none" && style.visibility !== "hidden" && Number(style.opacity || 1) > 0;
     }
+
     function hasAnyOpenDisclosurePanel() {
       const ids = ["opportunitiesDisclosure", "eventsDisclosure", "resourceDisclosure", "aboutDisclosure"];
       return ids.some((id) => isPanelVisible(document.getElementById(id)));
     }
+
     function scrollToTopIfNoPanelsOpen() {
       requestAnimationFrame(() => {
         if (!hasAnyOpenDisclosurePanel()) {
@@ -1160,6 +1177,7 @@
         }
       });
     }
+
     function applyPanelOpenState(panel, isOpen) {
       if (!panel) return;
       if (isOpen) {
@@ -1175,26 +1193,31 @@
         panel.style.setProperty("display", "none", "important");
       }
     }
+
     function openOpportunitiesPanel() {
       lockOppOpen = true;
       applyPanelOpenState(document.getElementById("opportunitiesDisclosure"), true);
     }
+
     function closeOpportunitiesPanel() {
       lockOppOpen = false;
       applyPanelOpenState(document.getElementById("opportunitiesDisclosure"), false);
       sweepDockClear();
       scrollToTopIfNoPanelsOpen();
     }
+
     function openResourcePanel() {
       lockResourceOpen = true;
       applyPanelOpenState(document.getElementById("resourceDisclosure"), true);
     }
+
     function closeResourcePanel() {
       lockResourceOpen = false;
       applyPanelOpenState(document.getElementById("resourceDisclosure"), false);
       sweepDockClear();
       scrollToTopIfNoPanelsOpen();
     }
+
     function getItemsForCategory(cat) {
       const pools = getDataPools();
       if (cat === "Scholarship") return pools[0].items;
@@ -1202,6 +1225,7 @@
       if (cat === "Conferences and Workshops") return pools[2].items;
       return pools[0].items.concat(pools[1].items, pools[2].items);
     }
+
     function isEmptyStateGrid(grid) {
       if (!grid || grid.children.length === 0) return true;
       const visibleChildren = Array.from(grid.children).filter(
@@ -1215,6 +1239,7 @@
         text.includes("no opportunities matched")
       );
     }
+
     function normalizeTitleKey(str) {
       return String(str || "")
         .replace(/…|\.{3,}/g, " ")
@@ -1224,6 +1249,7 @@
         .toLowerCase()
         .replace(/\s+/g, " ");
     }
+
     function findOpportunityByKey(keyOrTitle) {
       if (keyOrTitle === null || keyOrTitle === undefined || keyOrTitle === "") return null;
       const pools = getDataPools();
@@ -1281,6 +1307,7 @@
       }
       return null;
     }
+
     function extractRowKey(rowEl) {
       if (!rowEl) return "";
       const directAttr =
@@ -1303,6 +1330,7 @@
       clone.querySelectorAll(".deadline, [class*='deadline'], [class*='date'], .badge, [class*='badge'], button, svg").forEach((n) => n.remove());
       return (clone.textContent || "").replace(/\s+/g, " ").trim();
     }
+
     function clearModalInlineLocks(modal) {
       if (!modal) return;
       modal.style.removeProperty("display");
@@ -1311,6 +1339,7 @@
       modal.style.removeProperty("pointer-events");
       modal.style.removeProperty("z-index");
     }
+
     function closeBriefingModalSoft() {
       const cbModal = document.getElementById("categoryBriefingModal");
       if (!cbModal) return;
@@ -1318,6 +1347,7 @@
       clearModalInlineLocks(cbModal);
       cbModal.style.setProperty("display", "none", "important");
     }
+
     function closeSearchPopupsSoft() {
       const popups = document.querySelectorAll(
         ".search-results-dropdown, .search-popup, .hero-search-results, #searchPopup, #searchResults, #searchDropdown, [id*='searchPopup'], [id*='searchResults'], [class*='search-dropdown'], [class*='search-popup']"
@@ -1327,6 +1357,7 @@
         p.style.setProperty("display", "none", "important");
       });
     }
+
     function buildStructuredNotes(item, category) {
       if (category === "Scholarship" || category === "Competitions") {
         const rows = [];
@@ -1364,6 +1395,7 @@
       }
       return `<div class="ssd-detail-sections">${rows.join("")}</div>`;
     }
+
     function forceShowModal(modal) {
       if (!modal) return;
       clearModalInlineLocks(modal);
@@ -1381,6 +1413,7 @@
         card.style.setProperty("visibility", "visible", "important");
       }
     }
+
     function populateAndShowDetailModal(entry) {
       const modal = document.getElementById("detailModal");
       if (!modal || !entry || !entry.item) return false;
@@ -1420,6 +1453,7 @@
       forceShowModal(modal);
       return true;
     }
+
     function populateBriefingFallback(cat) {
       const cbModal = document.getElementById("categoryBriefingModal");
       if (!cbModal) return;
@@ -1448,6 +1482,7 @@
         }).join("");
       }
     }
+
     function forceCloseDetailModal() {
       const modal = document.getElementById("detailModal");
       if (!modal) return;
@@ -1458,6 +1493,7 @@
         document.activeElement.blur();
       }
     }
+
     const origCloseModal = window.closeModal;
     window.closeModal = function () {
       if (typeof origCloseModal === "function") {
@@ -1465,6 +1501,7 @@
       }
       forceCloseDetailModal();
     };
+
     const origCloseCategoryBriefing = window.closeCategoryBriefing;
     window.closeCategoryBriefing = function () {
       if (typeof origCloseCategoryBriefing === "function") {
@@ -1472,6 +1509,7 @@
       }
       closeBriefingModalSoft();
     };
+
     const origOpenCategoryBriefing = window.openCategoryBriefing;
     window.openCategoryBriefing = function (cat) {
       const cbModal = document.getElementById("categoryBriefingModal");
@@ -1486,6 +1524,7 @@
         forceShowModal(cbModal);
       }
     };
+
     const origHideOpportunities = window.hideOpportunities;
     window.hideOpportunities = function () {
       if (typeof origHideOpportunities === "function") {
@@ -1493,6 +1532,7 @@
       }
       closeOpportunitiesPanel();
     };
+
     const origCollapseAllSections = window.collapseAllSections;
     window.collapseAllSections = function () {
       lockOppOpen = false;
@@ -1505,6 +1545,7 @@
       sweepDockClear();
       scrollToTopIfNoPanelsOpen();
     };
+
     const origToggleDisclosure = window.toggleDisclosure;
     window.toggleDisclosure = function (id, forceState, el) {
       const panel = document.getElementById(id);
@@ -1524,6 +1565,7 @@
         scrollToTopIfNoPanelsOpen();
       }
     };
+
     const origRevealCategory = window.revealCategory;
     window.revealCategory = function (cat, el) {
       activeCategory = cat || "ALL";
@@ -1537,6 +1579,7 @@
         document.getElementById("opportunitiesDisclosure")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
       }, 60);
     };
+
     const origOpenDetail = window.openDetailModal;
     window.openDetailModal = function (arg) {
       const key = typeof arg === "object" && arg !== null
@@ -1563,6 +1606,7 @@
         forceShowModal(modal);
       }
     };
+
     function renderFallbackGrid(cat) {
       const grid = document.getElementById("oppGrid");
       const heading = document.getElementById("gridHeading");
@@ -1606,6 +1650,7 @@
         </article>`;
       }).join("");
     }
+
     function activateDockTile(tile) {
       if (!tile) return;
       const cat = tile.getAttribute("data-cat");
@@ -1633,6 +1678,7 @@
         document.getElementById("opportunitiesDisclosure")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
       }, 70);
     }
+
     function handleGlobalPointerOrClick(e) {
       const detailModal = document.getElementById("detailModal");
       if (detailModal && detailModal.classList.contains("open")) {
@@ -1669,6 +1715,7 @@
         activateDockTile(directTile);
       }
     }
+
     document.addEventListener("keydown", function (e) {
       const roleBtn = e.target && e.target.closest ? e.target.closest(".nav-links a[role='button']") : null;
       if (roleBtn && (e.key === "Enter" || e.key === " ")) {
@@ -1685,7 +1732,9 @@
         closeSearchPopupsSoft();
       }
     });
+
     document.addEventListener("click", handleGlobalPointerOrClick, true);
+
     document.addEventListener("click", function (e) {
       const searchPopup = e.target && e.target.closest
         ? e.target.closest(".search-results-dropdown, .search-popup, .hero-search-results, #searchPopup, #searchResults, #searchDropdown, [id*='searchPopup'], [id*='searchResults'], [class*='search-dropdown'], [class*='search-popup']")
@@ -1781,6 +1830,7 @@
         }
       }, 30);
     }, false);
+
     document.addEventListener("DOMContentLoaded", function () {
       const dock = document.querySelector(".category-dock");
       if (dock) {
@@ -1829,6 +1879,7 @@
       let velocityX = 0;
       let isHovering = false;
       let rafId = null;
+
       function getTileMetrics(tile) {
         const dockRect = dock.getBoundingClientRect();
         const r = tile.getBoundingClientRect();
@@ -1838,6 +1889,7 @@
           w: r.width + pad * 2
         };
       }
+
       function step() {
         const stiffness = 0.16;
         const damping = 0.74;
@@ -1855,9 +1907,11 @@
           rafId = null;
         }
       }
+
       function startLoop() {
         if (!rafId) rafId = requestAnimationFrame(step);
       }
+
       dock.addEventListener("pointermove", function (e) {
         const tile = e.target && e.target.closest ? e.target.closest(".cat-tile") : null;
         if (!tile) return;
@@ -1883,12 +1937,14 @@
         `;
         startLoop();
       });
+
       dock.addEventListener("pointerleave", function () {
         isHovering = false;
         dock.classList.remove("is-lens-active");
         startLoop();
       });
     }
+
     if (document.readyState === "loading") {
       document.addEventListener("DOMContentLoaded", initLiquidDockLens);
     } else {
@@ -1908,6 +1964,7 @@
       { p1: [112, 82, 162],  p2: [224, 214, 244] },
       { p1: [182, 86, 72],   p2: [246, 214, 206] }
     ];
+
     function hashTitle(str) {
       let h = 0;
       for (let i = 0; i < str.length; i++) {
@@ -1915,6 +1972,7 @@
       }
       return Math.abs(h);
     }
+
     function rgbToHsl(r, g, b) {
       r /= 255; g /= 255; b /= 255;
       const max = Math.max(r, g, b), min = Math.min(r, g, b);
@@ -1930,6 +1988,7 @@
       }
       return { h: h * 360, s, l };
     }
+
     function hslToRgb(h, s, l) {
       h = ((h % 360) + 360) % 360;
       const c = (1 - Math.abs(2 * l - 1)) * s;
@@ -1944,6 +2003,7 @@
       else [r1, g1, b1] = [c, 0, x];
       return [Math.round((r1 + m) * 255), Math.round((g1 + m) * 255), Math.round((b1 + m) * 255)];
     }
+
     function applyPalette(card, p1, p2, imgSrc) {
       if (!card) return;
       const { h, s } = rgbToHsl(p1[0], p1[1], p1[2]);
@@ -1960,6 +2020,7 @@
         card.style.setProperty("--ssd-bg-img", `url("${safeUrl}")`);
       }
     }
+
     function sampleCanvasColors(source) {
       const canvas = document.createElement("canvas");
       const size = 32;
@@ -1983,6 +2044,7 @@
       const secondary = c2 ? [r2 / c2, g2 / c2, b2 / c2] : primary;
       return { primary, secondary };
     }
+
     function syncModalGlassFromImage(imgEl, titleText) {
       const card = imgEl ? imgEl.closest(".modal-card") : null;
       if (!card) return;
@@ -1990,7 +2052,6 @@
       const fallback = PALETTES[hashTitle((titleText || "") + "|" + src) % PALETTES.length];
       applyPalette(card, fallback.p1, fallback.p2, src);
       if (!src || !imgEl) return;
-
       if (imgEl.complete && imgEl.naturalWidth > 0) {
         try {
           const sampled = sampleCanvasColors(imgEl);
@@ -2000,7 +2061,6 @@
           }
         } catch (_) {}
       }
-
       const probe = new Image();
       probe.crossOrigin = "anonymous";
       probe.onload = function () {
@@ -2012,6 +2072,7 @@
       };
       probe.src = src;
     }
+
     function wireModalSync(modalId, imgId, titleId) {
       const modal = document.getElementById(modalId);
       const img = document.getElementById(imgId);
@@ -2026,6 +2087,7 @@
       new MutationObserver(runSync).observe(modal, { attributes: true, attributeFilter: ["class", "style"] });
       new MutationObserver(runSync).observe(img, { attributes: true, attributeFilter: ["src"] });
     }
+
     function initAdaptiveLiquidModals() {
       wireModalSync("detailModal", "mImg", "mTitle");
       wireModalSync("eventModal", "evImg", "evTitle");
@@ -2036,6 +2098,7 @@
       const subCard = document.querySelector("#submitOpportunityModal .modal-card");
       if (subCard) applyPalette(subCard, [176, 112, 34], [242, 224, 188], "./images/campus-uesd.jpeg");
     }
+
     if (document.readyState === "loading") {
       document.addEventListener("DOMContentLoaded", initAdaptiveLiquidModals);
     } else {
