@@ -82,11 +82,17 @@
     .category-dock .cat-count {
       color: #047857 !important;
     }
+    .category-dock .cat-tile,
+    .category-dock .cat-tile.active,
+    .category-dock .cat-tile.is-active,
+    .category-dock .cat-tile.selected,
+    .category-dock .cat-tile:hover,
+    .category-dock .cat-tile:focus,
+    .category-dock .cat-tile:focus-visible,
     .category-dock .cat-tile.ssd-cleared,
     .category-dock .cat-tile.ssd-cleared:hover,
     .category-dock .cat-tile.ssd-cleared:focus,
-    .category-dock .cat-tile.ssd-cleared:focus-visible,
-    .category-dock .cat-tile:not(.active):not(.is-active):not(.selected) {
+    .category-dock .cat-tile.ssd-cleared:focus-visible {
       background: transparent !important;
       background-color: transparent !important;
       background-image: none !important;
@@ -95,6 +101,8 @@
       outline: none !important;
       transform: none !important;
     }
+    .category-dock .cat-tile::before,
+    .category-dock .cat-tile::after,
     .category-dock .cat-tile.ssd-cleared::before,
     .category-dock .cat-tile.ssd-cleared::after {
       opacity: 0 !important;
@@ -1286,8 +1294,6 @@
       const cat = tile.getAttribute("data-cat");
       if (!cat) return;
       clearDockActiveState();
-      tile.classList.remove("ssd-cleared");
-      tile.classList.add("active");
       if (cat === "Resource Center") {
         openResourcePanel();
         if (typeof origToggleDisclosure === "function") {
