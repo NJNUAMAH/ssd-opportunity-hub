@@ -74,14 +74,14 @@
       #${POPUP_ID} {
         position: fixed;
         z-index: 12700 !important;
-        background: linear-gradient(180deg, #ffffff 0%, #f4fbf7 100%) !important;
-        backdrop-filter: blur(18px) saturate(150%) !important;
-        -webkit-backdrop-filter: blur(18px) saturate(150%) !important;
-        border: 1.5px solid rgba(16, 138, 92, 0.22) !important;
+        background: linear-gradient(180deg, rgba(167, 243, 208, 0.42) 0%, rgba(110, 231, 183, 0.28) 100%) !important;
+        backdrop-filter: blur(22px) saturate(165%) !important;
+        -webkit-backdrop-filter: blur(22px) saturate(165%) !important;
+        border: 1.5px solid rgba(167, 243, 208, 0.78) !important;
         border-radius: 26px !important;
         box-shadow:
           0 24px 60px rgba(6, 28, 20, 0.28),
-          inset 0 0 0 3px rgba(167, 243, 208, 0.45) !important;
+          inset 0 1px 0 rgba(255, 255, 255, 0.65) !important;
         padding: 16px 16px 18px !important;
         color: #0f2922 !important;
         font-family: 'Plus Jakarta Sans', sans-serif !important;
@@ -94,7 +94,7 @@
         width: 6px;
       }
       #${POPUP_ID}::-webkit-scrollbar-thumb {
-        background: rgba(16, 138, 92, 0.25);
+        background: rgba(16, 138, 92, 0.28);
         border-radius: 999px;
       }
       #${POPUP_ID} .ssd-sp-top {
@@ -118,19 +118,21 @@
         gap: 6px;
       }
       #${POPUP_ID} .ssd-sp-toggle-chips {
-        border: 1px solid rgba(16, 138, 92, 0.22);
-        background: #ecfdf5;
+        border: 1px solid rgba(16, 138, 92, 0.25);
+        background: rgba(209, 250, 229, 0.72);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
         color: #047857;
         border-radius: 999px;
-        padding: 3px 9px;
-        font-size: 0.7rem;
+        padding: 3px 10px;
+        font-size: 0.72rem;
         font-weight: 700;
         cursor: pointer;
       }
       #${POPUP_ID} .ssd-sp-close {
         border: none;
-        background: rgba(15, 41, 34, 0.08);
-        color: #0f2922;
+        background: rgba(6, 78, 59, 0.12);
+        color: #064e3b;
         width: 24px;
         height: 24px;
         border-radius: 999px;
@@ -152,9 +154,9 @@
         display: none;
       }
       #${POPUP_ID} .ssd-sp-chip {
-        border: 1px solid rgba(16, 138, 92, 0.22);
-        background: #ffffff;
-        color: #065f46;
+        border: 1px solid rgba(167, 243, 208, 0.75);
+        background: rgba(209, 250, 229, 0.58);
+        color: #064e3b;
         border-radius: 999px;
         padding: 3px 10px;
         font-size: 0.72rem;
@@ -163,8 +165,8 @@
         transition: background 140ms ease, color 140ms ease;
       }
       #${POPUP_ID} .ssd-sp-chip:hover {
-        background: #047857;
-        color: #ffffff;
+        background: rgba(4, 120, 87, 0.88);
+        color: #ecfdf5;
       }
       #${POPUP_ID} .ssd-sp-list {
         display: flex;
@@ -174,22 +176,23 @@
       #${POPUP_ID} .ssd-sp-item {
         width: 100%;
         text-align: left;
-        background: linear-gradient(90deg, rgba(248, 254, 250, 0.98) 0%, rgba(220, 252, 231, 0.92) 100%);
-        border: 1px solid rgba(167, 243, 208, 0.9);
+        background: linear-gradient(90deg, rgba(209, 250, 229, 0.78) 0%, rgba(167, 243, 208, 0.68) 100%);
+        border: 1px solid rgba(209, 250, 229, 0.92);
         border-radius: 18px;
         padding: 10px 14px;
         cursor: pointer;
         display: flex;
         align-items: center;
         gap: 14px;
-        box-shadow: 0 2px 6px rgba(6, 28, 20, 0.04);
-        transition: transform 140ms ease, box-shadow 140ms ease, border-color 140ms ease;
+        box-shadow: 0 2px 8px rgba(6, 28, 20, 0.06);
+        transition: transform 140ms ease, box-shadow 140ms ease, border-color 140ms ease, background 140ms ease;
       }
       #${POPUP_ID} .ssd-sp-item:hover,
       #${POPUP_ID} .ssd-sp-item:focus-visible {
         transform: translateY(-1px);
-        border-color: #10b981;
-        box-shadow: 0 6px 16px rgba(6, 28, 20, 0.1);
+        background: linear-gradient(90deg, rgba(209, 250, 229, 0.94) 0%, rgba(110, 231, 183, 0.82) 100%);
+        border-color: rgba(255, 255, 255, 0.95);
+        box-shadow: 0 8px 18px rgba(6, 28, 20, 0.12);
         outline: none;
       }
       #${POPUP_ID} .ssd-sp-thumb {
@@ -198,7 +201,7 @@
         border-radius: 12px;
         object-fit: cover;
         flex-shrink: 0;
-        background: #d1fae5;
+        background: rgba(209, 250, 229, 0.75);
       }
       #${POPUP_ID} .ssd-sp-item-main {
         min-width: 0;
@@ -222,7 +225,7 @@
         min-width: 0;
       }
       #${POPUP_ID} .ssd-sp-badge {
-        background: #dcfce7;
+        background: rgba(167, 243, 208, 0.82);
         color: #047857;
         font-weight: 700;
         font-size: 0.74rem;
@@ -231,7 +234,7 @@
         flex-shrink: 0;
       }
       #${POPUP_ID} .ssd-sp-funding {
-        color: #4b5563;
+        color: #374151;
         font-size: 0.79rem;
         font-weight: 500;
         white-space: nowrap;
@@ -241,10 +244,10 @@
       #${POPUP_ID} .ssd-sp-empty {
         padding: 16px;
         border-radius: 14px;
-        background: #f0fdf4;
-        border: 1px dashed #86efac;
+        background: rgba(209, 250, 229, 0.65);
+        border: 1px dashed rgba(16, 138, 92, 0.45);
         font-size: 0.84rem;
-        color: #374151;
+        color: #064e3b;
         text-align: center;
       }
       @media (max-width: 600px) {
@@ -402,7 +405,7 @@
             `;
           })
           .join("")
-      : `<div class="ssd-sp-empty">No opportunities matched "<strong>${escapeHtml(query)}</strong>". Tap Quick Prompts above to try Oxford, Erasmus, or Climate.</div>`;
+      : `<div class="ssd-sp-empty">No opportunities matched "<strong>${escapeHtml(query)}</strong>". Tap Prompts above to try Oxford, Erasmus, or Climate.</div>`;
 
     popup.innerHTML = `
       <div class="ssd-sp-top">
