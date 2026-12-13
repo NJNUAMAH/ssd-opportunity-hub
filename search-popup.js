@@ -69,26 +69,41 @@
   }
 
   function injectStyles() {
-    if (document.getElementById("ssd-search-popup-styles")) return;
-    const style = document.createElement("style");
-    style.id = "ssd-search-popup-styles";
+    let style = document.getElementById("ssd-search-popup-styles");
+    if (!style) {
+      style = document.createElement("style");
+      style.id = "ssd-search-popup-styles";
+      document.head.appendChild(style);
+    }
     style.textContent = `
       #${POPUP_ID} {
         position: fixed;
         z-index: 12700 !important;
-        background: rgba(255, 255, 255, 0.97);
-        backdrop-filter: blur(18px) saturate(160%);
-        -webkit-backdrop-filter: blur(18px) saturate(160%);
-        border: 1px solid rgba(16, 138, 92, 0.22);
-        border-radius: 20px;
-        box-shadow: 0 22px 54px rgba(6, 28, 20, 0.22), 0 4px 14px rgba(6, 28, 20, 0.08);
-        padding: 14px 16px 16px;
-        color: #0b241d;
-        font-family: 'Plus Jakarta Sans', sans-serif;
+        background:
+          radial-gradient(130% 110% at 15% 0%, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0.14) 55%, rgba(16, 138, 92, 0.18) 100%),
+          rgba(12, 34, 26, 0.62) !important;
+        backdrop-filter: blur(24px) saturate(175%) !important;
+        -webkit-backdrop-filter: blur(24px) saturate(175%) !important;
+        border: 1px solid rgba(255, 255, 255, 0.34) !important;
+        border-radius: 24px !important;
+        box-shadow:
+          inset 0 1px 1px rgba(255, 255, 255, 0.55),
+          0 24px 60px rgba(4, 20, 14, 0.42),
+          0 6px 18px rgba(4, 20, 14, 0.22) !important;
+        padding: 15px 17px 17px !important;
+        color: #ffffff !important;
+        font-family: 'Plus Jakarta Sans', sans-serif !important;
         max-height: min(72vh, 520px);
         overflow-y: auto;
         overscroll-behavior: contain;
         box-sizing: border-box;
+      }
+      #${POPUP_ID}::-webkit-scrollbar {
+        width: 6px;
+      }
+      #${POPUP_ID}::-webkit-scrollbar-thumb {
+        background: rgba(255, 255, 255, 0.3);
+        border-radius: 999px;
       }
       #${POPUP_ID} .ssd-sp-hint-bar {
         display: flex;
@@ -97,20 +112,21 @@
         gap: 10px;
         padding-bottom: 10px;
         margin-bottom: 10px;
-        border-bottom: 1px solid rgba(16, 138, 92, 0.14);
-        font-size: 0.78rem;
-        color: #065f46;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+        font-size: 0.79rem;
+        color: rgba(236, 253, 245, 0.95);
       }
       #${POPUP_ID} .ssd-sp-hint-text {
         font-weight: 600;
-        line-height: 1.35;
+        line-height: 1.38;
+        text-shadow: 0 1px 3px rgba(0, 0, 0, 0.28);
       }
       #${POPUP_ID} .ssd-sp-close {
-        border: none;
-        background: #f1f5f9;
-        color: #0b241d;
-        width: 26px;
-        height: 26px;
+        border: 1px solid rgba(255, 255, 255, 0.28);
+        background: rgba(255, 255, 255, 0.16);
+        color: #ffffff;
+        width: 28px;
+        height: 28px;
         border-radius: 999px;
         font-weight: 700;
         cursor: pointer;
@@ -118,9 +134,10 @@
         display: inline-flex;
         align-items: center;
         justify-content: center;
+        transition: background 140ms ease;
       }
       #${POPUP_ID} .ssd-sp-close:hover {
-        background: #e2e8f0;
+        background: rgba(255, 255, 255, 0.3);
       }
       #${POPUP_ID} .ssd-sp-chips {
         display: flex;
@@ -129,26 +146,30 @@
         margin-bottom: 12px;
       }
       #${POPUP_ID} .ssd-sp-chip {
-        border: 1px solid rgba(16, 138, 92, 0.26);
-        background: #ecfdf5;
-        color: #065f46;
+        border: 1px solid rgba(255, 255, 255, 0.32);
+        background: rgba(255, 255, 255, 0.15);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        color: #ffffff;
         border-radius: 999px;
-        padding: 4px 11px;
+        padding: 5px 12px;
         font-size: 0.76rem;
         font-weight: 700;
         cursor: pointer;
-        transition: background 140ms ease, transform 140ms ease;
+        transition: background 140ms ease, border-color 140ms ease, transform 140ms ease;
       }
       #${POPUP_ID} .ssd-sp-chip:hover {
-        background: #d1fae5;
+        background: rgba(245, 158, 11, 0.88);
+        border-color: rgba(254, 243, 199, 0.85);
+        color: #ffffff;
         transform: translateY(-1px);
       }
       #${POPUP_ID} .ssd-sp-section-label {
         font-size: 0.72rem;
         font-weight: 800;
         text-transform: uppercase;
-        letter-spacing: 0.05em;
-        color: #4b5563;
+        letter-spacing: 0.06em;
+        color: rgba(209, 250, 229, 0.88);
         margin-bottom: 8px;
         display: flex;
         justify-content: space-between;
@@ -162,21 +183,22 @@
       #${POPUP_ID} .ssd-sp-item {
         width: 100%;
         text-align: left;
-        background: #ffffff;
-        border: 1px solid #e2e8f0;
-        border-radius: 13px;
-        padding: 10px 13px;
+        background: rgba(255, 255, 255, 0.13);
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        border-radius: 15px;
+        padding: 10px 14px;
         cursor: pointer;
         display: flex;
         align-items: center;
         justify-content: space-between;
         gap: 12px;
-        transition: border-color 140ms ease, background 140ms ease, transform 140ms ease;
+        color: #ffffff;
+        transition: border-color 150ms ease, background 150ms ease, transform 150ms ease;
       }
       #${POPUP_ID} .ssd-sp-item:hover,
       #${POPUP_ID} .ssd-sp-item:focus-visible {
-        border-color: #108a5c;
-        background: #f0fdf4;
+        border-color: rgba(255, 255, 255, 0.65);
+        background: rgba(255, 255, 255, 0.24);
         transform: translateY(-1px);
         outline: none;
       }
@@ -187,44 +209,45 @@
       #${POPUP_ID} .ssd-sp-item-title {
         font-family: 'Outfit', sans-serif;
         font-weight: 700;
-        font-size: 0.92rem;
-        color: #0b241d;
-        margin-bottom: 3px;
+        font-size: 0.93rem;
+        color: #ffffff;
+        margin-bottom: 4px;
         line-height: 1.3;
+        text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
       }
       #${POPUP_ID} .ssd-sp-item-meta {
         font-size: 0.76rem;
-        color: #4b5563;
+        color: rgba(240, 253, 244, 0.9);
         display: flex;
         flex-wrap: wrap;
         gap: 8px;
         align-items: center;
       }
       #${POPUP_ID} .ssd-sp-badge {
-        background: #ecfdf5;
-        color: #047857;
+        background: rgba(16, 185, 129, 0.34);
+        border: 1px solid rgba(167, 243, 208, 0.45);
+        color: #ecfdf5;
         font-weight: 700;
-        padding: 2px 8px;
+        padding: 2px 9px;
         border-radius: 999px;
       }
       #${POPUP_ID} .ssd-sp-arrow {
         font-size: 0.78rem;
         font-weight: 800;
-        color: #047857;
+        color: #fde68a;
         white-space: nowrap;
         flex-shrink: 0;
       }
       #${POPUP_ID} .ssd-sp-empty {
         padding: 14px;
-        border-radius: 12px;
-        background: #f8fafc;
-        border: 1px dashed #cbd5e1;
+        border-radius: 14px;
+        background: rgba(255, 255, 255, 0.12);
+        border: 1px dashed rgba(255, 255, 255, 0.32);
         font-size: 0.84rem;
-        color: #4b5563;
+        color: rgba(255, 255, 255, 0.92);
         text-align: center;
       }
     `;
-    document.head.appendChild(style);
   }
 
   function ensurePopupElement() {
@@ -263,7 +286,6 @@
   }
 
   function showPopup(popup) {
-    // Clear any inline `display: none !important` set when an earlier item was clicked
     popup.style.removeProperty("display");
     popup.style.removeProperty("visibility");
     popup.style.removeProperty("opacity");
@@ -306,7 +328,6 @@
   }
 
   function getFeaturedSelection(all) {
-    // Pick a balanced set of opportunities across Scholarships, Competitions, and Conferences
     const scholarships = all.filter((e) => e.category === "Scholarship").slice(0, 4);
     const competitions = all.filter((e) => e.category === "Competitions").slice(0, 2);
     const conferences = all.filter((e) => e.category === "Conferences and Workshops").slice(0, 2);
@@ -396,19 +417,16 @@
     const input = document.getElementById("searchInput");
     if (!input) return;
 
-    // 1. Open immediately on tap, click, or focus — even when empty or after returning from a modal
     ["focus", "click", "pointerdown"].forEach((evtName) => {
       input.addEventListener(evtName, function () {
         renderPopup(input.value);
       });
     });
 
-    // 2. Live filter as the user types
     input.addEventListener("input", function () {
       renderPopup(input.value);
     });
 
-    // 3. Enter key opens the popup (or opens the top match if desired)
     input.addEventListener("keydown", function (e) {
       if (e.key === "Enter") {
         e.preventDefault();
@@ -418,14 +436,12 @@
       }
     });
 
-    // 4. Handle clicks inside the popup using pointerdown/click before blur can interfere
     document.addEventListener(
       "click",
       function (e) {
         const popup = document.getElementById(POPUP_ID);
         if (!popup || popup.style.display === "none") return;
 
-        // Close button inside popup
         if (e.target.closest(`#${POPUP_ID} .ssd-sp-close`)) {
           e.preventDefault();
           e.stopPropagation();
@@ -433,7 +449,6 @@
           return;
         }
 
-        // Quick hint chip clicked -> fill search box and filter immediately
         const chip = e.target.closest(`#${POPUP_ID} [data-sp-chip]`);
         if (chip) {
           e.preventDefault();
@@ -445,7 +460,6 @@
           return;
         }
 
-        // Opportunity row clicked -> close dropdown and go straight to details modal
         const row = e.target.closest(`#${POPUP_ID} [data-opp-title]`);
         if (row) {
           e.preventDefault();
@@ -455,7 +469,6 @@
           return;
         }
 
-        // Click outside search bar & popup -> close popup cleanly
         if (!e.target.closest(`#${POPUP_ID}`) && !e.target.closest(".hero-search-bar")) {
           hidePopup();
         }
@@ -463,7 +476,6 @@
       true
     );
 
-    // Keep popup aligned on scroll or resize while open
     const repositionIfOpen = () => {
       const popup = document.getElementById(POPUP_ID);
       if (popup && popup.style.display !== "none" && popup.classList.contains("open")) {
@@ -474,7 +486,6 @@
     window.addEventListener("scroll", repositionIfOpen, { passive: true });
   }
 
-  // Global entry points called by the Search button and mobile search icon in index.html
   window.openSearchPopup = function () {
     const input = document.getElementById("searchInput");
     if (input) input.focus();
