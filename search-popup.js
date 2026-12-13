@@ -1,595 +1,499 @@
 (function () {
   "use strict";
 
-  const FALLBACK_IMAGE = "./images/campus-uesd.jpeg";
-  const MAX_POPUP_RESULTS = 10;
+  const POPUP_ID = "searchPopup";
 
-  let activeIndex = -1;
-  let currentResults = [];
-  let isOpen = false;
-  let repositionRaf = null;
+  const HINT_CHIPS = [
+    { label: "Oxford", query: "Oxford" },
+    { label: "Erasmus", query: "Erasmus" },
+    { label: "Hult Prize", query: "Hult Prize" },
+    { label: "ETH Zurich", query: "ETH Zurich" },
+    { label: "Climate", query: "Climate" },
+    { label: "Water", query: "Water" },
+    { label: "Fully Funded", query: "Fully Funded" },
+    { label: "2026 Deadlines", query: "2026" }
+  ];
 
-  function escapeHtml(value) {
-    return String(value ?? "")
+  function getAllOpportunities() {
+    const pools = [
+      {
+        category: "Scholarship",
+        badge: "🎓 Scholarship",
+        items:
+          (typeof SCHOLARSHIP_ITEMS !== "undefined" && Array.isArray(SCHOLARSHIP_ITEMS) && SCHOLARSHIP_ITEMS) ||
+          (Array.isArray(window.SCHOLARSHIP_ITEMS) && window.SCHOLARSHIP_ITEMS) ||
+          (Array.isArray(window.SCHOLARSHIPS_DATA) && window.SCHOLARSHIPS_DATA) ||
+          []
+      },
+      {
+        category: "Competitions",
+        badge: "🏆 Competition",
+        items:
+          (typeof COMPETITION_ITEMS !== "undefined" && Array.isArray(COMPETITION_ITEMS) && COMPETITION_ITEMS) ||
+          (typeof COMPETITIONS_ITEMS !== "undefined" && Array.isArray(COMPETITIONS_ITEMS) && COMPETITIONS_ITEMS) ||
+          (Array.isArray(window.COMPETITION_ITEMS) && window.COMPETITION_ITEMS) ||
+          (Array.isArray(window.COMPETITIONS_DATA) && window.COMPETITIONS_DATA) ||
+          []
+      },
+      {
+        category: "Conferences and Workshops",
+        badge: "🎤 Conference / Workshop",
+        items:
+          (typeof CONFERENCE_ITEMS !== "undefined" && Array.isArray(CONFERENCE_ITEMS) && CONFERENCE_ITEMS) ||
+          (Array.isArray(window.CONFERENCE_ITEMS) && window.CONFERENCE_ITEMS) ||
+          (Array.isArray(window.CONFERENCES_DATA) && window.CONFERENCES_DATA) ||
+          []
+      }
+    ];
+
+    const merged = [];
+    pools.forEach((pool) => {
+      pool.items.forEach((item) => {
+        if (!item || typeof item !== "object") return;
+        merged.push({
+          item,
+          category: item.category || pool.category,
+          badge: pool.badge
+        });
+      });
+    });
+    return merged;
+  }
+
+  function escapeHtml(str) {
+    return String(str || "")
       .replace(/&/g, "&amp;")
       .replace(/</g, "&lt;")
       .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;")
-      .replace(/'/g, "&#39;");
+      .replace(/"/g, "&quot;");
   }
 
-  function injectPopupStyles() {
-    if (document.getElementById("ssdSearchPopupStyles")) return;
+  function injectStyles() {
+    if (document.getElementById("ssd-search-popup-styles")) return;
     const style = document.createElement("style");
-    style.id = "ssdSearchPopupStyles";
+    style.id = "ssd-search-popup-styles";
     style.textContent = `
-      #searchPopup.ssd-liquid-popup {
+      #${POPUP_ID} {
         position: fixed;
-        display: none;
-        flex-direction: column;
-        max-height: min(460px, calc(100vh - 120px));
+        z-index: 12700 !important;
+        background: rgba(255, 255, 255, 0.97);
+        backdrop-filter: blur(18px) saturate(160%);
+        -webkit-backdrop-filter: blur(18px) saturate(160%);
+        border: 1px solid rgba(16, 138, 92, 0.22);
+        border-radius: 20px;
+        box-shadow: 0 22px 54px rgba(6, 28, 20, 0.22), 0 4px 14px rgba(6, 28, 20, 0.08);
+        padding: 14px 16px 16px;
+        color: #0b241d;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        max-height: min(72vh, 520px);
         overflow-y: auto;
-        padding: 12px;
-        border-radius: 26px;
-        background:
-          radial-gradient(120% 90% at 15% 0%, rgba(255, 255, 255, 0.88) 0%, rgba(255, 255, 255, 0.32) 55%, transparent 100%),
-          linear-gradient(155deg, rgba(240, 253, 244, 0.94) 0%, rgba(209, 250, 229, 0.88) 52%, rgba(254, 249, 195, 0.82) 100%);
-        backdrop-filter: blur(32px) saturate(210%) contrast(1.06);
-        -webkit-backdrop-filter: blur(32px) saturate(210%) contrast(1.06);
-        border: 1px solid rgba(255, 255, 255, 0.88);
-        box-shadow:
-          0 28px 70px rgba(4, 34, 24, 0.34),
-          0 8px 24px rgba(6, 78, 59, 0.16),
-          inset 0 1.5px 0 rgba(255, 255, 255, 0.92),
-          inset 0 -1px 0 rgba(255, 255, 255, 0.35);
-        color: #052218;
-        text-align: left;
-        z-index: 12700;
-        isolation: isolate;
-        scrollbar-width: thin;
-        scrollbar-color: rgba(6, 78, 59, 0.32) transparent;
+        overscroll-behavior: contain;
+        box-sizing: border-box;
       }
-      #searchPopup.ssd-liquid-popup::before {
-        content: "";
-        position: sticky;
-        top: -12px;
-        left: 0;
-        right: 0;
-        height: 2px;
-        margin: -12px -12px 10px;
-        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.95), rgba(167, 243, 208, 0.9), transparent);
-        pointer-events: none;
-        z-index: 2;
-      }
-      #searchPopup.ssd-liquid-popup.open {
-        display: flex;
-        animation: ssdLiquidPopIn 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-      }
-      @keyframes ssdLiquidPopIn {
-        from { opacity: 0; transform: translateY(-8px) scale(0.975); }
-        to { opacity: 1; transform: translateY(0) scale(1); }
-      }
-      #searchPopup.ssd-liquid-popup .search-popup-header {
+      #${POPUP_ID} .ssd-sp-hint-bar {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 8px;
-        padding: 4px 10px 9px;
-        font-size: 0.73rem;
-        font-weight: 800;
-        letter-spacing: 0.05em;
-        text-transform: uppercase;
-        color: #064e3b;
-        border-bottom: 1px solid rgba(6, 78, 59, 0.14);
-        margin-bottom: 6px;
+        gap: 10px;
+        padding-bottom: 10px;
+        margin-bottom: 10px;
+        border-bottom: 1px solid rgba(16, 138, 92, 0.14);
+        font-size: 0.78rem;
+        color: #065f46;
       }
-      #searchPopup.ssd-liquid-popup .search-popup-clear {
-        border: 1px solid rgba(6, 78, 59, 0.22);
-        background: rgba(255, 255, 255, 0.7);
-        backdrop-filter: blur(10px);
-        color: #064e3b;
-        font-size: 0.72rem;
-        font-weight: 700;
-        padding: 3px 10px;
+      #${POPUP_ID} .ssd-sp-hint-text {
+        font-weight: 600;
+        line-height: 1.35;
+      }
+      #${POPUP_ID} .ssd-sp-close {
+        border: none;
+        background: #f1f5f9;
+        color: #0b241d;
+        width: 26px;
+        height: 26px;
         border-radius: 999px;
+        font-weight: 700;
         cursor: pointer;
-        transition: background 0.15s ease, color 0.15s ease;
-      }
-      #searchPopup.ssd-liquid-popup .search-popup-clear:hover {
-        background: rgba(6, 78, 59, 0.9);
-        color: #ffffff;
-      }
-      #searchPopup.ssd-liquid-popup .search-popup-item {
-        display: flex;
+        flex-shrink: 0;
+        display: inline-flex;
         align-items: center;
-        gap: 12px;
-        width: 100%;
-        padding: 9px 11px;
-        border: 1px solid transparent;
-        border-radius: 18px;
-        background: rgba(255, 255, 255, 0.45);
-        color: inherit;
-        text-align: left;
-        cursor: pointer;
-        margin-bottom: 4px;
-        transition: background 0.16s ease, border-color 0.16s ease, transform 0.16s ease, box-shadow 0.16s ease;
+        justify-content: center;
       }
-      #searchPopup.ssd-liquid-popup .search-popup-item:hover,
-      #searchPopup.ssd-liquid-popup .search-popup-item.is-active {
-        background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(209, 250, 229, 0.85));
-        border-color: rgba(16, 138, 92, 0.35);
-        box-shadow: 0 8px 20px rgba(6, 78, 59, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      #${POPUP_ID} .ssd-sp-close:hover {
+        background: #e2e8f0;
+      }
+      #${POPUP_ID} .ssd-sp-chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-bottom: 12px;
+      }
+      #${POPUP_ID} .ssd-sp-chip {
+        border: 1px solid rgba(16, 138, 92, 0.26);
+        background: #ecfdf5;
+        color: #065f46;
+        border-radius: 999px;
+        padding: 4px 11px;
+        font-size: 0.76rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: background 140ms ease, transform 140ms ease;
+      }
+      #${POPUP_ID} .ssd-sp-chip:hover {
+        background: #d1fae5;
         transform: translateY(-1px);
       }
-      #searchPopup.ssd-liquid-popup .search-popup-thumb {
-        width: 46px;
-        height: 46px;
-        border-radius: 14px;
-        object-fit: cover;
-        object-position: center 20%;
-        flex-shrink: 0;
-        background: rgba(6, 78, 59, 0.15);
-        border: 1px solid rgba(255, 255, 255, 0.72);
+      #${POPUP_ID} .ssd-sp-section-label {
+        font-size: 0.72rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: #4b5563;
+        margin-bottom: 8px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
       }
-      #searchPopup.ssd-liquid-popup .search-popup-body {
+      #${POPUP_ID} .ssd-sp-list {
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+      }
+      #${POPUP_ID} .ssd-sp-item {
+        width: 100%;
+        text-align: left;
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 13px;
+        padding: 10px 13px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        transition: border-color 140ms ease, background 140ms ease, transform 140ms ease;
+      }
+      #${POPUP_ID} .ssd-sp-item:hover,
+      #${POPUP_ID} .ssd-sp-item:focus-visible {
+        border-color: #108a5c;
+        background: #f0fdf4;
+        transform: translateY(-1px);
+        outline: none;
+      }
+      #${POPUP_ID} .ssd-sp-item-main {
         min-width: 0;
         flex: 1;
       }
-      #searchPopup.ssd-liquid-popup .search-popup-title {
+      #${POPUP_ID} .ssd-sp-item-title {
         font-family: 'Outfit', sans-serif;
+        font-weight: 700;
         font-size: 0.92rem;
-        font-weight: 800;
-        color: #052218;
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
+        color: #0b241d;
+        margin-bottom: 3px;
+        line-height: 1.3;
       }
-      #searchPopup.ssd-liquid-popup .search-popup-meta {
+      #${POPUP_ID} .ssd-sp-item-meta {
+        font-size: 0.76rem;
+        color: #4b5563;
         display: flex;
         flex-wrap: wrap;
+        gap: 8px;
         align-items: center;
-        gap: 6px;
-        margin-top: 3px;
-        font-size: 0.75rem;
-        color: #184334;
       }
-      #searchPopup.ssd-liquid-popup .search-popup-tag {
-        font-size: 0.68rem;
-        font-weight: 800;
+      #${POPUP_ID} .ssd-sp-badge {
+        background: #ecfdf5;
+        color: #047857;
+        font-weight: 700;
         padding: 2px 8px;
         border-radius: 999px;
-        background: rgba(255, 255, 255, 0.78);
-        border: 1px solid rgba(6, 78, 59, 0.18);
-        color: #064e3b;
       }
-      #searchPopup.ssd-liquid-popup .search-popup-tag.guide {
-        background: rgba(254, 243, 199, 0.9);
-        border-color: rgba(217, 119, 6, 0.28);
-        color: #92400e;
+      #${POPUP_ID} .ssd-sp-arrow {
+        font-size: 0.78rem;
+        font-weight: 800;
+        color: #047857;
+        white-space: nowrap;
+        flex-shrink: 0;
       }
-      #searchPopup.ssd-liquid-popup .search-popup-footer {
-        margin-top: 6px;
-        padding: 8px 4px 2px;
-        border-top: 1px solid rgba(6, 78, 59, 0.14);
-      }
-      #searchPopup.ssd-liquid-popup .search-popup-all-btn {
-        width: 100%;
-        padding: 10px 14px;
-        border: 1px solid rgba(255, 255, 255, 0.55);
-        border-radius: 15px;
-        background: linear-gradient(135deg, rgba(11, 110, 67, 0.92), rgba(6, 78, 59, 0.96));
-        box-shadow: 0 8px 20px rgba(6, 78, 59, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.45);
-        color: #ffffff;
-        font-size: 0.82rem;
-        font-weight: 700;
-        cursor: pointer;
-      }
-      #searchPopup.ssd-liquid-popup .search-popup-empty {
-        padding: 18px 14px;
+      #${POPUP_ID} .ssd-sp-empty {
+        padding: 14px;
+        border-radius: 12px;
+        background: #f8fafc;
+        border: 1px dashed #cbd5e1;
+        font-size: 0.84rem;
+        color: #4b5563;
         text-align: center;
-        font-size: 0.85rem;
-        color: #184334;
       }
     `;
     document.head.appendChild(style);
   }
 
   function ensurePopupElement() {
-    let popup = document.getElementById("searchPopup");
+    injectStyles();
+    let popup = document.getElementById(POPUP_ID);
     if (!popup) {
       popup = document.createElement("div");
-      popup.id = "searchPopup";
-      popup.setAttribute("role", "listbox");
-      popup.setAttribute("aria-label", "Search suggestions");
-    }
-    popup.className = "search-popup ssd-liquid-popup";
-    if (popup.parentElement !== document.body) {
+      popup.id = POPUP_ID;
+      popup.className = "search-popup search-results-dropdown";
+      popup.setAttribute("role", "region");
+      popup.setAttribute("aria-label", "Opportunity search suggestions");
+      document.body.appendChild(popup);
+    } else if (popup.parentElement !== document.body) {
       document.body.appendChild(popup);
     }
     return popup;
   }
 
-  function positionPopup() {
-    const popup = document.getElementById("searchPopup");
-    const bar = document.querySelector(".hero-search-bar");
-    if (!popup || !bar || !isOpen) return;
+  function positionPopup(popup) {
+    const bar = document.querySelector(".hero-search-bar") || document.getElementById("searchInput");
+    if (!bar) return;
     const rect = bar.getBoundingClientRect();
-    const gap = 10;
-    const viewportW = window.innerWidth;
     const margin = 12;
-    const width = Math.min(rect.width, viewportW - margin * 2);
-    const left = Math.max(margin, Math.min(rect.left, viewportW - width - margin));
-    const top = rect.bottom + gap;
+    const maxWidth = Math.min(720, window.innerWidth - margin * 2);
+    const width = Math.max(Math.min(rect.width, maxWidth), Math.min(340, window.innerWidth - margin * 2));
+    const left = Math.max(
+      margin,
+      Math.min(rect.left + (rect.width - width) / 2, window.innerWidth - width - margin)
+    );
+    const top = Math.min(rect.bottom + 10, window.innerHeight - 180);
 
-    popup.style.width = `${Math.round(width)}px`;
-    popup.style.left = `${Math.round(left)}px`;
-    popup.style.top = `${Math.round(top)}px`;
+    popup.style.setProperty("position", "fixed", "important");
+    popup.style.setProperty("top", `${Math.max(12, top)}px`, "important");
+    popup.style.setProperty("left", `${left}px`, "important");
+    popup.style.setProperty("width", `${width}px`, "important");
   }
 
-  function scheduleReposition() {
-    if (!isOpen) return;
-    if (repositionRaf) cancelAnimationFrame(repositionRaf);
-    repositionRaf = requestAnimationFrame(() => {
-      positionPopup();
-      repositionRaf = null;
-    });
+  function showPopup(popup) {
+    // Clear any inline `display: none !important` set when an earlier item was clicked
+    popup.style.removeProperty("display");
+    popup.style.removeProperty("visibility");
+    popup.style.removeProperty("opacity");
+    popup.classList.add("open", "active", "show", "visible");
+    popup.style.setProperty("display", "block", "important");
+    popup.style.setProperty("visibility", "visible", "important");
+    popup.style.setProperty("opacity", "1", "important");
+    popup.style.setProperty("pointer-events", "auto", "important");
+    popup.style.setProperty("z-index", "12700", "important");
+    positionPopup(popup);
   }
 
-  function collectArrayFromGlobals() {
-    const knownKeys = [
-      ["SCHOLARSHIP_ITEMS", "opportunity", "Scholarship"],
-      ["COMPETITION_ITEMS", "opportunity", "Competitions"],
-      ["COMPETITIONS_ITEMS", "opportunity", "Competitions"],
-      ["CONFERENCE_ITEMS", "opportunity", "Conferences and Workshops"],
-      ["ALL_OPPORTUNITIES", "opportunity", "Opportunity"],
-      ["OPPORTUNITIES_DATA", "opportunity", "Opportunity"],
-      ["SCHOLARSHIPS_DATA", "opportunity", "Scholarship"],
-      ["FELLOWSHIPS_DATA", "opportunity", "Fellowship"],
-      ["GRANTS_DATA", "opportunity", "Grant"],
-      ["COMPETITIONS_DATA", "opportunity", "Competition"],
-      ["CONFERENCES_DATA", "opportunity", "Conference"],
-      ["WORKSHOPS_DATA", "opportunity", "Workshop"]
-    ];
-
-    const out = [];
-    const seenArrays = new Set();
-
-    knownKeys.forEach(([key, kind, label]) => {
-      const val = window[key];
-      if (Array.isArray(val) && !seenArrays.has(val)) {
-        seenArrays.add(val);
-        out.push({ arr: val, kind, label });
-      }
-    });
-
-    Object.keys(window).forEach((key) => {
-      if (
-        /^(SCHOLARSHIPS|COMPETITIONS|CONFERENCES|OPPORTUNITIES|FELLOWSHIPS|GRANTS|INTERNSHIPS).*(DATA|ITEMS)$/i.test(key) ||
-        /^ALL_OPPORTUNITIES/i.test(key)
-      ) {
-        const val = window[key];
-        if (Array.isArray(val) && !seenArrays.has(val)) {
-          seenArrays.add(val);
-          out.push({ arr: val, kind: "opportunity", label: key.replace(/_(DATA|ITEMS)$/i, "") });
-        }
-      }
-    });
-
-    return out;
+  function hidePopup() {
+    const popup = document.getElementById(POPUP_ID);
+    if (!popup) return;
+    popup.classList.remove("open", "active", "show", "visible");
+    popup.style.setProperty("display", "none", "important");
   }
 
-  function gatherSearchableRecords() {
-    const records = [];
-    const seen = new Set();
+  function matchScore(entry, query) {
+    const q = query.toLowerCase().trim();
+    if (!q) return 1;
+    const item = entry.item;
+    const title = String(item.title || item.name || "").toLowerCase();
+    const country = String(item.country || item.region || item.location || "").toLowerCase();
+    const category = String(entry.category || "").toLowerCase();
+    const desc = String(
+      item.shortDescription || item.summary || item.description || item.funding || item.eligibility || ""
+    ).toLowerCase();
+    const haystack = `${title} ${country} ${category} ${desc}`;
 
-    function addRecord(rec) {
-      if (!rec || !rec.title) return;
-      const key = `${rec.kind}:${rec.id}::${rec.title}`.toLowerCase();
-      if (seen.has(key)) return;
-      seen.add(key);
-      records.push(rec);
-    }
+    if (title.startsWith(q)) return 100;
+    if (title.includes(q)) return 80;
+    if (country.includes(q) || category.includes(q)) return 65;
 
-    collectArrayFromGlobals().forEach(({ arr, kind, label }) => {
-      arr.forEach((item, idx) => {
-        if (!item || typeof item !== "object") return;
-        const id = String(item.id || item.slug || `${label}-${idx}`);
-        const title = item.title || item.name || item.program || "Untitled Opportunity";
-        addRecord({
-          id,
-          kind,
-          label: item.category || item.type || label,
-          title,
-          rawItem: item,
-          subtitle: [
-            item.country || item.region || item.location || item.host,
-            item.deadline || item.dueDate
-          ]
-            .filter(Boolean)
-            .join(" • "),
-          image: item.image || item.img || item.thumbnail || FALLBACK_IMAGE,
-          haystack: JSON.stringify(item).toLowerCase()
-        });
-      });
-    });
-
-    document.querySelectorAll("#oppGrid [data-opp-id], #oppGrid [data-opp-title], #oppGrid .opp-card").forEach((card, idx) => {
-      const id = card.getAttribute("data-opp-id") || `dom-opp-${idx}`;
-      const title =
-        card.getAttribute("data-opp-title") ||
-        card.querySelector("h3, h4, .opp-title, .card-title")?.textContent?.trim() ||
-        "";
-      if (!title) return;
-      const img = card.querySelector("img")?.getAttribute("src") || FALLBACK_IMAGE;
-      const text = (card.textContent || "").trim();
-      addRecord({
-        id,
-        kind: "opportunity",
-        label: card.getAttribute("data-category") || "Opportunity",
-        title,
-        subtitle: text.slice(0, 90),
-        image: img,
-        haystack: text.toLowerCase()
-      });
-    });
-
-    const guides = Array.isArray(window.GUIDE_ITEMS) ? window.GUIDE_ITEMS : [];
-    guides.forEach((g, idx) => {
-      addRecord({
-        id: String(g.id || `guide-${idx}`),
-        kind: "guide",
-        label: "Guide",
-        title: g.tileTitle || g.title || `Guide ${idx + 1}`,
-        subtitle: g.summary || "Application guide",
-        image: g.image || FALLBACK_IMAGE,
-        haystack: JSON.stringify(g).toLowerCase()
-      });
-    });
-
-    const drafts = Array.isArray(window.RESOURCE_ITEMS) ? window.RESOURCE_ITEMS : [];
-    drafts.forEach((d, idx) => {
-      addRecord({
-        id: String(d.id || `draft-${idx}`),
-        kind: "draft",
-        label: "Template",
-        title: d.title || `Template ${idx + 1}`,
-        subtitle: d.summary || "Sample draft",
-        image: FALLBACK_IMAGE,
-        haystack: JSON.stringify(d).toLowerCase()
-      });
-    });
-
-    const events = Array.isArray(window.EVENTS_DATA) ? window.EVENTS_DATA : [];
-    events.forEach((ev, idx) => {
-      addRecord({
-        id: String(ev.id || `event-${idx}`),
-        kind: "event",
-        label: ev.type || "Event",
-        title: ev.title || `Event ${idx + 1}`,
-        subtitle: [ev.date, ev.location].filter(Boolean).join(" • "),
-        image: ev.cardImage || ev.image || FALLBACK_IMAGE,
-        haystack: JSON.stringify(ev).toLowerCase()
-      });
-    });
-
-    return records;
+    const words = q.split(/\s+/).filter(Boolean);
+    if (words.length > 1 && words.every((w) => haystack.includes(w))) return 55;
+    if (haystack.includes(q)) return 45;
+    return 0;
   }
 
-  function scoreRecord(rec, terms) {
-    let score = 0;
-    const titleLower = rec.title.toLowerCase();
-    for (const term of terms) {
-      if (!rec.haystack.includes(term)) return -1;
-      if (titleLower.startsWith(term)) score += 6;
-      else if (titleLower.includes(term)) score += 3;
-      else score += 1;
-    }
-    return score;
+  function getFeaturedSelection(all) {
+    // Pick a balanced set of opportunities across Scholarships, Competitions, and Conferences
+    const scholarships = all.filter((e) => e.category === "Scholarship").slice(0, 4);
+    const competitions = all.filter((e) => e.category === "Competitions").slice(0, 2);
+    const conferences = all.filter((e) => e.category === "Conferences and Workshops").slice(0, 2);
+    const combined = [...scholarships, ...competitions, ...conferences];
+    return combined.length ? combined : all.slice(0, 8);
   }
 
-  function renderPopup() {
+  function renderPopup(rawQuery) {
     const popup = ensurePopupElement();
-    const input = document.getElementById("searchInput");
-    if (!popup || !input) return;
+    const query = String(rawQuery || "").trim();
+    const all = getAllOpportunities();
 
-    const rawQuery = input.value.trim();
-    const terms = rawQuery.toLowerCase().split(/\s+/).filter(Boolean);
-    const all = gatherSearchableRecords();
-    const oppCount = all.filter((r) => r.kind === "opportunity").length;
-
-    if (!terms.length) {
-      currentResults = all.filter((r) => r.kind === "opportunity").slice(0, 6);
+    let matches = [];
+    if (!query) {
+      matches = getFeaturedSelection(all);
     } else {
-      currentResults = all
-        .map((rec) => ({ rec, score: scoreRecord(rec, terms) }))
-        .filter((entry) => entry.score >= 0)
+      matches = all
+        .map((entry) => ({ entry, score: matchScore(entry, query) }))
+        .filter((x) => x.score > 0)
         .sort((a, b) => b.score - a.score)
-        .slice(0, MAX_POPUP_RESULTS)
-        .map((entry) => entry.rec);
+        .slice(0, 12)
+        .map((x) => x.entry);
     }
 
-    activeIndex = -1;
+    const hintMessage = query
+      ? `Showing ${matches.length} matching call${matches.length === 1 ? "" : "s"} for "${escapeHtml(query)}" — click any item to open full details`
+      : `💡 Hint: Type a university, country, or topic (e.g. Oxford, Erasmus, climate, water) or tap a quick prompt below`;
 
-    if (!currentResults.length) {
-      popup.innerHTML = `
-        <div class="search-popup-header">
-          <span>No matches for "${escapeHtml(rawQuery)}" (${oppCount} indexed)</span>
-          <button type="button" class="search-popup-clear" id="popupClearBtn">Clear</button>
-        </div>
-        <div class="search-popup-empty">
-          Try keywords like <strong>Oxford</strong>, <strong>Erasmus</strong>, <strong>climate</strong>, <strong>SOP</strong>, or <strong>webinar</strong>.
-        </div>
-      `;
-      popup.classList.add("open");
-      isOpen = true;
-      positionPopup();
-      popup.querySelector("#popupClearBtn")?.addEventListener("click", clearSearch);
-      return;
-    }
+    const sectionTitle = query
+      ? `Matching Opportunities (${matches.length})`
+      : `Suggested SSD Opportunities (${all.length} Total Verified)`;
 
-    const headerText = terms.length
-      ? `Matches for "${rawQuery}" (${currentResults.length})`
-      : `Featured Calls (${oppCount} indexed)`;
+    const chipsHtml = HINT_CHIPS.map(
+      (chip) =>
+        `<button type="button" class="ssd-sp-chip" data-sp-chip="${escapeHtml(chip.query)}">${escapeHtml(chip.label)}</button>`
+    ).join("");
+
+    const listHtml = matches.length
+      ? matches
+          .map((entry) => {
+            const it = entry.item;
+            const title = it.title || it.name || "Opportunity";
+            const country = it.country || it.region || "Global";
+            const deadline = it.deadline || "Check official portal";
+            const safeTitle = escapeHtml(title);
+            return `
+              <button type="button" class="ssd-sp-item" data-opp-title="${safeTitle}">
+                <div class="ssd-sp-item-main">
+                  <div class="ssd-sp-item-title">${safeTitle}</div>
+                  <div class="ssd-sp-item-meta">
+                    <span class="ssd-sp-badge">${escapeHtml(entry.badge)}</span>
+                    <span>📍 ${escapeHtml(country)}</span>
+                    <span>⏳ ${escapeHtml(deadline)}</span>
+                  </div>
+                </div>
+                <span class="ssd-sp-arrow">View Details →</span>
+              </button>
+            `;
+          })
+          .join("")
+      : `<div class="ssd-sp-empty">No opportunities matched "<strong>${escapeHtml(query)}</strong>". Try tapping one of the quick topic chips above (Oxford, Erasmus, Climate, Water).</div>`;
 
     popup.innerHTML = `
-      <div class="search-popup-header">
-        <span>${escapeHtml(headerText)}</span>
-        ${rawQuery ? '<button type="button" class="search-popup-clear" id="popupClearBtn">Clear</button>' : ""}
+      <div class="ssd-sp-hint-bar">
+        <span class="ssd-sp-hint-text">${hintMessage}</span>
+        <button type="button" class="ssd-sp-close" aria-label="Close search suggestions">✕</button>
       </div>
-      ${currentResults
-        .map((item, i) => {
-          const isGuideOrDraft = item.kind === "guide" || item.kind === "draft";
-          return `
-            <button type="button" class="search-popup-item" role="option" data-idx="${i}" data-opp-title="${escapeHtml(item.title)}">
-              <img class="search-popup-thumb" src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" onerror="this.onerror=null;this.src='${FALLBACK_IMAGE}';" />
-              <div class="search-popup-body">
-                <div class="search-popup-title">${escapeHtml(item.title)}</div>
-                <div class="search-popup-meta">
-                  <span class="search-popup-tag ${isGuideOrDraft ? "guide" : ""}">${escapeHtml(item.label)}</span>
-                  <span>${escapeHtml(item.subtitle)}</span>
-                </div>
-              </div>
-            </button>
-          `;
-        })
-        .join("")}
-      <div class="search-popup-footer">
-        <button type="button" class="search-popup-all-btn" id="popupViewAllBtn">
-          ${rawQuery ? `Open full directory for "${escapeHtml(rawQuery)}" →` : `Browse all ${oppCount} SSD opportunities →`}
-        </button>
+      <div class="ssd-sp-chips">${chipsHtml}</div>
+      <div class="ssd-sp-section-label">
+        <span>${sectionTitle}</span>
       </div>
+      <div class="ssd-sp-list">${listHtml}</div>
     `;
 
-    popup.classList.add("open");
-    isOpen = true;
-    positionPopup();
-
-    popup.querySelectorAll(".search-popup-item").forEach((btn) => {
-      btn.addEventListener("click", (e) => {
-        e.preventDefault();
-        e.stopPropagation();
-        const idx = Number(btn.getAttribute("data-idx"));
-        selectResult(currentResults[idx]);
-      });
-    });
-
-    popup.querySelector("#popupClearBtn")?.addEventListener("click", clearSearch);
-    popup.querySelector("#popupViewAllBtn")?.addEventListener("click", () => {
-      closePopup();
-      if (typeof window.revealCategory === "function") {
-        window.revealCategory("ALL");
-      }
-    });
+    showPopup(popup);
   }
 
-  function selectResult(item) {
-    if (!item) return;
-    closePopup();
-
-    if (item.kind === "opportunity") {
-      if (typeof window.openDetailModal === "function") {
-        window.openDetailModal(item.title || item.rawItem || item.id);
-        return;
-      }
-      if (typeof window.openOpportunityModal === "function") {
-        window.openOpportunityModal(item.id);
-        return;
-      }
+  function openOpportunityFromSearch(title) {
+    if (!title) return;
+    hidePopup();
+    if (typeof window.openDetailModal === "function") {
+      window.openDetailModal(title);
     }
-    if ((item.kind === "guide" || item.kind === "draft") && typeof window.openResourceModal === "function") {
-      if (typeof window.toggleDisclosure === "function") {
-        window.toggleDisclosure("resourceDisclosure", true);
-      }
-      window.openResourceModal(item.id);
-      return;
-    }
-    if (item.kind === "event" && typeof window.openEventModal === "function") {
-      if (typeof window.toggleDisclosure === "function") {
-        window.toggleDisclosure("eventsDisclosure", true);
-      }
-      window.openEventModal(item.id);
-    }
-  }
-
-  function closePopup() {
-    const popup = document.getElementById("searchPopup");
-    if (popup) popup.classList.remove("open");
-    activeIndex = -1;
-    isOpen = false;
-  }
-
-  function clearSearch() {
-    const input = document.getElementById("searchInput");
-    if (input) {
-      input.value = "";
-      input.focus();
-    }
-    renderPopup();
-  }
-
-  function updateActiveHighlight(items) {
-    items.forEach((el, idx) => {
-      const match = idx === activeIndex;
-      el.classList.toggle("is-active", match);
-      if (match) el.scrollIntoView({ block: "nearest" });
-    });
   }
 
   function initSearchPopup() {
-    injectPopupStyles();
     const input = document.getElementById("searchInput");
     if (!input) return;
 
-    input.removeAttribute("oninput");
-    ensurePopupElement();
+    // 1. Open immediately on tap, click, or focus — even when empty or after returning from a modal
+    ["focus", "click", "pointerdown"].forEach((evtName) => {
+      input.addEventListener(evtName, function () {
+        renderPopup(input.value);
+      });
+    });
 
-    input.addEventListener("focus", renderPopup);
-    input.addEventListener("input", renderPopup);
+    // 2. Live filter as the user types
+    input.addEventListener("input", function () {
+      renderPopup(input.value);
+    });
 
-    input.addEventListener("keydown", (e) => {
-      const popup = document.getElementById("searchPopup");
-      const items = popup ? Array.from(popup.querySelectorAll(".search-popup-item")) : [];
-
-      if (e.key === "Escape") {
-        closePopup();
-        return;
-      }
-      if (!isOpen || !items.length) return;
-
-      if (e.key === "ArrowDown") {
+    // 3. Enter key opens the popup (or opens the top match if desired)
+    input.addEventListener("keydown", function (e) {
+      if (e.key === "Enter") {
         e.preventDefault();
-        activeIndex = (activeIndex + 1) % items.length;
-        updateActiveHighlight(items);
-      } else if (e.key === "ArrowUp") {
-        e.preventDefault();
-        activeIndex = (activeIndex - 1 + items.length) % items.length;
-        updateActiveHighlight(items);
-      } else if (e.key === "Enter" && activeIndex >= 0) {
-        e.preventDefault();
-        selectResult(currentResults[activeIndex]);
+        renderPopup(input.value);
+      } else if (e.key === "Escape") {
+        hidePopup();
       }
     });
 
-    window.addEventListener("resize", scheduleReposition, { passive: true });
-    window.addEventListener("scroll", scheduleReposition, { passive: true });
+    // 4. Handle clicks inside the popup using pointerdown/click before blur can interfere
+    document.addEventListener(
+      "click",
+      function (e) {
+        const popup = document.getElementById(POPUP_ID);
+        if (!popup || popup.style.display === "none") return;
 
-    document.addEventListener("click", (e) => {
-      const bar = document.querySelector(".hero-search-bar");
-      const popup = document.getElementById("searchPopup");
-      const insideBar = bar && bar.contains(e.target);
-      const insidePopup = popup && popup.contains(e.target);
-      if (!insideBar && !insidePopup) {
-        closePopup();
+        // Close button inside popup
+        if (e.target.closest(`#${POPUP_ID} .ssd-sp-close`)) {
+          e.preventDefault();
+          e.stopPropagation();
+          hidePopup();
+          return;
+        }
+
+        // Quick hint chip clicked -> fill search box and filter immediately
+        const chip = e.target.closest(`#${POPUP_ID} [data-sp-chip]`);
+        if (chip) {
+          e.preventDefault();
+          e.stopPropagation();
+          const q = chip.getAttribute("data-sp-chip") || "";
+          input.value = q;
+          input.focus();
+          renderPopup(q);
+          return;
+        }
+
+        // Opportunity row clicked -> close dropdown and go straight to details modal
+        const row = e.target.closest(`#${POPUP_ID} [data-opp-title]`);
+        if (row) {
+          e.preventDefault();
+          e.stopPropagation();
+          const title = row.getAttribute("data-opp-title");
+          openOpportunityFromSearch(title);
+          return;
+        }
+
+        // Click outside search bar & popup -> close popup cleanly
+        if (!e.target.closest(`#${POPUP_ID}`) && !e.target.closest(".hero-search-bar")) {
+          hidePopup();
+        }
+      },
+      true
+    );
+
+    // Keep popup aligned on scroll or resize while open
+    const repositionIfOpen = () => {
+      const popup = document.getElementById(POPUP_ID);
+      if (popup && popup.style.display !== "none" && popup.classList.contains("open")) {
+        positionPopup(popup);
       }
-    });
+    };
+    window.addEventListener("resize", repositionIfOpen, { passive: true });
+    window.addEventListener("scroll", repositionIfOpen, { passive: true });
   }
+
+  // Global entry points called by the Search button and mobile search icon in index.html
+  window.openSearchPopup = function () {
+    const input = document.getElementById("searchInput");
+    if (input) input.focus();
+    renderPopup(input ? input.value : "");
+  };
+
+  window.focusMobileSearch = function () {
+    const input = document.getElementById("searchInput");
+    if (!input) return;
+    input.scrollIntoView({ behavior: "smooth", block: "center" });
+    setTimeout(() => {
+      input.focus();
+      renderPopup(input.value);
+    }, 180);
+  };
 
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", initSearchPopup);
   } else {
     initSearchPopup();
   }
-
-  window.openSearchPopup = renderPopup;
-  window.closeSearchPopup = closePopup;
 })();
