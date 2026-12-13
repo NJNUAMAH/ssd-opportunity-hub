@@ -1087,7 +1087,7 @@
       }
       return null;
     }
-    function extractBriefingRowKey(rowEl) {
+    function extractRowKey(rowEl) {
       if (!rowEl) return "";
       const directAttr =
         rowEl.getAttribute("data-opp-title") ||
@@ -1104,19 +1104,34 @@
       }
 
       const clone = rowEl.cloneNode(true);
-      clone.querySelectorAll(".deadline, [class*='deadline'], [class*='date'], button, svg").forEach((n) => n.remove());
+      clone.querySelectorAll(".deadline, [class*='deadline'], [class*='date'], .badge, [class*='badge'], button, svg").forEach((n) => n.remove());
       const titleNode = clone.querySelector("h1, h2, h3, h4, strong, .title, [class*='title']");
       const candidate = (titleNode ? titleNode.textContent : clone.textContent) || "";
       return candidate.replace(/\s+/g, " ").trim();
+    }
+    function clearModalInlineLocks(modal) {
+      if (!modal) return;
+      modal.style.removeProperty("display");
+      modal.style.removeProperty("opacity");
+      modal.style.removeProperty("visibility");
+      modal.style.removeProperty("pointer-events");
+      modal.style.removeProperty("z-index");
     }
     function closeBriefingModalSoft() {
       const cbModal = document.getElementById("categoryBriefingModal");
       if (!cbModal) return;
       cbModal.classList.remove("open");
+      clearModalInlineLocks(cbModal);
       cbModal.style.setProperty("display", "none", "important");
-      cbModal.style.setProperty("opacity", "0", "important");
-      cbModal.style.setProperty("visibility", "hidden", "important");
-      cbModal.style.setProperty("pointer-events", "none", "important");
+    }
+    function closeSearchPopupsSoft() {
+      const popups = document.querySelectorAll(
+        ".search-results-dropdown, .search-popup, .hero-search-results, #searchResults, #searchDropdown, [id*='searchPopup'], [id*='searchResults'], [class*='search-dropdown'], [class*='search-popup']"
+      );
+      popups.forEach((p) => {
+        p.classList.remove("open", "active", "show", "visible");
+        p.style.setProperty("display", "none", "important");
+      });
     }
     function buildStructuredNotes(item, category) {
       if (category === "Scholarship" || category === "Competitions") {
@@ -1157,6 +1172,7 @@
     }
     function forceShowModal(modal) {
       if (!modal) return;
+      clearModalInlineLocks(modal);
       modal.classList.add("open");
       modal.removeAttribute("hidden");
       modal.style.setProperty("display", "flex", "important");
@@ -1196,6 +1212,7 @@
         linkEl.href = url;
       }
       closeBriefingModalSoft();
+      closeSearchPopupsSoft();
       forceShowModal(modal);
       return true;
     }
@@ -1203,10 +1220,8 @@
       const modal = document.getElementById("detailModal");
       if (!modal) return;
       modal.classList.remove("open", "monarch-side-by-side");
+      clearModalInlineLocks(modal);
       modal.style.setProperty("display", "none", "important");
-      modal.style.setProperty("opacity", "0", "important");
-      modal.style.setProperty("visibility", "hidden", "important");
-      modal.style.setProperty("pointer-events", "none", "important");
       if (document.activeElement instanceof HTMLElement && modal.contains(document.activeElement)) {
         document.activeElement.blur();
       }
@@ -1217,6 +1232,24 @@
         try { origCloseModal.apply(this, arguments); } catch (_) {}
       }
       forceCloseDetailModal();
+    };
+    const origCloseCategoryBriefing = window.closeCategoryBriefing;
+    window.closeCategoryBriefing = function () {
+      if (typeof origCloseCategoryBriefing === "function") {
+        try { origCloseCategoryBriefing.apply(this, arguments); } catch (_) {}
+      }
+      closeBriefingModalSoft();
+    };
+    const origOpenCategoryBriefing = window.openCategoryBriefing;
+    window.openCategoryBriefing = function (cat) {
+      const cbModal = document.getElementById("categoryBriefingModal");
+      clearModalInlineLocks(cbModal);
+      if (typeof origOpenCategoryBriefing === "function") {
+        try { origOpenCategoryBriefing.apply(this, arguments); } catch (_) {}
+      }
+      if (cbModal) {
+        forceShowModal(cbModal);
+      }
     };
     const origHideOpportunities = window.hideOpportunities;
     window.hideOpportunities = function () {
@@ -1287,6 +1320,7 @@
       const titleText = document.getElementById("mTitle")?.textContent?.trim();
       if (modal && titleText) {
         closeBriefingModalSoft();
+        closeSearchPopupsSoft();
         forceShowModal(modal);
       }
     };
@@ -1414,16 +1448,46 @@
         if (detailModal && detailModal.classList.contains("open")) {
           forceCloseDetailModal();
         }
+        closeBriefingModalSoft();
+        closeSearchPopupsSoft();
       }
     });
     document.addEventListener("pointerdown", handleGlobalPointerOrClick, true);
     document.addEventListener("click", handleGlobalPointerOrClick, true);
     document.addEventListener("click", function (e) {
+      const searchPopup = e.target && e.target.closest
+        ? e.target.closest(".search-results-dropdown, .search-popup, .hero-search-results, #searchResults, #searchDropdown, [id*='searchPopup'], [id*='searchResults'], [class*='search-dropdown'], [class*='search-popup']")
+        : null;
+      if (searchPopup) {
+        const row = e.target.closest("button, a, [role='button'], [data-opp-title], [data-opp-id], [data-id], li, .search-result-item, .result-item, div") || e.target;
+        const lookupKey = extractRowKey(row);
+        if (lookupKey) {
+          const found = findOpportunityByKey(lookupKey);
+          if (found && populateAndShowDetailModal(found)) {
+            e.preventDefault();
+            e.stopPropagation();
+            return;
+          }
+          if (typeof origOpenDetail === "function") {
+            try {
+              origOpenDetail.call(window, lookupKey);
+              setTimeout(() => {
+                const modal = document.getElementById("detailModal");
+                const titleText = document.getElementById("mTitle")?.textContent?.trim();
+                if (modal && titleText) {
+                  closeSearchPopupsSoft();
+                  forceShowModal(modal);
+                }
+              }, 25);
+            } catch (_) {}
+          }
+        }
+      }
       const listContainer = e.target && e.target.closest ? e.target.closest("#cbDeadlineList") : null;
       if (listContainer) {
         const row = e.target.closest("button, a, [role='button'], [data-opp-title], [data-opp-id], [data-id], .deadline-row, .cb-row, li, div");
         if (row && row !== listContainer) {
-          const lookupKey = extractBriefingRowKey(row);
+          const lookupKey = extractRowKey(row);
           if (lookupKey) {
             const found = findOpportunityByKey(lookupKey);
             if (found && populateAndShowDetailModal(found)) {
