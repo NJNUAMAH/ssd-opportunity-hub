@@ -282,7 +282,7 @@
     .ssd-detail-note-group + .ssd-detail-note-group {
       margin-top: 12px;
       padding-top: 10px;
-      border-top: 1px solid rgba(11, 36, 29, 0.08);
+      border-top: 1px solid rgba(11, 36, 29, 0.1);
     }
     #cbDeadlineList > *,
     #cbDeadlineList button,
@@ -291,7 +291,7 @@
       cursor: pointer;
     }
 
-    /* Unified Image-Tinted Frosted Glass Modals (Single-hue wash, no two-tone split) */
+    /* Reference-inspired Glassmorphism Modals (translucent blur + rim highlight + crisp legibility) */
     #detailModal.open,
     #resourceModal.open,
     #submitOpportunityModal.open,
@@ -302,12 +302,15 @@
       justify-content: center;
       padding: 18px;
       z-index: 12000 !important;
-      background: rgba(6, 20, 16, 0.36);
-      backdrop-filter: blur(16px) saturate(150%);
-      -webkit-backdrop-filter: blur(16px) saturate(150%);
+      background: rgba(6, 18, 14, 0.34);
+      backdrop-filter: blur(12px) saturate(135%);
+      -webkit-backdrop-filter: blur(12px) saturate(135%);
     }
     .modal-backdrop .modal-card {
       --ssd-tint-ink: 6, 78, 59;
+      --glass-r: 235;
+      --glass-g: 247;
+      --glass-b: 242;
       position: relative;
       isolation: isolate;
       display: flex;
@@ -319,14 +322,23 @@
       overscroll-behavior: contain;
       -webkit-overflow-scrolling: touch;
       scrollbar-width: none;
-      border: 1px solid rgba(255, 255, 255, 0.78) !important;
-      outline: none !important;
-      box-shadow: 0 24px 64px rgba(6, 28, 20, 0.24) !important;
       border-radius: 28px !important;
-      color: #091d17 !important;
-      background: rgba(244, 251, 248, 0.88);
-      backdrop-filter: blur(24px) saturate(155%) !important;
-      -webkit-backdrop-filter: blur(24px) saturate(155%) !important;
+      border: 1px solid rgba(255, 255, 255, 0.68) !important;
+      outline: none !important;
+      background:
+        linear-gradient(
+          155deg,
+          rgba(255, 255, 255, 0.44) 0%,
+          rgba(var(--glass-r), var(--glass-g), var(--glass-b), 0.56) 52%,
+          rgba(255, 255, 255, 0.24) 100%
+        );
+      backdrop-filter: blur(24px) saturate(165%) brightness(1.04) !important;
+      -webkit-backdrop-filter: blur(24px) saturate(165%) brightness(1.04) !important;
+      box-shadow:
+        inset 0 1px 1.5px rgba(255, 255, 255, 0.9),
+        inset 0 -1px 1px rgba(255, 255, 255, 0.35),
+        0 26px 70px rgba(4, 20, 14, 0.28) !important;
+      color: #071b15 !important;
     }
     .modal-backdrop .modal-card::-webkit-scrollbar {
       display: none;
@@ -335,30 +347,29 @@
       content: none !important;
       display: none !important;
     }
+    /* Specular glass sheen (no seam, no split) */
     .modal-backdrop .modal-card::after {
       content: "";
       position: absolute;
       inset: 0;
       z-index: 0;
       pointer-events: none;
-      background: linear-gradient(
-        180deg,
-        rgba(255, 255, 255, 0.34) 0%,
-        rgba(255, 255, 255, 0.08) 100%
-      );
+      border-radius: inherit;
+      background:
+        radial-gradient(120% 55% at 18% 0%, rgba(255, 255, 255, 0.45) 0%, rgba(255, 255, 255, 0) 68%);
     }
     .modal-backdrop .modal-card > img {
       position: relative;
       z-index: 1;
       width: 100%;
       flex: 0 0 auto;
-      min-height: 200px;
-      max-height: 270px;
+      min-height: 205px;
+      max-height: 275px;
       object-fit: cover;
       border: none !important;
       outline: none !important;
-      -webkit-mask-image: linear-gradient(to bottom, #000 72%, rgba(0, 0, 0, 0) 100%);
-      mask-image: linear-gradient(to bottom, #000 72%, rgba(0, 0, 0, 0) 100%);
+      -webkit-mask-image: linear-gradient(to bottom, #000 68%, rgba(0, 0, 0, 0.25) 92%, rgba(0, 0, 0, 0) 100%);
+      mask-image: linear-gradient(to bottom, #000 68%, rgba(0, 0, 0, 0.25) 92%, rgba(0, 0, 0, 0) 100%);
     }
     .modal-backdrop .modal-card .modal-inner {
       position: relative;
@@ -367,56 +378,56 @@
       background: transparent !important;
       border: none !important;
       box-shadow: none !important;
-      color: #091d17 !important;
+      color: #071b15 !important;
     }
+    .modal-backdrop .modal-card .modal-inner h3,
     .modal-backdrop .modal-card .modal-inner p,
     .modal-backdrop .modal-card .modal-inner li,
     .modal-backdrop .modal-card .modal-inner div,
     .modal-backdrop .modal-card .draft-pre {
-      color: #0c261f !important;
+      color: #071b15 !important;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.55);
     }
     .modal-backdrop .modal-card .ssd-detail-row {
       display: flex;
       flex-direction: column;
       gap: 6px;
-      background: rgba(255, 255, 255, 0.72) !important;
-      backdrop-filter: blur(14px) saturate(140%);
-      -webkit-backdrop-filter: blur(14px) saturate(140%);
-      border: 1px solid rgba(255, 255, 255, 0.65) !important;
-      outline: none !important;
-      box-shadow: none !important;
+      background: rgba(255, 255, 255, 0.52) !important;
+      backdrop-filter: blur(16px) saturate(150%);
+      -webkit-backdrop-filter: blur(16px) saturate(150%);
+      border: 1px solid rgba(255, 255, 255, 0.62) !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.72) !important;
       border-radius: 18px;
       padding: 12px 14px;
       font-size: 0.85rem;
       line-height: 1.55;
-      color: #091d17 !important;
+      color: #071b15 !important;
     }
     .modal-backdrop .modal-card .draft-pre {
       max-height: 44vh;
       overflow-y: auto;
       white-space: pre-wrap;
-      background: rgba(255, 255, 255, 0.74) !important;
-      backdrop-filter: blur(14px) saturate(140%);
-      -webkit-backdrop-filter: blur(14px) saturate(140%);
-      border: 1px solid rgba(255, 255, 255, 0.65) !important;
-      outline: none !important;
-      box-shadow: none !important;
+      background: rgba(255, 255, 255, 0.56) !important;
+      backdrop-filter: blur(16px) saturate(150%);
+      -webkit-backdrop-filter: blur(16px) saturate(150%);
+      border: 1px solid rgba(255, 255, 255, 0.62) !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.72) !important;
       border-radius: 18px;
       padding: 14px 16px;
     }
     .modal-backdrop .modal-card .res-badge,
     .modal-backdrop .modal-card #mSchool {
-      background: rgba(255, 255, 255, 0.84) !important;
+      background: rgba(255, 255, 255, 0.68) !important;
       color: rgb(var(--ssd-tint-ink)) !important;
-      border: 1px solid rgba(255, 255, 255, 0.7) !important;
-      box-shadow: none !important;
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.75) !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85) !important;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
     }
     .modal-backdrop .modal-card .btn-outline-uesd {
-      background: rgba(255, 255, 255, 0.76) !important;
-      border: 1px solid rgba(255, 255, 255, 0.7) !important;
-      color: #091d17 !important;
+      background: rgba(255, 255, 255, 0.58) !important;
+      border: 1px solid rgba(255, 255, 255, 0.72) !important;
+      color: #071b15 !important;
     }
     @media (min-width: 900px) {
       #detailModal.open.monarch-side-by-side,
@@ -707,7 +718,7 @@
       <div class="modal-inner">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px;">
           <span id="evType" class="res-badge">Event</span>
-          <button type="button" onclick="closeEventModal()" style="border:none; background:rgba(255,255,255,0.82); width:32px; height:32px; border-radius:50%; cursor:pointer; font-weight:700; color:#091d17;">✕</button>
+          <button type="button" onclick="closeEventModal()" style="border:none; background:rgba(255,255,255,0.72); width:32px; height:32px; border-radius:50%; cursor:pointer; font-weight:700; color:#071b15;">✕</button>
         </div>
         <h3 id="evTitle" style="font-family:'Outfit',sans-serif; font-size:1.3rem; margin-bottom:8px;"></h3>
         <p id="evSummary" style="font-size:0.92rem; line-height:1.6; margin-bottom:14px;"></p>
@@ -732,7 +743,7 @@
       <div class="modal-inner">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px;">
           <span class="res-badge draft">SSD Contributor Portal</span>
-          <button type="button" onclick="closeSubmitOpportunityModal()" style="border:none; background:rgba(255,255,255,0.82); width:32px; height:32px; border-radius:50%; cursor:pointer; font-weight:700; color:#091d17;">✕</button>
+          <button type="button" onclick="closeSubmitOpportunityModal()" style="border:none; background:rgba(255,255,255,0.72); width:32px; height:32px; border-radius:50%; cursor:pointer; font-weight:700; color:#071b15;">✕</button>
         </div>
         <h3 style="font-family:'Outfit',sans-serif; font-size:1.35rem; margin-bottom:8px;">Submit an Opportunity</h3>
         <p style="font-size:0.92rem; line-height:1.6; margin-bottom:16px;">
@@ -754,7 +765,7 @@
       <div class="modal-inner">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px;">
           <span id="cbBadge" class="res-badge">SSD Category Spotlight</span>
-          <button type="button" onclick="closeCategoryBriefing()" style="border:none; background:rgba(255,255,255,0.82); width:32px; height:32px; border-radius:50%; cursor:pointer; font-weight:700; color:#091d17;">✕</button>
+          <button type="button" onclick="closeCategoryBriefing()" style="border:none; background:rgba(255,255,255,0.72); width:32px; height:32px; border-radius:50%; cursor:pointer; font-weight:700; color:#071b15;">✕</button>
         </div>
         <h3 id="cbTitle" style="font-family:'Outfit',sans-serif; font-size:1.35rem; margin-bottom:6px;"></h3>
         <p id="cbSubtitle" style="font-size:0.9rem; margin-bottom:16px;"></p>
@@ -774,7 +785,7 @@
         </div>
         <div style="display:flex; flex-wrap:wrap; gap:10px;">
           <button type="button" id="cbBrowseBtn" class="btn-details" style="flex:1; padding:12px;">Browse All Cards in Directory →</button>
-          <button type="button" id="cbTemplateBtn" style="flex:1; background:rgba(254,243,199,0.9); color:#78350f; border:none; padding:12px; border-radius:12px; font-weight:700; font-size:0.82rem; cursor:pointer;">Open Matching Template</button>
+          <button type="button" id="cbTemplateBtn" style="flex:1; background:rgba(254,243,199,0.78); color:#78350f; border:1px solid rgba(255,255,255,0.7); padding:12px; border-radius:12px; font-weight:700; font-size:0.82rem; cursor:pointer;">Open Matching Template</button>
           <button type="button" id="cbMonarchBtn" class="btn-outline-uesd" style="flex:1; text-align:center;">Ask Monarch Advisor</button>
         </div>
       </div>
@@ -786,7 +797,7 @@
       <div class="modal-inner">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
           <span id="mSchool" style="font-size:0.78rem; font-weight:800; padding:5px 13px; border-radius:999px;">SSD</span>
-          <button type="button" id="closeDetailModalBtn" onclick="closeModal()" style="border:none; background:rgba(255,255,255,0.82); width:32px; height:32px; border-radius:50%; cursor:pointer; font-weight:700; color:#091d17;">✕</button>
+          <button type="button" id="closeDetailModalBtn" onclick="closeModal()" style="border:none; background:rgba(255,255,255,0.72); width:32px; height:32px; border-radius:50%; cursor:pointer; font-weight:700; color:#071b15;">✕</button>
         </div>
         <h3 id="mTitle" style="font-family:'Outfit',sans-serif; font-size:1.3rem; margin-bottom:8px;"></h3>
         <p id="mDesc" style="font-size:0.92rem; line-height:1.58; margin-bottom:12px;"></p>
@@ -806,7 +817,7 @@
       <div class="modal-inner">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
           <span id="rBadge" class="res-badge">Guide</span>
-          <button type="button" onclick="closeResourceModal()" style="border:none; background:rgba(255,255,255,0.82); width:32px; height:32px; border-radius:50%; cursor:pointer; font-weight:700; color:#091d17;">✕</button>
+          <button type="button" onclick="closeResourceModal()" style="border:none; background:rgba(255,255,255,0.72); width:32px; height:32px; border-radius:50%; cursor:pointer; font-weight:700; color:#071b15;">✕</button>
         </div>
         <h3 id="rTitle" style="font-family:'Outfit',sans-serif; font-size:1.25rem; margin-bottom:6px;"></h3>
         <p id="rSummary" style="font-size:0.88rem;"></p>
@@ -1452,8 +1463,8 @@
         listEl.innerHTML = items.map((it) => {
           const t = it.title || it.name || "Opportunity";
           const dl = it.deadline || "Check official portal";
-          return `<button type="button" data-opp-title="${escapeHtml(t)}" style="text-align:left; width:100%; background:rgba(255,255,255,0.82); border:none; border-radius:12px; padding:10px 12px; display:flex; justify-content:space-between; gap:10px;">
-            <strong style="color:#091d17; font-size:0.86rem;">${escapeHtml(t)}</strong>
+          return `<button type="button" data-opp-title="${escapeHtml(t)}" style="text-align:left; width:100%; background:rgba(255,255,255,0.68); border:1px solid rgba(255,255,255,0.7); border-radius:12px; padding:10px 12px; display:flex; justify-content:space-between; gap:10px;">
+            <strong style="color:#071b15; font-size:0.86rem;">${escapeHtml(t)}</strong>
             <span style="color:#065f46; font-size:0.78rem; white-space:nowrap;">${escapeHtml(dl)}</span>
           </button>`;
         }).join("");
@@ -1929,18 +1940,13 @@
     }
   })();
   </script>
-  <!-- Single-Palette Image-Tinted Frosted Glass Modals (No Two-Tone Split) -->
+  <!-- Glassmorphism Accent Sync (Translucent Glass + Subtle Image Hue) -->
   <script>
   (function () {
     "use strict";
 
-    const DEFAULT_RGB = { r: 236, g: 248, b: 243 };
-    const DEFAULT_INK = "6, 78, 59";
+    const DEFAULT_RGB = { r: 235, g: 247, b: 242 };
     const cache = new Map();
-
-    function clamp(n, min, max) {
-      return Math.max(min, Math.min(max, n));
-    }
 
     function relativeLuminance({ r, g, b }) {
       const toLin = (c) => {
@@ -1950,7 +1956,7 @@
       return 0.2126 * toLin(r) + 0.7152 * toLin(g) + 0.0722 * toLin(b);
     }
 
-    function sampleImageTint(img) {
+    function sampleHueTint(img) {
       return new Promise((resolve) => {
         if (!img) return resolve(DEFAULT_RGB);
         const src = (img.currentSrc || img.getAttribute("src") || "").trim();
@@ -1974,7 +1980,7 @@
             ctx.drawImage(sourceImg, 0, 0, size, size);
             const { data } = ctx.getImageData(0, 0, size, size);
 
-            let rSum = 0, gSum = 0, bSum = 0, weightSum = 0;
+            let rSum = 0, gSum = 0, bSum = 0, wSum = 0;
             for (let i = 0; i < data.length; i += 4) {
               const a = data[i + 3];
               if (a < 32) continue;
@@ -1982,24 +1988,24 @@
               const max = Math.max(r, g, b);
               const min = Math.min(r, g, b);
               const sat = max === 0 ? 0 : (max - min) / max;
-              const w = (0.35 + sat * 1.25) * (a / 255);
+              const w = (0.25 + sat * 1.4) * (a / 255);
               rSum += r * w;
               gSum += g * w;
               bSum += b * w;
-              weightSum += w;
+              wSum += w;
             }
+            if (wSum <= 0) return finish(DEFAULT_RGB);
 
-            if (weightSum <= 0) return finish(DEFAULT_RGB);
-
-            const mixWithWhite = 0.68;
-            const avgR = rSum / weightSum;
-            const avgG = gSum / weightSum;
-            const avgB = bSum / weightSum;
+            // Lift into a light frosted-glass hue so the card stays glassy and text stays crisp
+            const lift = 0.76;
+            const avgR = rSum / wSum;
+            const avgG = gSum / wSum;
+            const avgB = bSum / wSum;
 
             finish({
-              r: Math.round(avgR * (1 - mixWithWhite) + 255 * mixWithWhite),
-              g: Math.round(avgG * (1 - mixWithWhite) + 255 * mixWithWhite),
-              b: Math.round(avgB * (1 - mixWithWhite) + 255 * mixWithWhite)
+              r: Math.round(avgR * (1 - lift) + 255 * lift),
+              g: Math.round(avgG * (1 - lift) + 255 * lift),
+              b: Math.round(avgB * (1 - lift) + 255 * lift)
             });
           } catch (_) {
             finish(DEFAULT_RGB);
@@ -2010,7 +2016,6 @@
           extract(img);
           return;
         }
-
         const probe = new Image();
         probe.crossOrigin = "anonymous";
         probe.onload = () => extract(probe);
@@ -2019,47 +2024,39 @@
       });
     }
 
-    function applyCardGlass(card) {
+    function applyGlassmorphism(card) {
       if (!card) return;
       const img = card.querySelector(":scope > img");
 
       const paint = (rgb) => {
         const { r, g, b } = rgb || DEFAULT_RGB;
-        const r2 = clamp(Math.round(r * 0.94), 0, 255);
-        const g2 = clamp(Math.round(g * 0.97), 0, 255);
-        const b2 = clamp(Math.round(b * 0.95), 0, 255);
-
-        card.style.setProperty(
-          "background",
-          `linear-gradient(180deg, rgba(${r}, ${g}, ${b}, 0.92) 0%, rgba(${r2}, ${g2}, ${b2}, 0.89) 100%)`,
-          "important"
-        );
+        card.style.setProperty("--glass-r", String(r));
+        card.style.setProperty("--glass-g", String(g));
+        card.style.setProperty("--glass-b", String(b));
         card.style.setProperty(
           "--ssd-tint-ink",
-          relativeLuminance({ r, g, b }) > 0.72 ? DEFAULT_INK : "4, 47, 36"
+          relativeLuminance({ r, g, b }) > 0.75 ? "6, 78, 59" : "4, 47, 36"
         );
       };
 
       paint(DEFAULT_RGB);
       if (!img) return;
 
-      sampleImageTint(img).then(paint);
-
-      if (!img.dataset.ssdTintBound) {
-        img.dataset.ssdTintBound = "1";
-        img.addEventListener("load", () => sampleImageTint(img).then(paint));
-        new MutationObserver(() => sampleImageTint(img).then(paint))
+      sampleHueTint(img).then(paint);
+      if (!img.dataset.ssdGlassBound) {
+        img.dataset.ssdGlassBound = "1";
+        img.addEventListener("load", () => sampleHueTint(img).then(paint));
+        new MutationObserver(() => sampleHueTint(img).then(paint))
           .observe(img, { attributes: true, attributeFilter: ["src"] });
       }
     }
 
-    function initImageTintedModals() {
-      document.querySelectorAll(".modal-backdrop .modal-card").forEach(applyCardGlass);
-
+    function initGlassModals() {
+      document.querySelectorAll(".modal-backdrop .modal-card").forEach(applyGlassmorphism);
       new MutationObserver((mutations) => {
         for (const m of mutations) {
           if (m.type === "attributes" && m.target.classList?.contains("open")) {
-            m.target.querySelectorAll(".modal-card").forEach(applyCardGlass);
+            m.target.querySelectorAll(".modal-card").forEach(applyGlassmorphism);
           }
         }
       }).observe(document.body, {
@@ -2070,9 +2067,9 @@
     }
 
     if (document.readyState === "loading") {
-      document.addEventListener("DOMContentLoaded", initImageTintedModals);
+      document.addEventListener("DOMContentLoaded", initGlassModals);
     } else {
-      initImageTintedModals();
+      initGlassModals();
     }
   })();
   </script>
