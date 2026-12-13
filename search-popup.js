@@ -13,6 +13,11 @@
     { label: "Clear", query: "" }
   ];
 
+  const DOCK_SELECTOR =
+    ".category-dock, .category-bar, .dock-tabs, .filter-tabs, [role='tablist']";
+  const DOCK_ITEM_SELECTOR =
+    "button, a, [role='tab'], .dock-item, .category-item, .category-tile, .dock-tile";
+
   function getAllOpportunities() {
     const pools = [
       {
@@ -250,6 +255,39 @@
         color: #064e3b;
         text-align: center;
       }
+      /* Stretch category dock tiles so the entire bubble is clickable */
+      .category-dock,
+      .category-bar,
+      .dock-tabs,
+      .filter-tabs,
+      [role='tablist'] {
+        align-items: stretch !important;
+      }
+      .category-dock > button,
+      .category-dock > a,
+      .category-dock > [role='tab'],
+      .category-dock > .dock-item,
+      .category-dock > .category-item,
+      .category-bar > button,
+      .category-bar > a,
+      .category-bar > [role='tab'],
+      .dock-tabs > button,
+      .dock-tabs > a,
+      .dock-tabs > [role='tab'] {
+        flex: 1 1 0 !important;
+        align-self: stretch !important;
+        min-height: 100% !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: center !important;
+        cursor: pointer !important;
+      }
+      .category-dock > * > *,
+      .category-bar > * > *,
+      .dock-tabs > * > * {
+        pointer-events: none;
+      }
       @media (max-width: 600px) {
         #${POPUP_ID} .ssd-sp-thumb {
           width: 44px;
@@ -430,14 +468,54 @@
     }
   }
 
-  function findCategoryBarItem(target) {
-    if (!target || !target.closest) return null;
-    const dock = target.closest(
-      ".category-dock, .category-bar, .dock-tabs, .filter-tabs, [role='tablist']"
-    );
-    if (!dock) return null;
-    const btn = target.closest("button, a, [role='tab'], .dock-item, .category-item") || target;
-    return btn === dock ? null : btn;
+  function findCategoryBarItem(target, event) {
+    if (target && target.closest) {
+      const dock = target.closest(DOCK_SELECTOR);
+      if (dock) {
+        const btn = target.closest(DOCK_ITEM_SELECTOR);
+        if (btn && btn !== dock) return btn;
+      }
+    }
+
+    if (event && typeof event.clientX === "number" && typeof event.clientY === "number") {
+      const docks = Array.from(document.querySelectorAll(DOCK_SELECTOR));
+      for (let d = 0; d < docks.length; d++) {
+        const dock = docks[d];
+        const dockRect = dock.getBoundingClientRect();
+        const padY = 18;
+        if (
+          event.clientX >= dockRect.left - 8 &&
+          event.clientX <= dockRect.right + 8 &&
+          event.clientY >= dockRect.top - padY &&
+          event.clientY <= dockRect.bottom + padY
+        ) {
+          const items = Array.from(dock.querySelectorAll(DOCK_ITEM_SELECTOR));
+          let closest = null;
+          let bestDist = Infinity;
+          for (let i = 0; i < items.length; i++) {
+            const rect = items[i].getBoundingClientRect();
+            if (rect.width === 0 || rect.height === 0) continue;
+            if (
+              event.clientX >= rect.left &&
+              event.clientX <= rect.right &&
+              event.clientY >= rect.top - padY &&
+              event.clientY <= rect.bottom + padY
+            ) {
+              return items[i];
+            }
+            const centerX = rect.left + rect.width / 2;
+            const dist = Math.abs(event.clientX - centerX);
+            if (dist < bestDist) {
+              bestDist = dist;
+              closest = items[i];
+            }
+          }
+          if (closest) return closest;
+        }
+      }
+    }
+
+    return null;
   }
 
   function resolveCategoryKey(btn) {
@@ -534,7 +612,7 @@
     document.addEventListener(
       "pointerdown",
       function (e) {
-        if (findCategoryBarItem(e.target)) {
+        if (findCategoryBarItem(e.target, e)) {
           hidePopup();
         }
       },
@@ -542,9 +620,12 @@
     );
 
     document.addEventListener("click", function (e) {
-      const catBtn = findCategoryBarItem(e.target);
+      const catBtn = findCategoryBarItem(e.target, e);
       if (catBtn) {
         hidePopup();
+        if (!e.target.closest || !e.target.closest(DOCK_ITEM_SELECTOR)) {
+          catBtn.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true }));
+        }
         const key = resolveCategoryKey(catBtn);
         requestAnimationFrame(() => ensureViewVisible(key));
         return;
