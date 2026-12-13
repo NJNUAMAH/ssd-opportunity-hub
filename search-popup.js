@@ -32,11 +32,11 @@
         padding: 12px;
         border-radius: 26px;
         background:
-          radial-gradient(120% 90% at 15% 0%, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.14) 55%, transparent 100%),
-          linear-gradient(155deg, rgba(240, 253, 244, 0.66) 0%, rgba(209, 250, 229, 0.44) 52%, rgba(254, 249, 195, 0.34) 100%);
+          radial-gradient(120% 90% at 15% 0%, rgba(255, 255, 255, 0.88) 0%, rgba(255, 255, 255, 0.32) 55%, transparent 100%),
+          linear-gradient(155deg, rgba(240, 253, 244, 0.94) 0%, rgba(209, 250, 229, 0.88) 52%, rgba(254, 249, 195, 0.82) 100%);
         backdrop-filter: blur(32px) saturate(210%) contrast(1.06);
         -webkit-backdrop-filter: blur(32px) saturate(210%) contrast(1.06);
-        border: 1px solid rgba(255, 255, 255, 0.78);
+        border: 1px solid rgba(255, 255, 255, 0.88);
         box-shadow:
           0 28px 70px rgba(4, 34, 24, 0.34),
           0 8px 24px rgba(6, 78, 59, 0.16),
@@ -44,7 +44,7 @@
           inset 0 -1px 0 rgba(255, 255, 255, 0.35);
         color: #052218;
         text-align: left;
-        z-index: 4800;
+        z-index: 12700;
         isolation: isolate;
         scrollbar-width: thin;
         scrollbar-color: rgba(6, 78, 59, 0.32) transparent;
@@ -80,12 +80,12 @@
         letter-spacing: 0.05em;
         text-transform: uppercase;
         color: #064e3b;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.55);
+        border-bottom: 1px solid rgba(6, 78, 59, 0.14);
         margin-bottom: 6px;
       }
       #searchPopup.ssd-liquid-popup .search-popup-clear {
-        border: 1px solid rgba(255, 255, 255, 0.7);
-        background: rgba(255, 255, 255, 0.45);
+        border: 1px solid rgba(6, 78, 59, 0.22);
+        background: rgba(255, 255, 255, 0.7);
         backdrop-filter: blur(10px);
         color: #064e3b;
         font-size: 0.72rem;
@@ -96,7 +96,7 @@
         transition: background 0.15s ease, color 0.15s ease;
       }
       #searchPopup.ssd-liquid-popup .search-popup-clear:hover {
-        background: rgba(6, 78, 59, 0.88);
+        background: rgba(6, 78, 59, 0.9);
         color: #ffffff;
       }
       #searchPopup.ssd-liquid-popup .search-popup-item {
@@ -107,7 +107,7 @@
         padding: 9px 11px;
         border: 1px solid transparent;
         border-radius: 18px;
-        background: rgba(255, 255, 255, 0.18);
+        background: rgba(255, 255, 255, 0.45);
         color: inherit;
         text-align: left;
         cursor: pointer;
@@ -116,8 +116,8 @@
       }
       #searchPopup.ssd-liquid-popup .search-popup-item:hover,
       #searchPopup.ssd-liquid-popup .search-popup-item.is-active {
-        background: linear-gradient(135deg, rgba(255, 255, 255, 0.68), rgba(209, 250, 229, 0.56));
-        border-color: rgba(255, 255, 255, 0.88);
+        background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(209, 250, 229, 0.85));
+        border-color: rgba(16, 138, 92, 0.35);
         box-shadow: 0 8px 20px rgba(6, 78, 59, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.9);
         transform: translateY(-1px);
       }
@@ -128,7 +128,7 @@
         object-fit: cover;
         object-position: center 20%;
         flex-shrink: 0;
-        background: rgba(6, 78, 59, 0.25);
+        background: rgba(6, 78, 59, 0.15);
         border: 1px solid rgba(255, 255, 255, 0.72);
       }
       #searchPopup.ssd-liquid-popup .search-popup-body {
@@ -158,26 +158,26 @@
         font-weight: 800;
         padding: 2px 8px;
         border-radius: 999px;
-        background: rgba(255, 255, 255, 0.52);
+        background: rgba(255, 255, 255, 0.78);
         border: 1px solid rgba(6, 78, 59, 0.18);
         color: #064e3b;
       }
       #searchPopup.ssd-liquid-popup .search-popup-tag.guide {
-        background: rgba(254, 243, 199, 0.72);
+        background: rgba(254, 243, 199, 0.9);
         border-color: rgba(217, 119, 6, 0.28);
         color: #92400e;
       }
       #searchPopup.ssd-liquid-popup .search-popup-footer {
         margin-top: 6px;
         padding: 8px 4px 2px;
-        border-top: 1px solid rgba(255, 255, 255, 0.55);
+        border-top: 1px solid rgba(6, 78, 59, 0.14);
       }
       #searchPopup.ssd-liquid-popup .search-popup-all-btn {
         width: 100%;
         padding: 10px 14px;
         border: 1px solid rgba(255, 255, 255, 0.55);
         border-radius: 15px;
-        background: linear-gradient(135deg, rgba(11, 110, 67, 0.88), rgba(6, 78, 59, 0.92));
+        background: linear-gradient(135deg, rgba(11, 110, 67, 0.92), rgba(6, 78, 59, 0.96));
         box-shadow: 0 8px 20px rgba(6, 78, 59, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.45);
         color: #ffffff;
         font-size: 0.82rem;
@@ -237,6 +237,10 @@
 
   function collectArrayFromGlobals() {
     const knownKeys = [
+      ["SCHOLARSHIP_ITEMS", "opportunity", "Scholarship"],
+      ["COMPETITION_ITEMS", "opportunity", "Competitions"],
+      ["COMPETITIONS_ITEMS", "opportunity", "Competitions"],
+      ["CONFERENCE_ITEMS", "opportunity", "Conferences and Workshops"],
       ["ALL_OPPORTUNITIES", "opportunity", "Opportunity"],
       ["OPPORTUNITIES_DATA", "opportunity", "Opportunity"],
       ["SCHOLARSHIPS_DATA", "opportunity", "Scholarship"],
@@ -260,13 +264,13 @@
 
     Object.keys(window).forEach((key) => {
       if (
-        /^(SCHOLARSHIPS|COMPETITIONS|CONFERENCES|OPPORTUNITIES|FELLOWSHIPS|GRANTS|INTERNSHIPS).*DATA$/i.test(key) ||
+        /^(SCHOLARSHIPS|COMPETITIONS|CONFERENCES|OPPORTUNITIES|FELLOWSHIPS|GRANTS|INTERNSHIPS).*(DATA|ITEMS)$/i.test(key) ||
         /^ALL_OPPORTUNITIES/i.test(key)
       ) {
         const val = window[key];
         if (Array.isArray(val) && !seenArrays.has(val)) {
           seenArrays.add(val);
-          out.push({ arr: val, kind: "opportunity", label: key.replace(/_DATA$/i, "") });
+          out.push({ arr: val, kind: "opportunity", label: key.replace(/_(DATA|ITEMS)$/i, "") });
         }
       }
     });
@@ -296,6 +300,7 @@
           kind,
           label: item.category || item.type || label,
           title,
+          rawItem: item,
           subtitle: [
             item.country || item.region || item.location || item.host,
             item.deadline || item.dueDate
@@ -308,10 +313,12 @@
       });
     });
 
-    document.querySelectorAll("#oppGrid [data-opp-id], #oppGrid .opp-card").forEach((card, idx) => {
+    document.querySelectorAll("#oppGrid [data-opp-id], #oppGrid [data-opp-title], #oppGrid .opp-card").forEach((card, idx) => {
       const id = card.getAttribute("data-opp-id") || `dom-opp-${idx}`;
       const title =
-        card.querySelector("h3, h4, .opp-title, .card-title")?.textContent?.trim() || "";
+        card.getAttribute("data-opp-title") ||
+        card.querySelector("h3, h4, .opp-title, .card-title")?.textContent?.trim() ||
+        "";
       if (!title) return;
       const img = card.querySelector("img")?.getAttribute("src") || FALLBACK_IMAGE;
       const text = (card.textContent || "").trim();
@@ -433,7 +440,7 @@
         .map((item, i) => {
           const isGuideOrDraft = item.kind === "guide" || item.kind === "draft";
           return `
-            <button type="button" class="search-popup-item" role="option" data-idx="${i}">
+            <button type="button" class="search-popup-item" role="option" data-idx="${i}" data-opp-title="${escapeHtml(item.title)}">
               <img class="search-popup-thumb" src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" onerror="this.onerror=null;this.src='${FALLBACK_IMAGE}';" />
               <div class="search-popup-body">
                 <div class="search-popup-title">${escapeHtml(item.title)}</div>
@@ -458,7 +465,9 @@
     positionPopup();
 
     popup.querySelectorAll(".search-popup-item").forEach((btn) => {
-      btn.addEventListener("click", () => {
+      btn.addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
         const idx = Number(btn.getAttribute("data-idx"));
         selectResult(currentResults[idx]);
       });
@@ -477,9 +486,15 @@
     if (!item) return;
     closePopup();
 
-    if (item.kind === "opportunity" && typeof window.openOpportunityModal === "function") {
-      window.openOpportunityModal(item.id);
-      return;
+    if (item.kind === "opportunity") {
+      if (typeof window.openDetailModal === "function") {
+        window.openDetailModal(item.title || item.rawItem || item.id);
+        return;
+      }
+      if (typeof window.openOpportunityModal === "function") {
+        window.openOpportunityModal(item.id);
+        return;
+      }
     }
     if ((item.kind === "guide" || item.kind === "draft") && typeof window.openResourceModal === "function") {
       if (typeof window.toggleDisclosure === "function") {
@@ -525,7 +540,6 @@
     const input = document.getElementById("searchInput");
     if (!input) return;
 
-    // Neutralize inline oninput="handleSearchInput()" so typing never dumps the grid below
     input.removeAttribute("oninput");
     ensurePopupElement();
 
