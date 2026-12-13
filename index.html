@@ -316,6 +316,9 @@
       --pic-secondary: 196, 218, 222;
       --pic-accent: #0b7a75;
       --pic-accent-2: #4b3a7a;
+      --pic-cta-a: 11, 122, 117;
+      --pic-cta-b: 75, 58, 122;
+      --pic-cta-ink: #ffffff;
       --pic-ink: #122124;
       --pic-divider: rgba(18, 33, 36, 0.14);
       position: relative;
@@ -423,11 +426,19 @@
       border: none !important;
       color: var(--pic-ink) !important;
     }
-    .modal-backdrop .modal-card .ssd-detail-portal-cta {
-      background: linear-gradient(135deg, var(--pic-accent) 0%, var(--pic-accent-2) 100%) !important;
-      color: #ffffff !important;
-      border: none !important;
-      box-shadow: 0 10px 24px rgba(10, 22, 24, 0.2) !important;
+    .modal-backdrop .modal-card .ssd-detail-portal-cta,
+    #detailModal .modal-card #mOfficialLink,
+    #detailModal .modal-card a[href*="official"],
+    #eventModal .modal-card #evActionLink {
+      background: linear-gradient(
+        135deg,
+        rgb(var(--pic-cta-a, var(--pic-dominant))) 0%,
+        rgb(var(--pic-cta-b, var(--pic-secondary))) 100%
+      ) !important;
+      color: var(--pic-cta-ink, #ffffff) !important;
+      border: 1px solid rgba(255, 255, 255, 0.28) !important;
+      box-shadow: 0 10px 24px rgba(var(--pic-cta-a, 18, 33, 36), 0.28) !important;
+      transition: background 240ms ease, color 240ms ease, box-shadow 240ms ease;
     }
     @media (min-width: 900px) {
       #detailModal.open.monarch-side-by-side,
@@ -1397,6 +1408,9 @@
         imgEl.onerror = function () {
           imgEl.onerror = null;
           imgEl.src = "./images/campus-uesd.jpeg";
+          if (typeof window.__ssdSyncModalPalette === "function") {
+            window.__ssdSyncModalPalette(modal.querySelector(".modal-card"));
+          }
         };
         imgEl.src = nextSrc;
       }
@@ -1710,6 +1724,9 @@
                   if (modal && titleText) {
                     closeSearchPopupsSoft();
                     forceShowModal(modal);
+                    if (typeof window.__ssdSyncModalPalette === "function") {
+                      window.__ssdSyncModalPalette(modal.querySelector(".modal-card"));
+                    }
                   }
                 }, 25);
               } catch (_) {}
@@ -1738,6 +1755,9 @@
                   if (modal && titleText) {
                     closeBriefingModalSoft();
                     forceShowModal(modal);
+                    if (typeof window.__ssdSyncModalPalette === "function") {
+                      window.__ssdSyncModalPalette(modal.querySelector(".modal-card"));
+                    }
                   }
                 }, 25);
               } catch (_) {}
@@ -1770,6 +1790,9 @@
         const currentTitle = document.getElementById("mTitle")?.textContent?.trim();
         if (isVisible && currentTitle) {
           forceShowModal(modal);
+          if (typeof window.__ssdSyncModalPalette === "function") {
+            window.__ssdSyncModalPalette(modal.querySelector(".modal-card"));
+          }
           return;
         }
         const found = findOpportunityByKey(lookupKey);
@@ -1893,7 +1916,7 @@
     }
   })();
   </script>
-  <!-- Exact Per-Picture Color Extraction (Modals & Opportunity Cards) -->
+  <!-- Exact Per-Picture Color Extraction (Modals, CTA Buttons & Opportunity Cards) -->
   <script>
   (function () {
     "use strict";
@@ -1922,6 +1945,15 @@
         return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
       };
       return 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
+    }
+    function toButtonRgb(rgb, targetMaxChannel = 155) {
+      const peak = Math.max(rgb.r, rgb.g, rgb.b, 1);
+      const scale = peak > targetMaxChannel ? targetMaxChannel / peak : Math.min(1.15, targetMaxChannel / peak);
+      return {
+        r: Math.round(Math.min(255, rgb.r * scale)),
+        g: Math.round(Math.min(255, rgb.g * scale)),
+        b: Math.round(Math.min(255, rgb.b * scale))
+      };
     }
     function extractFromCanvas(sourceImg) {
       const canvas = document.createElement("canvas");
@@ -1971,10 +2003,10 @@
         domRaw;
 
       candidates.sort((a, b) => b.sat - a.sat);
-      const accent = candidates[0] || DEFAULT_PALETTE.accent;
+      const accent = candidates[0] || domRaw;
       const accent2 =
         candidates.find((c) => Math.hypot(c.r - accent.r, c.g - accent.g, c.b - accent.b) > 55) ||
-        DEFAULT_PALETTE.accent2;
+        secRaw;
 
       return {
         dominant: mixWithWhite(domRaw, 0.74),
@@ -2015,10 +2047,17 @@
     function applyPaletteToElement(el, pal) {
       if (!el || !pal) return;
       const { dominant, secondary, accent, accent2 } = pal;
+      const ctaA = toButtonRgb(accent, 145);
+      const ctaB = toButtonRgb(accent2, 125);
+      const ctaLum = relativeLuminance(ctaA) * 0.6 + relativeLuminance(ctaB) * 0.4;
+
       el.style.setProperty("--pic-dominant", `${dominant.r}, ${dominant.g}, ${dominant.b}`);
       el.style.setProperty("--pic-secondary", `${secondary.r}, ${secondary.g}, ${secondary.b}`);
       el.style.setProperty("--pic-accent", toHex(accent));
       el.style.setProperty("--pic-accent-2", toHex(accent2));
+      el.style.setProperty("--pic-cta-a", `${ctaA.r}, ${ctaA.g}, ${ctaA.b}`);
+      el.style.setProperty("--pic-cta-b", `${ctaB.r}, ${ctaB.g}, ${ctaB.b}`);
+      el.style.setProperty("--pic-cta-ink", ctaLum > 0.22 ? "#0d1b1e" : "#ffffff");
       el.style.setProperty("--pic-ink", relativeLuminance(dominant) > 0.35 ? "#122124" : "#f4faf8");
       el.style.setProperty(
         "--pic-divider",
