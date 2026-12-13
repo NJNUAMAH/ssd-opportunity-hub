@@ -703,6 +703,7 @@
   <script src="./competitions.js?v=10"></script>
   <script src="./conferences.js?v=9"></script>
   <script src="./resources.js?v=9"></script>
+  <script src="./events.js?v=5"></script>
   <script src="./hero-slideshow.js?v=2"></script>
   <script src="./search-popup.js?v=3"></script>
   <script src="./app.js?v=38"></script>
@@ -741,7 +742,6 @@
       return firstSentence.length > 190 ? firstSentence.slice(0, 187).trimEnd() + "..." : firstSentence;
     }
     function splitBulletItems(raw) {
-      // Only split on actual newlines or leading bullet glyphs; never split hyphenated words
       return String(raw || "")
         .replace(/\r\n?/g, "\n")
         .split(/\n+/)
@@ -1471,3 +1471,4 @@
   </script>
 </body>
 </html>
+```[cite: 5]
