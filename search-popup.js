@@ -440,21 +440,51 @@
     return btn === dock ? null : btn;
   }
 
-  function syncCategoryView(btn) {
+  function resolveCategoryKey(btn) {
     const raw = (
-      btn.dataset.category ||
-      btn.dataset.tab ||
-      btn.dataset.filter ||
-      btn.dataset.section ||
-      btn.textContent ||
+      (btn && (btn.dataset.category || btn.dataset.tab || btn.dataset.filter || btn.dataset.section)) ||
+      (btn && btn.textContent) ||
       ""
     ).toLowerCase();
 
-    let key = "all";
-    if (raw.includes("resource") || raw.includes("guide")) key = "resources";
-    else if (raw.includes("conference") || raw.includes("workshop") || raw.includes("forum")) key = "conferences";
-    else if (raw.includes("competition") || raw.includes("challenge")) key = "competitions";
-    else if (raw.includes("scholarship") || raw.includes("award")) key = "scholarships";
+    if (raw.includes("resource") || raw.includes("guide")) return "resources";
+    if (raw.includes("conference") || raw.includes("workshop") || raw.includes("forum")) return "conferences";
+    if (raw.includes("competition") || raw.includes("challenge")) return "competitions";
+    if (raw.includes("scholarship") || raw.includes("award")) return "scholarships";
+    return "all";
+  }
+
+  function ensureViewVisible(key) {
+    const map = {
+      all: ["home", "all", "overview"],
+      scholarships: ["scholarships", "scholarship", "awards"],
+      competitions: ["competitions", "competition", "challenges"],
+      conferences: ["conferences", "conferences-workshops", "workshops", "forums"],
+      resources: ["resources", "resource-center", "guides"]
+    };
+    const tokens = map[key] || map.all;
+
+    const panels = Array.from(
+      document.querySelectorAll(
+        "[data-view], [data-page], [data-category-panel], .tab-panel, .category-section, section[id*='Section'], section[id*='View']"
+      )
+    );
+    if (panels.length) {
+      const matchedAny = panels.some((el) => {
+        const idAndAttr = `${el.id || ""} ${el.className || ""} ${el.dataset.view || ""} ${el.dataset.page || ""} ${el.dataset.categoryPanel || ""}`.toLowerCase();
+        return tokens.some((t) => idAndAttr.includes(t));
+      });
+      if (matchedAny) {
+        panels.forEach((el) => {
+          const idAndAttr = `${el.id || ""} ${el.className || ""} ${el.dataset.view || ""} ${el.dataset.page || ""} ${el.dataset.categoryPanel || ""}`.toLowerCase();
+          const isMatch = tokens.some((t) => idAndAttr.includes(t));
+          el.hidden = !isMatch;
+          el.classList.toggle("active", isMatch);
+          el.classList.toggle("hidden", !isMatch);
+          el.style.display = isMatch ? "" : "none";
+        });
+      }
+    }
 
     const fnNames = [
       "switchCategory",
@@ -472,41 +502,9 @@
       if (typeof fn === "function") {
         try {
           fn(key);
-          return;
+          break;
         } catch (_) {}
       }
-    }
-
-    const navCandidates = Array.from(document.querySelectorAll("header a, nav a, .nav-links a"));
-    const targetNav = navCandidates.find((el) => {
-      const t = (el.textContent || "").toLowerCase();
-      if (key === "resources") return t.includes("resource");
-      if (key === "conferences") return t.includes("conference") || t.includes("workshop");
-      if (key === "competitions") return t.includes("competition");
-      if (key === "scholarships") return t.includes("scholarship");
-      return t.includes("home");
-    });
-    if (targetNav && !targetNav.dataset.ssdBridging) {
-      targetNav.dataset.ssdBridging = "1";
-      targetNav.click();
-      delete targetNav.dataset.ssdBridging;
-      return;
-    }
-
-    const sections = Array.from(document.querySelectorAll("[data-view], [data-page], [data-category-panel]"));
-    if (sections.length) {
-      sections.forEach((sec) => {
-        const attr = (
-          sec.dataset.view ||
-          sec.dataset.page ||
-          sec.dataset.categoryPanel ||
-          ""
-        ).toLowerCase();
-        const match =
-          (key === "all" && (attr === "home" || attr === "all")) ||
-          attr.includes(key.slice(0, 6));
-        sec.style.display = match ? "" : "none";
-      });
     }
   }
 
@@ -533,11 +531,22 @@
       }
     });
 
+    document.addEventListener(
+      "pointerdown",
+      function (e) {
+        if (findCategoryBarItem(e.target)) {
+          hidePopup();
+        }
+      },
+      true
+    );
+
     document.addEventListener("click", function (e) {
       const catBtn = findCategoryBarItem(e.target);
       if (catBtn) {
         hidePopup();
-        setTimeout(() => syncCategoryView(catBtn), 0);
+        const key = resolveCategoryKey(catBtn);
+        requestAnimationFrame(() => ensureViewVisible(key));
         return;
       }
 
