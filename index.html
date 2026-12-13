@@ -70,6 +70,8 @@
       forced-color-adjust: none;
     }
     .category-dock {
+      position: relative !important;
+      overflow: hidden !important;
       background: rgba(244, 251, 248, 0.92) !important;
       color: #0b241d !important;
       border-color: rgba(255, 255, 255, 0.85) !important;
@@ -104,6 +106,36 @@
       opacity: 0 !important;
       width: 0 !important;
       transform: translateX(0) scaleX(0) !important;
+    }
+    /* Clear water / liquid-glass cursor lens across category tiles */
+    .category-dock .ssd-liquid-lens {
+      position: absolute !important;
+      top: 6px;
+      left: 0;
+      width: 120px;
+      height: calc(100% - 12px);
+      border-radius: 999px;
+      pointer-events: none !important;
+      cursor: default !important;
+      z-index: 9998 !important;
+      opacity: 0;
+      transform: translate3d(0, 0, 0) scale(0.94);
+      transition: opacity 210ms ease;
+      will-change: transform, width, box-shadow;
+      background:
+        radial-gradient(125% 95% at 28% 16%, rgba(255, 255, 255, 0.78) 0%, rgba(255, 255, 255, 0.14) 54%, rgba(209, 250, 229, 0.22) 100%);
+      backdrop-filter: blur(9px) saturate(165%) contrast(1.06);
+      -webkit-backdrop-filter: blur(9px) saturate(165%) contrast(1.06);
+      border: 1px solid rgba(255, 255, 255, 0.88);
+      box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.96),
+        inset 0 -6px 14px rgba(16, 138, 92, 0.12),
+        inset 5px 0 11px rgba(56, 189, 248, 0.22),
+        inset -5px 0 11px rgba(251, 146, 60, 0.18),
+        0 10px 24px rgba(6, 28, 20, 0.12);
+    }
+    .category-dock.is-lens-active .ssd-liquid-lens {
+      opacity: 1;
     }
     .hero-search-bar input {
       background: transparent !important;
@@ -716,13 +748,10 @@
     let lockOppOpen = false;
     let lockResourceOpen = false;
     let lastHandledTs = 0;
-
-    // Safely resolve data arrays whether declared with const/let or attached to window
     function getDataPools() {
       const s = typeof SCHOLARSHIP_ITEMS !== "undefined" && Array.isArray(SCHOLARSHIP_ITEMS)
         ? SCHOLARSHIP_ITEMS
         : (Array.isArray(window.SCHOLARSHIP_ITEMS) ? window.SCHOLARSHIP_ITEMS : []);
-
       let c = [];
       if (typeof COMPETITION_ITEMS !== "undefined" && Array.isArray(COMPETITION_ITEMS)) {
         c = COMPETITION_ITEMS;
@@ -733,18 +762,15 @@
       } else if (Array.isArray(window.COMPETITIONS_ITEMS)) {
         c = window.COMPETITIONS_ITEMS;
       }
-
       const f = typeof CONFERENCE_ITEMS !== "undefined" && Array.isArray(CONFERENCE_ITEMS)
         ? CONFERENCE_ITEMS
         : (Array.isArray(window.CONFERENCE_ITEMS) ? window.CONFERENCE_ITEMS : []);
-
       return [
         { items: s, label: "Scholarship" },
         { items: c, label: "Competitions" },
         { items: f, label: "Conferences and Workshops" }
       ];
     }
-
     function escapeHtml(str) {
       return String(str || "")
         .replace(/&/g, "&amp;")
@@ -752,7 +778,6 @@
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;");
     }
-
     function stripUrls(str) {
       return String(str || "")
         .replace(/https?:\/\/\S+/gi, "")
@@ -760,14 +785,12 @@
         .replace(/\s{2,}/g, " ")
         .trim();
     }
-
     function summarizeCardCopy(item) {
       const raw = String(item.shortDescription || item.summary || item.description || "").trim();
       if (!raw) return "";
       const firstSentence = raw.split(/(?<=[.!?])\s+/)[0] || raw;
       return firstSentence.length > 190 ? firstSentence.slice(0, 187).trimEnd() + "..." : firstSentence;
     }
-
     function splitBulletItems(raw) {
       return String(raw || "")
         .replace(/\r\n?/g, "\n")
@@ -775,7 +798,6 @@
         .map((s) => s.replace(/^\s*[-•*]\s*/, "").trim())
         .filter(Boolean);
     }
-
     function splitNumberedSteps(raw) {
       return String(raw || "")
         .replace(/\r\n?/g, "\n")
@@ -783,12 +805,10 @@
         .map((line) => line.replace(/^\d+\.\s*/, "").trim())
         .filter(Boolean);
     }
-
     function formatFieldList(val) {
       if (Array.isArray(val)) return val.filter(Boolean).join("\n");
       return val ? String(val).trim() : "";
     }
-
     function parseStructuredNotes(notesText) {
       const text = String(notesText || "").replace(/\r\n?/g, "\n").trim();
       if (!text) return null;
@@ -840,7 +860,6 @@
         sections.requirements || sections.budget || sections.howToApply || sections.forMoreInfo;
       return hasAny ? sections : null;
     }
-
     function renderStructuredNotesHtml(item, category) {
       const rawNotes = formatFieldList(item.notes || item.tips || item.eligibility || item.requirements);
       const parsed = parseStructuredNotes(rawNotes);
@@ -903,7 +922,6 @@
       </div>`);
       return blocks.join("");
     }
-
     function clearDockActiveState() {
       document.querySelectorAll(".category-dock .cat-tile").forEach((tile) => {
         tile.classList.remove("active", "is-active", "selected", "current");
@@ -925,12 +943,11 @@
         }
       });
       document.querySelectorAll(".category-dock [class*='indicator'], .category-dock [class*='slider'], .category-dock [class*='pill']").forEach((el) => {
-        if (!el.closest(".cat-tile")) {
+        if (!el.closest(".cat-tile") && !el.classList.contains("ssd-liquid-lens")) {
           el.classList.add("ssd-dock-indicator", "ssd-hidden");
         }
       });
     }
-
     function sweepDockClear() {
       clearDockActiveState();
       requestAnimationFrame(clearDockActiveState);
@@ -938,19 +955,16 @@
       setTimeout(clearDockActiveState, 160);
       setTimeout(clearDockActiveState, 320);
     }
-
     function isPanelVisible(panel) {
       if (!panel) return false;
       if (panel.classList.contains("is-closed")) return false;
       const style = getComputedStyle(panel);
       return style.display !== "none" && style.visibility !== "hidden" && Number(style.opacity || 1) > 0;
     }
-
     function hasAnyOpenDisclosurePanel() {
       const ids = ["opportunitiesDisclosure", "eventsDisclosure", "resourceDisclosure", "aboutDisclosure"];
       return ids.some((id) => isPanelVisible(document.getElementById(id)));
     }
-
     function scrollToTopIfNoPanelsOpen() {
       requestAnimationFrame(() => {
         if (!hasAnyOpenDisclosurePanel()) {
@@ -958,7 +972,6 @@
         }
       });
     }
-
     function applyPanelOpenState(panel, isOpen) {
       if (!panel) return;
       if (isOpen) {
@@ -974,31 +987,26 @@
         panel.style.setProperty("display", "none", "important");
       }
     }
-
     function openOpportunitiesPanel() {
       lockOppOpen = true;
       applyPanelOpenState(document.getElementById("opportunitiesDisclosure"), true);
     }
-
     function closeOpportunitiesPanel() {
       lockOppOpen = false;
       applyPanelOpenState(document.getElementById("opportunitiesDisclosure"), false);
       sweepDockClear();
       scrollToTopIfNoPanelsOpen();
     }
-
     function openResourcePanel() {
       lockResourceOpen = true;
       applyPanelOpenState(document.getElementById("resourceDisclosure"), true);
     }
-
     function closeResourcePanel() {
       lockResourceOpen = false;
       applyPanelOpenState(document.getElementById("resourceDisclosure"), false);
       sweepDockClear();
       scrollToTopIfNoPanelsOpen();
     }
-
     function getItemsForCategory(cat) {
       const pools = getDataPools();
       if (cat === "Scholarship") return pools[0].items;
@@ -1006,7 +1014,6 @@
       if (cat === "Conferences and Workshops") return pools[2].items;
       return pools[0].items.concat(pools[1].items, pools[2].items);
     }
-
     function isEmptyStateGrid(grid) {
       if (!grid || grid.children.length === 0) return true;
       const visibleChildren = Array.from(grid.children).filter(
@@ -1020,21 +1027,17 @@
         text.includes("no opportunities matched")
       );
     }
-
     function findOpportunityByKey(keyOrTitle) {
       if (keyOrTitle === null || keyOrTitle === undefined || keyOrTitle === "") return null;
       const pools = getDataPools();
-
       if (typeof keyOrTitle === "object") {
         if (keyOrTitle.title || keyOrTitle.name) {
           return { item: keyOrTitle, category: keyOrTitle.category || "Opportunity" };
         }
         return null;
       }
-
       const rawStr = String(keyOrTitle).trim();
       const needle = rawStr.toLowerCase().replace(/\s+/g, " ");
-
       for (const pool of pools) {
         if (!Array.isArray(pool.items)) continue;
         const exact = pool.items.find((item) => {
@@ -1046,7 +1049,6 @@
         });
         if (exact) return { item: exact, category: pool.label };
       }
-
       for (const pool of pools) {
         if (!Array.isArray(pool.items)) continue;
         const partial = pool.items.find((item) => {
@@ -1055,17 +1057,14 @@
         });
         if (partial) return { item: partial, category: pool.label };
       }
-
       if (/^\d+$/.test(rawStr)) {
         const idx = Number(rawStr);
         const all = [];
         pools.forEach((p) => p.items.forEach((it) => all.push({ item: it, category: p.label })));
         if (all[idx]) return all[idx];
       }
-
       return null;
     }
-
     function buildStructuredNotes(item, category) {
       if (category === "Scholarship" || category === "Competitions") {
         const rows = [];
@@ -1103,7 +1102,6 @@
       }
       return `<div class="ssd-detail-sections">${rows.join("")}</div>`;
     }
-
     function forceShowModal(modal) {
       if (!modal) return;
       modal.classList.add("open");
@@ -1119,7 +1117,6 @@
         card.style.setProperty("visibility", "visible", "important");
       }
     }
-
     function populateAndShowDetailModal(entry) {
       const modal = document.getElementById("detailModal");
       if (!modal || !entry || !entry.item) return false;
@@ -1148,7 +1145,6 @@
       forceShowModal(modal);
       return true;
     }
-
     function forceCloseDetailModal() {
       const modal = document.getElementById("detailModal");
       if (!modal) return;
@@ -1161,7 +1157,6 @@
         document.activeElement.blur();
       }
     }
-
     const origCloseModal = window.closeModal;
     window.closeModal = function () {
       if (typeof origCloseModal === "function") {
@@ -1169,7 +1164,6 @@
       }
       forceCloseDetailModal();
     };
-
     const origHideOpportunities = window.hideOpportunities;
     window.hideOpportunities = function () {
       if (typeof origHideOpportunities === "function") {
@@ -1177,7 +1171,6 @@
       }
       closeOpportunitiesPanel();
     };
-
     const origCollapseAllSections = window.collapseAllSections;
     window.collapseAllSections = function () {
       lockOppOpen = false;
@@ -1190,7 +1183,6 @@
       sweepDockClear();
       scrollToTopIfNoPanelsOpen();
     };
-
     const origToggleDisclosure = window.toggleDisclosure;
     window.toggleDisclosure = function (id, forceState, el) {
       const panel = document.getElementById(id);
@@ -1210,7 +1202,6 @@
         scrollToTopIfNoPanelsOpen();
       }
     };
-
     const origRevealCategory = window.revealCategory;
     window.revealCategory = function (cat, el) {
       activeCategory = cat || "ALL";
@@ -1224,7 +1215,6 @@
         document.getElementById("opportunitiesDisclosure")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
       }, 60);
     };
-
     const origOpenDetail = window.openDetailModal;
     window.openDetailModal = function (arg) {
       const key = typeof arg === "object" && arg !== null
@@ -1245,7 +1235,6 @@
         forceShowModal(modal);
       }
     };
-
     function renderFallbackGrid(cat) {
       const grid = document.getElementById("oppGrid");
       const heading = document.getElementById("gridHeading");
@@ -1289,7 +1278,6 @@
         </article>`;
       }).join("");
     }
-
     function activateDockTile(tile) {
       if (!tile) return;
       const now = Date.now();
@@ -1322,7 +1310,6 @@
         document.getElementById("opportunitiesDisclosure")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
       }, 70);
     }
-
     function handleGlobalPointerOrClick(e) {
       const detailModal = document.getElementById("detailModal");
       if (detailModal && detailModal.classList.contains("open")) {
@@ -1368,7 +1355,6 @@
         }
       }
     }
-
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape") {
         const detailModal = document.getElementById("detailModal");
@@ -1377,11 +1363,8 @@
         }
       }
     });
-
     document.addEventListener("pointerdown", handleGlobalPointerOrClick, true);
     document.addEventListener("click", handleGlobalPointerOrClick, true);
-
-    // Bubble-phase Details handler: runs after app.js; if modal wasn't opened or populated, opens it directly
     document.addEventListener("click", function (e) {
       const btn = e.target && e.target.closest ? e.target.closest("button, a") : null;
       if (!btn) return;
@@ -1391,10 +1374,8 @@
         btn.matches(".btn-details, [data-action='details'], [data-opp-id], [data-opp-title]") ||
         /details/i.test(btn.textContent || "");
       if (!isDetailBtn) return;
-
       const onclickAttr = btn.getAttribute("onclick") || "";
       const onclickMatch = onclickAttr.match(/openDetailModal\s*\(\s*(['"`])(.*?)\1|\bopenDetailModal\s*\(\s*(\d+)\s*\)/);
-
       const lookupKey =
         btn.getAttribute("data-opp-title") ||
         btn.getAttribute("data-opp-id") ||
@@ -1404,7 +1385,6 @@
         card.getAttribute("data-opp-title") ||
         card.getAttribute("data-id") ||
         card.querySelector("h1, h2, h3, h4, .opp-title, .card-title")?.textContent?.trim();
-
       setTimeout(() => {
         const modal = document.getElementById("detailModal");
         const isVisible = modal && modal.classList.contains("open") && getComputedStyle(modal).display !== "none" && getComputedStyle(modal).visibility !== "hidden";
@@ -1419,7 +1399,6 @@
         }
       }, 30);
     }, false);
-
     document.addEventListener("DOMContentLoaded", function () {
       const oppPanel = document.getElementById("opportunitiesDisclosure");
       const resPanel = document.getElementById("resourceDisclosure");
@@ -1440,6 +1419,107 @@
         }).observe(resPanel, { attributes: true, attributeFilter: ["class", "style"] });
       }
     });
+  })();
+  </script>
+  <!-- Cursor-Tracking Clear Liquid Glass Lens for Category Dock -->
+  <script>
+  (function () {
+    "use strict";
+
+    function initLiquidDockLens() {
+      const dock = document.querySelector(".category-dock");
+      if (!dock || dock.dataset.liquidLensReady === "1") return;
+      dock.dataset.liquidLensReady = "1";
+
+      const lens = document.createElement("div");
+      lens.className = "ssd-liquid-lens";
+      lens.setAttribute("aria-hidden", "true");
+      dock.prepend(lens);
+
+      let targetX = 0;
+      let targetW = 128;
+      let currentX = 0;
+      let currentW = 128;
+      let velocityX = 0;
+      let isHovering = false;
+      let rafId = null;
+
+      function getTileMetrics(tile) {
+        const dockRect = dock.getBoundingClientRect();
+        const r = tile.getBoundingClientRect();
+        const pad = 4;
+        return {
+          x: r.left - dockRect.left - pad,
+          w: r.width + pad * 2
+        };
+      }
+
+      function step() {
+        const stiffness = 0.16;
+        const damping = 0.74;
+        const force = (targetX - currentX) * stiffness;
+        velocityX = (velocityX + force) * damping;
+        currentX += velocityX;
+        currentW += (targetW - currentW) * 0.22;
+
+        const stretch = Math.min(1.13, Math.max(0.97, 1 + Math.abs(velocityX) * 0.011));
+        const squashY = 2 - stretch;
+
+        lens.style.width = `${Math.max(52, currentW)}px`;
+        lens.style.transform = `translate3d(${currentX}px, 0, 0) scale(${stretch.toFixed(3)}, ${squashY.toFixed(3)})`;
+
+        if (isHovering || Math.abs(targetX - currentX) > 0.4 || Math.abs(velocityX) > 0.15) {
+          rafId = requestAnimationFrame(step);
+        } else {
+          rafId = null;
+        }
+      }
+
+      function startLoop() {
+        if (!rafId) rafId = requestAnimationFrame(step);
+      }
+
+      dock.addEventListener("pointermove", function (e) {
+        const tile = e.target && e.target.closest ? e.target.closest(".cat-tile") : null;
+        if (!tile) return;
+
+        const m = getTileMetrics(tile);
+        if (!isHovering) {
+          currentX = m.x;
+          currentW = m.w;
+          velocityX = 0;
+        }
+        targetX = m.x;
+        targetW = m.w;
+        isHovering = true;
+        dock.classList.add("is-lens-active");
+
+        const rect = tile.getBoundingClientRect();
+        const ratio = Math.min(1, Math.max(0, (e.clientX - rect.left) / Math.max(1, rect.width)));
+        const shift = (ratio - 0.5) * 20;
+        lens.style.boxShadow = `
+          inset 0 1px 1px rgba(255, 255, 255, 0.96),
+          inset 0 -6px 14px rgba(16, 138, 92, 0.12),
+          inset ${(-6 + shift).toFixed(1)}px 0 12px rgba(56, 189, 248, 0.25),
+          inset ${(6 + shift).toFixed(1)}px 0 12px rgba(251, 146, 60, 0.21),
+          0 10px 24px rgba(6, 28, 20, 0.12)
+        `;
+
+        startLoop();
+      });
+
+      dock.addEventListener("pointerleave", function () {
+        isHovering = false;
+        dock.classList.remove("is-lens-active");
+        startLoop();
+      });
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", initLiquidDockLens);
+    } else {
+      initLiquidDockLens();
+    }
   })();
   </script>
   <!-- Image-Adaptive Liquid Glass Engine for All Opportunity & Event Popups -->
