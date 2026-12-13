@@ -10,7 +10,7 @@
     { label: "ETH Zurich", query: "ETH Zurich" },
     { label: "Climate", query: "Climate" },
     { label: "Water", query: "Water" },
-    { label: "Fully Funded", query: "Fully Funded" }
+    { label: "Clear", query: "" }
   ];
 
   function getAllOpportunities() {
@@ -74,19 +74,18 @@
       #${POPUP_ID} {
         position: fixed;
         z-index: 12700 !important;
-        background: linear-gradient(180deg, rgba(244, 251, 248, 0.96) 0%, rgba(232, 245, 239, 0.95) 100%) !important;
-        backdrop-filter: blur(20px) saturate(165%) !important;
-        -webkit-backdrop-filter: blur(20px) saturate(165%) !important;
-        border: 1.5px solid rgba(255, 255, 255, 0.92) !important;
-        border-radius: 24px !important;
+        background: linear-gradient(180deg, #ffffff 0%, #f4fbf7 100%) !important;
+        backdrop-filter: blur(18px) saturate(150%) !important;
+        -webkit-backdrop-filter: blur(18px) saturate(150%) !important;
+        border: 1.5px solid rgba(16, 138, 92, 0.22) !important;
+        border-radius: 26px !important;
         box-shadow:
-          0 22px 55px rgba(6, 28, 20, 0.24),
-          0 4px 14px rgba(6, 28, 20, 0.08),
-          inset 0 1px 0 rgba(255, 255, 255, 0.95) !important;
-        padding: 12px 14px 14px !important;
-        color: #0b241d !important;
+          0 24px 60px rgba(6, 28, 20, 0.28),
+          inset 0 0 0 3px rgba(167, 243, 208, 0.45) !important;
+        padding: 16px 16px 18px !important;
+        color: #0f2922 !important;
         font-family: 'Plus Jakarta Sans', sans-serif !important;
-        max-height: min(68vh, 490px);
+        max-height: min(70vh, 540px);
         overflow-y: auto;
         overscroll-behavior: contain;
         box-sizing: border-box;
@@ -95,112 +94,123 @@
         width: 6px;
       }
       #${POPUP_ID}::-webkit-scrollbar-thumb {
-        background: rgba(16, 138, 92, 0.28);
+        background: rgba(16, 138, 92, 0.25);
         border-radius: 999px;
       }
-      #${POPUP_ID} .ssd-sp-hint-bar {
+      #${POPUP_ID} .ssd-sp-top {
         display: flex;
         align-items: center;
         justify-content: space-between;
         gap: 10px;
-        padding: 2px 4px 9px;
-        margin-bottom: 9px;
-        border-bottom: 1px solid rgba(16, 138, 92, 0.14);
-        font-size: 0.78rem;
+        margin-bottom: 8px;
+        padding: 0 4px;
+      }
+      #${POPUP_ID} .ssd-sp-heading {
+        font-size: 0.76rem;
+        font-weight: 800;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
         color: #065f46;
       }
-      #${POPUP_ID} .ssd-sp-hint-text {
-        font-weight: 600;
-        line-height: 1.35;
+      #${POPUP_ID} .ssd-sp-actions {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      #${POPUP_ID} .ssd-sp-toggle-chips {
+        border: 1px solid rgba(16, 138, 92, 0.22);
+        background: #ecfdf5;
+        color: #047857;
+        border-radius: 999px;
+        padding: 3px 9px;
+        font-size: 0.7rem;
+        font-weight: 700;
+        cursor: pointer;
       }
       #${POPUP_ID} .ssd-sp-close {
         border: none;
-        background: rgba(16, 138, 92, 0.12);
-        color: #065f46;
-        width: 26px;
-        height: 26px;
+        background: rgba(15, 41, 34, 0.08);
+        color: #0f2922;
+        width: 24px;
+        height: 24px;
         border-radius: 999px;
         font-weight: 800;
+        font-size: 0.75rem;
         cursor: pointer;
-        flex-shrink: 0;
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        transition: background 140ms ease;
-      }
-      #${POPUP_ID} .ssd-sp-close:hover {
-        background: rgba(16, 138, 92, 0.22);
       }
       #${POPUP_ID} .ssd-sp-chips {
         display: flex;
         flex-wrap: wrap;
-        gap: 6px;
+        gap: 5px;
         margin-bottom: 10px;
         padding: 0 2px;
       }
+      #${POPUP_ID} .ssd-sp-chips[hidden] {
+        display: none;
+      }
       #${POPUP_ID} .ssd-sp-chip {
-        border: 1px solid rgba(16, 138, 92, 0.24);
-        background: rgba(255, 255, 255, 0.85);
+        border: 1px solid rgba(16, 138, 92, 0.22);
+        background: #ffffff;
         color: #065f46;
         border-radius: 999px;
-        padding: 4px 11px;
-        font-size: 0.74rem;
+        padding: 3px 10px;
+        font-size: 0.72rem;
         font-weight: 700;
         cursor: pointer;
-        transition: background 140ms ease, color 140ms ease, transform 140ms ease;
+        transition: background 140ms ease, color 140ms ease;
       }
       #${POPUP_ID} .ssd-sp-chip:hover {
-        background: #065f46;
+        background: #047857;
         color: #ffffff;
-        transform: translateY(-1px);
       }
       #${POPUP_ID} .ssd-sp-list {
         display: flex;
         flex-direction: column;
-        gap: 8px;
+        gap: 10px;
       }
       #${POPUP_ID} .ssd-sp-item {
         width: 100%;
         text-align: left;
-        background: linear-gradient(135deg, rgba(255, 255, 255, 0.92) 0%, rgba(226, 245, 236, 0.88) 100%);
-        border: 1px solid rgba(16, 138, 92, 0.16);
-        border-radius: 16px;
+        background: linear-gradient(90deg, rgba(248, 254, 250, 0.98) 0%, rgba(220, 252, 231, 0.92) 100%);
+        border: 1px solid rgba(167, 243, 208, 0.9);
+        border-radius: 18px;
         padding: 10px 14px;
         cursor: pointer;
         display: flex;
         align-items: center;
-        gap: 13px;
-        box-shadow: 0 2px 8px rgba(6, 28, 20, 0.04);
-        transition: border-color 150ms ease, background 150ms ease, transform 150ms ease, box-shadow 150ms ease;
+        gap: 14px;
+        box-shadow: 0 2px 6px rgba(6, 28, 20, 0.04);
+        transition: transform 140ms ease, box-shadow 140ms ease, border-color 140ms ease;
       }
       #${POPUP_ID} .ssd-sp-item:hover,
       #${POPUP_ID} .ssd-sp-item:focus-visible {
-        border-color: #108a5c;
-        background: linear-gradient(135deg, #ffffff 0%, #d1fae5 100%);
         transform: translateY(-1px);
+        border-color: #10b981;
         box-shadow: 0 6px 16px rgba(6, 28, 20, 0.1);
         outline: none;
       }
       #${POPUP_ID} .ssd-sp-thumb {
-        width: 52px;
-        height: 52px;
+        width: 50px;
+        height: 50px;
         border-radius: 12px;
         object-fit: cover;
         flex-shrink: 0;
         background: #d1fae5;
-        border: 1px solid rgba(16, 138, 92, 0.15);
       }
       #${POPUP_ID} .ssd-sp-item-main {
         min-width: 0;
         flex: 1;
       }
       #${POPUP_ID} .ssd-sp-item-title {
-        font-family: 'Outfit', sans-serif;
+        font-family: 'Plus Jakarta Sans', 'Outfit', sans-serif;
         font-weight: 800;
-        font-size: 0.98rem;
-        color: #0b241d;
+        font-size: 0.96rem;
+        color: #0f2922;
         margin-bottom: 5px;
-        line-height: 1.28;
+        line-height: 1.25;
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
@@ -208,22 +218,21 @@
       #${POPUP_ID} .ssd-sp-item-meta {
         display: flex;
         align-items: center;
-        flex-wrap: wrap;
         gap: 8px;
-        font-size: 0.8rem;
-        color: #374151;
+        min-width: 0;
       }
       #${POPUP_ID} .ssd-sp-badge {
         background: #dcfce7;
         color: #047857;
-        font-weight: 800;
+        font-weight: 700;
         font-size: 0.74rem;
-        padding: 3px 10px;
+        padding: 2px 9px;
         border-radius: 999px;
-        white-space: nowrap;
+        flex-shrink: 0;
       }
       #${POPUP_ID} .ssd-sp-funding {
-        color: #374151;
+        color: #4b5563;
+        font-size: 0.79rem;
         font-weight: 500;
         white-space: nowrap;
         overflow: hidden;
@@ -232,8 +241,8 @@
       #${POPUP_ID} .ssd-sp-empty {
         padding: 16px;
         border-radius: 14px;
-        background: rgba(255, 255, 255, 0.8);
-        border: 1px dashed rgba(16, 138, 92, 0.3);
+        background: #f0fdf4;
+        border: 1px dashed #86efac;
         font-size: 0.84rem;
         color: #374151;
         text-align: center;
@@ -244,7 +253,7 @@
           height: 44px;
         }
         #${POPUP_ID} .ssd-sp-item-title {
-          font-size: 0.9rem;
+          font-size: 0.89rem;
         }
       }
     `;
@@ -271,13 +280,13 @@
     if (!bar) return;
     const rect = bar.getBoundingClientRect();
     const margin = 12;
-    const maxWidth = Math.min(680, window.innerWidth - margin * 2);
-    const width = Math.max(Math.min(rect.width + 40, maxWidth), Math.min(340, window.innerWidth - margin * 2));
+    const maxWidth = Math.min(640, window.innerWidth - margin * 2);
+    const width = Math.max(Math.min(rect.width + 24, maxWidth), Math.min(340, window.innerWidth - margin * 2));
     const left = Math.max(
       margin,
       Math.min(rect.left + (rect.width - width) / 2, window.innerWidth - width - margin)
     );
-    const top = Math.min(rect.bottom + 8, window.innerHeight - 180);
+    const top = Math.min(rect.bottom + 14, window.innerHeight - 180);
 
     popup.style.setProperty("position", "fixed", "important");
     popup.style.setProperty("top", `${Math.max(12, top)}px`, "important");
@@ -328,12 +337,14 @@
   }
 
   function getFeaturedSelection(all) {
-    const scholarships = all.filter((e) => e.category === "Scholarship").slice(0, 4);
-    const competitions = all.filter((e) => e.category === "Competitions").slice(0, 2);
-    const conferences = all.filter((e) => e.category === "Conferences and Workshops").slice(0, 2);
-    const combined = [...scholarships, ...competitions, ...conferences];
+    const competitions = all.filter((e) => e.category === "Competitions").slice(0, 5);
+    const scholarships = all.filter((e) => e.category === "Scholarship").slice(0, 2);
+    const conferences = all.filter((e) => e.category === "Conferences and Workshops").slice(0, 1);
+    const combined = [...competitions, ...scholarships, ...conferences];
     return combined.length ? combined : all.slice(0, 8);
   }
+
+  let chipsExpanded = false;
 
   function renderPopup(rawQuery) {
     const popup = ensurePopupElement();
@@ -352,9 +363,9 @@
         .map((x) => x.entry);
     }
 
-    const hintMessage = query
-      ? `Showing ${matches.length} matching call${matches.length === 1 ? "" : "s"} for "${escapeHtml(query)}" — click to open details`
-      : `💡 Hint: Search by university, country, or keyword (Oxford, Erasmus, climate, water) or tap a prompt below`;
+    const headingText = query
+      ? `MATCHES FOR "${escapeHtml(query.toUpperCase())}" (${matches.length})`
+      : `FEATURED CALLS (${matches.length} INDEXED)`;
 
     const chipsHtml = HINT_CHIPS.map(
       (chip) =>
@@ -370,10 +381,10 @@
             const imgSrc = escapeHtml(it.image || it.img || "./images/campus-uesd.jpeg");
             const badgeText =
               entry.category === "Competitions"
-                ? "Competition"
+                ? "Opportunity"
                 : entry.category === "Conferences and Workshops"
                 ? "Conference"
-                : "Opportunity";
+                : "Scholarship";
             const fundingSummary =
               it.funding || it.badge || it.award || it.prizes || it.country || "Verified SSD Call";
 
@@ -391,14 +402,17 @@
             `;
           })
           .join("")
-      : `<div class="ssd-sp-empty">No opportunities matched "<strong>${escapeHtml(query)}</strong>". Try tapping one of the quick topic prompts above.</div>`;
+      : `<div class="ssd-sp-empty">No opportunities matched "<strong>${escapeHtml(query)}</strong>". Tap Quick Prompts above to try Oxford, Erasmus, or Climate.</div>`;
 
     popup.innerHTML = `
-      <div class="ssd-sp-hint-bar">
-        <span class="ssd-sp-hint-text">${hintMessage}</span>
-        <button type="button" class="ssd-sp-close" aria-label="Close search suggestions">✕</button>
+      <div class="ssd-sp-top">
+        <span class="ssd-sp-heading">${headingText}</span>
+        <div class="ssd-sp-actions">
+          <button type="button" class="ssd-sp-toggle-chips">${chipsExpanded ? "Hide Prompts" : "Prompts"}</button>
+          <button type="button" class="ssd-sp-close" aria-label="Close search suggestions">✕</button>
+        </div>
       </div>
-      <div class="ssd-sp-chips">${chipsHtml}</div>
+      <div class="ssd-sp-chips"${chipsExpanded ? "" : " hidden"}>${chipsHtml}</div>
       <div class="ssd-sp-list">${listHtml}</div>
     `;
 
@@ -441,6 +455,14 @@
       function (e) {
         const popup = document.getElementById(POPUP_ID);
         if (!popup || popup.style.display === "none") return;
+
+        if (e.target.closest(`#${POPUP_ID} .ssd-sp-toggle-chips`)) {
+          e.preventDefault();
+          e.stopPropagation();
+          chipsExpanded = !chipsExpanded;
+          renderPopup(input.value);
+          return;
+        }
 
         if (e.target.closest(`#${POPUP_ID} .ssd-sp-close`)) {
           e.preventDefault();
