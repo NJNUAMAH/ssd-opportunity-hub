@@ -430,11 +430,20 @@
     }
   }
 
+  function isCategoryBarTarget(target) {
+    if (!target || !target.closest) return false;
+    return Boolean(
+      target.closest(
+        ".category-dock, .category-bar, .dock-tabs, .filter-tabs, [data-category], [data-tab], [data-filter]"
+      )
+    );
+  }
+
   function initSearchPopup() {
     const input = document.getElementById("searchInput");
     if (!input) return;
 
-    ["focus", "click", "pointerdown"].forEach((evtName) => {
+    ["focus", "click"].forEach((evtName) => {
       input.addEventListener(evtName, function () {
         renderPopup(input.value);
       });
@@ -453,48 +462,60 @@
       }
     });
 
+    // Bubble-phase outside click handler so category bar & nav handlers run untouched
+    document.addEventListener("click", function (e) {
+      const popup = document.getElementById(POPUP_ID);
+      if (!popup || popup.style.display === "none") return;
+
+      if (e.target.closest(`#${POPUP_ID} .ssd-sp-toggle-chips`)) {
+        e.preventDefault();
+        e.stopPropagation();
+        chipsExpanded = !chipsExpanded;
+        renderPopup(input.value);
+        return;
+      }
+
+      if (e.target.closest(`#${POPUP_ID} .ssd-sp-close`)) {
+        e.preventDefault();
+        e.stopPropagation();
+        hidePopup();
+        return;
+      }
+
+      const chip = e.target.closest(`#${POPUP_ID} [data-sp-chip]`);
+      if (chip) {
+        e.preventDefault();
+        e.stopPropagation();
+        const q = chip.getAttribute("data-sp-chip") || "";
+        input.value = q;
+        input.focus();
+        renderPopup(q);
+        return;
+      }
+
+      const row = e.target.closest(`#${POPUP_ID} [data-opp-title]`);
+      if (row) {
+        e.preventDefault();
+        e.stopPropagation();
+        const title = row.getAttribute("data-opp-title");
+        openOpportunityFromSearch(title);
+        return;
+      }
+
+      if (
+        !e.target.closest(`#${POPUP_ID}`) &&
+        !e.target.closest(".hero-search-bar") &&
+        !isCategoryBarTarget(e.target)
+      ) {
+        hidePopup();
+      }
+    });
+
+    // Close popup when a category tab is clicked, without blocking that tab's handler
     document.addEventListener(
       "click",
       function (e) {
-        const popup = document.getElementById(POPUP_ID);
-        if (!popup || popup.style.display === "none") return;
-
-        if (e.target.closest(`#${POPUP_ID} .ssd-sp-toggle-chips`)) {
-          e.preventDefault();
-          e.stopPropagation();
-          chipsExpanded = !chipsExpanded;
-          renderPopup(input.value);
-          return;
-        }
-
-        if (e.target.closest(`#${POPUP_ID} .ssd-sp-close`)) {
-          e.preventDefault();
-          e.stopPropagation();
-          hidePopup();
-          return;
-        }
-
-        const chip = e.target.closest(`#${POPUP_ID} [data-sp-chip]`);
-        if (chip) {
-          e.preventDefault();
-          e.stopPropagation();
-          const q = chip.getAttribute("data-sp-chip") || "";
-          input.value = q;
-          input.focus();
-          renderPopup(q);
-          return;
-        }
-
-        const row = e.target.closest(`#${POPUP_ID} [data-opp-title]`);
-        if (row) {
-          e.preventDefault();
-          e.stopPropagation();
-          const title = row.getAttribute("data-opp-title");
-          openOpportunityFromSearch(title);
-          return;
-        }
-
-        if (!e.target.closest(`#${POPUP_ID}`) && !e.target.closest(".hero-search-bar")) {
+        if (isCategoryBarTarget(e.target)) {
           hidePopup();
         }
       },
