@@ -1471,11 +1471,3 @@
   </script>
 </body>
 </html>
-```[cite: 3]
-
-### Key Updates in This File
-* **Line-aware `parseStructuredNotes`:** Replaced the inline regex marker splitter with line-by-line heading detection so `Requirements`, `Budget` / `Prizes & Benefits`, `How to Apply`, and `For More Information` stay separated cleanly[cite: 3].
-* **Safe bullet & step splitters:** Removed `.replace(/\s+-\s+/g, "\n")` from `splitBulletItems` and removed inline-number splitting from `splitNumberedSteps` so hyphenated words (`budget use.`, `self-contained`) are never torn apart[cite: 3].
-* **Preserved `For More Information` text:** Uses `parsed.forMoreInfo` (with URLs stripped) when provided instead of discarding it[cite: 3].
-* **No post-open clobbering:** The `#oppGrid` click listener now skips `populateAndShowDetailModal` if `#mTitle` and `#mNotes` are already populated by `app.js`, and `app.js` is bumped to `?v=38`[cite: 3].
-* **Data check:** If Step 1 still ends at `...supply-chain impact and`, finish that sentence in `competitions.js` (and remove the duplicate `<script src="./events.js?v=5"></script>` only if you also load `events.js` elsewhere—if you don't, keep it in your script tags).
