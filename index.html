@@ -930,6 +930,18 @@
       </div>`);
       return blocks.join("");
     }
+    function hideStrayDockIndicators() {
+      const dock = document.querySelector(".category-dock");
+      if (!dock) return;
+      dock.querySelectorAll(":scope > *:not(.cat-tile):not(.ssd-liquid-lens)").forEach((el) => {
+        el.classList.add("ssd-dock-indicator", "ssd-hidden");
+        el.style.setProperty("opacity", "0", "important");
+        el.style.setProperty("width", "0", "important");
+        el.style.setProperty("background", "transparent", "important");
+        el.style.setProperty("box-shadow", "none", "important");
+        el.style.setProperty("pointer-events", "none", "important");
+      });
+    }
     function clearDockActiveState() {
       document.querySelectorAll(".category-dock .cat-tile").forEach((tile) => {
         tile.classList.remove("active", "is-active", "selected", "current");
@@ -950,11 +962,7 @@
           tile.blur();
         }
       });
-      document.querySelectorAll(".category-dock [class*='indicator'], .category-dock [class*='slider'], .category-dock [class*='pill']").forEach((el) => {
-        if (!el.closest(".cat-tile") && !el.classList.contains("ssd-liquid-lens")) {
-          el.classList.add("ssd-dock-indicator", "ssd-hidden");
-        }
-      });
+      hideStrayDockIndicators();
     }
     function sweepDockClear() {
       clearDockActiveState();
@@ -1406,6 +1414,13 @@
       }, 30);
     }, false);
     document.addEventListener("DOMContentLoaded", function () {
+      const dock = document.querySelector(".category-dock");
+      if (dock) {
+        hideStrayDockIndicators();
+        new MutationObserver(() => {
+          hideStrayDockIndicators();
+        }).observe(dock, { childList: true, subtree: false });
+      }
       const oppPanel = document.getElementById("opportunitiesDisclosure");
       const resPanel = document.getElementById("resourceDisclosure");
       if (oppPanel) {
