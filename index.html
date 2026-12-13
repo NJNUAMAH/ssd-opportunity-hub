@@ -1049,6 +1049,15 @@
         text.includes("no opportunities matched")
       );
     }
+    function normalizeTitleKey(str) {
+      return String(str || "")
+        .replace(/…|\.{3,}/g, " ")
+        .replace(/\b(opportunity|scholarship|competition|conference|workshop|ssd)\b/gi, " ")
+        .replace(/[^a-z0-9]+/gi, " ")
+        .trim()
+        .toLowerCase()
+        .replace(/\s+/g, " ");
+    }
     function findOpportunityByKey(keyOrTitle) {
       if (keyOrTitle === null || keyOrTitle === undefined || keyOrTitle === "") return null;
       const pools = getDataPools();
@@ -1059,7 +1068,8 @@
         return null;
       }
       const rawStr = String(keyOrTitle).trim();
-      const needle = rawStr.toLowerCase().replace(/\s+/g, " ");
+      const exactNeedle = rawStr.toLowerCase().replace(/\s+/g, " ");
+      const normNeedle = normalizeTitleKey(rawStr);
       for (const pool of pools) {
         if (!Array.isArray(pool.items)) continue;
         const exact = pool.items.find((item) => {
@@ -1067,17 +1077,35 @@
           const candidates = [item.id, item.slug, item.title, item.name]
             .filter((v) => v !== undefined && v !== null)
             .map((v) => String(v).trim().toLowerCase().replace(/\s+/g, " "));
-          return candidates.includes(needle);
+          return candidates.includes(exactNeedle);
         });
         if (exact) return { item: exact, category: pool.label };
       }
-      for (const pool of pools) {
-        if (!Array.isArray(pool.items)) continue;
-        const partial = pool.items.find((item) => {
-          const title = String((item && (item.title || item.name)) || "").trim().toLowerCase().replace(/\s+/g, " ");
-          return title && needle.length >= 4 && (title.includes(needle) || needle.includes(title));
-        });
-        if (partial) return { item: partial, category: pool.label };
+      if (normNeedle.length >= 4) {
+        const needleTokens = normNeedle.split(" ").filter((t) => t.length > 2);
+        let best = null;
+        let bestScore = 0;
+        for (const pool of pools) {
+          if (!Array.isArray(pool.items)) continue;
+          for (const item of pool.items) {
+            const titleNorm = normalizeTitleKey(item && (item.title || item.name));
+            if (!titleNorm) continue;
+            let score = 0;
+            if (titleNorm.startsWith(normNeedle) || normNeedle.startsWith(titleNorm)) {
+              score = 100;
+            } else if (titleNorm.includes(normNeedle) || titleNorm.includes(titleNorm)) {
+              score = 80;
+            } else if (needleTokens.length) {
+              const hits = needleTokens.filter((tok) => titleNorm.includes(tok)).length;
+              score = (hits / needleTokens.length) * 60;
+            }
+            if (score > bestScore) {
+              bestScore = score;
+              best = { item, category: pool.label };
+            }
+          }
+        }
+        if (best && bestScore >= 45) return best;
       }
       if (/^\d+$/.test(rawStr)) {
         const idx = Number(rawStr);
@@ -1103,11 +1131,14 @@
         return (onclickMatch[2] || onclickMatch[3]).trim();
       }
 
+      const heading = rowEl.querySelector("h1, h2, h3, h4, strong, .title, [class*='title']");
+      if (heading && heading.textContent.trim()) {
+        return heading.textContent.replace(/\s+/g, " ").trim();
+      }
+
       const clone = rowEl.cloneNode(true);
       clone.querySelectorAll(".deadline, [class*='deadline'], [class*='date'], .badge, [class*='badge'], button, svg").forEach((n) => n.remove());
-      const titleNode = clone.querySelector("h1, h2, h3, h4, strong, .title, [class*='title']");
-      const candidate = (titleNode ? titleNode.textContent : clone.textContent) || "";
-      return candidate.replace(/\s+/g, " ").trim();
+      return (clone.textContent || "").replace(/\s+/g, " ").trim();
     }
     function clearModalInlineLocks(modal) {
       if (!modal) return;
@@ -1409,6 +1440,9 @@
           return;
         }
       }
+      if (e.target && e.target.closest && e.target.closest(".navbar, #categoryBriefingModal")) {
+        return;
+      }
       const hideBtn = e.target && e.target.closest ? e.target.closest(".hide-panel-btn") : null;
       if (hideBtn) {
         const panel = hideBtn.closest(".disclosure-panel");
@@ -1428,18 +1462,6 @@
       const directTile = e.target && e.target.closest ? e.target.closest(".category-dock .cat-tile[data-cat]") : null;
       if (directTile) {
         activateDockTile(directTile);
-        return;
-      }
-      const x = typeof e.clientX === "number" ? e.clientX : (e.touches && e.touches[0] ? e.touches[0].clientX : null);
-      const y = typeof e.clientY === "number" ? e.clientY : (e.touches && e.touches[0] ? e.touches[0].clientY : null);
-      if (x === null || y === null) return;
-      const tiles = document.querySelectorAll(".category-dock .cat-tile[data-cat]");
-      for (const tile of tiles) {
-        const r = tile.getBoundingClientRect();
-        if (r.width > 0 && r.height > 0 && x >= r.left && x <= r.right && y >= r.top && y <= r.bottom) {
-          activateDockTile(tile);
-          break;
-        }
       }
     }
     document.addEventListener("keydown", function (e) {
@@ -1452,34 +1474,37 @@
         closeSearchPopupsSoft();
       }
     });
-    document.addEventListener("pointerdown", handleGlobalPointerOrClick, true);
     document.addEventListener("click", handleGlobalPointerOrClick, true);
     document.addEventListener("click", function (e) {
       const searchPopup = e.target && e.target.closest
         ? e.target.closest(".search-results-dropdown, .search-popup, .hero-search-results, #searchResults, #searchDropdown, [id*='searchPopup'], [id*='searchResults'], [class*='search-dropdown'], [class*='search-popup']")
         : null;
       if (searchPopup) {
-        const row = e.target.closest("button, a, [role='button'], [data-opp-title], [data-opp-id], [data-id], li, .search-result-item, .result-item, div") || e.target;
-        const lookupKey = extractRowKey(row);
-        if (lookupKey) {
-          const found = findOpportunityByKey(lookupKey);
-          if (found && populateAndShowDetailModal(found)) {
-            e.preventDefault();
-            e.stopPropagation();
-            return;
-          }
-          if (typeof origOpenDetail === "function") {
-            try {
-              origOpenDetail.call(window, lookupKey);
-              setTimeout(() => {
-                const modal = document.getElementById("detailModal");
-                const titleText = document.getElementById("mTitle")?.textContent?.trim();
-                if (modal && titleText) {
-                  closeSearchPopupsSoft();
-                  forceShowModal(modal);
-                }
-              }, 25);
-            } catch (_) {}
+        const row =
+          e.target.closest("[data-opp-title], [data-opp-id], [data-id], .search-result-item, .result-item, li, a, button") ||
+          e.target.closest("div");
+        if (row && row !== searchPopup) {
+          const lookupKey = extractRowKey(row);
+          if (lookupKey) {
+            const found = findOpportunityByKey(lookupKey);
+            if (found && populateAndShowDetailModal(found)) {
+              e.preventDefault();
+              e.stopPropagation();
+              return;
+            }
+            if (typeof origOpenDetail === "function") {
+              try {
+                origOpenDetail.call(window, lookupKey);
+                setTimeout(() => {
+                  const modal = document.getElementById("detailModal");
+                  const titleText = document.getElementById("mTitle")?.textContent?.trim();
+                  if (modal && titleText) {
+                    closeSearchPopupsSoft();
+                    forceShowModal(modal);
+                  }
+                }, 25);
+              } catch (_) {}
+            }
           }
         }
       }
