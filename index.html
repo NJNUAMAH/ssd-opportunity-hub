@@ -30,6 +30,16 @@
     .welcome-glass-media {
       pointer-events: none !important;
     }
+    .navbar {
+      position: relative !important;
+      z-index: 10800 !important;
+      pointer-events: auto !important;
+    }
+    .navbar a,
+    .navbar button {
+      pointer-events: auto !important;
+      cursor: pointer !important;
+    }
     .category-dock-wrap {
       position: relative !important;
       z-index: 9999 !important;
@@ -762,6 +772,8 @@
     let lockOppOpen = false;
     let lockResourceOpen = false;
     let lastHandledTs = 0;
+    let lastDetailTriggerTs = 0;
+
     function getDataPools() {
       const s = typeof SCHOLARSHIP_ITEMS !== "undefined" && Array.isArray(SCHOLARSHIP_ITEMS)
         ? SCHOLARSHIP_ITEMS
@@ -1093,7 +1105,7 @@
             let score = 0;
             if (titleNorm.startsWith(normNeedle) || normNeedle.startsWith(titleNorm)) {
               score = 100;
-            } else if (titleNorm.includes(normNeedle) || titleNorm.includes(titleNorm)) {
+            } else if (titleNorm.includes(normNeedle) || normNeedle.includes(titleNorm)) {
               score = 80;
             } else if (needleTokens.length) {
               const hits = needleTokens.filter((tok) => titleNorm.includes(tok)).length;
@@ -1220,6 +1232,11 @@
     function populateAndShowDetailModal(entry) {
       const modal = document.getElementById("detailModal");
       if (!modal || !entry || !entry.item) return false;
+      const now = Date.now();
+      if (now - lastDetailTriggerTs < 120 && modal.classList.contains("open")) {
+        return true;
+      }
+      lastDetailTriggerTs = now;
       const item = entry.item;
       const titleEl = document.getElementById("mTitle");
       const descEl = document.getElementById("mDesc");
@@ -1246,6 +1263,34 @@
       closeSearchPopupsSoft();
       forceShowModal(modal);
       return true;
+    }
+    function populateBriefingFallback(cat) {
+      const cbModal = document.getElementById("categoryBriefingModal");
+      if (!cbModal) return;
+      const titleEl = document.getElementById("cbTitle");
+      const subEl = document.getElementById("cbSubtitle");
+      const badgeEl = document.getElementById("cbBadge");
+      const listEl = document.getElementById("cbDeadlineList");
+      if (titleEl && !titleEl.textContent.trim()) {
+        titleEl.textContent = cat === "Scholarship" ? "Scholarships Spotlight" : cat === "Competitions" ? "Competitions Spotlight" : "Conferences & Workshops Spotlight";
+      }
+      if (subEl && !subEl.textContent.trim()) {
+        subEl.textContent = "Verified opportunities aligned with UESD School of Sustainable Development tracks.";
+      }
+      if (badgeEl && !badgeEl.textContent.trim()) {
+        badgeEl.textContent = cat || "SSD Category Spotlight";
+      }
+      if (listEl && listEl.children.length === 0) {
+        const items = getItemsForCategory(cat).slice(0, 5);
+        listEl.innerHTML = items.map((it) => {
+          const t = it.title || it.name || "Opportunity";
+          const dl = it.deadline || "Check official portal";
+          return `<button type="button" data-opp-title="${escapeHtml(t)}" style="text-align:left; width:100%; background:#fff; border:1px solid #e2e8f0; border-radius:10px; padding:10px 12px; display:flex; justify-content:space-between; gap:10px;">
+            <strong style="color:#0b241d; font-size:0.86rem;">${escapeHtml(t)}</strong>
+            <span style="color:#065f46; font-size:0.78rem; white-space:nowrap;">${escapeHtml(dl)}</span>
+          </button>`;
+        }).join("");
+      }
     }
     function forceCloseDetailModal() {
       const modal = document.getElementById("detailModal");
@@ -1276,8 +1321,11 @@
       const cbModal = document.getElementById("categoryBriefingModal");
       clearModalInlineLocks(cbModal);
       if (typeof origOpenCategoryBriefing === "function") {
-        try { origOpenCategoryBriefing.apply(this, arguments); } catch (_) {}
+        try { origOpenCategoryBriefing.apply(this, arguments); } catch (err) {
+          console.warn("[SSD] origOpenCategoryBriefing error:", err);
+        }
       }
+      populateBriefingFallback(cat);
       if (cbModal) {
         forceShowModal(cbModal);
       }
@@ -1481,7 +1529,8 @@
         : null;
       if (searchPopup) {
         const row =
-          e.target.closest("[data-opp-title], [data-opp-id], [data-id], .search-result-item, .result-item, li, a, button") ||
+          e.target.closest("[data-opp-title], [data-opp-id], [data-slug], .search-result-item, .result-item") ||
+          e.target.closest("[data-id], li, a, button") ||
           e.target.closest("div");
         if (row && row !== searchPopup) {
           const lookupKey = extractRowKey(row);
@@ -1492,6 +1541,7 @@
               e.stopPropagation();
               return;
             }
+            console.warn("[SSD] Search/row lookup miss:", { lookupKey, row });
             if (typeof origOpenDetail === "function") {
               try {
                 origOpenDetail.call(window, lookupKey);
