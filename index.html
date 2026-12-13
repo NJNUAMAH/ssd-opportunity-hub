@@ -291,7 +291,7 @@
       cursor: pointer;
     }
 
-    /* Unified Frosted Liquid Glass Modals (matches top frosted-glass design with zero two-tone seam) */
+    /* Unified Image-Tinted Frosted Glass Modals (Single-hue wash, no two-tone split) */
     #detailModal.open,
     #resourceModal.open,
     #submitOpportunityModal.open,
@@ -324,7 +324,7 @@
       box-shadow: 0 24px 64px rgba(6, 28, 20, 0.24) !important;
       border-radius: 28px !important;
       color: #091d17 !important;
-      background: rgba(244, 251, 248, 0.88) !important;
+      background: rgba(244, 251, 248, 0.88);
       backdrop-filter: blur(24px) saturate(155%) !important;
       -webkit-backdrop-filter: blur(24px) saturate(155%) !important;
     }
@@ -1929,30 +1929,150 @@
     }
   })();
   </script>
-  <!-- Unified Frosted Glass Modal Ink Sync (No Two-Tone Split) -->
+  <!-- Single-Palette Image-Tinted Frosted Glass Modals (No Two-Tone Split) -->
   <script>
   (function () {
     "use strict";
-    function applyUnifiedGlass(card) {
-      if (!card) return;
-      card.style.setProperty("--ssd-tint-ink", "6, 78, 59");
-      card.style.removeProperty("--mg-r");
-      card.style.removeProperty("--mg-g");
-      card.style.removeProperty("--mg-b");
-      card.style.removeProperty("--mg2-r");
-      card.style.removeProperty("--mg2-g");
-      card.style.removeProperty("--mg2-b");
-      card.style.removeProperty("--ssd-bg-img");
+
+    const DEFAULT_RGB = { r: 236, g: 248, b: 243 };
+    const DEFAULT_INK = "6, 78, 59";
+    const cache = new Map();
+
+    function clamp(n, min, max) {
+      return Math.max(min, Math.min(max, n));
     }
 
-    function initUnifiedModals() {
-      document.querySelectorAll(".modal-backdrop .modal-card").forEach(applyUnifiedGlass);
+    function relativeLuminance({ r, g, b }) {
+      const toLin = (c) => {
+        const s = c / 255;
+        return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+      };
+      return 0.2126 * toLin(r) + 0.7152 * toLin(g) + 0.0722 * toLin(b);
+    }
+
+    function sampleImageTint(img) {
+      return new Promise((resolve) => {
+        if (!img) return resolve(DEFAULT_RGB);
+        const src = (img.currentSrc || img.getAttribute("src") || "").trim();
+        if (!src) return resolve(DEFAULT_RGB);
+        if (cache.has(src)) return resolve(cache.get(src));
+
+        const finish = (rgb) => {
+          cache.set(src, rgb);
+          resolve(rgb);
+        };
+
+        const extract = (sourceImg) => {
+          try {
+            const canvas = document.createElement("canvas");
+            const size = 24;
+            canvas.width = size;
+            canvas.height = size;
+            const ctx = canvas.getContext("2d", { willReadFrequently: true });
+            if (!ctx) return finish(DEFAULT_RGB);
+
+            ctx.drawImage(sourceImg, 0, 0, size, size);
+            const { data } = ctx.getImageData(0, 0, size, size);
+
+            let rSum = 0, gSum = 0, bSum = 0, weightSum = 0;
+            for (let i = 0; i < data.length; i += 4) {
+              const a = data[i + 3];
+              if (a < 32) continue;
+              const r = data[i], g = data[i + 1], b = data[i + 2];
+              const max = Math.max(r, g, b);
+              const min = Math.min(r, g, b);
+              const sat = max === 0 ? 0 : (max - min) / max;
+              const w = (0.35 + sat * 1.25) * (a / 255);
+              rSum += r * w;
+              gSum += g * w;
+              bSum += b * w;
+              weightSum += w;
+            }
+
+            if (weightSum <= 0) return finish(DEFAULT_RGB);
+
+            const mixWithWhite = 0.68;
+            const avgR = rSum / weightSum;
+            const avgG = gSum / weightSum;
+            const avgB = bSum / weightSum;
+
+            finish({
+              r: Math.round(avgR * (1 - mixWithWhite) + 255 * mixWithWhite),
+              g: Math.round(avgG * (1 - mixWithWhite) + 255 * mixWithWhite),
+              b: Math.round(avgB * (1 - mixWithWhite) + 255 * mixWithWhite)
+            });
+          } catch (_) {
+            finish(DEFAULT_RGB);
+          }
+        };
+
+        if (img.complete && img.naturalWidth > 0) {
+          extract(img);
+          return;
+        }
+
+        const probe = new Image();
+        probe.crossOrigin = "anonymous";
+        probe.onload = () => extract(probe);
+        probe.onerror = () => finish(DEFAULT_RGB);
+        probe.src = src;
+      });
+    }
+
+    function applyCardGlass(card) {
+      if (!card) return;
+      const img = card.querySelector(":scope > img");
+
+      const paint = (rgb) => {
+        const { r, g, b } = rgb || DEFAULT_RGB;
+        const r2 = clamp(Math.round(r * 0.94), 0, 255);
+        const g2 = clamp(Math.round(g * 0.97), 0, 255);
+        const b2 = clamp(Math.round(b * 0.95), 0, 255);
+
+        card.style.setProperty(
+          "background",
+          `linear-gradient(180deg, rgba(${r}, ${g}, ${b}, 0.92) 0%, rgba(${r2}, ${g2}, ${b2}, 0.89) 100%)`,
+          "important"
+        );
+        card.style.setProperty(
+          "--ssd-tint-ink",
+          relativeLuminance({ r, g, b }) > 0.72 ? DEFAULT_INK : "4, 47, 36"
+        );
+      };
+
+      paint(DEFAULT_RGB);
+      if (!img) return;
+
+      sampleImageTint(img).then(paint);
+
+      if (!img.dataset.ssdTintBound) {
+        img.dataset.ssdTintBound = "1";
+        img.addEventListener("load", () => sampleImageTint(img).then(paint));
+        new MutationObserver(() => sampleImageTint(img).then(paint))
+          .observe(img, { attributes: true, attributeFilter: ["src"] });
+      }
+    }
+
+    function initImageTintedModals() {
+      document.querySelectorAll(".modal-backdrop .modal-card").forEach(applyCardGlass);
+
+      new MutationObserver((mutations) => {
+        for (const m of mutations) {
+          if (m.type === "attributes" && m.target.classList?.contains("open")) {
+            m.target.querySelectorAll(".modal-card").forEach(applyCardGlass);
+          }
+        }
+      }).observe(document.body, {
+        subtree: true,
+        attributes: true,
+        attributeFilter: ["class"]
+      });
     }
 
     if (document.readyState === "loading") {
-      document.addEventListener("DOMContentLoaded", initUnifiedModals);
+      document.addEventListener("DOMContentLoaded", initImageTintedModals);
     } else {
-      initUnifiedModals();
+      initImageTintedModals();
     }
   })();
   </script>
