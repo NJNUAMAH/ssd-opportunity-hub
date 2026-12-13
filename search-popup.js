@@ -430,13 +430,84 @@
     }
   }
 
-  function isCategoryBarTarget(target) {
-    if (!target || !target.closest) return false;
-    return Boolean(
-      target.closest(
-        ".category-dock, .category-bar, .dock-tabs, .filter-tabs, [data-category], [data-tab], [data-filter]"
-      )
+  function findCategoryBarItem(target) {
+    if (!target || !target.closest) return null;
+    const dock = target.closest(
+      ".category-dock, .category-bar, .dock-tabs, .filter-tabs, [role='tablist']"
     );
+    if (!dock) return null;
+    const btn = target.closest("button, a, [role='tab'], .dock-item, .category-item") || target;
+    return btn === dock ? null : btn;
+  }
+
+  function syncCategoryView(btn) {
+    const raw = (
+      btn.dataset.category ||
+      btn.dataset.tab ||
+      btn.dataset.filter ||
+      btn.dataset.section ||
+      btn.textContent ||
+      ""
+    ).toLowerCase();
+
+    let key = "all";
+    if (raw.includes("resource") || raw.includes("guide")) key = "resources";
+    else if (raw.includes("conference") || raw.includes("workshop") || raw.includes("forum")) key = "conferences";
+    else if (raw.includes("competition") || raw.includes("challenge")) key = "competitions";
+    else if (raw.includes("scholarship") || raw.includes("award")) key = "scholarships";
+
+    const fnNames = [
+      "switchCategory",
+      "selectCategory",
+      "setCategory",
+      "filterCategory",
+      "switchTab",
+      "selectTab",
+      "showTab",
+      "showSection",
+      "renderCategory"
+    ];
+    for (let i = 0; i < fnNames.length; i++) {
+      const fn = window[fnNames[i]];
+      if (typeof fn === "function") {
+        try {
+          fn(key);
+          return;
+        } catch (_) {}
+      }
+    }
+
+    const navCandidates = Array.from(document.querySelectorAll("header a, nav a, .nav-links a"));
+    const targetNav = navCandidates.find((el) => {
+      const t = (el.textContent || "").toLowerCase();
+      if (key === "resources") return t.includes("resource");
+      if (key === "conferences") return t.includes("conference") || t.includes("workshop");
+      if (key === "competitions") return t.includes("competition");
+      if (key === "scholarships") return t.includes("scholarship");
+      return t.includes("home");
+    });
+    if (targetNav && !targetNav.dataset.ssdBridging) {
+      targetNav.dataset.ssdBridging = "1";
+      targetNav.click();
+      delete targetNav.dataset.ssdBridging;
+      return;
+    }
+
+    const sections = Array.from(document.querySelectorAll("[data-view], [data-page], [data-category-panel]"));
+    if (sections.length) {
+      sections.forEach((sec) => {
+        const attr = (
+          sec.dataset.view ||
+          sec.dataset.page ||
+          sec.dataset.categoryPanel ||
+          ""
+        ).toLowerCase();
+        const match =
+          (key === "all" && (attr === "home" || attr === "all")) ||
+          attr.includes(key.slice(0, 6));
+        sec.style.display = match ? "" : "none";
+      });
+    }
   }
 
   function initSearchPopup() {
@@ -462,8 +533,14 @@
       }
     });
 
-    // Bubble-phase outside click handler so category bar & nav handlers run untouched
     document.addEventListener("click", function (e) {
+      const catBtn = findCategoryBarItem(e.target);
+      if (catBtn) {
+        hidePopup();
+        setTimeout(() => syncCategoryView(catBtn), 0);
+        return;
+      }
+
       const popup = document.getElementById(POPUP_ID);
       if (!popup || popup.style.display === "none") return;
 
@@ -502,25 +579,10 @@
         return;
       }
 
-      if (
-        !e.target.closest(`#${POPUP_ID}`) &&
-        !e.target.closest(".hero-search-bar") &&
-        !isCategoryBarTarget(e.target)
-      ) {
+      if (!e.target.closest(`#${POPUP_ID}`) && !e.target.closest(".hero-search-bar")) {
         hidePopup();
       }
     });
-
-    // Close popup when a category tab is clicked, without blocking that tab's handler
-    document.addEventListener(
-      "click",
-      function (e) {
-        if (isCategoryBarTarget(e.target)) {
-          hidePopup();
-        }
-      },
-      true
-    );
 
     const repositionIfOpen = () => {
       const popup = document.getElementById(POPUP_ID);
