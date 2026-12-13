@@ -289,6 +289,12 @@
       padding-top: 10px;
       border-top: 1px dashed #cbd5e1;
     }
+    #cbDeadlineList > *,
+    #cbDeadlineList button,
+    #cbDeadlineList a,
+    #cbDeadlineList [role="button"] {
+      cursor: pointer;
+    }
     #detailModal.open,
     #resourceModal.open,
     #submitOpportunityModal.open,
@@ -1081,6 +1087,37 @@
       }
       return null;
     }
+    function extractBriefingRowKey(rowEl) {
+      if (!rowEl) return "";
+      const directAttr =
+        rowEl.getAttribute("data-opp-title") ||
+        rowEl.getAttribute("data-opp-id") ||
+        rowEl.getAttribute("data-id") ||
+        rowEl.getAttribute("data-slug") ||
+        rowEl.getAttribute("data-title");
+      if (directAttr && directAttr.trim()) return directAttr.trim();
+
+      const onclickAttr = rowEl.getAttribute("onclick") || "";
+      const onclickMatch = onclickAttr.match(/openDetailModal\s*\(\s*(['"`])(.*?)\1|\bopenDetailModal\s*\(\s*(\d+)\s*\)/);
+      if (onclickMatch && (onclickMatch[2] || onclickMatch[3])) {
+        return (onclickMatch[2] || onclickMatch[3]).trim();
+      }
+
+      const clone = rowEl.cloneNode(true);
+      clone.querySelectorAll(".deadline, [class*='deadline'], [class*='date'], button, svg").forEach((n) => n.remove());
+      const titleNode = clone.querySelector("h1, h2, h3, h4, strong, .title, [class*='title']");
+      const candidate = (titleNode ? titleNode.textContent : clone.textContent) || "";
+      return candidate.replace(/\s+/g, " ").trim();
+    }
+    function closeBriefingModalSoft() {
+      const cbModal = document.getElementById("categoryBriefingModal");
+      if (!cbModal) return;
+      cbModal.classList.remove("open");
+      cbModal.style.setProperty("display", "none", "important");
+      cbModal.style.setProperty("opacity", "0", "important");
+      cbModal.style.setProperty("visibility", "hidden", "important");
+      cbModal.style.setProperty("pointer-events", "none", "important");
+    }
     function buildStructuredNotes(item, category) {
       if (category === "Scholarship" || category === "Competitions") {
         const rows = [];
@@ -1158,6 +1195,7 @@
       if (linkEl && url) {
         linkEl.href = url;
       }
+      closeBriefingModalSoft();
       forceShowModal(modal);
       return true;
     }
@@ -1248,6 +1286,7 @@
       const modal = document.getElementById("detailModal");
       const titleText = document.getElementById("mTitle")?.textContent?.trim();
       if (modal && titleText) {
+        closeBriefingModalSoft();
         forceShowModal(modal);
       }
     };
@@ -1380,6 +1419,34 @@
     document.addEventListener("pointerdown", handleGlobalPointerOrClick, true);
     document.addEventListener("click", handleGlobalPointerOrClick, true);
     document.addEventListener("click", function (e) {
+      const listContainer = e.target && e.target.closest ? e.target.closest("#cbDeadlineList") : null;
+      if (listContainer) {
+        const row = e.target.closest("button, a, [role='button'], [data-opp-title], [data-opp-id], [data-id], .deadline-row, .cb-row, li, div");
+        if (row && row !== listContainer) {
+          const lookupKey = extractBriefingRowKey(row);
+          if (lookupKey) {
+            const found = findOpportunityByKey(lookupKey);
+            if (found && populateAndShowDetailModal(found)) {
+              e.preventDefault();
+              e.stopPropagation();
+              return;
+            }
+            if (typeof origOpenDetail === "function") {
+              try {
+                origOpenDetail.call(window, lookupKey);
+                setTimeout(() => {
+                  const modal = document.getElementById("detailModal");
+                  const titleText = document.getElementById("mTitle")?.textContent?.trim();
+                  if (modal && titleText) {
+                    closeBriefingModalSoft();
+                    forceShowModal(modal);
+                  }
+                }, 25);
+              } catch (_) {}
+            }
+          }
+        }
+      }
       const btn = e.target && e.target.closest ? e.target.closest("button, a") : null;
       if (!btn) return;
       const card = btn.closest(".opp-card, .ssd-fallback-card, article, [data-opp-title], [data-id]") || btn.parentElement;
