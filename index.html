@@ -237,7 +237,7 @@
     .ssd-fallback-footer {
       margin-top: auto;
       padding-top: 12px;
-      border-top: 1px solid rgba(19, 34, 32, 0.12);
+      border-top: 1px dashed rgba(19, 34, 32, 0.24);
       display: flex;
       align-items: flex-end;
       justify-content: space-between;
@@ -286,8 +286,8 @@
     }
     .ssd-detail-note-group + .ssd-detail-note-group {
       margin-top: 12px;
-      padding-top: 10px;
-      border-top: 1px solid var(--pic-divider, rgba(19, 34, 32, 0.14));
+      padding-top: 12px;
+      border-top: 1px dashed var(--pic-divider-dashed, var(--pic-divider, rgba(19, 34, 32, 0.28))) !important;
     }
     #cbDeadlineList > *,
     #cbDeadlineList button,
@@ -296,7 +296,7 @@
       cursor: pointer;
     }
 
-    /* Per-picture glassmorphism modals — zero rectangular box outlines */
+    /* Per-picture glassmorphism modals — zero rectangular box outlines, dashed picture-colored dividers */
     #detailModal.open,
     #resourceModal.open,
     #submitOpportunityModal.open,
@@ -320,7 +320,8 @@
       --pic-cta-b: 75, 58, 122;
       --pic-cta-ink: #ffffff;
       --pic-ink: #122124;
-      --pic-divider: rgba(18, 33, 36, 0.14);
+      --pic-divider: rgba(18, 33, 36, 0.24);
+      --pic-divider-dashed: rgba(11, 122, 117, 0.42);
       position: relative;
       isolation: isolate;
       display: flex;
@@ -382,7 +383,7 @@
       color: var(--pic-ink) !important;
       text-shadow: none;
     }
-    /* Remove rectangular box outlines on opportunity meta, sections, and notes */
+    /* Remove rectangular box outlines; separate subtitles with broken thin lines in picture colors */
     .modal-backdrop .modal-card .ssd-detail-meta,
     .modal-backdrop .modal-card .ssd-detail-row,
     .modal-backdrop .modal-card .ssd-detail-note-group,
@@ -394,6 +395,7 @@
       backdrop-filter: none !important;
       -webkit-backdrop-filter: none !important;
       border: none !important;
+      border-top: none !important;
       outline: none !important;
       box-shadow: none !important;
       border-radius: 0 !important;
@@ -402,16 +404,22 @@
       line-height: 1.58;
       color: var(--pic-ink) !important;
     }
+    .modal-backdrop .modal-card .ssd-detail-meta > div + div {
+      margin-top: 8px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--pic-divider-dashed, var(--pic-divider)) !important;
+    }
+    .modal-backdrop .modal-card .ssd-detail-sections > .ssd-detail-row + .ssd-detail-row,
     .modal-backdrop .modal-card .ssd-detail-row + .ssd-detail-row,
     .modal-backdrop .modal-card .ssd-detail-meta + .ssd-detail-row {
-      border-top: 1px solid var(--pic-divider) !important;
+      border-top: 1px dashed var(--pic-divider-dashed, var(--pic-divider)) !important;
     }
     .modal-backdrop .modal-card .draft-pre {
       max-height: 44vh;
       overflow-y: auto;
       white-space: pre-wrap;
-      border-top: 1px solid var(--pic-divider) !important;
-      border-bottom: 1px solid var(--pic-divider) !important;
+      border-top: 1px dashed var(--pic-divider-dashed, var(--pic-divider)) !important;
+      border-bottom: 1px dashed var(--pic-divider-dashed, var(--pic-divider)) !important;
       padding: 14px 0 !important;
     }
     .modal-backdrop .modal-card .res-badge,
@@ -815,7 +823,7 @@
         <div class="ssd-detail-meta" style="margin-bottom:10px;">
           <div><strong>Host Country / Region:</strong> <span id="mCountry"></span></div>
           <div><strong>Deadline:</strong> <span id="mDeadline"></span></div>
-          <div style="margin-top:4px;"><strong>Eligibility &amp; Notes:</strong><div id="mNotes" style="margin-top:4px;"></div></div>
+          <div><strong>Eligibility &amp; Notes:</strong><div id="mNotes" style="margin-top:4px;"></div></div>
         </div>
         <div style="display:flex; gap:10px;">
           <a id="mOfficialLink" class="ssd-detail-portal-cta" href="#" target="_blank" rel="noopener noreferrer" style="flex:1; width:100%; text-align:center; padding:12px; border-radius:14px; text-decoration:none; font-weight:700;">Visit Official Portal ↗</a>
@@ -1445,7 +1453,7 @@
         listEl.innerHTML = items.map((it) => {
           const t = it.title || it.name || "Opportunity";
           const dl = it.deadline || "Check official portal";
-          return `<button type="button" data-opp-title="${escapeHtml(t)}" style="text-align:left; width:100%; background:transparent; border:none; border-bottom:1px solid var(--pic-divider); padding:10px 4px; display:flex; justify-content:space-between; gap:10px;">
+          return `<button type="button" data-opp-title="${escapeHtml(t)}" style="text-align:left; width:100%; background:transparent; border:none; border-bottom:1px dashed var(--pic-divider-dashed, var(--pic-divider)); padding:10px 4px; display:flex; justify-content:space-between; gap:10px;">
             <strong style="color:var(--pic-ink); font-size:0.86rem;">${escapeHtml(t)}</strong>
             <span style="color:var(--pic-accent); font-size:0.78rem; white-space:nowrap;">${escapeHtml(dl)}</span>
           </button>`;
@@ -1916,7 +1924,7 @@
     }
   })();
   </script>
-  <!-- Exact Per-Picture Color Extraction (Modals, CTA Buttons & Opportunity Cards) -->
+  <!-- Exact Per-Picture Color Extraction (Modals, CTA Buttons, Dashed Dividers & Opportunity Cards) -->
   <script>
   (function () {
     "use strict";
@@ -2050,6 +2058,8 @@
       const ctaA = toButtonRgb(accent, 145);
       const ctaB = toButtonRgb(accent2, 125);
       const ctaLum = relativeLuminance(ctaA) * 0.6 + relativeLuminance(ctaB) * 0.4;
+      const isLightSurface = relativeLuminance(dominant) > 0.35;
+      const lineAlpha = isLightSurface ? 0.46 : 0.56;
 
       el.style.setProperty("--pic-dominant", `${dominant.r}, ${dominant.g}, ${dominant.b}`);
       el.style.setProperty("--pic-secondary", `${secondary.r}, ${secondary.g}, ${secondary.b}`);
@@ -2058,10 +2068,14 @@
       el.style.setProperty("--pic-cta-a", `${ctaA.r}, ${ctaA.g}, ${ctaA.b}`);
       el.style.setProperty("--pic-cta-b", `${ctaB.r}, ${ctaB.g}, ${ctaB.b}`);
       el.style.setProperty("--pic-cta-ink", ctaLum > 0.22 ? "#0d1b1e" : "#ffffff");
-      el.style.setProperty("--pic-ink", relativeLuminance(dominant) > 0.35 ? "#122124" : "#f4faf8");
+      el.style.setProperty("--pic-ink", isLightSurface ? "#122124" : "#f4faf8");
       el.style.setProperty(
         "--pic-divider",
-        relativeLuminance(dominant) > 0.35 ? "rgba(18, 33, 36, 0.14)" : "rgba(244, 250, 248, 0.22)"
+        isLightSurface ? "rgba(18, 33, 36, 0.24)" : "rgba(244, 250, 248, 0.28)"
+      );
+      el.style.setProperty(
+        "--pic-divider-dashed",
+        `rgba(${accent.r}, ${accent.g}, ${accent.b}, ${lineAlpha})`
       );
     }
     function syncModalPalette(card) {
@@ -2087,10 +2101,15 @@
         const img = card.querySelector("img");
         const src = card.getAttribute("data-img-src") || (img && (img.currentSrc || img.src)) || "";
         sampleImagePalette(src, img).then((pal) => {
+          const isLight = relativeLuminance(pal.dominant) > 0.35;
           card.style.setProperty("--card-bg-a", `rgba(${pal.dominant.r}, ${pal.dominant.g}, ${pal.dominant.b}, 0.92)`);
           card.style.setProperty("--card-bg-b", `rgba(${pal.secondary.r}, ${pal.secondary.g}, ${pal.secondary.b}, 0.88)`);
           card.style.setProperty("--card-accent", toHex(pal.accent));
-          card.style.setProperty("--card-ink", relativeLuminance(pal.dominant) > 0.35 ? "#132220" : "#f4faf8");
+          card.style.setProperty("--card-ink", isLight ? "#132220" : "#f4faf8");
+          const footer = card.querySelector(".ssd-fallback-footer");
+          if (footer) {
+            footer.style.borderTopColor = `rgba(${pal.accent.r}, ${pal.accent.g}, ${pal.accent.b}, ${isLight ? 0.42 : 0.54})`;
+          }
         });
       });
     }
