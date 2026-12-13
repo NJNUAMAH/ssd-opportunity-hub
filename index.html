@@ -284,11 +284,6 @@
       letter-spacing: 0.04em;
       margin-bottom: 4px;
     }
-    .ssd-detail-note-group + .ssd-detail-note-group {
-      margin-top: 12px;
-      padding-top: 12px;
-      border-top: 1px dashed var(--pic-divider-dashed, var(--pic-divider, rgba(19, 34, 32, 0.28))) !important;
-    }
     #cbDeadlineList > *,
     #cbDeadlineList button,
     #cbDeadlineList a,
@@ -316,12 +311,14 @@
       --pic-secondary: 196, 218, 222;
       --pic-accent: #0b7a75;
       --pic-accent-2: #4b3a7a;
+      --pic-line-rgb: 11, 122, 117;
+      --pic-line-alpha: 0.68;
       --pic-cta-a: 11, 122, 117;
       --pic-cta-b: 75, 58, 122;
       --pic-cta-ink: #ffffff;
       --pic-ink: #122124;
       --pic-divider: rgba(18, 33, 36, 0.24);
-      --pic-divider-dashed: rgba(11, 122, 117, 0.42);
+      --pic-divider-dashed: rgba(var(--pic-line-rgb), var(--pic-line-alpha));
       position: relative;
       isolation: isolate;
       display: flex;
@@ -383,7 +380,6 @@
       color: var(--pic-ink) !important;
       text-shadow: none;
     }
-    /* Remove rectangular box outlines; separate subtitles with broken thin lines in picture colors */
     .modal-backdrop .modal-card .ssd-detail-meta,
     .modal-backdrop .modal-card .ssd-detail-row,
     .modal-backdrop .modal-card .ssd-detail-note-group,
@@ -399,33 +395,49 @@
       outline: none !important;
       box-shadow: none !important;
       border-radius: 0 !important;
-      padding: 10px 0 !important;
+      padding: 6px 0 !important;
       font-size: 0.89rem;
       line-height: 1.58;
       color: var(--pic-ink) !important;
     }
-    .modal-backdrop .modal-card .ssd-detail-meta > div + div {
-      margin-top: 8px;
-      padding-top: 10px;
-      border-top: 1px dashed var(--pic-divider-dashed, var(--pic-divider)) !important;
+    /* Explicit gradient-dashed section dividers (immune to border-top resets and pale image hues) */
+    .modal-backdrop .modal-card .ssd-section-divider,
+    .modal-backdrop .modal-card .ssd-detail-meta > div + div::before {
+      content: "";
+      display: block;
+      width: 100%;
+      height: 1.5px;
+      border: 0 !important;
+      margin: 14px 0 !important;
+      background-image: repeating-linear-gradient(
+        to right,
+        rgba(var(--pic-line-rgb, 11, 122, 117), var(--pic-line-alpha, 0.68)) 0 7px,
+        transparent 7px 13px
+      ) !important;
+      pointer-events: none !important;
     }
-    .modal-backdrop .modal-card .ssd-detail-sections > .ssd-detail-row + .ssd-detail-row,
-    .modal-backdrop .modal-card .ssd-detail-row + .ssd-detail-row,
-    .modal-backdrop .modal-card .ssd-detail-meta + .ssd-detail-row {
-      border-top: 1px dashed var(--pic-divider-dashed, var(--pic-divider)) !important;
+    .modal-backdrop .modal-card .ssd-detail-meta > div + div {
+      border-top: none !important;
+      padding-top: 2px !important;
+    }
+    .modal-backdrop .modal-card .ssd-detail-meta > div + div::before {
+      margin: 0 0 10px 0 !important;
+    }
+    .modal-backdrop .modal-card .ssd-detail-block-title {
+      color: rgb(var(--pic-line-rgb, 11, 122, 117)) !important;
     }
     .modal-backdrop .modal-card .draft-pre {
       max-height: 44vh;
       overflow-y: auto;
       white-space: pre-wrap;
-      border-top: 1px dashed var(--pic-divider-dashed, var(--pic-divider)) !important;
-      border-bottom: 1px dashed var(--pic-divider-dashed, var(--pic-divider)) !important;
+      border-top: 1px dashed var(--pic-divider-dashed) !important;
+      border-bottom: 1px dashed var(--pic-divider-dashed) !important;
       padding: 14px 0 !important;
     }
     .modal-backdrop .modal-card .res-badge,
     .modal-backdrop .modal-card #mSchool {
       background: rgba(255, 255, 255, 0.72) !important;
-      color: var(--pic-accent) !important;
+      color: rgb(var(--pic-line-rgb, 11, 122, 117)) !important;
       border: none !important;
       box-shadow: none !important;
     }
@@ -1049,9 +1061,11 @@
     function renderStructuredNotesHtml(item, category) {
       const rawNotes = formatFieldList(item.notes || item.tips || item.eligibility || item.requirements);
       const parsed = parseStructuredNotes(rawNotes);
+      const dividerHtml = `<hr class="ssd-section-divider" aria-hidden="true" />`;
+      const blocks = [];
+
       if (!parsed) {
         const bullets = splitBulletItems(rawNotes);
-        const blocks = [];
         if (bullets.length) {
           blocks.push(`<div class="ssd-detail-note-group">
             <span class="ssd-detail-block-title">Requirements</span>
@@ -1062,9 +1076,9 @@
           <span class="ssd-detail-block-title">For More Information</span>
           <div>Use the Visit Official Portal button below for full guidelines and application forms.</div>
         </div>`);
-        return blocks.join("");
+        return blocks.join(dividerHtml);
       }
-      const blocks = [];
+
       if (parsed.requirements) {
         const reqItems = splitBulletItems(parsed.requirements);
         blocks.push(`<div class="ssd-detail-note-group">
@@ -1072,6 +1086,7 @@
           <ul class="ssd-detail-list">${reqItems.map((b) => `<li>${escapeHtml(b)}</li>`).join("")}</ul>
         </div>`);
       }
+
       if (parsed.budget) {
         const label =
           category === "Competitions" && parsed.budgetLabel === "Budget" && (item.prizes || item.prize)
@@ -1092,6 +1107,7 @@
           </div>`);
         }
       }
+
       if (parsed.howToApply) {
         const steps = splitNumberedSteps(parsed.howToApply);
         blocks.push(`<div class="ssd-detail-note-group">
@@ -1099,6 +1115,7 @@
           <ol class="ssd-detail-steps">${steps.map((s) => `<li>${escapeHtml(s)}</li>`).join("")}</ol>
         </div>`);
       }
+
       const infoText = parsed.forMoreInfo
         ? stripUrls(parsed.forMoreInfo) || "Use the Visit Official Portal button below for full guidelines and application forms."
         : "Use the Visit Official Portal button below for full guidelines and application forms.";
@@ -1106,7 +1123,8 @@
         <span class="ssd-detail-block-title">For More Information</span>
         <div>${escapeHtml(infoText)}</div>
       </div>`);
-      return blocks.join("");
+
+      return blocks.join(dividerHtml);
     }
     function hideStrayDockIndicators() {
       const dock = document.querySelector(".category-dock");
@@ -1334,6 +1352,7 @@
       });
     }
     function buildStructuredNotes(item, category) {
+      const dividerHtml = `<hr class="ssd-section-divider" aria-hidden="true" />`;
       if (category === "Scholarship" || category === "Competitions") {
         const rows = [];
         const fundingInfo = formatFieldList(item.funding || item.badge || item.award || item.benefits);
@@ -1345,7 +1364,7 @@
           rows.push(`<div class="ssd-detail-row">${notesHtml}</div>`);
         }
         if (rows.length) {
-          return `<div class="ssd-detail-sections">${rows.join("")}</div>`;
+          return `<div class="ssd-detail-sections">${rows.join(dividerHtml)}</div>`;
         }
       }
       const rows = [];
@@ -1368,7 +1387,7 @@
             : "Open to students, researchers, and practitioners in sustainability fields. Confirm registration tiers, travel/fellowship support, and abstract or session deadlines on the official portal.";
         rows.push(`<div class="ssd-detail-row"><strong>Overview &amp; Next Steps</strong><span>${escapeHtml(fallbackText)}</span></div>`);
       }
-      return `<div class="ssd-detail-sections">${rows.join("")}</div>`;
+      return `<div class="ssd-detail-sections">${rows.join(dividerHtml)}</div>`;
     }
     function forceShowModal(modal) {
       if (!modal) return;
@@ -1963,6 +1982,22 @@
         b: Math.round(Math.min(255, rgb.b * scale))
       };
     }
+    function toLineRgb(rgb, isLightSurface) {
+      if (!isLightSurface) {
+        return {
+          r: Math.min(255, Math.round(rgb.r * 1.25)),
+          g: Math.min(255, Math.round(rgb.g * 1.25)),
+          b: Math.min(255, Math.round(rgb.b * 1.25))
+        };
+      }
+      const peak = Math.max(rgb.r, rgb.g, rgb.b, 1);
+      const scale = peak > 175 ? 175 / peak : 0.72;
+      return {
+        r: Math.round(rgb.r * scale),
+        g: Math.round(rgb.g * scale),
+        b: Math.round(rgb.b * scale)
+      };
+    }
     function extractFromCanvas(sourceImg) {
       const canvas = document.createElement("canvas");
       const size = 28;
@@ -2059,12 +2094,16 @@
       const ctaB = toButtonRgb(accent2, 125);
       const ctaLum = relativeLuminance(ctaA) * 0.6 + relativeLuminance(ctaB) * 0.4;
       const isLightSurface = relativeLuminance(dominant) > 0.35;
-      const lineAlpha = isLightSurface ? 0.46 : 0.56;
+      const lineSource = relativeLuminance(accent) > relativeLuminance(accent2) ? accent2 : accent;
+      const lineRgb = toLineRgb(lineSource, isLightSurface);
+      const lineAlpha = isLightSurface ? 0.68 : 0.76;
 
       el.style.setProperty("--pic-dominant", `${dominant.r}, ${dominant.g}, ${dominant.b}`);
       el.style.setProperty("--pic-secondary", `${secondary.r}, ${secondary.g}, ${secondary.b}`);
       el.style.setProperty("--pic-accent", toHex(accent));
       el.style.setProperty("--pic-accent-2", toHex(accent2));
+      el.style.setProperty("--pic-line-rgb", `${lineRgb.r}, ${lineRgb.g}, ${lineRgb.b}`);
+      el.style.setProperty("--pic-line-alpha", String(lineAlpha));
       el.style.setProperty("--pic-cta-a", `${ctaA.r}, ${ctaA.g}, ${ctaA.b}`);
       el.style.setProperty("--pic-cta-b", `${ctaB.r}, ${ctaB.g}, ${ctaB.b}`);
       el.style.setProperty("--pic-cta-ink", ctaLum > 0.22 ? "#0d1b1e" : "#ffffff");
@@ -2075,7 +2114,7 @@
       );
       el.style.setProperty(
         "--pic-divider-dashed",
-        `rgba(${accent.r}, ${accent.g}, ${accent.b}, ${lineAlpha})`
+        `rgba(${lineRgb.r}, ${lineRgb.g}, ${lineRgb.b}, ${lineAlpha})`
       );
     }
     function syncModalPalette(card) {
@@ -2102,13 +2141,15 @@
         const src = card.getAttribute("data-img-src") || (img && (img.currentSrc || img.src)) || "";
         sampleImagePalette(src, img).then((pal) => {
           const isLight = relativeLuminance(pal.dominant) > 0.35;
+          const lineSource = relativeLuminance(pal.accent) > relativeLuminance(pal.accent2) ? pal.accent2 : pal.accent;
+          const lineRgb = toLineRgb(lineSource, isLight);
           card.style.setProperty("--card-bg-a", `rgba(${pal.dominant.r}, ${pal.dominant.g}, ${pal.dominant.b}, 0.92)`);
           card.style.setProperty("--card-bg-b", `rgba(${pal.secondary.r}, ${pal.secondary.g}, ${pal.secondary.b}, 0.88)`);
-          card.style.setProperty("--card-accent", toHex(pal.accent));
+          card.style.setProperty("--card-accent", toHex(lineRgb));
           card.style.setProperty("--card-ink", isLight ? "#132220" : "#f4faf8");
           const footer = card.querySelector(".ssd-fallback-footer");
           if (footer) {
-            footer.style.borderTopColor = `rgba(${pal.accent.r}, ${pal.accent.g}, ${pal.accent.b}, ${isLight ? 0.42 : 0.54})`;
+            footer.style.borderTopColor = `rgba(${lineRgb.r}, ${lineRgb.g}, ${lineRgb.b}, ${isLight ? 0.55 : 0.68})`;
           }
         });
       });
