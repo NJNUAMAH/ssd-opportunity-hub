@@ -15,25 +15,13 @@
     :root {
       color-scheme: light only !important;
       forced-color-adjust: none;
-      --glass-bg-top: rgba(255, 255, 255, 0.78);
-      --glass-bg-mid: rgba(232, 249, 243, 0.68);
-      --glass-bg-bot: rgba(224, 244, 252, 0.74);
-      --glass-border: rgba(255, 255, 255, 0.9);
-      --glass-ink: #07261e;
-      --glass-muted: #2c5549;
-      --glass-accent: #059669;
-      --glass-accent-2: #0284c7;
     }
     html,
     body {
       color-scheme: light only !important;
       forced-color-adjust: none;
-      background:
-        radial-gradient(circle at 12% 14%, rgba(52, 211, 153, 0.22), transparent 38%),
-        radial-gradient(circle at 88% 18%, rgba(56, 189, 248, 0.22), transparent 42%),
-        radial-gradient(circle at 52% 86%, rgba(251, 191, 36, 0.14), transparent 46%),
-        linear-gradient(180deg, #f3fbf7 0%, #eaf6f1 52%, #e6f2f6 100%) !important;
-      color: var(--glass-ink) !important;
+      background-color: #edf7f2 !important;
+      color: #0b241d !important;
     }
     .glass-orb,
     .hero-bg,
@@ -95,18 +83,15 @@
     .category-dock {
       position: relative !important;
       overflow: hidden !important;
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.86), rgba(224, 247, 238, 0.78)) !important;
-      backdrop-filter: blur(18px) saturate(165%) !important;
-      -webkit-backdrop-filter: blur(18px) saturate(165%) !important;
-      color: var(--glass-ink) !important;
-      border: 1px solid rgba(255, 255, 255, 0.92) !important;
-      box-shadow: 0 14px 34px rgba(6, 54, 41, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.95) !important;
+      background: rgba(244, 251, 248, 0.92) !important;
+      color: #0b241d !important;
+      border-color: rgba(255, 255, 255, 0.85) !important;
     }
     .category-dock .cat-label {
-      color: var(--glass-ink) !important;
+      color: #0b241d !important;
     }
     .category-dock .cat-count {
-      color: var(--glass-accent) !important;
+      color: #047857 !important;
     }
     .category-dock .cat-tile,
     .category-dock .cat-tile.active,
@@ -155,13 +140,17 @@
       transform: translate3d(0, 0, 0) scale(0.94);
       transition: opacity 210ms ease;
       will-change: transform, width, box-shadow;
-      background: linear-gradient(120deg, rgba(255, 255, 255, 0.85), rgba(167, 243, 208, 0.42), rgba(125, 211, 252, 0.36));
-      backdrop-filter: blur(10px) saturate(170%) !important;
-      -webkit-backdrop-filter: blur(10px) saturate(170%) !important;
-      border: 1px solid rgba(255, 255, 255, 0.95);
+      background:
+        radial-gradient(125% 95% at 28% 16%, rgba(255, 255, 255, 0.78) 0%, rgba(255, 255, 255, 0.14) 54%, rgba(209, 250, 229, 0.22) 100%);
+      backdrop-filter: blur(9px) saturate(165%) contrast(1.06);
+      -webkit-backdrop-filter: blur(9px) saturate(165%) contrast(1.06);
+      border: 1px solid rgba(255, 255, 255, 0.88);
       box-shadow:
-        inset 0 1px 1px rgba(255, 255, 255, 0.98),
-        0 8px 20px rgba(5, 150, 105, 0.14);
+        inset 0 1px 1px rgba(255, 255, 255, 0.96),
+        inset 0 -6px 14px rgba(16, 138, 92, 0.12),
+        inset 5px 0 11px rgba(56, 189, 248, 0.22),
+        inset -5px 0 11px rgba(251, 146, 60, 0.18),
+        0 10px 24px rgba(6, 28, 20, 0.12);
     }
     .category-dock.is-lens-active .ssd-liquid-lens {
       opacity: 1;
@@ -176,12 +165,15 @@
       color: #ffffff !important;
     }
     .hero-search-bar input::placeholder {
-      color: rgba(255, 255, 255, 0.84) !important;
+      color: rgba(255, 255, 255, 0.82) !important;
     }
     .modal-backdrop.open { display: flex !important; opacity: 1 !important; visibility: visible !important; pointer-events: auto !important; }
     .floating-chat-wrap,
     #chatPanel { z-index: 11000 !important; }
-    .disclosure-panel { display: none; }
+    #eventModal img { object-fit: cover; object-position: 50% 20%; }
+    .disclosure-panel {
+      display: none;
+    }
     .disclosure-panel.is-open,
     .disclosure-panel.open,
     .disclosure-panel.revealed {
@@ -191,64 +183,56 @@
       overflow: visible !important;
       visibility: visible !important;
     }
-    .disclosure-panel.is-closed { display: none !important; }
-
+    .disclosure-panel.is-closed {
+      display: none !important;
+    }
     #oppGrid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 20px;
       min-height: 48px;
     }
-    @media (max-width: 1024px) { #oppGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    @media (max-width: 640px) { #oppGrid { grid-template-columns: 1fr; } }
-
+    @media (max-width: 1024px) {
+      #oppGrid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @media (max-width: 640px) {
+      #oppGrid {
+        grid-template-columns: 1fr;
+      }
+    }
     .ssd-fallback-card {
-      background: linear-gradient(160deg, rgba(255, 255, 255, 0.88), rgba(236, 253, 245, 0.78));
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(255, 255, 255, 0.92);
-      border-radius: 20px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      box-shadow: 0 12px 28px rgba(6, 44, 34, 0.08);
-    }
-    .ssd-fallback-thumb {
-      width: 100%;
-      height: 148px;
-      object-fit: cover;
-      object-position: 50% 22%;
-      display: block;
-      background: #d1fae5;
-    }
-    .ssd-fallback-body {
-      padding: 16px 18px 18px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(16, 138, 92, 0.18);
+      border-radius: 16px;
+      padding: 18px;
       display: flex;
       flex-direction: column;
       gap: 10px;
-      flex: 1;
+      box-shadow: 0 8px 24px rgba(6, 28, 20, 0.06);
     }
     .ssd-fallback-card h4 {
       margin: 0;
       font-family: 'Outfit', sans-serif;
-      font-size: 1.06rem;
+      font-size: 1.05rem;
       line-height: 1.3;
-      color: var(--glass-ink);
+      color: #0b241d;
     }
     .ssd-fallback-desc {
       margin: 0;
       font-size: 0.88rem;
-      color: var(--glass-muted);
+      color: #4b5563;
       line-height: 1.5;
       display: -webkit-box;
-      -webkit-line-clamp: 3;
+      -webkit-line-clamp: 4;
       -webkit-box-orient: vertical;
       overflow: hidden;
     }
     .ssd-fallback-footer {
       margin-top: auto;
       padding-top: 12px;
-      border-top: 1px solid rgba(5, 150, 105, 0.16);
+      border-top: 1px solid rgba(16, 138, 92, 0.14);
       display: flex;
       align-items: flex-end;
       justify-content: space-between;
@@ -268,10 +252,46 @@
       overflow: hidden;
       text-overflow: ellipsis;
     }
+    .ssd-detail-sections {
+      display: grid;
+      gap: 10px;
+      margin-top: 6px;
+    }
+    .ssd-detail-list,
+    .ssd-detail-steps {
+      margin: 4px 0 0 18px;
+      padding: 0;
+      display: grid;
+      gap: 4px;
+    }
+    .ssd-detail-list {
+      list-style: disc;
+    }
+    .ssd-detail-steps {
+      list-style: decimal;
+    }
+    .ssd-detail-block-title {
+      display: block;
+      font-weight: 800;
+      color: rgb(var(--ssd-tint-ink, 6, 78, 59));
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 4px;
+    }
+    .ssd-detail-note-group + .ssd-detail-note-group {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(11, 36, 29, 0.12);
+    }
+    #cbDeadlineList > *,
+    #cbDeadlineList button,
+    #cbDeadlineList a,
+    #cbDeadlineList [role="button"] {
+      cursor: pointer;
+    }
 
-    /* ========================================================================
-       Aurora Prism Glass Modals (clean images, crisp hierarchy, zero clipping)
-       ======================================================================== */
+    /* Airy Layered Glassmorphism Modals (translucent blur, rim refraction, soft scrims) */
     #detailModal.open,
     #resourceModal.open,
     #submitOpportunityModal.open,
@@ -281,143 +301,142 @@
       align-items: center;
       justify-content: center;
       padding: 18px;
-      z-index: 12500 !important;
-      background: rgba(11, 41, 36, 0.34) !important;
-      backdrop-filter: blur(12px) saturate(145%) !important;
-      -webkit-backdrop-filter: blur(12px) saturate(145%) !important;
+      z-index: 12000 !important;
+      background: rgba(5, 16, 12, 0.36);
+      backdrop-filter: blur(14px) saturate(140%);
+      -webkit-backdrop-filter: blur(14px) saturate(140%);
     }
     .modal-backdrop .modal-card {
-      --glass-r: 220;
-      --glass-g: 247;
-      --glass-b: 238;
+      --ssd-tint-ink: 6, 78, 59;
+      --glass-r: 224;
+      --glass-g: 244;
+      --glass-b: 236;
       position: relative;
+      isolation: isolate;
       display: flex;
       flex-direction: column;
       width: 100%;
-      max-width: 700px;
       max-height: min(88vh, 840px);
       overflow-y: auto !important;
-      overflow-x: hidden !important;
+      overflow-x: hidden;
       overscroll-behavior: contain;
       -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
       border-radius: 28px !important;
-      border: 1.5px solid rgba(255, 255, 255, 0.92) !important;
+      border: 1px solid rgba(255, 255, 255, 0.74) !important;
+      outline: none !important;
       background:
-        radial-gradient(120% 55% at 0% 0%, rgba(167, 243, 208, 0.58) 0%, transparent 56%),
-        radial-gradient(110% 60% at 100% 12%, rgba(125, 211, 252, 0.54) 0%, transparent 58%),
-        radial-gradient(90% 55% at 50% 100%, rgba(253, 230, 138, 0.34) 0%, transparent 65%),
-        linear-gradient(165deg, var(--glass-bg-top) 0%, var(--glass-bg-mid) 52%, var(--glass-bg-bot) 100%) !important;
-      backdrop-filter: blur(28px) saturate(180%) !important;
-      -webkit-backdrop-filter: blur(28px) saturate(180%) !important;
+        linear-gradient(
+          160deg,
+          rgba(255, 255, 255, 0.44) 0%,
+          rgba(var(--glass-r), var(--glass-g), var(--glass-b), 0.36) 55%,
+          rgba(255, 255, 255, 0.22) 100%
+        );
+      backdrop-filter: blur(26px) saturate(168%) brightness(1.05) !important;
+      -webkit-backdrop-filter: blur(26px) saturate(168%) brightness(1.05) !important;
       box-shadow:
-        inset 0 1.5px 0 rgba(255, 255, 255, 0.98),
-        0 28px 76px rgba(5, 36, 28, 0.28) !important;
-      color: var(--glass-ink) !important;
+        inset 0 1px 1.5px rgba(255, 255, 255, 0.92),
+        inset 0 -1px 1px rgba(255, 255, 255, 0.38),
+        0 28px 76px rgba(3, 18, 13, 0.32) !important;
+      color: #061a14 !important;
     }
-    .modal-backdrop .modal-card::before,
-    .modal-backdrop .modal-card::after {
+    .modal-backdrop .modal-card::-webkit-scrollbar {
+      display: none;
+    }
+    .modal-backdrop .modal-card::before {
       content: none !important;
       display: none !important;
     }
-    .modal-backdrop .modal-card > img.modal-banner-img {
-      display: block !important;
-      width: 100% !important;
-      height: 225px !important;
-      min-height: 225px !important;
-      object-fit: cover !important;
-      object-position: 50% 22% !important;
-      opacity: 1 !important;
-      visibility: visible !important;
-      flex-shrink: 0;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.72);
+    /* Subtle top specular sheen + soft lower reading scrim (seamless, zero hard band) */
+    .modal-backdrop .modal-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      border-radius: inherit;
+      background:
+        radial-gradient(125% 48% at 20% 0%, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0) 70%),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.26) 100%);
+    }
+    .modal-backdrop .modal-card > img {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      flex: 0 0 auto;
+      min-height: 205px;
+      max-height: 275px;
+      object-fit: cover;
+      border: none !important;
+      outline: none !important;
+      -webkit-mask-image: linear-gradient(to bottom, #000 62%, rgba(0, 0, 0, 0.32) 88%, rgba(0, 0, 0, 0) 100%);
+      mask-image: linear-gradient(to bottom, #000 62%, rgba(0, 0, 0, 0.32) 88%, rgba(0, 0, 0, 0) 100%);
     }
     .modal-backdrop .modal-card .modal-inner {
-      padding: 20px 24px 24px !important;
-      color: var(--glass-ink) !important;
+      position: relative;
+      z-index: 1;
+      flex: 1 0 auto;
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+      color: #061a14 !important;
     }
     .modal-backdrop .modal-card .modal-inner h3,
     .modal-backdrop .modal-card .modal-inner p,
     .modal-backdrop .modal-card .modal-inner li,
     .modal-backdrop .modal-card .modal-inner div,
-    .modal-backdrop .modal-card .modal-inner span,
-    .modal-backdrop .modal-card .modal-inner strong {
-      color: var(--glass-ink) !important;
-      text-shadow: none !important;
+    .modal-backdrop .modal-card .draft-pre {
+      color: #061a14 !important;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.65);
     }
-    .ssd-detail-sections {
-      display: grid;
-      gap: 10px;
-      margin-top: 6px;
-    }
-    .ssd-detail-row,
-    .ssd-detail-note-group,
-    .draft-pre {
+    /* Translucent glass layers (avoid solid box-in-box feel) */
+    .modal-backdrop .modal-card .ssd-detail-row {
       display: flex;
       flex-direction: column;
       gap: 6px;
-      background: rgba(255, 255, 255, 0.68) !important;
-      border: 1px solid rgba(255, 255, 255, 0.9) !important;
-      border-radius: 18px !important;
-      padding: 13px 15px !important;
-      font-size: 0.87rem;
-      line-height: 1.58;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95) !important;
+      background: rgba(255, 255, 255, 0.36) !important;
+      backdrop-filter: blur(18px) saturate(155%);
+      -webkit-backdrop-filter: blur(18px) saturate(155%);
+      border: 1px solid rgba(255, 255, 255, 0.66) !important;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.8),
+        0 6px 18px rgba(4, 20, 14, 0.06) !important;
+      border-radius: 18px;
+      padding: 12px 14px;
+      font-size: 0.85rem;
+      line-height: 1.55;
+      color: #061a14 !important;
     }
-    .ssd-detail-row .ssd-detail-row,
-    .ssd-detail-row .ssd-detail-note-group {
-      background: transparent !important;
-      border: 0 !important;
-      border-top: 1px solid rgba(5, 150, 105, 0.16) !important;
-      border-radius: 0 !important;
-      box-shadow: none !important;
-      padding: 10px 0 0 !important;
+    .modal-backdrop .modal-card .ssd-detail-row .ssd-detail-row {
+      background: rgba(255, 255, 255, 0.28) !important;
+      border-color: rgba(255, 255, 255, 0.56) !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.68) !important;
     }
-    .ssd-detail-row .ssd-detail-row:first-child,
-    .ssd-detail-row .ssd-detail-note-group:first-child {
-      border-top: 0 !important;
-      padding-top: 0 !important;
-    }
-    .ssd-detail-block-title {
-      display: block;
-      font-weight: 800;
-      color: #047857 !important;
-      font-size: 0.78rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      margin-bottom: 2px;
-    }
-    .ssd-detail-list,
-    .ssd-detail-steps {
-      margin: 2px 0 0 18px;
-      padding: 0;
-      display: grid;
-      gap: 4px;
-    }
-    .ssd-detail-list { list-style: disc; }
-    .ssd-detail-steps { list-style: decimal; }
-    .draft-pre {
+    .modal-backdrop .modal-card .draft-pre {
       max-height: 44vh;
       overflow-y: auto;
       white-space: pre-wrap;
-    }
-    .modal-close-pill {
-      border: 1px solid rgba(255, 255, 255, 0.9);
-      background: rgba(255, 255, 255, 0.82);
-      color: #07261e;
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      cursor: pointer;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
+      background: rgba(255, 255, 255, 0.38) !important;
+      backdrop-filter: blur(18px) saturate(155%);
+      -webkit-backdrop-filter: blur(18px) saturate(155%);
+      border: 1px solid rgba(255, 255, 255, 0.66) !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8) !important;
+      border-radius: 18px;
+      padding: 14px 16px;
     }
     .modal-backdrop .modal-card .res-badge,
     .modal-backdrop .modal-card #mSchool {
-      background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(2, 132, 199, 0.2)) !important;
-      color: #064e3b !important;
-      border: 1px solid rgba(5, 150, 105, 0.35) !important;
+      background: rgba(255, 255, 255, 0.54) !important;
+      color: rgb(var(--ssd-tint-ink)) !important;
+      border: 1px solid rgba(255, 255, 255, 0.78) !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.88) !important;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    .modal-backdrop .modal-card .btn-outline-uesd {
+      background: rgba(255, 255, 255, 0.42) !important;
+      border: 1px solid rgba(255, 255, 255, 0.72) !important;
+      color: #061a14 !important;
     }
     @media (min-width: 900px) {
       #detailModal.open.monarch-side-by-side,
@@ -502,10 +521,9 @@
       </div>
     </div>
     <svg class="hero-treeline" viewBox="0 0 1440 90" preserveAspectRatio="none">
-      <path fill="#eef8f3" d="M0,90 L0,58 L35,34 L62,58 L95,22 L128,60 L170,38 L210,64 L265,26 L310,62 L370,42 L420,66 L485,20 L540,62 L610,40 L670,65 L740,28 L800,60 L875,35 L940,64 L1015,24 L1080,62 L1150,38 L1220,65 L1295,28 L1360,60 L1410,38 L1440,58 L1440,90 Z"></path>
+      <path fill="#edf7f2" d="M0,90 L0,58 L35,34 L62,58 L95,22 L128,60 L170,38 L210,64 L265,26 L310,62 L370,42 L420,66 L485,20 L540,62 L610,40 L670,65 L740,28 L800,60 L875,35 L940,64 L1015,24 L1080,62 L1150,38 L1220,65 L1295,28 L1360,60 L1410,38 L1440,58 L1440,90 Z"></path>
     </svg>
   </header>
-
   <div class="category-dock-wrap">
     <div class="category-dock">
       <button type="button" class="cat-tile" data-cat="ALL" onclick="revealCategory('ALL', this)">
@@ -535,7 +553,6 @@
       </button>
     </div>
   </div>
-
   <section class="section-wrap" id="opportunitiesSection">
     <div class="welcome-glass-banner" id="welcomeGlassBanner">
       <div class="welcome-glass-media" aria-hidden="true">
@@ -561,7 +578,6 @@
       <div class="opp-grid" id="oppGrid"></div>
     </div>
   </section>
-
   <section class="section-wrap" id="hubExtrasSection">
     <div class="compact-hub-row">
       <div class="compact-hub-card">
@@ -585,7 +601,6 @@
         </div>
       </div>
     </div>
-
     <div class="disclosure-panel" id="eventsDisclosure" style="margin-top:24px;">
       <div class="resource-panel">
         <div class="disclosure-toolbar" style="margin-bottom:14px;">
@@ -603,7 +618,6 @@
         <div id="eventsGrid"></div>
       </div>
     </div>
-
     <div class="disclosure-panel" id="resourceDisclosure" style="margin-top:24px;">
       <div class="resource-panel">
         <div class="disclosure-toolbar" style="margin-bottom:14px;">
@@ -631,7 +645,6 @@
         </div>
       </div>
     </div>
-
     <div class="disclosure-panel" id="aboutDisclosure" style="margin-top:24px;">
       <div class="crafted-split">
         <div class="crafted-left">
@@ -674,8 +687,27 @@
       </div>
     </div>
   </section>
-
   <footer class="liquid-forest-footer">
+    <svg width="0" height="0" style="position:absolute;" aria-hidden="true">
+      <defs>
+        <clipPath id="ssdCanopyFarClip" clipPathUnits="objectBoundingBox">
+          <path d="M 0,0.42 L 0.04,0.22 L 0.08,0.36 L 0.13,0.16 L 0.18,0.34 L 0.24,0.12 L 0.30,0.32 L 0.37,0.14 L 0.44,0.30 L 0.51,0.10 L 0.58,0.28 L 0.65,0.14 L 0.72,0.32 L 0.79,0.12 L 0.86,0.30 L 0.93,0.15 L 1,0.34 L 1,1 L 0,1 Z" />
+        </clipPath>
+        <clipPath id="ssdCanopyMidClip" clipPathUnits="objectBoundingBox">
+          <path d="M 0,0.58 L 0.03,0.34 L 0.06,0.54 L 0.10,0.28 L 0.14,0.52 L 0.19,0.24 L 0.24,0.50 L 0.29,0.22 L 0.34,0.48 L 0.40,0.26 L 0.46,0.52 L 0.52,0.20 L 0.57,0.48 L 0.63,0.24 L 0.69,0.50 L 0.75,0.22 L 0.81,0.48 L 0.87,0.26 L 0.93,0.50 L 0.97,0.30 L 1,0.52 L 1,1 L 0,1 Z" />
+        </clipPath>
+        <clipPath id="ssdForestForegroundClip" clipPathUnits="objectBoundingBox">
+          <path d="M 0,0.54 L 0.05,0.50 L 0.08,0.62 L 0.13,0.64 L 0.16,0.82 L 0.20,0.84 L 0.23,0.56 L 0.25,0.46 L 0.27,0.34 L 0.29,0.12 L 0.31,0.34 L 0.33,0.48 L 0.35,0.74 L 0.38,0.72 L 0.40,0.44 L 0.42,0.28 L 0.44,0.46 L 0.46,0.76 L 0.54,0.74 L 0.61,0.76 L 0.64,0.42 L 0.66,0.24 L 0.68,0.44 L 0.70,0.72 L 0.74,0.74 L 0.77,0.38 L 0.79,0.20 L 0.81,0.40 L 0.84,0.68 L 0.88,0.62 L 0.91,0.34 L 0.93,0.24 L 0.95,0.42 L 0.98,0.64 L 1,0.60 L 1,1 L 0,1 Z" />
+        </clipPath>
+      </defs>
+    </svg>
+    <div class="forest-canopy-far" aria-hidden="true"></div>
+    <div class="forest-canopy-mid" aria-hidden="true"></div>
+    <div class="forest-foreground-cutout" aria-hidden="true"></div>
+    <svg class="forest-rim-glint" viewBox="0 0 1440 165" preserveAspectRatio="none" aria-hidden="true">
+      <path fill="none" stroke="rgba(255,255,255,0.88)" stroke-width="2.5"
+        d="M 0,89 L 72,82 L 115,102 L 187,106 L 230,135 L 288,139 L 331,92 L 360,76 L 389,56 L 418,20 L 446,56 L 475,79 L 504,122 L 547,119 L 576,73 L 605,46 L 634,76 L 662,125 L 778,122 L 878,125 L 922,69 L 950,40 L 979,73 L 1008,119 L 1066,122 L 1109,63 L 1138,33 L 1166,66 L 1210,112 L 1267,102 L 1310,56 L 1339,40 L 1368,69 L 1411,106 L 1440,99" />
+    </svg>
     <div class="footer-forest-stage">
       <div class="footer-direct-copy">
         <div class="footer-glass-heading"><span>SSD</span> Opportunity Hub</div>
@@ -689,17 +721,15 @@
       <div class="footer-bottom-copyright">© 2026 SSD Opportunity Hub</div>
     </div>
   </footer>
-
-  <!-- Event Modal -->
   <div class="modal-backdrop" id="eventModal" onclick="closeEventModal()">
-    <div class="modal-card" onclick="event.stopPropagation()">
-      <img id="evImg" class="modal-banner-img" src="./images/prof-amoah.jpg?v=3" alt="Event preview" onerror="this.onerror=null;this.src='./images/campus-uesd.jpeg';" />
+    <div class="modal-card" style="max-width:680px;" onclick="event.stopPropagation()">
+      <img id="evImg" src="./images/prof-amoah.jpg?v=3" alt="Event preview" onerror="this.onerror=null;this.src='./images/campus-uesd.jpeg';" />
       <div class="modal-inner">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px;">
           <span id="evType" class="res-badge">Event</span>
-          <button type="button" class="modal-close-pill" onclick="closeEventModal()">✕</button>
+          <button type="button" onclick="closeEventModal()" style="border:none; background:rgba(255,255,255,0.62); width:32px; height:32px; border-radius:50%; cursor:pointer; font-weight:700; color:#061a14;">✕</button>
         </div>
-        <h3 id="evTitle" style="font-family:'Outfit',sans-serif; font-size:1.32rem; margin-bottom:8px;"></h3>
+        <h3 id="evTitle" style="font-family:'Outfit',sans-serif; font-size:1.3rem; margin-bottom:8px;"></h3>
         <p id="evSummary" style="font-size:0.92rem; line-height:1.6; margin-bottom:14px;"></p>
         <div class="ssd-detail-row" style="margin-bottom:14px;">
           <div><strong>Schedule:</strong> <span id="evDate"></span></div>
@@ -711,21 +741,18 @@
           <ul id="evHighlights" style="margin-left:18px; line-height:1.55;"></ul>
         </div>
         <div style="display:flex; gap:10px;">
-          <a id="evActionLink" href="https://forms.gle/i3Zi9vHBMrDKo7V17" target="_blank" rel="noopener noreferrer" style="flex:1; text-align:center; background:linear-gradient(135deg, #059669, #0284c7); color:#fff; padding:12px; border-radius:14px; text-decoration:none; font-weight:700;">Join / Inquire ↗</a>
+          <a id="evActionLink" href="https://forms.gle/i3Zi9vHBMrDKo7V17" target="_blank" rel="noopener noreferrer" style="flex:1; text-align:center; background:linear-gradient(135deg, var(--uesd-green), var(--uesd-forest)); color:#fff; padding:12px; border-radius:14px; text-decoration:none; font-weight:700;">Join / Inquire ↗</a>
           <button type="button" class="btn-outline-uesd" onclick="closeEventModal()">Close</button>
         </div>
       </div>
     </div>
   </div>
-
-  <!-- Submit Modal -->
   <div class="modal-backdrop" id="submitOpportunityModal" onclick="closeSubmitOpportunityModal()">
-    <div class="modal-card" style="max-width:560px;" onclick="event.stopPropagation()">
-      <img class="modal-banner-img" src="./images/campus-uesd.jpeg" alt="UESD Campus" onerror="this.style.display='none';" />
+    <div class="modal-card" style="max-width:520px;" onclick="event.stopPropagation()">
       <div class="modal-inner">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px;">
           <span class="res-badge draft">SSD Contributor Portal</span>
-          <button type="button" class="modal-close-pill" onclick="closeSubmitOpportunityModal()">✕</button>
+          <button type="button" onclick="closeSubmitOpportunityModal()" style="border:none; background:rgba(255,255,255,0.62); width:32px; height:32px; border-radius:50%; cursor:pointer; font-weight:700; color:#061a14;">✕</button>
         </div>
         <h3 style="font-family:'Outfit',sans-serif; font-size:1.35rem; margin-bottom:8px;">Submit an Opportunity</h3>
         <p style="font-size:0.92rem; line-height:1.6; margin-bottom:16px;">
@@ -733,7 +760,7 @@
         </p>
         <div class="ssd-detail-row" style="margin-bottom:16px; word-break:break-all;">
           <strong>Contributor Form:</strong>
-          <a href="https://forms.gle/i3Zi9vHBMrDKo7V17" target="_blank" rel="noopener noreferrer" style="color:#047857; font-weight:700;">https://forms.gle/i3Zi9vHBMrDKo7V17</a>
+          <a href="https://forms.gle/i3Zi9vHBMrDKo7V17" target="_blank" rel="noopener noreferrer" style="color:var(--uesd-green); font-weight:700;">https://forms.gle/i3Zi9vHBMrDKo7V17</a>
         </div>
         <div style="display:flex; gap:10px;">
           <a href="https://forms.gle/i3Zi9vHBMrDKo7V17" target="_blank" rel="noopener noreferrer" style="flex:1; text-align:center; background:linear-gradient(135deg, #d97706, #b45309); color:#fff; padding:12px; border-radius:14px; text-decoration:none; font-weight:700;">Request Contributor Access ↗</a>
@@ -742,15 +769,12 @@
       </div>
     </div>
   </div>
-
-  <!-- Category Briefing Modal -->
   <div class="modal-backdrop" id="categoryBriefingModal" onclick="closeCategoryBriefing()">
     <div class="modal-card" style="max-width:740px;" onclick="event.stopPropagation()">
-      <img id="cbImg" class="modal-banner-img" src="./images/ssd-scholar-guide.jpg" alt="SSD Category Spotlight" onerror="this.onerror=null;this.src='./images/campus-uesd.jpeg';" />
       <div class="modal-inner">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px;">
           <span id="cbBadge" class="res-badge">SSD Category Spotlight</span>
-          <button type="button" class="modal-close-pill" onclick="closeCategoryBriefing()">✕</button>
+          <button type="button" onclick="closeCategoryBriefing()" style="border:none; background:rgba(255,255,255,0.62); width:32px; height:32px; border-radius:50%; cursor:pointer; font-weight:700; color:#061a14;">✕</button>
         </div>
         <h3 id="cbTitle" style="font-family:'Outfit',sans-serif; font-size:1.35rem; margin-bottom:6px;"></h3>
         <p id="cbSubtitle" style="font-size:0.9rem; margin-bottom:16px;"></p>
@@ -770,23 +794,21 @@
         </div>
         <div style="display:flex; flex-wrap:wrap; gap:10px;">
           <button type="button" id="cbBrowseBtn" class="btn-details" style="flex:1; padding:12px;">Browse All Cards in Directory →</button>
-          <button type="button" id="cbTemplateBtn" style="flex:1; background:rgba(254, 243, 199, 0.85); color:#78350f; border:1px solid rgba(217, 119, 6, 0.35); padding:12px; border-radius:12px; font-weight:700; font-size:0.82rem; cursor:pointer;">Open Matching Template</button>
+          <button type="button" id="cbTemplateBtn" style="flex:1; background:rgba(254,243,199,0.68); color:#78350f; border:1px solid rgba(255,255,255,0.72); padding:12px; border-radius:12px; font-weight:700; font-size:0.82rem; cursor:pointer;">Open Matching Template</button>
           <button type="button" id="cbMonarchBtn" class="btn-outline-uesd" style="flex:1; text-align:center;">Ask Monarch Advisor</button>
         </div>
       </div>
     </div>
   </div>
-
-  <!-- Detail Modal -->
   <div class="modal-backdrop" id="detailModal" onclick="closeModal()">
     <div class="modal-card" onclick="event.stopPropagation()">
-      <img id="mImg" class="modal-banner-img" src="./images/campus-uesd.jpeg" alt="Opportunity preview" onerror="this.onerror=null;this.src='./images/campus-uesd.jpeg';" />
+      <img id="mImg" src="./images/campus-uesd.jpeg" alt="Opportunity preview" onerror="this.onerror=null;this.src='./images/campus-uesd.jpeg';" />
       <div class="modal-inner">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
           <span id="mSchool" style="font-size:0.78rem; font-weight:800; padding:5px 13px; border-radius:999px;">SSD</span>
-          <button type="button" id="closeDetailModalBtn" class="modal-close-pill" onclick="closeModal()">✕</button>
+          <button type="button" id="closeDetailModalBtn" onclick="closeModal()" style="border:none; background:rgba(255,255,255,0.62); width:32px; height:32px; border-radius:50%; cursor:pointer; font-weight:700; color:#061a14;">✕</button>
         </div>
-        <h3 id="mTitle" style="font-family:'Outfit',sans-serif; font-size:1.34rem; margin-bottom:8px;"></h3>
+        <h3 id="mTitle" style="font-family:'Outfit',sans-serif; font-size:1.3rem; margin-bottom:8px;"></h3>
         <p id="mDesc" style="font-size:0.92rem; line-height:1.58; margin-bottom:12px;"></p>
         <div class="ssd-detail-row" style="margin-bottom:16px;">
           <div><strong>Host Country / Region:</strong> <span id="mCountry"></span></div>
@@ -794,20 +816,17 @@
           <div style="margin-top:4px;"><strong>Eligibility &amp; Notes:</strong><div id="mNotes" style="margin-top:4px;"></div></div>
         </div>
         <div style="display:flex; gap:10px;">
-          <a id="mOfficialLink" href="#" target="_blank" rel="noopener noreferrer" style="flex:1; width:100%; text-align:center; background:linear-gradient(135deg, #059669, #0284c7); color:#fff; padding:12px; border-radius:14px; text-decoration:none; font-weight:700;">Visit Official Portal ↗</a>
+          <a id="mOfficialLink" href="#" target="_blank" rel="noopener noreferrer" style="flex:1; width:100%; text-align:center; background:linear-gradient(135deg, var(--uesd-green), var(--uesd-forest)); color:#fff; padding:12px; border-radius:14px; text-decoration:none; font-weight:700;">Visit Official Portal ↗</a>
         </div>
       </div>
     </div>
   </div>
-
-  <!-- Resource Modal -->
   <div class="modal-backdrop" id="resourceModal" onclick="closeResourceModal()">
     <div class="modal-card" onclick="event.stopPropagation()">
-      <img id="rImg" class="modal-banner-img" src="./images/ssd-scholar-guide.jpg" alt="Resource preview" onerror="this.onerror=null;this.src='./images/campus-uesd.jpeg';" />
       <div class="modal-inner">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
           <span id="rBadge" class="res-badge">Guide</span>
-          <button type="button" class="modal-close-pill" onclick="closeResourceModal()">✕</button>
+          <button type="button" onclick="closeResourceModal()" style="border:none; background:rgba(255,255,255,0.62); width:32px; height:32px; border-radius:50%; cursor:pointer; font-weight:700; color:#061a14;">✕</button>
         </div>
         <h3 id="rTitle" style="font-family:'Outfit',sans-serif; font-size:1.25rem; margin-bottom:6px;"></h3>
         <p id="rSummary" style="font-size:0.88rem;"></p>
@@ -819,7 +838,6 @@
       </div>
     </div>
   </div>
-
   <div class="floating-chat-wrap">
     <div class="chat-panel" id="chatPanel">
       <div class="panel-top">
@@ -857,7 +875,6 @@
       </svg>
     </button>
   </div>
-
   <script src="./scholarships.js?v=8"></script>
   <script src="./competitions.js?v=10"></script>
   <script src="./conferences.js?v=9"></script>
@@ -867,7 +884,7 @@
   <script src="./search-popup.js?v=13"></script>
   <script src="./app.js?v=40"></script>
   <script src="./monarch.js?v=24"></script>
-
+  <!-- Unified Dock Bar, 3-Column Fallback, Scroll-to-Top & Details Modal Controller -->
   <script>
   (function () {
     "use strict";
@@ -877,15 +894,29 @@
     let lastDetailTriggerTs = 0;
 
     function getDataPools() {
-      const s = Array.isArray(window.SCHOLARSHIP_ITEMS) ? window.SCHOLARSHIP_ITEMS : (typeof SCHOLARSHIP_ITEMS !== "undefined" ? SCHOLARSHIP_ITEMS : []);
-      const c = Array.isArray(window.COMPETITION_ITEMS) ? window.COMPETITION_ITEMS : (typeof COMPETITION_ITEMS !== "undefined" ? COMPETITION_ITEMS : []);
-      const f = Array.isArray(window.CONFERENCE_ITEMS) ? window.CONFERENCE_ITEMS : (typeof CONFERENCE_ITEMS !== "undefined" ? CONFERENCE_ITEMS : []);
+      const s = typeof SCHOLARSHIP_ITEMS !== "undefined" && Array.isArray(SCHOLARSHIP_ITEMS)
+        ? SCHOLARSHIP_ITEMS
+        : (Array.isArray(window.SCHOLARSHIP_ITEMS) ? window.SCHOLARSHIP_ITEMS : []);
+      let c = [];
+      if (typeof COMPETITION_ITEMS !== "undefined" && Array.isArray(COMPETITION_ITEMS)) {
+        c = COMPETITION_ITEMS;
+      } else if (typeof COMPETITIONS_ITEMS !== "undefined" && Array.isArray(COMPETITIONS_ITEMS)) {
+        c = COMPETITIONS_ITEMS;
+      } else if (Array.isArray(window.COMPETITION_ITEMS)) {
+        c = window.COMPETITION_ITEMS;
+      } else if (Array.isArray(window.COMPETITIONS_ITEMS)) {
+        c = window.COMPETITIONS_ITEMS;
+      }
+      const f = typeof CONFERENCE_ITEMS !== "undefined" && Array.isArray(CONFERENCE_ITEMS)
+        ? CONFERENCE_ITEMS
+        : (Array.isArray(window.CONFERENCE_ITEMS) ? window.CONFERENCE_ITEMS : []);
       return [
-        { items: s || [], label: "Scholarship" },
-        { items: c || [], label: "Competitions" },
-        { items: f || [], label: "Conferences and Workshops" }
+        { items: s, label: "Scholarship" },
+        { items: c, label: "Competitions" },
+        { items: f, label: "Conferences and Workshops" }
       ];
     }
+
     function resolveItemImage(item) {
       if (!item || typeof item !== "object") return "./images/campus-uesd.jpeg";
       const candidates = [item.image, item.img, item.photo, item.cover, item.banner, item.thumbnail];
@@ -894,6 +925,7 @@
       }
       return "./images/campus-uesd.jpeg";
     }
+
     function escapeHtml(str) {
       return String(str || "")
         .replace(/&/g, "&amp;")
@@ -901,6 +933,7 @@
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;");
     }
+
     function stripUrls(str) {
       return String(str || "")
         .replace(/https?:\/\/\S+/gi, "")
@@ -908,6 +941,7 @@
         .replace(/\s{2,}/g, " ")
         .trim();
     }
+
     function isSafeHttpUrl(raw) {
       const val = String(raw || "").trim();
       if (!val || val === "#") return false;
@@ -918,6 +952,7 @@
         return false;
       }
     }
+
     function setOfficialLinkState(linkEl, rawUrl) {
       if (!linkEl) return;
       if (isSafeHttpUrl(rawUrl)) {
@@ -932,28 +967,53 @@
         linkEl.style.opacity = "0.5";
       }
     }
+
     function summarizeCardCopy(item) {
       const raw = String(item.shortDescription || item.summary || item.description || "").trim();
       if (!raw) return "";
       const firstSentence = raw.split(/(?<=[.!?])\s+/)[0] || raw;
       return firstSentence.length > 190 ? firstSentence.slice(0, 187).trimEnd() + "..." : firstSentence;
     }
+
+    function splitBulletItems(raw) {
+      return String(raw || "")
+        .replace(/\r\n?/g, "\n")
+        .split(/\n+/)
+        .map((s) => s.replace(/^\s*[-•*]\s*/, "").trim())
+        .filter(Boolean);
+    }
+
+    function splitNumberedSteps(raw) {
+      return String(raw || "")
+        .replace(/\r\n?/g, "\n")
+        .split(/\n+/)
+        .map((line) => line.replace(/^\d+\.\s*/, "").trim())
+        .filter(Boolean);
+    }
+
     function formatFieldList(val) {
       if (Array.isArray(val)) return val.filter(Boolean).join("\n");
       return val ? String(val).trim() : "";
     }
-    function splitBulletItems(raw) {
-      return String(raw || "").replace(/\r\n?/g, "\n").split(/\n+/).map((s) => s.replace(/^\s*[-•*]\s*/, "").trim()).filter(Boolean);
-    }
-    function splitNumberedSteps(raw) {
-      return String(raw || "").replace(/\r\n?/g, "\n").split(/\n+/).map((line) => line.replace(/^\d+\.\s*/, "").trim()).filter(Boolean);
-    }
+
     function parseStructuredNotes(notesText) {
       const text = String(notesText || "").replace(/\r\n?/g, "\n").trim();
       if (!text) return null;
-      const sections = { requirements: "", budget: "", budgetLabel: "Budget", howToApply: "", forMoreInfo: "" };
+      const lines = text.split("\n");
+      const sections = {
+        requirements: "",
+        budget: "",
+        budgetLabel: "Budget",
+        howToApply: "",
+        forMoreInfo: ""
+      };
       let currentKey = null;
-      const buckets = { requirements: [], budget: [], howToApply: [], forMoreInfo: [] };
+      const buckets = {
+        requirements: [],
+        budget: [],
+        howToApply: [],
+        forMoreInfo: []
+      };
       const headingMap = [
         { re: /^(?:requirements|eligibility(?:\s*&\s*requirements)?)\s*[:\-–—]?\s*(.*)$/i, key: "requirements" },
         { re: /^(?:prizes?\s*&\s*benefits)\s*[:\-–—]?\s*(.*)$/i, key: "budget", label: "Prizes & Benefits" },
@@ -961,21 +1021,21 @@
         { re: /^(?:how\s+to\s+apply|application\s+process|registration|submission(?:\s+steps)?)\s*[:\-–—]?\s*(.*)$/i, key: "howToApply" },
         { re: /^(?:for\s+more\s+information|official\s+information|official\s+portal)\s*[:\-–—]?\s*(.*)$/i, key: "forMoreInfo" }
       ];
-      for (const rawLine of text.split("\n")) {
+      for (const rawLine of lines) {
         const line = rawLine.trim();
         if (!line) continue;
-        let matched = false;
+        let matchedHeading = false;
         for (const h of headingMap) {
           const m = line.match(h.re);
           if (m) {
             currentKey = h.key;
             if (h.label) sections.budgetLabel = h.label;
             if (m[1] && m[1].trim()) buckets[currentKey].push(m[1].trim());
-            matched = true;
+            matchedHeading = true;
             break;
           }
         }
-        if (matched) continue;
+        if (matchedHeading) continue;
         if (!currentKey) currentKey = "requirements";
         buckets[currentKey].push(line);
       }
@@ -983,42 +1043,178 @@
       sections.budget = buckets.budget.join("\n").trim();
       sections.howToApply = buckets.howToApply.join("\n").trim();
       sections.forMoreInfo = buckets.forMoreInfo.join("\n").trim();
-      return (sections.requirements || sections.budget || sections.howToApply || sections.forMoreInfo) ? sections : null;
+      const hasAny =
+        sections.requirements || sections.budget || sections.howToApply || sections.forMoreInfo;
+      return hasAny ? sections : null;
     }
+
     function renderStructuredNotesHtml(item, category) {
       const rawNotes = formatFieldList(item.notes || item.tips || item.eligibility || item.requirements);
       const parsed = parseStructuredNotes(rawNotes);
-      const blocks = [];
       if (!parsed) {
         const bullets = splitBulletItems(rawNotes);
+        const blocks = [];
         if (bullets.length) {
-          blocks.push(`<div class="ssd-detail-note-group"><span class="ssd-detail-block-title">Requirements</span><ul class="ssd-detail-list">${bullets.map((b) => `<li>${escapeHtml(b)}</li>`).join("")}</ul></div>`);
+          blocks.push(`<div class="ssd-detail-note-group">
+            <span class="ssd-detail-block-title">Requirements</span>
+            <ul class="ssd-detail-list">${bullets.map((b) => `<li>${escapeHtml(b)}</li>`).join("")}</ul>
+          </div>`);
         }
-        blocks.push(`<div class="ssd-detail-note-group"><span class="ssd-detail-block-title">For More Information</span><div>Use the Visit Official Portal button below for full guidelines and application forms.</div></div>`);
+        blocks.push(`<div class="ssd-detail-note-group">
+          <span class="ssd-detail-block-title">For More Information</span>
+          <div>Use the Visit Official Portal button below for full guidelines and application forms.</div>
+        </div>`);
         return blocks.join("");
       }
+      const blocks = [];
       if (parsed.requirements) {
-        blocks.push(`<div class="ssd-detail-note-group"><span class="ssd-detail-block-title">Requirements</span><ul class="ssd-detail-list">${splitBulletItems(parsed.requirements).map((b) => `<li>${escapeHtml(b)}</li>`).join("")}</ul></div>`);
+        const reqItems = splitBulletItems(parsed.requirements);
+        blocks.push(`<div class="ssd-detail-note-group">
+          <span class="ssd-detail-block-title">Requirements</span>
+          <ul class="ssd-detail-list">${reqItems.map((b) => `<li>${escapeHtml(b)}</li>`).join("")}</ul>
+        </div>`);
       }
       if (parsed.budget) {
-        const label = category === "Competitions" && parsed.budgetLabel === "Budget" && (item.prizes || item.prize) ? "Prizes & Benefits" : parsed.budgetLabel;
-        blocks.push(`<div class="ssd-detail-note-group"><span class="ssd-detail-block-title">${escapeHtml(label)}</span><p style="margin:4px 0 0;">${escapeHtml(parsed.budget)}</p></div>`);
+        const label =
+          category === "Competitions" && parsed.budgetLabel === "Budget" && (item.prizes || item.prize)
+            ? "Prizes & Benefits"
+            : parsed.budgetLabel;
+        const hasExplicitBullets = /(?:^|\n)\s*[-•*]\s+/m.test(parsed.budget);
+        if (hasExplicitBullets) {
+          const budgetItems = splitBulletItems(parsed.budget);
+          blocks.push(`<div class="ssd-detail-note-group">
+            <span class="ssd-detail-block-title">${escapeHtml(label)}</span>
+            <ul class="ssd-detail-list">${budgetItems.map((b) => `<li>${escapeHtml(b)}</li>`).join("")}</ul>
+          </div>`);
+        } else {
+          const paras = parsed.budget.split(/\n+/).map((p) => p.trim()).filter(Boolean);
+          blocks.push(`<div class="ssd-detail-note-group">
+            <span class="ssd-detail-block-title">${escapeHtml(label)}</span>
+            ${paras.map((p) => `<p style="margin:4px 0 0;">${escapeHtml(p)}</p>`).join("")}
+          </div>`);
+        }
       }
       if (parsed.howToApply) {
-        blocks.push(`<div class="ssd-detail-note-group"><span class="ssd-detail-block-title">How to Apply</span><ol class="ssd-detail-steps">${splitNumberedSteps(parsed.howToApply).map((s) => `<li>${escapeHtml(s)}</li>`).join("")}</ol></div>`);
+        const steps = splitNumberedSteps(parsed.howToApply);
+        blocks.push(`<div class="ssd-detail-note-group">
+          <span class="ssd-detail-block-title">How to Apply</span>
+          <ol class="ssd-detail-steps">${steps.map((s) => `<li>${escapeHtml(s)}</li>`).join("")}</ol>
+        </div>`);
       }
-      const infoText = stripUrls(parsed.forMoreInfo) || "Use the Visit Official Portal button below for full guidelines and application forms.";
-      blocks.push(`<div class="ssd-detail-note-group"><span class="ssd-detail-block-title">For More Information</span><div>${escapeHtml(infoText)}</div></div>`);
+      const infoText = parsed.forMoreInfo
+        ? stripUrls(parsed.forMoreInfo) || "Use the Visit Official Portal button below for full guidelines and application forms."
+        : "Use the Visit Official Portal button below for full guidelines and application forms.";
+      blocks.push(`<div class="ssd-detail-note-group">
+        <span class="ssd-detail-block-title">For More Information</span>
+        <div>${escapeHtml(infoText)}</div>
+      </div>`);
       return blocks.join("");
     }
-    function buildStructuredNotes(item, category) {
-      const rows = [];
-      const fundingInfo = formatFieldList(item.funding || item.badge || item.award || item.benefits);
-      if (fundingInfo) rows.push(`<div class="ssd-detail-row"><strong>Funding, Prizes &amp; Benefits</strong><span>${escapeHtml(fundingInfo)}</span></div>`);
-      const notesHtml = renderStructuredNotesHtml(item, category);
-      if (notesHtml) rows.push(`<div class="ssd-detail-row">${notesHtml}</div>`);
-      return `<div class="ssd-detail-sections">${rows.join("")}</div>`;
+
+    function hideStrayDockIndicators() {
+      const dock = document.querySelector(".category-dock");
+      if (!dock) return;
+      dock.querySelectorAll(":scope > *:not(.cat-tile):not(.ssd-liquid-lens)").forEach((el) => {
+        el.classList.add("ssd-dock-indicator", "ssd-hidden");
+        el.style.setProperty("opacity", "0", "important");
+        el.style.setProperty("width", "0", "important");
+        el.style.setProperty("background", "transparent", "important");
+        el.style.setProperty("box-shadow", "none", "important");
+        el.style.setProperty("pointer-events", "none", "important");
+      });
     }
+
+    function clearDockActiveState() {
+      document.querySelectorAll(".category-dock .cat-tile").forEach((tile) => {
+        tile.classList.remove("active", "is-active", "selected", "current");
+        tile.classList.add("ssd-cleared");
+        tile.removeAttribute("aria-pressed");
+        tile.removeAttribute("aria-selected");
+        tile.removeAttribute("aria-current");
+        tile.removeAttribute("data-active");
+        tile.removeAttribute("data-selected");
+        tile.style.removeProperty("background");
+        tile.style.removeProperty("background-color");
+        tile.style.removeProperty("background-image");
+        tile.style.removeProperty("box-shadow");
+        tile.style.removeProperty("border-color");
+        tile.style.removeProperty("outline");
+        tile.style.removeProperty("transform");
+        if (document.activeElement === tile) {
+          tile.blur();
+        }
+      });
+      hideStrayDockIndicators();
+    }
+
+    function sweepDockClear() {
+      clearDockActiveState();
+      requestAnimationFrame(clearDockActiveState);
+      setTimeout(clearDockActiveState, 40);
+      setTimeout(clearDockActiveState, 160);
+      setTimeout(clearDockActiveState, 320);
+    }
+
+    function isPanelVisible(panel) {
+      if (!panel) return false;
+      if (panel.classList.contains("is-closed")) return false;
+      const style = getComputedStyle(panel);
+      return style.display !== "none" && style.visibility !== "hidden" && Number(style.opacity || 1) > 0;
+    }
+
+    function hasAnyOpenDisclosurePanel() {
+      const ids = ["opportunitiesDisclosure", "eventsDisclosure", "resourceDisclosure", "aboutDisclosure"];
+      return ids.some((id) => isPanelVisible(document.getElementById(id)));
+    }
+
+    function scrollToTopIfNoPanelsOpen() {
+      requestAnimationFrame(() => {
+        if (!hasAnyOpenDisclosurePanel()) {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+      });
+    }
+
+    function applyPanelOpenState(panel, isOpen) {
+      if (!panel) return;
+      if (isOpen) {
+        panel.classList.remove("is-closed");
+        panel.classList.add("is-open", "open", "revealed");
+        panel.style.setProperty("display", "block", "important");
+        panel.style.setProperty("opacity", "1", "important");
+        panel.style.setProperty("visibility", "visible", "important");
+        panel.style.setProperty("max-height", "none", "important");
+      } else {
+        panel.classList.remove("is-open", "open", "revealed");
+        panel.classList.add("is-closed");
+        panel.style.setProperty("display", "none", "important");
+      }
+    }
+
+    function openOpportunitiesPanel() {
+      lockOppOpen = true;
+      applyPanelOpenState(document.getElementById("opportunitiesDisclosure"), true);
+    }
+
+    function closeOpportunitiesPanel() {
+      lockOppOpen = false;
+      applyPanelOpenState(document.getElementById("opportunitiesDisclosure"), false);
+      sweepDockClear();
+      scrollToTopIfNoPanelsOpen();
+    }
+
+    function openResourcePanel() {
+      lockResourceOpen = true;
+      applyPanelOpenState(document.getElementById("resourceDisclosure"), true);
+    }
+
+    function closeResourcePanel() {
+      lockResourceOpen = false;
+      applyPanelOpenState(document.getElementById("resourceDisclosure"), false);
+      sweepDockClear();
+      scrollToTopIfNoPanelsOpen();
+    }
+
     function getItemsForCategory(cat) {
       const pools = getDataPools();
       if (cat === "Scholarship") return pools[0].items;
@@ -1026,122 +1222,642 @@
       if (cat === "Conferences and Workshops") return pools[2].items;
       return pools[0].items.concat(pools[1].items, pools[2].items);
     }
+
+    function isEmptyStateGrid(grid) {
+      if (!grid || grid.children.length === 0) return true;
+      const visibleChildren = Array.from(grid.children).filter(
+        (el) => getComputedStyle(el).display !== "none"
+      );
+      if (visibleChildren.length === 0) return true;
+      const text = (grid.textContent || "").toLowerCase();
+      return (
+        text.includes("no matching calls found") ||
+        text.includes("verify your data scripts") ||
+        text.includes("no opportunities matched")
+      );
+    }
+
+    function normalizeTitleKey(str) {
+      return String(str || "")
+        .replace(/…|\.{3,}/g, " ")
+        .replace(/\b(opportunity|scholarship|competition|conference|workshop|ssd)\b/gi, " ")
+        .replace(/[^a-z0-9]+/gi, " ")
+        .trim()
+        .toLowerCase()
+        .replace(/\s+/g, " ");
+    }
+
+    function findOpportunityByKey(keyOrTitle) {
+      if (keyOrTitle === null || keyOrTitle === undefined || keyOrTitle === "") return null;
+      const pools = getDataPools();
+      if (typeof keyOrTitle === "object") {
+        if (keyOrTitle.title || keyOrTitle.name) {
+          return { item: keyOrTitle, category: keyOrTitle.category || "Opportunity" };
+        }
+        return null;
+      }
+      const rawStr = String(keyOrTitle).trim();
+      const exactNeedle = rawStr.toLowerCase().replace(/\s+/g, " ");
+      const normNeedle = normalizeTitleKey(rawStr);
+      for (const pool of pools) {
+        if (!Array.isArray(pool.items)) continue;
+        const exact = pool.items.find((item) => {
+          if (!item || typeof item !== "object") return false;
+          const candidates = [item.id, item.slug, item.title, item.name]
+            .filter((v) => v !== undefined && v !== null)
+            .map((v) => String(v).trim().toLowerCase().replace(/\s+/g, " "));
+          return candidates.includes(exactNeedle);
+        });
+        if (exact) return { item: exact, category: pool.label };
+      }
+      if (normNeedle.length >= 4) {
+        const needleTokens = normNeedle.split(" ").filter((t) => t.length > 2);
+        let best = null;
+        let bestScore = 0;
+        for (const pool of pools) {
+          if (!Array.isArray(pool.items)) continue;
+          for (const item of pool.items) {
+            const titleNorm = normalizeTitleKey(item && (item.title || item.name));
+            if (!titleNorm) continue;
+            let score = 0;
+            if (titleNorm.startsWith(normNeedle) || normNeedle.startsWith(titleNorm)) {
+              score = 100;
+            } else if (titleNorm.includes(normNeedle) || normNeedle.includes(titleNorm)) {
+              score = 80;
+            } else if (needleTokens.length) {
+              const hits = needleTokens.filter((tok) => titleNorm.includes(tok)).length;
+              score = (hits / needleTokens.length) * 60;
+            }
+            if (score > bestScore) {
+              bestScore = score;
+              best = { item, category: pool.label };
+            }
+          }
+        }
+        if (best && bestScore >= 45) return best;
+      }
+      if (/^\d+$/.test(rawStr)) {
+        const idx = Number(rawStr);
+        const all = [];
+        pools.forEach((p) => p.items.forEach((it) => all.push({ item: it, category: p.label })));
+        if (all[idx]) return all[idx];
+      }
+      return null;
+    }
+
+    function extractRowKey(rowEl) {
+      if (!rowEl) return "";
+      const directAttr =
+        rowEl.getAttribute("data-opp-title") ||
+        rowEl.getAttribute("data-opp-id") ||
+        rowEl.getAttribute("data-id") ||
+        rowEl.getAttribute("data-slug") ||
+        rowEl.getAttribute("data-title");
+      if (directAttr && directAttr.trim()) return directAttr.trim();
+      const onclickAttr = rowEl.getAttribute("onclick") || "";
+      const onclickMatch = onclickAttr.match(/openDetailModal\s*\(\s*(['"`])(.*?)\1|\bopenDetailModal\s*\(\s*(\d+)\s*\)/);
+      if (onclickMatch && (onclickMatch[2] || onclickMatch[3])) {
+        return (onclickMatch[2] || onclickMatch[3]).trim();
+      }
+      const heading = rowEl.querySelector("h1, h2, h3, h4, strong, .title, [class*='title']");
+      if (heading && heading.textContent.trim()) {
+        return heading.textContent.replace(/\s+/g, " ").trim();
+      }
+      const clone = rowEl.cloneNode(true);
+      clone.querySelectorAll(".deadline, [class*='deadline'], [class*='date'], .badge, [class*='badge'], button, svg").forEach((n) => n.remove());
+      return (clone.textContent || "").replace(/\s+/g, " ").trim();
+    }
+
+    function clearModalInlineLocks(modal) {
+      if (!modal) return;
+      modal.style.removeProperty("display");
+      modal.style.removeProperty("opacity");
+      modal.style.removeProperty("visibility");
+      modal.style.removeProperty("pointer-events");
+      modal.style.removeProperty("z-index");
+    }
+
+    function closeBriefingModalSoft() {
+      const cbModal = document.getElementById("categoryBriefingModal");
+      if (!cbModal) return;
+      cbModal.classList.remove("open");
+      clearModalInlineLocks(cbModal);
+      cbModal.style.setProperty("display", "none", "important");
+    }
+
+    function closeSearchPopupsSoft() {
+      const popups = document.querySelectorAll(
+        ".search-results-dropdown, .search-popup, .hero-search-results, #searchPopup, #searchResults, #searchDropdown, [id*='searchPopup'], [id*='searchResults'], [class*='search-dropdown'], [class*='search-popup']"
+      );
+      popups.forEach((p) => {
+        p.classList.remove("open", "active", "show", "visible");
+        p.style.setProperty("display", "none", "important");
+      });
+    }
+
+    function buildStructuredNotes(item, category) {
+      if (category === "Scholarship" || category === "Competitions") {
+        const rows = [];
+        const fundingInfo = formatFieldList(item.funding || item.badge || item.award || item.benefits);
+        const notesHtml = renderStructuredNotesHtml(item, category);
+        if (fundingInfo) {
+          rows.push(`<div class="ssd-detail-row"><strong>Funding, Prizes &amp; Benefits</strong><span>${escapeHtml(fundingInfo)}</span></div>`);
+        }
+        if (notesHtml) {
+          rows.push(`<div class="ssd-detail-row">${notesHtml}</div>`);
+        }
+        if (rows.length) {
+          return `<div class="ssd-detail-sections">${rows.join("")}</div>`;
+        }
+      }
+      const rows = [];
+      const organizer = formatFieldList(item.organizer || item.host || item.provider || item.institution);
+      const formatInfo = formatFieldList(item.format || item.mode || item.location || item.venue);
+      const fundingInfo = formatFieldList(item.funding || item.prize || item.prizes || item.award || item.benefits || item.coverage);
+      const tracksInfo = formatFieldList(item.tracks || item.themes || item.topics || item.focusAreas || item.eligibleDegrees);
+      const eligibilityInfo = formatFieldList(item.eligibility || item.requirements || item.whoCanApply || item.criteria);
+      const notesInfo = formatFieldList(item.notes || item.tips || item.deadlineNotes || item.applicationNotes);
+      if (organizer) rows.push(`<div class="ssd-detail-row"><strong>Organizer / Host</strong><span>${escapeHtml(organizer)}</span></div>`);
+      if (formatInfo) rows.push(`<div class="ssd-detail-row"><strong>Format &amp; Setting</strong><span>${escapeHtml(formatInfo)}</span></div>`);
+      if (fundingInfo) rows.push(`<div class="ssd-detail-row"><strong>Funding, Prizes &amp; Benefits</strong><span>${escapeHtml(fundingInfo)}</span></div>`);
+      if (tracksInfo) rows.push(`<div class="ssd-detail-row"><strong>Focus Areas &amp; Tracks</strong><span>${escapeHtml(tracksInfo)}</span></div>`);
+      if (eligibilityInfo) rows.push(`<div class="ssd-detail-row"><strong>Eligibility &amp; Requirements</strong><span>${escapeHtml(eligibilityInfo)}</span></div>`);
+      if (notesInfo) rows.push(`<div class="ssd-detail-row"><strong>Important Notes</strong><span>${escapeHtml(stripUrls(notesInfo))}</span></div>`);
+      if (!rows.length) {
+        const fallbackText =
+          category === "Competitions"
+            ? "Open to student and early-career innovators aligned with sustainability tracks. Review team size, pitch/proposal deliverables, and judging rubrics on the official portal before submitting."
+            : "Open to students, researchers, and practitioners in sustainability fields. Confirm registration tiers, travel/fellowship support, and abstract or session deadlines on the official portal.";
+        rows.push(`<div class="ssd-detail-row"><strong>Overview &amp; Next Steps</strong><span>${escapeHtml(fallbackText)}</span></div>`);
+      }
+      return `<div class="ssd-detail-sections">${rows.join("")}</div>`;
+    }
+
+    function forceShowModal(modal) {
+      if (!modal) return;
+      clearModalInlineLocks(modal);
+      modal.classList.add("open");
+      modal.removeAttribute("hidden");
+      modal.style.setProperty("display", "flex", "important");
+      modal.style.setProperty("opacity", "1", "important");
+      modal.style.setProperty("visibility", "visible", "important");
+      modal.style.setProperty("pointer-events", "auto", "important");
+      modal.style.setProperty("z-index", "12500", "important");
+      const card = modal.querySelector(".modal-card");
+      if (card) {
+        card.scrollTop = 0;
+        card.style.setProperty("opacity", "1", "important");
+        card.style.setProperty("visibility", "visible", "important");
+      }
+    }
+
+    function populateAndShowDetailModal(entry) {
+      const modal = document.getElementById("detailModal");
+      if (!modal || !entry || !entry.item) return false;
+      const now = Date.now();
+      if (now - lastDetailTriggerTs < 120 && modal.classList.contains("open")) {
+        return true;
+      }
+      lastDetailTriggerTs = now;
+      const item = entry.item;
+      const titleEl = document.getElementById("mTitle");
+      const descEl = document.getElementById("mDesc");
+      const schoolEl = document.getElementById("mSchool");
+      const countryEl = document.getElementById("mCountry");
+      const deadlineEl = document.getElementById("mDeadline");
+      const notesEl = document.getElementById("mNotes");
+      const imgEl = document.getElementById("mImg");
+      const linkEl = document.getElementById("mOfficialLink");
+      if (titleEl) titleEl.textContent = item.title || item.name || "Opportunity Details";
+      if (descEl) descEl.textContent = item.description || item.summary || item.overview || item.shortDescription || "";
+      if (schoolEl) schoolEl.textContent = item.funding || item.badge || item.award || entry.category || "SSD";
+      if (countryEl) countryEl.textContent = item.country || item.region || item.location || "Global";
+      if (deadlineEl) deadlineEl.textContent = item.deadline || item.dates || "Check official portal";
+      if (notesEl) notesEl.innerHTML = buildStructuredNotes(item, entry.category);
+      if (imgEl) {
+        const nextSrc = resolveItemImage(item);
+        imgEl.removeAttribute("crossorigin");
+        imgEl.onerror = function () {
+          imgEl.onerror = null;
+          imgEl.src = "./images/campus-uesd.jpeg";
+        };
+        imgEl.src = nextSrc;
+      }
+      const url = item.officialLink || item.url || item.link;
+      setOfficialLinkState(linkEl, url);
+      closeBriefingModalSoft();
+      closeSearchPopupsSoft();
+      forceShowModal(modal);
+      return true;
+    }
+
+    function populateBriefingFallback(cat) {
+      const cbModal = document.getElementById("categoryBriefingModal");
+      if (!cbModal) return;
+      const titleEl = document.getElementById("cbTitle");
+      const subEl = document.getElementById("cbSubtitle");
+      const badgeEl = document.getElementById("cbBadge");
+      const listEl = document.getElementById("cbDeadlineList");
+      if (titleEl && !titleEl.textContent.trim()) {
+        titleEl.textContent = cat === "Scholarship" ? "Scholarships Spotlight" : cat === "Competitions" ? "Competitions Spotlight" : "Conferences & Workshops Spotlight";
+      }
+      if (subEl && !subEl.textContent.trim()) {
+        subEl.textContent = "Verified opportunities aligned with UESD School of Sustainable Development tracks.";
+      }
+      if (badgeEl && !badgeEl.textContent.trim()) {
+        badgeEl.textContent = cat || "SSD Category Spotlight";
+      }
+      if (listEl && listEl.children.length === 0) {
+        const items = getItemsForCategory(cat).slice(0, 5);
+        listEl.innerHTML = items.map((it) => {
+          const t = it.title || it.name || "Opportunity";
+          const dl = it.deadline || "Check official portal";
+          return `<button type="button" data-opp-title="${escapeHtml(t)}" style="text-align:left; width:100%; background:rgba(255,255,255,0.44); border:1px solid rgba(255,255,255,0.68); border-radius:12px; padding:10px 12px; display:flex; justify-content:space-between; gap:10px;">
+            <strong style="color:#061a14; font-size:0.86rem;">${escapeHtml(t)}</strong>
+            <span style="color:#065f46; font-size:0.78rem; white-space:nowrap;">${escapeHtml(dl)}</span>
+          </button>`;
+        }).join("");
+      }
+    }
+
+    function forceCloseDetailModal() {
+      const modal = document.getElementById("detailModal");
+      if (!modal) return;
+      modal.classList.remove("open", "monarch-side-by-side");
+      clearModalInlineLocks(modal);
+      modal.style.setProperty("display", "none", "important");
+      if (document.activeElement instanceof HTMLElement && modal.contains(document.activeElement)) {
+        document.activeElement.blur();
+      }
+    }
+
+    const origCloseModal = window.closeModal;
+    window.closeModal = function () {
+      if (typeof origCloseModal === "function") {
+        try { origCloseModal.apply(this, arguments); } catch (_) {}
+      }
+      forceCloseDetailModal();
+    };
+
+    const origCloseCategoryBriefing = window.closeCategoryBriefing;
+    window.closeCategoryBriefing = function () {
+      if (typeof origCloseCategoryBriefing === "function") {
+        try { origCloseCategoryBriefing.apply(this, arguments); } catch (_) {}
+      }
+      closeBriefingModalSoft();
+    };
+
+    const origOpenCategoryBriefing = window.openCategoryBriefing;
+    window.openCategoryBriefing = function (cat) {
+      const cbModal = document.getElementById("categoryBriefingModal");
+      clearModalInlineLocks(cbModal);
+      if (typeof origOpenCategoryBriefing === "function") {
+        try { origOpenCategoryBriefing.apply(this, arguments); } catch (err) {
+          console.warn("[SSD] origOpenCategoryBriefing error:", err);
+        }
+      }
+      populateBriefingFallback(cat);
+      if (cbModal) {
+        forceShowModal(cbModal);
+      }
+    };
+
+    const origHideOpportunities = window.hideOpportunities;
+    window.hideOpportunities = function () {
+      if (typeof origHideOpportunities === "function") {
+        try { origHideOpportunities.apply(this, arguments); } catch (_) {}
+      }
+      closeOpportunitiesPanel();
+    };
+
+    const origCollapseAllSections = window.collapseAllSections;
+    window.collapseAllSections = function () {
+      lockOppOpen = false;
+      lockResourceOpen = false;
+      applyPanelOpenState(document.getElementById("opportunitiesDisclosure"), false);
+      applyPanelOpenState(document.getElementById("resourceDisclosure"), false);
+      if (typeof origCollapseAllSections === "function") {
+        try { origCollapseAllSections.apply(this, arguments); } catch (_) {}
+      }
+      sweepDockClear();
+      scrollToTopIfNoPanelsOpen();
+    };
+
+    const origToggleDisclosure = window.toggleDisclosure;
+    window.toggleDisclosure = function (id, forceState, el) {
+      const panel = document.getElementById(id);
+      const currentlyOpen = panel ? getComputedStyle(panel).display !== "none" : false;
+      const nextOpen = typeof forceState === "boolean" ? forceState : !currentlyOpen;
+      if (id === "resourceDisclosure") {
+        lockResourceOpen = nextOpen;
+      } else if (id === "opportunitiesDisclosure") {
+        lockOppOpen = nextOpen;
+      }
+      if (typeof origToggleDisclosure === "function") {
+        try { origToggleDisclosure.apply(this, arguments); } catch (_) {}
+      }
+      applyPanelOpenState(panel, nextOpen);
+      if (!nextOpen) {
+        sweepDockClear();
+        scrollToTopIfNoPanelsOpen();
+      }
+    };
+
+    const origRevealCategory = window.revealCategory;
+    window.revealCategory = function (cat, el) {
+      activeCategory = cat || "ALL";
+      openOpportunitiesPanel();
+      if (typeof origRevealCategory === "function") {
+        try { origRevealCategory.apply(this, arguments); } catch (_) {}
+      }
+      setTimeout(() => {
+        openOpportunitiesPanel();
+        renderFallbackGrid(activeCategory);
+        document.getElementById("opportunitiesDisclosure")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }, 60);
+    };
+
+    const origOpenDetail = window.openDetailModal;
+    window.openDetailModal = function (arg) {
+      const key = typeof arg === "object" && arg !== null
+        ? (arg.id || arg.title || arg.name || "")
+        : arg;
+      const found = findOpportunityByKey(key);
+      if (found && populateAndShowDetailModal(found)) {
+        return;
+      }
+      if (typeof origOpenDetail === "function") {
+        try {
+          origOpenDetail.apply(this, arguments);
+        } catch (_) {}
+      }
+      const modal = document.getElementById("detailModal");
+      const titleText = document.getElementById("mTitle")?.textContent?.trim();
+      if (modal && titleText) {
+        const linkEl = document.getElementById("mOfficialLink");
+        if (linkEl && !isSafeHttpUrl(linkEl.getAttribute("href"))) {
+          setOfficialLinkState(linkEl, "");
+        }
+        closeBriefingModalSoft();
+        closeSearchPopupsSoft();
+        forceShowModal(modal);
+      }
+    };
+
     function renderFallbackGrid(cat) {
       const grid = document.getElementById("oppGrid");
       const heading = document.getElementById("gridHeading");
       const summary = document.getElementById("resultsSummary");
       if (!grid) return;
+      if (!isEmptyStateGrid(grid)) return;
       const items = getItemsForCategory(cat);
-      if (heading) heading.textContent = cat === "ALL" ? "All Verified Opportunities" : cat;
-      if (!items.length) return;
+      if (heading) {
+        heading.textContent = cat === "ALL" ? "All Verified Opportunities" : cat;
+      }
+      if (!items.length) {
+        const scriptErr = (window.__SSD_SCRIPT_ERRORS__ || []).find((e) =>
+          String(e.filename || "").includes("competitions.js")
+        );
+        const detail = scriptErr
+          ? `competitions.js error: ${scriptErr.message}`
+          : "No items found in SCHOLARSHIP_ITEMS / COMPETITION_ITEMS / CONFERENCE_ITEMS.";
+        grid.innerHTML = `<div class="ssd-fallback-card" style="grid-column:1/-1;">
+          <h4>Unable to load opportunities</h4>
+          <p>${escapeHtml(detail)}</p>
+        </div>`;
+        return;
+      }
       if (summary) summary.textContent = `Showing ${items.length} verified items`;
       grid.innerHTML = items.map((item) => {
         const title = item.title || item.name || "Opportunity";
         const desc = summarizeCardCopy(item);
         const country = item.country || item.region || "Global";
         const deadline = item.deadline || "Check official portal";
-        const imgSrc = resolveItemImage(item);
-        const safeTitle = escapeHtml(title);
+        const safeTitle = String(title).replace(/"/g, "&quot;");
         return `<article class="ssd-fallback-card" data-opp-title="${safeTitle}">
-          <img class="ssd-fallback-thumb" src="${escapeHtml(imgSrc)}" alt="${safeTitle}" onerror="this.onerror=null;this.src='./images/campus-uesd.jpeg';" />
-          <div class="ssd-fallback-body">
-            <h4>${safeTitle}</h4>
-            <p class="ssd-fallback-desc">${escapeHtml(desc)}</p>
-            <div class="ssd-fallback-footer">
-              <div class="ssd-fallback-meta-lines">
-                <span class="ssd-fallback-meta-line">📍 ${escapeHtml(country)}</span>
-                <span class="ssd-fallback-meta-line">⏳ ${escapeHtml(deadline)}</span>
-              </div>
-              <button type="button" class="btn-details" data-opp-title="${safeTitle}">Details</button>
+          <h4>${escapeHtml(title)}</h4>
+          <p class="ssd-fallback-desc">${escapeHtml(desc)}</p>
+          <div class="ssd-fallback-footer">
+            <div class="ssd-fallback-meta-lines">
+              <span class="ssd-fallback-meta-line" title="${escapeHtml(country)}">📍 ${escapeHtml(country)}</span>
+              <span class="ssd-fallback-meta-line" title="${escapeHtml(deadline)}">⏳ ${escapeHtml(deadline)}</span>
             </div>
+            <button type="button" class="btn-details" data-opp-title="${safeTitle}">Details</button>
           </div>
         </article>`;
       }).join("");
     }
-    function findOpportunityByKey(keyOrTitle) {
-      if (!keyOrTitle) return null;
-      const needle = String(keyOrTitle).trim().toLowerCase();
-      for (const pool of getDataPools()) {
-        const hit = pool.items.find((it) => String(it.title || it.name || it.id || "").trim().toLowerCase() === needle);
-        if (hit) return { item: hit, category: pool.label };
-      }
-      return null;
-    }
-    function forceShowModal(modal) {
-      if (!modal) return;
-      modal.classList.add("open");
-      modal.style.setProperty("display", "flex", "important");
-      const card = modal.querySelector(".modal-card");
-      if (card) card.scrollTop = 0;
-    }
-    function populateAndShowDetailModal(entry) {
-      const modal = document.getElementById("detailModal");
-      if (!modal || !entry || !entry.item) return false;
-      const now = Date.now();
-      if (now - lastDetailTriggerTs < 120 && modal.classList.contains("open")) return true;
-      lastDetailTriggerTs = now;
-      const item = entry.item;
-      document.getElementById("mTitle").textContent = item.title || item.name || "Opportunity Details";
-      document.getElementById("mDesc").textContent = item.description || item.summary || item.shortDescription || "";
-      document.getElementById("mSchool").textContent = item.funding || item.badge || item.award || entry.category || "SSD";
-      document.getElementById("mCountry").textContent = item.country || item.region || item.location || "Global";
-      document.getElementById("mDeadline").textContent = item.deadline || item.dates || "Check official portal";
-      document.getElementById("mNotes").innerHTML = buildStructuredNotes(item, entry.category);
-      const imgEl = document.getElementById("mImg");
-      imgEl.onerror = function () { this.onerror = null; this.src = "./images/campus-uesd.jpeg"; };
-      imgEl.src = resolveItemImage(item);
-      setOfficialLinkState(document.getElementById("mOfficialLink"), item.officialLink || item.url || item.link);
-      document.getElementById("categoryBriefingModal")?.classList.remove("open");
-      forceShowModal(modal);
-      return true;
-    }
 
-    const origOpenDetail = window.openDetailModal;
-    window.openDetailModal = function (arg) {
-      const key = typeof arg === "object" && arg !== null ? (arg.id || arg.title || arg.name || "") : arg;
-      const found = findOpportunityByKey(key);
-      if (found && populateAndShowDetailModal(found)) return;
-      if (typeof origOpenDetail === "function") {
-        try { origOpenDetail.apply(this, arguments); } catch (_) {}
+    function activateDockTile(tile) {
+      if (!tile) return;
+      const cat = tile.getAttribute("data-cat");
+      if (!cat) return;
+      clearDockActiveState();
+      if (cat === "Resource Center") {
+        openResourcePanel();
+        if (typeof origToggleDisclosure === "function") {
+          try { origToggleDisclosure("resourceDisclosure", true, tile); } catch (_) {}
+        }
+        setTimeout(() => {
+          openResourcePanel();
+          document.getElementById("resourceDisclosure")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }, 70);
+        return;
       }
-      const modal = document.getElementById("detailModal");
-      if (modal && document.getElementById("mTitle")?.textContent?.trim()) forceShowModal(modal);
-    };
-
-    const origRevealCategory = window.revealCategory;
-    window.revealCategory = function (cat, el) {
-      activeCategory = cat || "ALL";
-      lockOppOpen = true;
-      const panel = document.getElementById("opportunitiesDisclosure");
-      if (panel) {
-        panel.classList.remove("is-closed");
-        panel.classList.add("is-open", "open", "revealed");
-        panel.style.setProperty("display", "block", "important");
-      }
+      activeCategory = cat;
+      openOpportunitiesPanel();
       if (typeof origRevealCategory === "function") {
-        try { origRevealCategory.apply(this, arguments); } catch (_) {}
+        try { origRevealCategory(cat, tile); } catch (_) {}
       }
       setTimeout(() => {
-        const grid = document.getElementById("oppGrid");
-        if (grid && (!grid.children.length || /no matching/i.test(grid.textContent || ""))) {
-          renderFallbackGrid(activeCategory);
+        openOpportunitiesPanel();
+        renderFallbackGrid(activeCategory);
+        document.getElementById("opportunitiesDisclosure")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }, 70);
+    }
+
+    function handleGlobalPointerOrClick(e) {
+      const detailModal = document.getElementById("detailModal");
+      if (detailModal && detailModal.classList.contains("open")) {
+        const isBackdrop = e.target === detailModal;
+        const isCloseBtn = e.target && e.target.closest && e.target.closest("#closeDetailModalBtn, #detailModal button[onclick*='closeModal']");
+        if (isBackdrop || isCloseBtn) {
+          e.preventDefault();
+          e.stopPropagation();
+          forceCloseDetailModal();
+          return;
         }
-      }, 60);
-    };
+      }
+      if (e.target && e.target.closest && e.target.closest(".navbar, #categoryBriefingModal")) {
+        return;
+      }
+      const hideBtn = e.target && e.target.closest ? e.target.closest(".hide-panel-btn") : null;
+      if (hideBtn) {
+        const panel = hideBtn.closest(".disclosure-panel");
+        if (panel && panel.id === "opportunitiesDisclosure") {
+          lockOppOpen = false;
+        }
+        if (panel && panel.id === "resourceDisclosure") {
+          lockResourceOpen = false;
+        }
+        if (document.activeElement instanceof HTMLElement) {
+          document.activeElement.blur();
+        }
+        sweepDockClear();
+        setTimeout(scrollToTopIfNoPanelsOpen, 80);
+        return;
+      }
+      const directTile = e.target && e.target.closest ? e.target.closest(".category-dock .cat-tile[data-cat]") : null;
+      if (directTile) {
+        activateDockTile(directTile);
+      }
+    }
+
+    document.addEventListener("keydown", function (e) {
+      const roleBtn = e.target && e.target.closest ? e.target.closest(".nav-links a[role='button']") : null;
+      if (roleBtn && (e.key === "Enter" || e.key === " ")) {
+        e.preventDefault();
+        roleBtn.click();
+        return;
+      }
+      if (e.key === "Escape") {
+        const detailModal = document.getElementById("detailModal");
+        if (detailModal && detailModal.classList.contains("open")) {
+          forceCloseDetailModal();
+        }
+        closeBriefingModalSoft();
+        closeSearchPopupsSoft();
+      }
+    });
+
+    document.addEventListener("click", handleGlobalPointerOrClick, true);
 
     document.addEventListener("click", function (e) {
-      const btn = e.target.closest?.(".btn-details[data-opp-title], article[data-opp-title] .btn-details");
+      const searchPopup = e.target && e.target.closest
+        ? e.target.closest(".search-results-dropdown, .search-popup, .hero-search-results, #searchPopup, #searchResults, #searchDropdown, [id*='searchPopup'], [id*='searchResults'], [class*='search-dropdown'], [class*='search-popup']")
+        : null;
+      if (searchPopup) {
+        const row =
+          e.target.closest("[data-opp-title], [data-opp-id], [data-slug], .search-result-item, .result-item") ||
+          e.target.closest("[data-id], li, a, button") ||
+          e.target.closest("div");
+        if (row && row !== searchPopup) {
+          const lookupKey = extractRowKey(row);
+          if (lookupKey) {
+            const found = findOpportunityByKey(lookupKey);
+            if (found && populateAndShowDetailModal(found)) {
+              e.preventDefault();
+              e.stopPropagation();
+              return;
+            }
+            if (typeof origOpenDetail === "function") {
+              try {
+                origOpenDetail.call(window, lookupKey);
+                setTimeout(() => {
+                  const modal = document.getElementById("detailModal");
+                  const titleText = document.getElementById("mTitle")?.textContent?.trim();
+                  if (modal && titleText) {
+                    closeSearchPopupsSoft();
+                    forceShowModal(modal);
+                  }
+                }, 25);
+              } catch (_) {}
+            }
+          }
+        }
+      }
+      const listContainer = e.target && e.target.closest ? e.target.closest("#cbDeadlineList") : null;
+      if (listContainer) {
+        const row = e.target.closest("button, a, [role='button'], [data-opp-title], [data-opp-id], [data-id], .deadline-row, .cb-row, li, div");
+        if (row && row !== listContainer) {
+          const lookupKey = extractRowKey(row);
+          if (lookupKey) {
+            const found = findOpportunityByKey(lookupKey);
+            if (found && populateAndShowDetailModal(found)) {
+              e.preventDefault();
+              e.stopPropagation();
+              return;
+            }
+            if (typeof origOpenDetail === "function") {
+              try {
+                origOpenDetail.call(window, lookupKey);
+                setTimeout(() => {
+                  const modal = document.getElementById("detailModal");
+                  const titleText = document.getElementById("mTitle")?.textContent?.trim();
+                  if (modal && titleText) {
+                    closeBriefingModalSoft();
+                    forceShowModal(modal);
+                  }
+                }, 25);
+              } catch (_) {}
+            }
+          }
+        }
+      }
+      const btn = e.target && e.target.closest ? e.target.closest("button, a") : null;
       if (!btn) return;
-      const key = btn.getAttribute("data-opp-title") || btn.closest("[data-opp-title]")?.getAttribute("data-opp-title");
-      const found = findOpportunityByKey(key);
-      if (found) {
-        e.preventDefault();
-        populateAndShowDetailModal(found);
+      const card = btn.closest(".opp-card, .ssd-fallback-card, article, [data-opp-title], [data-id]") || btn.parentElement;
+      if (!card || !card.closest("#oppGrid")) return;
+      const isDetailBtn =
+        btn.matches(".btn-details, [data-action='details'], [data-opp-id], [data-opp-title]") ||
+        /details/i.test(btn.textContent || "");
+      if (!isDetailBtn) return;
+      const onclickAttr = btn.getAttribute("onclick") || "";
+      const onclickMatch = onclickAttr.match(/openDetailModal\s*\(\s*(['"`])(.*?)\1|\bopenDetailModal\s*\(\s*(\d+)\s*\)/);
+      const lookupKey =
+        btn.getAttribute("data-opp-title") ||
+        btn.getAttribute("data-opp-id") ||
+        btn.getAttribute("data-title") ||
+        btn.getAttribute("data-id") ||
+        (onclickMatch && (onclickMatch[2] || onclickMatch[3])) ||
+        card.getAttribute("data-opp-title") ||
+        card.getAttribute("data-id") ||
+        card.querySelector("h1, h2, h3, h4, .opp-title, .card-title")?.textContent?.trim();
+      setTimeout(() => {
+        const modal = document.getElementById("detailModal");
+        const isVisible = modal && modal.classList.contains("open") && getComputedStyle(modal).display !== "none" && getComputedStyle(modal).visibility !== "hidden";
+        const currentTitle = document.getElementById("mTitle")?.textContent?.trim();
+        if (isVisible && currentTitle) {
+          forceShowModal(modal);
+          return;
+        }
+        const found = findOpportunityByKey(lookupKey);
+        if (found) {
+          populateAndShowDetailModal(found);
+        }
+      }, 30);
+    }, false);
+
+    document.addEventListener("DOMContentLoaded", function () {
+      const dock = document.querySelector(".category-dock");
+      if (dock) {
+        hideStrayDockIndicators();
+        new MutationObserver(() => {
+          hideStrayDockIndicators();
+        }).observe(dock, { childList: true, subtree: false });
+      }
+      const oppPanel = document.getElementById("opportunitiesDisclosure");
+      const resPanel = document.getElementById("resourceDisclosure");
+      if (oppPanel) {
+        new MutationObserver(() => {
+          if (lockOppOpen && getComputedStyle(oppPanel).display === "none") {
+            applyPanelOpenState(oppPanel, true);
+          } else if (!lockOppOpen && getComputedStyle(oppPanel).display === "none") {
+            clearDockActiveState();
+          }
+        }).observe(oppPanel, { attributes: true, attributeFilter: ["class", "style"] });
+      }
+      if (resPanel) {
+        new MutationObserver(() => {
+          if (lockResourceOpen && getComputedStyle(resPanel).display === "none") {
+            applyPanelOpenState(resPanel, true);
+          }
+        }).observe(resPanel, { attributes: true, attributeFilter: ["class", "style"] });
       }
     });
   })();
   </script>
-
+  <!-- Cursor-Tracking Clear Liquid Glass Lens for Category Dock -->
   <script>
   (function () {
     "use strict";
@@ -1153,37 +1869,217 @@
       lens.className = "ssd-liquid-lens";
       lens.setAttribute("aria-hidden", "true");
       dock.prepend(lens);
-      let targetX = 0, targetW = 128, currentX = 0, currentW = 128, velocityX = 0, isHovering = false, rafId = null;
+      let targetX = 0;
+      let targetW = 128;
+      let currentX = 0;
+      let currentW = 128;
+      let velocityX = 0;
+      let isHovering = false;
+      let rafId = null;
+
       function getTileMetrics(tile) {
         const dockRect = dock.getBoundingClientRect();
         const r = tile.getBoundingClientRect();
-        return { x: r.left - dockRect.left - 4, w: r.width + 8 };
+        const pad = 4;
+        return {
+          x: r.left - dockRect.left - pad,
+          w: r.width + pad * 2
+        };
       }
+
       function step() {
-        velocityX = (velocityX + (targetX - currentX) * 0.16) * 0.74;
+        const stiffness = 0.16;
+        const damping = 0.74;
+        const force = (targetX - currentX) * stiffness;
+        velocityX = (velocityX + force) * damping;
         currentX += velocityX;
         currentW += (targetW - currentW) * 0.22;
+        const stretch = Math.min(1.13, Math.max(0.97, 1 + Math.abs(velocityX) * 0.011));
+        const squashY = 2 - stretch;
         lens.style.width = `${Math.max(52, currentW)}px`;
-        lens.style.transform = `translate3d(${currentX}px, 0, 0)`;
-        if (isHovering || Math.abs(targetX - currentX) > 0.4) rafId = requestAnimationFrame(step);
-        else rafId = null;
+        lens.style.transform = `translate3d(${currentX}px, 0, 0) scale(${stretch.toFixed(3)}, ${squashY.toFixed(3)})`;
+        if (isHovering || Math.abs(targetX - currentX) > 0.4 || Math.abs(velocityX) > 0.15) {
+          rafId = requestAnimationFrame(step);
+        } else {
+          rafId = null;
+        }
       }
-      dock.addEventListener("pointermove", (e) => {
-        const tile = e.target.closest?.(".cat-tile");
+
+      function startLoop() {
+        if (!rafId) rafId = requestAnimationFrame(step);
+      }
+
+      dock.addEventListener("pointermove", function (e) {
+        const tile = e.target && e.target.closest ? e.target.closest(".cat-tile") : null;
         if (!tile) return;
         const m = getTileMetrics(tile);
-        if (!isHovering) { currentX = m.x; currentW = m.w; }
-        targetX = m.x; targetW = m.w; isHovering = true;
+        if (!isHovering) {
+          currentX = m.x;
+          currentW = m.w;
+          velocityX = 0;
+        }
+        targetX = m.x;
+        targetW = m.w;
+        isHovering = true;
         dock.classList.add("is-lens-active");
-        if (!rafId) rafId = requestAnimationFrame(step);
+        const rect = tile.getBoundingClientRect();
+        const ratio = Math.min(1, Math.max(0, (e.clientX - rect.left) / Math.max(1, rect.width)));
+        const shift = (ratio - 0.5) * 20;
+        lens.style.boxShadow = `
+          inset 0 1px 1px rgba(255, 255, 255, 0.96),
+          inset 0 -6px 14px rgba(16, 138, 92, 0.12),
+          inset ${(-6 + shift).toFixed(1)}px 0 12px rgba(56, 189, 248, 0.25),
+          inset ${(6 + shift).toFixed(1)}px 0 12px rgba(251, 146, 60, 0.21),
+          0 10px 24px rgba(6, 28, 20, 0.12)
+        `;
+        startLoop();
       });
-      dock.addEventListener("pointerleave", () => {
+
+      dock.addEventListener("pointerleave", function () {
         isHovering = false;
         dock.classList.remove("is-lens-active");
+        startLoop();
       });
     }
-    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initLiquidDockLens);
-    else initLiquidDockLens();
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", initLiquidDockLens);
+    } else {
+      initLiquidDockLens();
+    }
+  })();
+  </script>
+  <!-- Glassmorphism Accent Sync (Translucent Glass + Subtle Image Hue) -->
+  <script>
+  (function () {
+    "use strict";
+
+    const DEFAULT_RGB = { r: 224, g: 244, b: 236 };
+    const cache = new Map();
+
+    function relativeLuminance({ r, g, b }) {
+      const toLin = (c) => {
+        const s = c / 255;
+        return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+      };
+      return 0.2126 * toLin(r) + 0.7152 * toLin(g) + 0.0722 * toLin(b);
+    }
+
+    function sampleHueTint(img) {
+      return new Promise((resolve) => {
+        if (!img) return resolve(DEFAULT_RGB);
+        const src = (img.currentSrc || img.getAttribute("src") || "").trim();
+        if (!src) return resolve(DEFAULT_RGB);
+        if (cache.has(src)) return resolve(cache.get(src));
+
+        const finish = (rgb) => {
+          cache.set(src, rgb);
+          resolve(rgb);
+        };
+
+        const extract = (sourceImg) => {
+          try {
+            const canvas = document.createElement("canvas");
+            const size = 24;
+            canvas.width = size;
+            canvas.height = size;
+            const ctx = canvas.getContext("2d", { willReadFrequently: true });
+            if (!ctx) return finish(DEFAULT_RGB);
+
+            ctx.drawImage(sourceImg, 0, 0, size, size);
+            const { data } = ctx.getImageData(0, 0, size, size);
+
+            let rSum = 0, gSum = 0, bSum = 0, wSum = 0;
+            for (let i = 0; i < data.length; i += 4) {
+              const a = data[i + 3];
+              if (a < 32) continue;
+              const r = data[i], g = data[i + 1], b = data[i + 2];
+              const max = Math.max(r, g, b);
+              const min = Math.min(r, g, b);
+              const sat = max === 0 ? 0 : (max - min) / max;
+              const w = (0.25 + sat * 1.4) * (a / 255);
+              rSum += r * w;
+              gSum += g * w;
+              bSum += b * w;
+              wSum += w;
+            }
+            if (wSum <= 0) return finish(DEFAULT_RGB);
+
+            // Keep a soft translucent tint so the card reads as glass rather than a solid sheet
+            const lift = 0.62;
+            const avgR = rSum / wSum;
+            const avgG = gSum / wSum;
+            const avgB = bSum / wSum;
+
+            finish({
+              r: Math.round(avgR * (1 - lift) + 255 * lift),
+              g: Math.round(avgG * (1 - lift) + 255 * lift),
+              b: Math.round(avgB * (1 - lift) + 255 * lift)
+            });
+          } catch (_) {
+            finish(DEFAULT_RGB);
+          }
+        };
+
+        if (img.complete && img.naturalWidth > 0) {
+          extract(img);
+          return;
+        }
+        const probe = new Image();
+        probe.crossOrigin = "anonymous";
+        probe.onload = () => extract(probe);
+        probe.onerror = () => finish(DEFAULT_RGB);
+        probe.src = src;
+      });
+    }
+
+    function applyGlassmorphism(card) {
+      if (!card) return;
+      const img = card.querySelector(":scope > img");
+
+      const paint = (rgb) => {
+        const { r, g, b } = rgb || DEFAULT_RGB;
+        card.style.setProperty("--glass-r", String(r));
+        card.style.setProperty("--glass-g", String(g));
+        card.style.setProperty("--glass-b", String(b));
+        card.style.setProperty(
+          "--ssd-tint-ink",
+          relativeLuminance({ r, g, b }) > 0.72 ? "6, 78, 59" : "4, 47, 36"
+        );
+      };
+
+      paint(DEFAULT_RGB);
+      if (!img) return;
+
+      sampleHueTint(img).then(paint);
+      if (!img.dataset.ssdGlassBound) {
+        img.dataset.ssdGlassBound = "1";
+        img.addEventListener("load", () => sampleHueTint(img).then(paint));
+        new MutationObserver(() => sampleHueTint(img).then(paint))
+          .observe(img, { attributes: true, attributeFilter: ["src"] });
+      }
+    }
+
+    function initGlassModals() {
+      document.querySelectorAll(".modal-backdrop .modal-card").forEach(applyGlassmorphism);
+      new MutationObserver((mutations) => {
+        for (const m of mutations) {
+          if (m.type === "attributes" && m.target.classList?.contains("open")) {
+            m.target.querySelectorAll(".modal-card").forEach(applyGlassmorphism);
+          }
+        }
+      }).observe(document.body, {
+        subtree: true,
+        attributes: true,
+        attributeFilter: ["class"]
+      });
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", initGlassModals);
+    } else {
+      initGlassModals();
+    }
   })();
   </script>
 </body>
