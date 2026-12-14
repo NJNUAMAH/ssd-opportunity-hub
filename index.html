@@ -15,7 +15,6 @@
     :root {
       color-scheme: light only !important;
       forced-color-adjust: none;
-
       /* Refined UESD Institutional Palette */
       --uesd-green: #0b3d20;
       --uesd-green-dark: #062613;
@@ -23,13 +22,11 @@
       --uesd-gold: #b37d12;
       --uesd-gold-deep: #8b5e08;
       --uesd-gold-soft: #ead6a2;
-
       /* High-Clarity Water Glass Tokens */
       --water-bg-base: #eaf2ec;
       --water-ink: #061d10;
       --water-ink-soft: rgba(6, 29, 16, 0.82);
       --water-accent: var(--uesd-green);
-
       --water-film: linear-gradient(
         155deg,
         rgba(255, 255, 255, 0.36) 0%,
@@ -47,38 +44,33 @@
         rgba(255, 255, 255, 0.52) 0%,
         rgba(212, 235, 222, 0.28) 100%
       );
-
-      /* Ultra-clear water glass recipes for the 3 focal surfaces */
+      /* Ultra-glassy, rimless water recipes for search bar, dock & lens */
       --clear-search-bg: linear-gradient(
         180deg,
-        rgba(255, 255, 255, 0.22) 0%,
-        rgba(232, 248, 240, 0.12) 55%,
-        rgba(255, 255, 255, 0.16) 100%
+        rgba(255, 255, 255, 0.12) 0%,
+        rgba(228, 248, 238, 0.05) 55%,
+        rgba(255, 255, 255, 0.08) 100%
       );
       --clear-dock-bg: linear-gradient(
         165deg,
-        rgba(255, 255, 255, 0.28) 0%,
-        rgba(222, 244, 233, 0.13) 50%,
-        rgba(250, 242, 214, 0.12) 100%
+        rgba(255, 255, 255, 0.15) 0%,
+        rgba(216, 242, 229, 0.05) 52%,
+        rgba(248, 241, 214, 0.06) 100%
       );
       --clear-lens-bg: radial-gradient(
-        125% 115% at 28% 18%,
-        rgba(255, 255, 255, 0.78) 0%,
-        rgba(230, 250, 241, 0.28) 54%,
-        rgba(11, 61, 32, 0.06) 100%
+        130% 120% at 30% 22%,
+        rgba(255, 255, 255, 0.34) 0%,
+        rgba(224, 248, 236, 0.10) 60%,
+        rgba(11, 61, 32, 0.02) 100%
       );
-
       --water-refract: blur(16px) saturate(148%) contrast(1.03);
-      --water-refract-clear: blur(14px) saturate(168%) brightness(1.04) contrast(1.03);
+      --water-refract-clear: blur(22px) saturate(195%) brightness(1.05) contrast(1.02);
       --water-refract-modal: blur(18px) saturate(158%) contrast(1.03);
       --water-shadow:
-        inset 0 1px 1px rgba(255, 255, 255, 0.55),
         0 14px 34px rgba(6, 38, 19, 0.10);
       --water-shadow-hover:
-        inset 0 1px 1px rgba(255, 255, 255, 0.72),
         0 20px 44px rgba(6, 38, 19, 0.14);
     }
-
     html,
     body {
       color-scheme: light only !important;
@@ -91,13 +83,13 @@
       background-attachment: fixed !important;
       color: var(--water-ink) !important;
     }
-
     /* Borderless Rimless Liquid Glass */
     .navbar,
     .navbar .nav-links a,
     .navbar .nav-links button,
     .hero-eyebrow,
     .hero-search-bar,
+    .hero-search-bar input,
     .hero-search-btn,
     .category-dock,
     .category-dock .cat-tile,
@@ -127,25 +119,22 @@
     .ssd-fallback-card {
       border: none !important;
       outline: none !important;
+      -webkit-box-reflect: none !important;
     }
-
     .glass-orb {
       opacity: 0.34 !important;
       filter: blur(46px) saturate(92%) !important;
       pointer-events: none !important;
     }
-
     .hero-bg,
     .hero-gradient,
     .hero-treeline,
     .welcome-glass-media {
       pointer-events: none !important;
     }
-
     .forest-rim-glint {
       display: none !important;
     }
-
     /* Top Navigation Bar */
     .navbar {
       position: relative !important;
@@ -159,7 +148,6 @@
       box-shadow: none !important;
       border-radius: 0 !important;
     }
-
     .navbar a,
     .navbar button {
       pointer-events: auto !important;
@@ -168,18 +156,15 @@
       text-shadow: 0 2px 12px rgba(6, 26, 14, 0.78);
       -webkit-tap-highlight-color: transparent;
     }
-
     .navbar .brand-text span {
       color: #f3c861 !important;
     }
-
     .navbar .nav-links a,
     .navbar .nav-links button {
       background: transparent !important;
       box-shadow: none !important;
       border-radius: 0 !important;
     }
-
     .navbar .nav-links a:hover,
     .navbar .nav-links a.active-link,
     .navbar .nav-links button:hover,
@@ -192,23 +177,19 @@
       text-decoration: underline;
       text-underline-offset: 6px;
     }
-
     .navbar .nav-links a.nav-cta {
       color: #f3c861 !important;
       font-weight: 800 !important;
     }
-
     .hero-eyebrow {
       display: none !important;
     }
-
     .hero-title,
     .hero-subtitle {
       color: #ffffff !important;
       text-shadow: 0 2px 16px rgba(6, 26, 14, 0.72);
     }
-
-    /* 1. CRYSTAL-CLEAR WATER GLASS SEARCH BAR */
+    /* 1. RIMLESS ULTRA-GLASSY SEARCH BAR (NO OUTLINE / NO INSET RIM) */
     .hero-search-bar {
       position: relative;
       overflow: hidden;
@@ -216,22 +197,20 @@
       background: var(--clear-search-bg) !important;
       backdrop-filter: var(--water-refract-clear) !important;
       -webkit-backdrop-filter: var(--water-refract-clear) !important;
-      box-shadow:
-        inset 0 1.5px 1.5px rgba(255, 255, 255, 0.78),
-        inset 0 -3px 10px rgba(255, 255, 255, 0.20),
-        inset 0 -8px 18px rgba(11, 61, 32, 0.12),
-        0 14px 34px rgba(6, 26, 14, 0.22) !important;
-      transition: box-shadow 240ms ease, transform 240ms ease !important;
+      filter: none !important;
+      box-shadow: 0 18px 42px rgba(6, 26, 14, 0.22) !important;
+      transition: box-shadow 240ms ease, transform 240ms ease, background 240ms ease !important;
     }
-
     .hero-search-bar:focus-within {
       transform: translateY(-1px);
-      box-shadow:
-        inset 0 1.5px 2px rgba(255, 255, 255, 0.92),
-        inset 0 -8px 20px rgba(11, 61, 32, 0.14),
-        0 18px 42px rgba(6, 26, 14, 0.28) !important;
+      background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.18) 0%,
+        rgba(232, 250, 241, 0.08) 60%,
+        rgba(255, 255, 255, 0.11) 100%
+      ) !important;
+      box-shadow: 0 22px 48px rgba(6, 26, 14, 0.28) !important;
     }
-
     .hero-search-bar input {
       position: relative;
       z-index: 2;
@@ -242,38 +221,33 @@
       box-shadow: none !important;
       border-radius: 999px;
       color: #ffffff !important;
-      text-shadow: 0 1px 8px rgba(6, 26, 14, 0.45);
+      text-shadow: 0 1px 10px rgba(6, 26, 14, 0.65);
     }
-
     .hero-search-bar input::placeholder {
-      color: rgba(255, 255, 255, 0.90) !important;
+      color: rgba(255, 255, 255, 0.92) !important;
     }
-
     .hero-search-btn {
       position: relative;
       z-index: 2;
       background: linear-gradient(
         145deg,
-        rgba(20, 84, 47, 0.88) 0%,
-        rgba(11, 61, 32, 0.94) 100%
+        rgba(20, 84, 47, 0.74) 0%,
+        rgba(11, 61, 32, 0.84) 100%
       ) !important;
+      backdrop-filter: blur(12px) saturate(160%) !important;
+      -webkit-backdrop-filter: blur(12px) saturate(160%) !important;
       color: #ffffff !important;
-      box-shadow:
-        inset 0 1px 1px rgba(255, 255, 255, 0.42),
-        0 6px 18px rgba(6, 38, 19, 0.26) !important;
+      box-shadow: 0 8px 20px rgba(6, 38, 19, 0.22) !important;
     }
-
     .hero-search-btn:hover {
-      background: linear-gradient(135deg, var(--uesd-green-mid) 0%, var(--uesd-green) 100%) !important;
+      background: linear-gradient(135deg, rgba(20, 84, 47, 0.92) 0%, rgba(11, 61, 32, 0.96) 100%) !important;
     }
-
     .category-dock-wrap {
       position: relative !important;
       z-index: 9999 !important;
       isolation: isolate !important;
       pointer-events: auto !important;
     }
-
     .category-dock,
     .category-dock .cat-tile,
     .hero-search-bar,
@@ -288,33 +262,26 @@
       color-scheme: light only !important;
       forced-color-adjust: none;
     }
-
-    /* 2. CRYSTAL-CLEAR WATER GLASS CATEGORY BAR & FLOATING BUBBLE */
+    /* 2. RIMLESS ULTRA-GLASSY CATEGORY BAR & FLOATING LENS */
     .category-dock {
       position: relative !important;
       overflow: visible !important;
       border-radius: 999px !important;
       background: var(--clear-dock-bg) !important;
-      backdrop-filter: blur(15px) saturate(172%) brightness(1.04) contrast(1.03) !important;
-      -webkit-backdrop-filter: blur(15px) saturate(172%) brightness(1.04) contrast(1.03) !important;
+      backdrop-filter: blur(24px) saturate(200%) brightness(1.05) contrast(1.02) !important;
+      -webkit-backdrop-filter: blur(24px) saturate(200%) brightness(1.05) contrast(1.02) !important;
+      filter: none !important;
       color: var(--water-ink) !important;
-      box-shadow:
-        inset 0 1.5px 1.5px rgba(255, 255, 255, 0.84),
-        inset 0 -3px 12px rgba(255, 255, 255, 0.24),
-        inset 0 -9px 20px rgba(11, 61, 32, 0.09),
-        0 16px 38px rgba(6, 38, 19, 0.14) !important;
+      box-shadow: 0 20px 46px rgba(6, 38, 19, 0.14) !important;
     }
-
     .category-dock .cat-label {
       color: var(--water-ink) !important;
-      text-shadow: 0 1px 2px rgba(255, 255, 255, 0.92);
+      text-shadow: 0 1px 6px rgba(255, 255, 255, 0.92);
     }
-
     .category-dock .cat-count {
       color: var(--uesd-green) !important;
       font-weight: 800;
     }
-
     .category-dock .cat-tile,
     .category-dock .cat-tile * {
       position: relative !important;
@@ -322,7 +289,6 @@
       pointer-events: auto !important;
       cursor: pointer !important;
     }
-
     .category-dock .cat-tile {
       background: transparent !important;
       border: none !important;
@@ -330,30 +296,26 @@
       box-shadow: none !important;
       transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), background 220ms ease !important;
     }
-
     .category-dock .cat-tile:hover,
     .category-dock .cat-tile:focus-visible,
     .category-dock .cat-tile.active,
     .category-dock .cat-tile.is-active,
     .category-dock .cat-tile.selected {
-      background: rgba(255, 255, 255, 0.14) !important;
+      background: rgba(255, 255, 255, 0.08) !important;
       border-radius: 999px !important;
       transform: translateY(-1px) !important;
       box-shadow: none !important;
     }
-
     .category-dock .cat-tile::before,
     .category-dock .cat-tile::after {
       display: none !important;
     }
-
     .category-dock .ssd-dock-indicator.ssd-hidden {
       opacity: 0 !important;
       width: 0 !important;
       transform: translateX(0) scaleX(0) !important;
     }
-
-    /* High-clarity refracting liquid lens bubble */
+    /* Rimless refracting liquid lens bubble (no inset edge line) */
     .category-dock .ssd-liquid-lens {
       position: absolute !important;
       top: 0;
@@ -364,35 +326,30 @@
       pointer-events: none !important;
       border-radius: 999px !important;
       background: var(--clear-lens-bg) !important;
-      backdrop-filter: blur(8px) saturate(185%) brightness(1.08) !important;
-      -webkit-backdrop-filter: blur(8px) saturate(185%) brightness(1.08) !important;
-      box-shadow:
-        inset 0 2px 2.5px rgba(255, 255, 255, 0.96),
-        inset 0 -5px 12px rgba(11, 61, 32, 0.12),
-        0 10px 24px rgba(6, 38, 19, 0.14) !important;
+      backdrop-filter: blur(10px) saturate(210%) brightness(1.07) !important;
+      -webkit-backdrop-filter: blur(10px) saturate(210%) brightness(1.07) !important;
+      box-shadow: 0 12px 28px rgba(6, 38, 19, 0.10) !important;
       transition:
         transform 340ms cubic-bezier(0.22, 1.25, 0.36, 1),
         width 340ms cubic-bezier(0.22, 1.25, 0.36, 1),
         height 340ms cubic-bezier(0.22, 1.25, 0.36, 1),
         opacity 200ms ease !important;
     }
-
     .category-dock .ssd-liquid-lens::before {
       content: "";
       position: absolute;
-      top: 10%;
-      left: 12%;
-      width: 76%;
-      height: 36%;
+      top: 14%;
+      left: 16%;
+      width: 68%;
+      height: 28%;
       border-radius: 999px;
       background: linear-gradient(
         180deg,
-        rgba(255, 255, 255, 0.72) 0%,
+        rgba(255, 255, 255, 0.26) 0%,
         rgba(255, 255, 255, 0) 100%
       );
       pointer-events: none;
     }
-
     /* Hide stray pseudo-element rims on other elements */
     .hero-search-bar::before,
     .hero-search-bar::after,
@@ -408,7 +365,6 @@
       display: none !important;
       box-shadow: none !important;
     }
-
     /* Translucent Liquid Water Panels & Cards */
     .welcome-glass-banner,
     .compact-hub-card,
@@ -426,24 +382,20 @@
       color: var(--water-ink) !important;
       transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 240ms ease, background 240ms ease !important;
     }
-
     .welcome-glass-banner {
       border-radius: 30px !important;
       overflow: hidden;
     }
-
     .welcome-glass-tag,
     .res-badge {
       background: rgba(11, 61, 32, 0.14) !important;
       color: var(--uesd-green-dark) !important;
       font-weight: 800 !important;
     }
-
     .res-badge.draft {
       background: rgba(179, 125, 18, 0.18) !important;
       color: var(--uesd-gold-deep) !important;
     }
-
     .welcome-glass-banner > *,
     .compact-hub-card > *,
     .opp-card > *,
@@ -451,7 +403,6 @@
       position: relative;
       z-index: 1;
     }
-
     .compact-hub-card:hover,
     .opp-card:hover,
     .guide-glass-tile:hover,
@@ -461,7 +412,6 @@
       transform: translateY(-4px) !important;
       box-shadow: var(--water-shadow-hover) !important;
     }
-
     .disclosure-toolbar,
     .ethics-box,
     .stat-card-mini {
@@ -472,21 +422,16 @@
       ) !important;
       backdrop-filter: var(--water-refract) !important;
       -webkit-backdrop-filter: var(--water-refract) !important;
-      box-shadow:
-        inset 0 1px 1px rgba(255, 255, 255, 0.45),
-        0 8px 20px rgba(6, 38, 19, 0.06) !important;
+      box-shadow: 0 8px 20px rgba(6, 38, 19, 0.06) !important;
     }
-
     .stat-card-mini strong,
     .guides-section-heading {
       color: var(--uesd-green) !important;
     }
-
     .stat-card-mini a {
       color: var(--uesd-gold-deep) !important;
       font-weight: 800;
     }
-
     /* UESD Forest Green & Water-Droplet Buttons */
     .btn-outline-uesd,
     .hide-panel-btn,
@@ -494,29 +439,23 @@
       background: var(--water-droplet-pill) !important;
       backdrop-filter: blur(8px) saturate(125%) !important;
       -webkit-backdrop-filter: blur(8px) saturate(125%) !important;
-      box-shadow:
-        inset 0 1px 1px rgba(255, 255, 255, 0.6),
-        0 6px 16px rgba(6, 38, 19, 0.08) !important;
+      box-shadow: 0 6px 16px rgba(6, 38, 19, 0.08) !important;
       color: var(--uesd-green) !important;
       font-weight: 700 !important;
     }
-
     .btn-details,
     .event-pill-btn.active {
       background: linear-gradient(135deg, var(--uesd-green) 0%, var(--uesd-green-dark) 100%) !important;
       color: #ffffff !important;
       box-shadow: 0 10px 22px rgba(11, 61, 32, 0.26) !important;
     }
-
     .btn-details:hover,
     .event-pill-btn.active:hover {
       background: linear-gradient(135deg, var(--uesd-green-mid) 0%, var(--uesd-green) 100%) !important;
     }
-
     .crafted-left h2 span {
       color: var(--uesd-green) !important;
     }
-
     .search-results-dropdown,
     .search-popup,
     .hero-search-results,
@@ -530,23 +469,19 @@
       z-index: 12700 !important;
       background: linear-gradient(
         165deg,
-        rgba(255, 255, 255, 0.52) 0%,
-        rgba(226, 244, 234, 0.36) 100%
+        rgba(255, 255, 255, 0.34) 0%,
+        rgba(226, 244, 234, 0.18) 100%
       ) !important;
       backdrop-filter: var(--water-refract-modal) !important;
       -webkit-backdrop-filter: var(--water-refract-modal) !important;
       border: none !important;
       outline: none !important;
-      box-shadow:
-        inset 0 1.5px 1.5px rgba(255, 255, 255, 0.8),
-        0 22px 48px rgba(6, 38, 19, 0.18) !important;
+      box-shadow: 0 22px 48px rgba(6, 38, 19, 0.18) !important;
     }
-
     .floating-chat-wrap,
     #chatPanel {
       z-index: 11000 !important;
     }
-
     /* Monarch AI Panel in UESD Liquid Water Glass */
     #chatPanel {
       position: relative;
@@ -558,7 +493,6 @@
       box-shadow: var(--water-shadow-hover) !important;
       color: var(--water-ink) !important;
     }
-
     #chatPanel .panel-top {
       position: relative;
       z-index: 2;
@@ -571,16 +505,13 @@
       backdrop-filter: var(--water-refract) !important;
       -webkit-backdrop-filter: var(--water-refract) !important;
     }
-
     #chatPanel .panel-dot {
       background: var(--uesd-gold) !important;
       box-shadow: 0 0 0 3px rgba(179, 125, 18, 0.24) !important;
     }
-
     #chatPanel .panel-title {
       color: var(--uesd-green-dark) !important;
     }
-
     #chatPanel .panel-top .panel-icon-btn {
       background: var(--water-droplet-pill) !important;
       color: var(--uesd-green-dark) !important;
@@ -588,7 +519,6 @@
       outline: none !important;
       box-shadow: 0 4px 12px rgba(6, 38, 19, 0.08) !important;
     }
-
     #chatPanel .chat-messages {
       position: relative;
       z-index: 1;
@@ -599,7 +529,6 @@
         rgba(218, 235, 224, 0.24) 100%
       ) !important;
     }
-
     #chatPanel .chat-messages > div,
     #chatPanel .chat-messages .msg,
     #chatPanel .chat-messages .bot-msg,
@@ -611,7 +540,6 @@
       color: var(--water-ink) !important;
       box-shadow: 0 6px 16px rgba(6, 38, 19, 0.06) !important;
     }
-
     #chatPanel .quick-chips {
       position: relative;
       z-index: 2;
@@ -619,7 +547,6 @@
       backdrop-filter: var(--water-refract) !important;
       -webkit-backdrop-filter: var(--water-refract) !important;
     }
-
     #chatPanel .chip-btn {
       background: var(--water-droplet-pill) !important;
       color: var(--uesd-green-dark) !important;
@@ -628,7 +555,6 @@
       outline: none !important;
       box-shadow: 0 4px 12px rgba(6, 38, 19, 0.08) !important;
     }
-
     #chatPanel .panel-input-form {
       position: relative;
       z-index: 2;
@@ -636,7 +562,6 @@
       backdrop-filter: var(--water-refract) !important;
       -webkit-backdrop-filter: var(--water-refract) !important;
     }
-
     #chatPanel .panel-input-form input {
       background: var(--water-droplet-pill) !important;
       color: var(--water-ink) !important;
@@ -644,11 +569,9 @@
       outline: none !important;
       box-shadow: 0 4px 12px rgba(6, 38, 19, 0.07) !important;
     }
-
     #chatPanel .panel-input-form input::placeholder {
       color: var(--water-ink-soft) !important;
     }
-
     #chatPanel .arrow-submit-btn {
       background: linear-gradient(135deg, var(--uesd-green) 0%, var(--uesd-green-dark) 100%) !important;
       color: #ffffff !important;
@@ -656,7 +579,6 @@
       outline: none !important;
       box-shadow: 0 4px 12px rgba(11, 61, 32, 0.24) !important;
     }
-
     /* UESD Liquid Crystal Footer */
     footer.liquid-forest-footer {
       position: relative !important;
@@ -669,51 +591,40 @@
       -webkit-backdrop-filter: blur(18px) saturate(135%) contrast(1.03) !important;
       border-top: none !important;
     }
-
     footer.liquid-forest-footer .forest-canopy-far,
     footer.liquid-forest-footer .forest-canopy-mid,
     footer.liquid-forest-footer .forest-foreground-cutout {
       display: none !important;
     }
-
     footer.liquid-forest-footer::before {
       display: none !important;
     }
-
     footer.liquid-forest-footer .footer-forest-stage {
       position: relative !important;
       z-index: 1 !important;
     }
-
     footer.liquid-forest-footer .footer-direct-copy {
       background: var(--water-film-elevated) !important;
       backdrop-filter: blur(16px) saturate(142%) !important;
       -webkit-backdrop-filter: blur(16px) saturate(142%) !important;
       border-radius: 28px !important;
       padding: 26px 30px !important;
-      box-shadow:
-        inset 0 1px 1px rgba(255, 255, 255, 0.55),
-        0 18px 42px rgba(6, 38, 19, 0.10) !important;
+      box-shadow: 0 18px 42px rgba(6, 38, 19, 0.10) !important;
     }
-
     footer.liquid-forest-footer .footer-glass-heading {
       color: var(--uesd-green-dark) !important;
     }
-
     footer.liquid-forest-footer .footer-glass-heading span {
       color: var(--uesd-gold-deep) !important;
     }
-
     footer.liquid-forest-footer .footer-glass-summary,
     footer.liquid-forest-footer .footer-glass-contact {
       color: var(--water-ink-soft) !important;
     }
-
     footer.liquid-forest-footer .footer-glass-contact a {
       color: var(--uesd-green) !important;
       font-weight: 800 !important;
     }
-
     footer.liquid-forest-footer .footer-bottom-copyright {
       background: var(--water-droplet-pill) !important;
       color: var(--uesd-green-dark) !important;
@@ -721,28 +632,22 @@
       -webkit-backdrop-filter: blur(12px) saturate(135%) !important;
       box-shadow: 0 8px 20px rgba(6, 38, 19, 0.08) !important;
     }
-
     /* UESD Gold-Infused Liquid Water Droplet Chat Launcher */
     .yellow-bubble-btn,
     .yellow-bubble-btn.is-refracting {
       background: linear-gradient(145deg, rgba(243, 228, 188, 0.88) 0%, rgba(223, 238, 221, 0.82) 100%) !important;
       backdrop-filter: blur(12px) saturate(135%) !important;
       -webkit-backdrop-filter: blur(12px) saturate(135%) !important;
-      box-shadow:
-        inset 0 1px 1px rgba(255, 255, 255, 0.72),
-        0 12px 26px rgba(6, 38, 19, 0.18) !important;
+      box-shadow: 0 12px 26px rgba(6, 38, 19, 0.18) !important;
       transform-origin: center;
       will-change: transform, box-shadow;
       transition: box-shadow 220ms ease, filter 220ms ease;
     }
-
     .yellow-bubble-btn svg {
       stroke: var(--uesd-green-dark) !important;
     }
-
     .modal-backdrop.open { display: flex !important; opacity: 1 !important; visibility: visible !important; pointer-events: auto !important; }
     #eventModal img { object-fit: cover; object-position: 50% 20%; }
-
     .disclosure-panel {
       display: none;
     }
@@ -758,7 +663,6 @@
     .disclosure-panel.is-closed {
       display: none !important;
     }
-
     #oppGrid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -775,7 +679,6 @@
         grid-template-columns: 1fr;
       }
     }
-
     .ssd-fallback-card {
       --card-bg-a: rgba(255, 255, 255, 0.36);
       --card-bg-b: rgba(216, 237, 224, 0.20);
@@ -794,7 +697,6 @@
       box-shadow: var(--water-shadow) !important;
       transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 240ms ease !important;
     }
-
     .ssd-fallback-card h4 {
       margin: 0;
       font-family: 'Outfit', sans-serif;
@@ -802,7 +704,6 @@
       line-height: 1.3;
       color: var(--card-ink);
     }
-
     .ssd-fallback-desc {
       margin: 0;
       font-size: 0.88rem;
@@ -814,7 +715,6 @@
       -webkit-box-orient: vertical;
       overflow: hidden;
     }
-
     .ssd-fallback-footer {
       margin-top: auto;
       padding-top: 12px;
@@ -824,7 +724,6 @@
       justify-content: space-between;
       gap: 12px;
     }
-
     .ssd-fallback-meta-lines {
       display: flex;
       flex-direction: column;
@@ -834,19 +733,16 @@
       color: var(--card-accent);
       min-width: 0;
     }
-
     .ssd-fallback-meta-line {
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
-
     .ssd-detail-sections {
       display: grid;
       gap: 14px;
       margin-top: 4px;
     }
-
     .ssd-detail-list,
     .ssd-detail-steps {
       margin: 6px 0 0 20px;
@@ -871,14 +767,12 @@
       letter-spacing: 0.06em;
       margin-bottom: 6px;
     }
-
     #cbDeadlineList > *,
     #cbDeadlineList button,
     #cbDeadlineList a,
     #cbDeadlineList [role="button"] {
       cursor: pointer;
     }
-
     #detailModal.open,
     #resourceModal.open,
     #submitOpportunityModal.open,
@@ -893,7 +787,6 @@
       backdrop-filter: blur(8px) saturate(135%);
       -webkit-backdrop-filter: blur(8px) saturate(135%);
     }
-
     /* 3. CRYSTAL-CLEAR WATER GLASS OPPORTUNITY DETAILS MODAL */
     .modal-backdrop .modal-card {
       --pic-dominant: 232, 243, 236;
@@ -924,23 +817,17 @@
         linear-gradient(168deg, rgba(255, 255, 255, 0.44) 0%, rgba(var(--pic-dominant), 0.36) 52%, rgba(var(--pic-secondary), 0.42) 100%) !important;
       backdrop-filter: blur(22px) saturate(172%) brightness(1.04) contrast(1.03) !important;
       -webkit-backdrop-filter: blur(22px) saturate(172%) brightness(1.04) contrast(1.03) !important;
-      box-shadow:
-        inset 0 1.8px 2px rgba(255, 255, 255, 0.92),
-        inset 0 -8px 22px rgba(11, 61, 32, 0.11),
-        0 30px 76px rgba(6, 29, 16, 0.24) !important;
+      box-shadow: 0 30px 76px rgba(6, 29, 16, 0.24) !important;
       color: var(--pic-ink) !important;
     }
-
     .modal-backdrop .modal-card::-webkit-scrollbar {
       display: none;
     }
-
     .modal-backdrop .modal-card::before,
     .modal-backdrop .modal-card::after {
       content: none !important;
       display: none !important;
     }
-
     .modal-backdrop .modal-card > img {
       position: relative;
       z-index: 1;
@@ -954,7 +841,6 @@
       -webkit-mask-image: linear-gradient(to bottom, #000 64%, rgba(0, 0, 0, 0.22) 90%, rgba(0, 0, 0, 0) 100%);
       mask-image: linear-gradient(to bottom, #000 64%, rgba(0, 0, 0, 0.22) 90%, rgba(0, 0, 0, 0) 100%);
     }
-
     .modal-backdrop .modal-card .modal-inner {
       position: relative;
       z-index: 1;
@@ -964,7 +850,6 @@
       box-shadow: none !important;
       color: var(--pic-ink) !important;
     }
-
     #detailModal .modal-card .modal-inner,
     #detailModal .modal-card .modal-inner h3,
     #detailModal .modal-card .modal-inner p,
@@ -977,7 +862,6 @@
       color: var(--pic-ink) !important;
       text-shadow: 0 1px 3px rgba(255, 255, 255, 0.92);
     }
-
     #detailModal .modal-card #mTitle {
       font-family: 'Outfit', sans-serif !important;
       font-size: 1.68rem !important;
@@ -987,7 +871,6 @@
       color: var(--uesd-green-dark) !important;
       margin-bottom: 10px !important;
     }
-
     #detailModal .modal-card #mDesc {
       font-size: 1.03rem !important;
       font-weight: 800 !important;
@@ -995,14 +878,12 @@
       color: #0e321d !important;
       margin-bottom: 14px !important;
     }
-
     #detailModal .modal-card #mSchool {
       font-size: 0.88rem !important;
       font-weight: 900 !important;
       padding: 6px 15px !important;
       letter-spacing: 0.02em;
     }
-
     .modal-backdrop .modal-card .ssd-detail-meta,
     .modal-backdrop .modal-card .ssd-detail-row,
     .modal-backdrop .modal-card .ssd-detail-note-group,
@@ -1023,7 +904,6 @@
       line-height: 1.62;
       color: var(--pic-ink) !important;
     }
-
     #detailModal .modal-card .ssd-detail-meta > div > strong {
       display: inline-block;
       font-family: 'Outfit', sans-serif;
@@ -1033,21 +913,17 @@
       letter-spacing: 0.01em;
       margin-right: 4px;
     }
-
     .modal-backdrop .modal-card .ssd-section-divider,
     .modal-backdrop .modal-card .ssd-detail-meta > div + div::before {
       display: none !important;
     }
-
     .modal-backdrop .modal-card .ssd-detail-meta > div + div {
       border-top: none !important;
       padding-top: 10px !important;
     }
-
     .modal-backdrop .modal-card .ssd-detail-block-title {
       color: var(--uesd-green) !important;
     }
-
     .modal-backdrop .modal-card .draft-pre {
       max-height: 44vh;
       overflow-y: auto;
@@ -1055,27 +931,21 @@
       border: none !important;
       padding: 14px 0 !important;
     }
-
     .modal-backdrop .modal-card .res-badge,
     .modal-backdrop .modal-card #mSchool {
       background: rgba(255, 255, 255, 0.62) !important;
       backdrop-filter: blur(10px) saturate(160%) !important;
       -webkit-backdrop-filter: blur(10px) saturate(160%) !important;
-      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.85) !important;
       color: var(--uesd-green) !important;
       text-shadow: none !important;
     }
-
     .modal-backdrop .modal-card .btn-outline-uesd {
       background: rgba(255, 255, 255, 0.52) !important;
       backdrop-filter: blur(10px) saturate(150%) !important;
       -webkit-backdrop-filter: blur(10px) saturate(150%) !important;
-      box-shadow:
-        inset 0 1px 1px rgba(255, 255, 255, 0.8),
-        0 4px 12px rgba(6, 29, 16, 0.08) !important;
+      box-shadow: 0 4px 12px rgba(6, 29, 16, 0.08) !important;
       color: var(--uesd-green-dark) !important;
     }
-
     .modal-backdrop .modal-card .ssd-detail-portal-cta,
     #detailModal .modal-card #mOfficialLink,
     #detailModal .modal-card a[href*="official"],
@@ -1087,12 +957,9 @@
       ) !important;
       color: var(--pic-cta-ink, #ffffff) !important;
       text-shadow: none !important;
-      box-shadow:
-        inset 0 1px 1px rgba(255, 255, 255, 0.36),
-        0 10px 24px rgba(var(--pic-cta-a, 11, 61, 32), 0.25) !important;
+      box-shadow: 0 10px 24px rgba(var(--pic-cta-a, 11, 61, 32), 0.25) !important;
       transition: background 240ms ease, color 240ms ease, box-shadow 240ms ease;
     }
-
     @media (min-width: 900px) {
       #detailModal.open.monarch-side-by-side,
       #resourceModal.open.monarch-side-by-side,
@@ -1535,7 +1402,6 @@
     let lastSingleActionKey = "";
     let lastSingleActionTs = 0;
     let pinnedDockTile = null;
-
     function runSingleAction(key, fn) {
       const now = Date.now();
       if (key === lastSingleActionKey && now - lastSingleActionTs < 240) return;
