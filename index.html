@@ -24,7 +24,7 @@
       --uesd-gold-deep: #8b5e08;
       --uesd-gold-soft: #ead6a2;
 
-      /* Watery Glass Surface Tokens (Low-Alpha Refraction, No Harsh Borders) */
+      /* High-Clarity Water Glass Tokens */
       --water-bg-base: #eaf2ec;
       --water-ink: #061d10;
       --water-ink-soft: rgba(6, 29, 16, 0.82);
@@ -34,7 +34,7 @@
         155deg,
         rgba(255, 255, 255, 0.36) 0%,
         rgba(216, 237, 224, 0.20) 58%,
-        rgba(241, 231, 202, 0.16) 100%
+        rgba(241, 231, 198, 0.16) 100%
       );
       --water-film-elevated: linear-gradient(
         160deg,
@@ -48,8 +48,29 @@
         rgba(212, 235, 222, 0.28) 100%
       );
 
+      /* Ultra-clear water glass recipes for the 3 focal surfaces */
+      --clear-search-bg: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.22) 0%,
+        rgba(232, 248, 240, 0.12) 55%,
+        rgba(255, 255, 255, 0.16) 100%
+      );
+      --clear-dock-bg: linear-gradient(
+        165deg,
+        rgba(255, 255, 255, 0.28) 0%,
+        rgba(222, 244, 233, 0.13) 50%,
+        rgba(250, 242, 214, 0.12) 100%
+      );
+      --clear-lens-bg: radial-gradient(
+        125% 115% at 28% 18%,
+        rgba(255, 255, 255, 0.78) 0%,
+        rgba(230, 250, 241, 0.28) 54%,
+        rgba(11, 61, 32, 0.06) 100%
+      );
+
       --water-refract: blur(16px) saturate(148%) contrast(1.03);
-      --water-refract-modal: blur(18px) saturate(152%) contrast(1.03);
+      --water-refract-clear: blur(14px) saturate(168%) brightness(1.04) contrast(1.03);
+      --water-refract-modal: blur(18px) saturate(158%) contrast(1.03);
       --water-shadow:
         inset 0 1px 1px rgba(255, 255, 255, 0.55),
         0 14px 34px rgba(6, 38, 19, 0.10);
@@ -187,21 +208,33 @@
       text-shadow: 0 2px 16px rgba(6, 26, 14, 0.72);
     }
 
-    /* Water-Refracted Hero Search Capsule with UESD Green CTA */
+    /* 1. CRYSTAL-CLEAR WATER GLASS SEARCH BAR */
     .hero-search-bar {
-      background: linear-gradient(
-        180deg,
-        rgba(255, 255, 255, 0.26) 0%,
-        rgba(220, 239, 227, 0.14) 100%
-      ) !important;
-      backdrop-filter: blur(14px) saturate(145%) !important;
-      -webkit-backdrop-filter: blur(14px) saturate(145%) !important;
+      position: relative;
+      overflow: hidden;
+      border-radius: 999px !important;
+      background: var(--clear-search-bg) !important;
+      backdrop-filter: var(--water-refract-clear) !important;
+      -webkit-backdrop-filter: var(--water-refract-clear) !important;
       box-shadow:
-        inset 0 1px 1px rgba(255, 255, 255, 0.45),
-        0 10px 26px rgba(6, 26, 14, 0.18) !important;
+        inset 0 1.5px 1.5px rgba(255, 255, 255, 0.78),
+        inset 0 -3px 10px rgba(255, 255, 255, 0.20),
+        inset 0 -8px 18px rgba(11, 61, 32, 0.12),
+        0 14px 34px rgba(6, 26, 14, 0.22) !important;
+      transition: box-shadow 240ms ease, transform 240ms ease !important;
+    }
+
+    .hero-search-bar:focus-within {
+      transform: translateY(-1px);
+      box-shadow:
+        inset 0 1.5px 2px rgba(255, 255, 255, 0.92),
+        inset 0 -8px 20px rgba(11, 61, 32, 0.14),
+        0 18px 42px rgba(6, 26, 14, 0.28) !important;
     }
 
     .hero-search-bar input {
+      position: relative;
+      z-index: 2;
       background: transparent !important;
       background-color: transparent !important;
       border: none !important;
@@ -209,16 +242,25 @@
       box-shadow: none !important;
       border-radius: 999px;
       color: #ffffff !important;
+      text-shadow: 0 1px 8px rgba(6, 26, 14, 0.45);
     }
 
     .hero-search-bar input::placeholder {
-      color: rgba(255, 255, 255, 0.92) !important;
+      color: rgba(255, 255, 255, 0.90) !important;
     }
 
     .hero-search-btn {
-      background: var(--uesd-green) !important;
+      position: relative;
+      z-index: 2;
+      background: linear-gradient(
+        145deg,
+        rgba(20, 84, 47, 0.88) 0%,
+        rgba(11, 61, 32, 0.94) 100%
+      ) !important;
       color: #ffffff !important;
-      box-shadow: 0 6px 16px rgba(6, 38, 19, 0.22) !important;
+      box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.42),
+        0 6px 18px rgba(6, 38, 19, 0.26) !important;
     }
 
     .hero-search-btn:hover {
@@ -247,23 +289,25 @@
       forced-color-adjust: none;
     }
 
-    /* Liquid Water Category Dock (Overflow Visible for Floating Lens) */
+    /* 2. CRYSTAL-CLEAR WATER GLASS CATEGORY BAR & FLOATING BUBBLE */
     .category-dock {
       position: relative !important;
       overflow: visible !important;
-      background: var(--water-film-elevated) !important;
-      backdrop-filter: blur(18px) saturate(155%) contrast(1.04) !important;
-      -webkit-backdrop-filter: blur(18px) saturate(155%) contrast(1.04) !important;
+      border-radius: 999px !important;
+      background: var(--clear-dock-bg) !important;
+      backdrop-filter: blur(15px) saturate(172%) brightness(1.04) contrast(1.03) !important;
+      -webkit-backdrop-filter: blur(15px) saturate(172%) brightness(1.04) contrast(1.03) !important;
       color: var(--water-ink) !important;
       box-shadow:
-        inset 0 1px 1px rgba(255, 255, 255, 0.65),
-        inset 0 -8px 18px rgba(11, 61, 32, 0.08),
-        0 14px 34px rgba(6, 38, 19, 0.12) !important;
+        inset 0 1.5px 1.5px rgba(255, 255, 255, 0.84),
+        inset 0 -3px 12px rgba(255, 255, 255, 0.24),
+        inset 0 -9px 20px rgba(11, 61, 32, 0.09),
+        0 16px 38px rgba(6, 38, 19, 0.14) !important;
     }
 
     .category-dock .cat-label {
       color: var(--water-ink) !important;
-      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.88);
+      text-shadow: 0 1px 2px rgba(255, 255, 255, 0.92);
     }
 
     .category-dock .cat-count {
@@ -284,7 +328,7 @@
       border: none !important;
       outline: none !important;
       box-shadow: none !important;
-      transition: transform 200ms ease, background 200ms ease !important;
+      transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), background 220ms ease !important;
     }
 
     .category-dock .cat-tile:hover,
@@ -292,7 +336,7 @@
     .category-dock .cat-tile.active,
     .category-dock .cat-tile.is-active,
     .category-dock .cat-tile.selected {
-      background: rgba(255, 255, 255, 0.16) !important;
+      background: rgba(255, 255, 255, 0.14) !important;
       border-radius: 999px !important;
       transform: translateY(-1px) !important;
       box-shadow: none !important;
@@ -309,7 +353,7 @@
       transform: translateX(0) scaleX(0) !important;
     }
 
-    /* Sliding Liquid Bubble Lens inside Category Dock */
+    /* High-clarity refracting liquid lens bubble */
     .category-dock .ssd-liquid-lens {
       position: absolute !important;
       top: 0;
@@ -319,23 +363,34 @@
       opacity: 0;
       pointer-events: none !important;
       border-radius: 999px !important;
-      background: radial-gradient(
-        120% 110% at 30% 20%,
-        rgba(255, 255, 255, 0.72) 0%,
-        rgba(219, 242, 228, 0.34) 55%,
-        rgba(11, 61, 32, 0.08) 100%
-      ) !important;
-      backdrop-filter: blur(10px) saturate(165%) brightness(1.06) !important;
-      -webkit-backdrop-filter: blur(10px) saturate(165%) brightness(1.06) !important;
+      background: var(--clear-lens-bg) !important;
+      backdrop-filter: blur(8px) saturate(185%) brightness(1.08) !important;
+      -webkit-backdrop-filter: blur(8px) saturate(185%) brightness(1.08) !important;
       box-shadow:
-        inset 0 1.5px 2px rgba(255, 255, 255, 0.85),
-        inset 0 -4px 10px rgba(11, 61, 32, 0.12),
-        0 8px 20px rgba(6, 38, 19, 0.12) !important;
+        inset 0 2px 2.5px rgba(255, 255, 255, 0.96),
+        inset 0 -5px 12px rgba(11, 61, 32, 0.12),
+        0 10px 24px rgba(6, 38, 19, 0.14) !important;
       transition:
-        transform 320ms cubic-bezier(0.22, 1.25, 0.36, 1),
-        width 320ms cubic-bezier(0.22, 1.25, 0.36, 1),
-        height 320ms cubic-bezier(0.22, 1.25, 0.36, 1),
+        transform 340ms cubic-bezier(0.22, 1.25, 0.36, 1),
+        width 340ms cubic-bezier(0.22, 1.25, 0.36, 1),
+        height 340ms cubic-bezier(0.22, 1.25, 0.36, 1),
         opacity 200ms ease !important;
+    }
+
+    .category-dock .ssd-liquid-lens::before {
+      content: "";
+      position: absolute;
+      top: 10%;
+      left: 12%;
+      width: 76%;
+      height: 36%;
+      border-radius: 999px;
+      background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.72) 0%,
+        rgba(255, 255, 255, 0) 100%
+      );
+      pointer-events: none;
     }
 
     /* Hide stray pseudo-element rims on other elements */
@@ -473,12 +528,18 @@
     [class*="search-dropdown"],
     [class*="search-popup"] {
       z-index: 12700 !important;
-      background: var(--water-film-elevated) !important;
+      background: linear-gradient(
+        165deg,
+        rgba(255, 255, 255, 0.52) 0%,
+        rgba(226, 244, 234, 0.36) 100%
+      ) !important;
       backdrop-filter: var(--water-refract-modal) !important;
       -webkit-backdrop-filter: var(--water-refract-modal) !important;
       border: none !important;
       outline: none !important;
-      box-shadow: var(--water-shadow-hover) !important;
+      box-shadow:
+        inset 0 1.5px 1.5px rgba(255, 255, 255, 0.8),
+        0 22px 48px rgba(6, 38, 19, 0.18) !important;
     }
 
     .floating-chat-wrap,
@@ -828,11 +889,12 @@
       justify-content: center;
       padding: 18px;
       z-index: 12000 !important;
-      background: rgba(6, 29, 16, 0.28);
-      backdrop-filter: blur(8px) saturate(120%);
-      -webkit-backdrop-filter: blur(8px) saturate(120%);
+      background: rgba(6, 29, 16, 0.16);
+      backdrop-filter: blur(8px) saturate(135%);
+      -webkit-backdrop-filter: blur(8px) saturate(135%);
     }
 
+    /* 3. CRYSTAL-CLEAR WATER GLASS OPPORTUNITY DETAILS MODAL */
     .modal-backdrop .modal-card {
       --pic-dominant: 232, 243, 236;
       --pic-secondary: 214, 233, 221;
@@ -857,14 +919,15 @@
       scrollbar-width: none;
       border-radius: 30px !important;
       background:
-        radial-gradient(120% 70% at 14% 0%, rgba(255, 255, 255, 0.56) 0%, rgba(var(--pic-dominant), 0.52) 48%, transparent 74%),
-        radial-gradient(110% 70% at 88% 12%, rgba(var(--pic-secondary), 0.54) 0%, transparent 68%),
-        linear-gradient(165deg, rgba(var(--pic-dominant), 0.68) 0%, rgba(var(--pic-secondary), 0.74) 100%) !important;
-      backdrop-filter: var(--water-refract-modal) !important;
-      -webkit-backdrop-filter: var(--water-refract-modal) !important;
+        radial-gradient(120% 65% at 16% 0%, rgba(255, 255, 255, 0.68) 0%, rgba(var(--pic-dominant), 0.34) 50%, transparent 74%),
+        radial-gradient(110% 65% at 88% 12%, rgba(var(--pic-secondary), 0.32) 0%, transparent 68%),
+        linear-gradient(168deg, rgba(255, 255, 255, 0.44) 0%, rgba(var(--pic-dominant), 0.36) 52%, rgba(var(--pic-secondary), 0.42) 100%) !important;
+      backdrop-filter: blur(22px) saturate(172%) brightness(1.04) contrast(1.03) !important;
+      -webkit-backdrop-filter: blur(22px) saturate(172%) brightness(1.04) contrast(1.03) !important;
       box-shadow:
-        inset 0 1px 1px rgba(255, 255, 255, 0.65),
-        0 28px 72px rgba(6, 29, 16, 0.24) !important;
+        inset 0 1.8px 2px rgba(255, 255, 255, 0.92),
+        inset 0 -8px 22px rgba(11, 61, 32, 0.11),
+        0 30px 76px rgba(6, 29, 16, 0.24) !important;
       color: var(--pic-ink) !important;
     }
 
@@ -912,7 +975,7 @@
     .modal-backdrop .modal-card .modal-inner .draft-pre {
       font-weight: 700 !important;
       color: var(--pic-ink) !important;
-      text-shadow: 0 1px 2px rgba(255, 255, 255, 0.85);
+      text-shadow: 0 1px 3px rgba(255, 255, 255, 0.92);
     }
 
     #detailModal .modal-card #mTitle {
@@ -995,19 +1058,21 @@
 
     .modal-backdrop .modal-card .res-badge,
     .modal-backdrop .modal-card #mSchool {
-      background: rgba(255, 255, 255, 0.84) !important;
-      backdrop-filter: blur(6px) !important;
-      -webkit-backdrop-filter: blur(6px) !important;
+      background: rgba(255, 255, 255, 0.62) !important;
+      backdrop-filter: blur(10px) saturate(160%) !important;
+      -webkit-backdrop-filter: blur(10px) saturate(160%) !important;
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.85) !important;
       color: var(--uesd-green) !important;
       text-shadow: none !important;
-      box-shadow: none !important;
     }
 
     .modal-backdrop .modal-card .btn-outline-uesd {
-      background: rgba(255, 255, 255, 0.74) !important;
-      backdrop-filter: blur(8px) !important;
-      -webkit-backdrop-filter: blur(8px) !important;
-      box-shadow: 0 4px 12px rgba(6, 29, 16, 0.08) !important;
+      background: rgba(255, 255, 255, 0.52) !important;
+      backdrop-filter: blur(10px) saturate(150%) !important;
+      -webkit-backdrop-filter: blur(10px) saturate(150%) !important;
+      box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.8),
+        0 4px 12px rgba(6, 29, 16, 0.08) !important;
       color: var(--uesd-green-dark) !important;
     }
 
@@ -1022,7 +1087,9 @@
       ) !important;
       color: var(--pic-cta-ink, #ffffff) !important;
       text-shadow: none !important;
-      box-shadow: 0 10px 24px rgba(var(--pic-cta-a, 11, 61, 32), 0.25) !important;
+      box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.36),
+        0 10px 24px rgba(var(--pic-cta-a, 11, 61, 32), 0.25) !important;
       transition: background 240ms ease, color 240ms ease, box-shadow 240ms ease;
     }
 
@@ -1628,7 +1695,7 @@
       sections.requirements = buckets.requirements.join("\n").trim();
       sections.budget = buckets.budget.join("\n").trim();
       sections.howToApply = buckets.howToApply.join("\n").trim();
-      sections.forEachMoreInfo = buckets.forMoreInfo.join("\n").trim();
+      sections.forMoreInfo = buckets.forMoreInfo.join("\n").trim();
       const hasAny = sections.requirements || sections.budget || sections.howToApply || sections.forMoreInfo;
       return hasAny ? sections : null;
     }
