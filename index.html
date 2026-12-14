@@ -391,8 +391,8 @@
       z-index: 12700 !important;
       background: linear-gradient(
         155deg,
-        rgba(255, 255, 255, 0.84) 0%,
-        rgba(232, 252, 249, 0.74) 100%
+        rgba(232, 244, 232, 0.94) 0%,
+        rgba(202, 229, 206, 0.92) 100%
       ) !important;
       backdrop-filter: var(--water-refract-modal) !important;
       -webkit-backdrop-filter: var(--water-refract-modal) !important;
@@ -404,48 +404,88 @@
     #chatPanel {
       z-index: 11000 !important;
     }
+    /* Soft sage-mint glass matching the reference screenshot */
     #chatPanel {
       position: relative;
       overflow: hidden;
       background:
         linear-gradient(
-          165deg,
-          rgba(242, 253, 251, 0.94) 0%,
-          rgba(224, 247, 243, 0.91) 55%,
-          rgba(203, 240, 235, 0.95) 100%
+          180deg,
+          rgba(28, 72, 65, 0.88) 0%,
+          rgba(164, 184, 186, 0.78) 24%,
+          rgba(222, 243, 224, 0.90) 62%,
+          rgba(196, 228, 202, 0.94) 100%
         ) !important;
-      backdrop-filter: blur(18px) saturate(155%) contrast(1.04) !important;
-      -webkit-backdrop-filter: blur(18px) saturate(155%) contrast(1.04) !important;
+      backdrop-filter: blur(18px) saturate(145%) contrast(1.03) !important;
+      -webkit-backdrop-filter: blur(18px) saturate(145%) contrast(1.03) !important;
       box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.78),
-        inset 6px 0 16px rgba(56, 189, 248, 0.14),
-        inset -6px 0 16px rgba(45, 212, 191, 0.14),
+        inset 0 1px 0 rgba(255, 255, 255, 0.65),
         0 24px 58px rgba(4, 32, 28, 0.28) !important;
+    }
+    #chatPanel .panel-top {
+      position: relative;
+      z-index: 2;
+      background: linear-gradient(
+        180deg,
+        rgba(22, 58, 52, 0.84) 0%,
+        rgba(38, 86, 77, 0.66) 100%
+      ) !important;
+      color: #ffffff !important;
+      backdrop-filter: blur(12px) saturate(140%) !important;
+      -webkit-backdrop-filter: blur(12px) saturate(140%) !important;
+    }
+    #chatPanel .panel-top .panel-icon-btn {
+      background: rgba(255, 255, 255, 0.18) !important;
+      color: #ffffff !important;
+      border: 1px solid rgba(255, 255, 255, 0.22) !important;
     }
     #chatPanel .chat-messages {
       position: relative;
       z-index: 1;
-      background-color: rgba(246, 253, 251, 0.82) !important;
+      background-color: rgba(214, 236, 217, 0.72) !important;
       background-image: linear-gradient(
         180deg,
-        rgba(255, 255, 255, 0.42) 0%,
-        rgba(242, 252, 250, 0.68) 100%
+        rgba(176, 198, 194, 0.42) 0%,
+        rgba(224, 244, 226, 0.74) 45%,
+        rgba(204, 234, 209, 0.84) 100%
       ) !important;
     }
-    #chatPanel .panel-top,
-    #chatPanel .quick-chips,
+    #chatPanel .chat-messages > div,
+    #chatPanel .chat-messages .msg,
+    #chatPanel .chat-messages .bot-msg,
+    #chatPanel .chat-messages .assistant-msg,
+    #chatPanel .chat-messages [class*="message"] {
+      background-color: rgba(244, 247, 244, 0.94) !important;
+      color: #0b221d !important;
+      box-shadow: 0 8px 20px rgba(7, 42, 34, 0.12) !important;
+    }
+    #chatPanel .quick-chips {
+      position: relative;
+      z-index: 2;
+      background: rgba(206, 233, 210, 0.82) !important;
+      backdrop-filter: blur(12px) saturate(145%) !important;
+      -webkit-backdrop-filter: blur(12px) saturate(145%) !important;
+    }
+    #chatPanel .chip-btn {
+      background: rgba(248, 252, 248, 0.96) !important;
+      color: #0b221d !important;
+      font-weight: 700 !important;
+      box-shadow: 0 4px 12px rgba(6, 40, 32, 0.10) !important;
+    }
     #chatPanel .panel-input-form {
       position: relative;
       z-index: 2;
-      background: rgba(242, 252, 250, 0.90) !important;
-      backdrop-filter: blur(12px) saturate(150%) !important;
-      -webkit-backdrop-filter: blur(12px) saturate(150%) !important;
+      background: rgba(196, 226, 201, 0.90) !important;
+      backdrop-filter: blur(12px) saturate(145%) !important;
+      -webkit-backdrop-filter: blur(12px) saturate(145%) !important;
     }
-    #chatPanel .chip-btn,
-    #chatPanel .panel-input-form {
-      background: rgba(255, 255, 255, 0.90) !important;
-      color: #041c18 !important;
-      box-shadow: 0 4px 12px rgba(4, 32, 28, 0.10) !important;
+    #chatPanel .panel-input-form input {
+      background: rgba(248, 252, 248, 0.96) !important;
+      color: #0b221d !important;
+    }
+    #chatPanel .arrow-submit-btn {
+      background: rgba(244, 250, 245, 0.96) !important;
+      color: #0b3d30 !important;
     }
     .yellow-bubble-btn {
       transform-origin: center;
