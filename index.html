@@ -158,14 +158,9 @@
       text-decoration: underline;
       text-underline-offset: 6px;
     }
+    /* Removed top hero eyebrow ("School of Sustainable Development • UESD, Somanya, Ghana") */
     .hero-eyebrow {
-      background: transparent !important;
-      backdrop-filter: none !important;
-      -webkit-backdrop-filter: none !important;
-      box-shadow: none !important;
-      color: #ffffff !important;
-      font-weight: 800;
-      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.72);
+      display: none !important;
     }
     .hero-title,
     .hero-subtitle {
@@ -522,15 +517,16 @@
     }
     .ssd-detail-sections {
       display: grid;
-      gap: 10px;
-      margin-top: 2px;
+      gap: 14px;
+      margin-top: 4px;
     }
     .ssd-detail-list,
     .ssd-detail-steps {
-      margin: 4px 0 0 18px;
+      margin: 6px 0 0 20px;
       padding: 0;
       display: grid;
-      gap: 4px;
+      gap: 6px;
+      font-weight: 700 !important;
     }
     .ssd-detail-list {
       list-style: disc;
@@ -540,12 +536,13 @@
     }
     .ssd-detail-block-title {
       display: block;
-      font-weight: 800;
-      color: var(--pic-accent, #0b7a75);
-      font-size: 0.78rem;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 900 !important;
+      color: #033f3b !important;
+      font-size: 0.94rem !important;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
-      margin-bottom: 4px;
+      letter-spacing: 0.06em;
+      margin-bottom: 6px;
     }
     #cbDeadlineList > *,
     #cbDeadlineList button,
@@ -631,13 +628,40 @@
       box-shadow: none !important;
       color: var(--pic-ink) !important;
     }
-    .modal-backdrop .modal-card .modal-inner h3,
-    .modal-backdrop .modal-card .modal-inner p,
-    .modal-backdrop .modal-card .modal-inner li,
-    .modal-backdrop .modal-card .modal-inner div,
-    .modal-backdrop .modal-card .draft-pre {
+    /* Bold all text inside opportunity details modal & enhance title/subtitle hierarchy */
+    #detailModal .modal-card .modal-inner,
+    #detailModal .modal-card .modal-inner h3,
+    #detailModal .modal-card .modal-inner p,
+    #detailModal .modal-card .modal-inner li,
+    #detailModal .modal-card .modal-inner div,
+    #detailModal .modal-card .modal-inner span,
+    #detailModal .modal-card .modal-inner strong,
+    .modal-backdrop .modal-card .modal-inner .draft-pre {
+      font-weight: 700 !important;
       color: var(--pic-ink) !important;
-      text-shadow: 0 1px 2px rgba(255, 255, 255, 0.85);
+      text-shadow: 0 1px 2px rgba(255, 255, 255, 0.88);
+    }
+    #detailModal .modal-card #mTitle {
+      font-family: 'Outfit', sans-serif !important;
+      font-size: 1.68rem !important;
+      font-weight: 900 !important;
+      line-height: 1.18 !important;
+      letter-spacing: -0.015em;
+      color: #02211d !important;
+      margin-bottom: 10px !important;
+    }
+    #detailModal .modal-card #mDesc {
+      font-size: 1.03rem !important;
+      font-weight: 800 !important;
+      line-height: 1.62 !important;
+      color: #052b26 !important;
+      margin-bottom: 14px !important;
+    }
+    #detailModal .modal-card #mSchool {
+      font-size: 0.88rem !important;
+      font-weight: 900 !important;
+      padding: 6px 15px !important;
+      letter-spacing: 0.02em;
     }
     .modal-backdrop .modal-card .ssd-detail-meta,
     .modal-backdrop .modal-card .ssd-detail-row,
@@ -653,10 +677,20 @@
       outline: none !important;
       box-shadow: none !important;
       border-radius: 0 !important;
-      padding: 6px 0 !important;
-      font-size: 0.9rem;
-      line-height: 1.58;
+      padding: 8px 0 !important;
+      font-size: 0.96rem;
+      font-weight: 700 !important;
+      line-height: 1.62;
       color: var(--pic-ink) !important;
+    }
+    #detailModal .modal-card .ssd-detail-meta > div > strong {
+      display: inline-block;
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.02rem !important;
+      font-weight: 900 !important;
+      color: #033f3b !important;
+      letter-spacing: 0.01em;
+      margin-right: 4px;
     }
     .modal-backdrop .modal-card .ssd-section-divider,
     .modal-backdrop .modal-card .ssd-detail-meta > div + div::before {
@@ -664,10 +698,10 @@
     }
     .modal-backdrop .modal-card .ssd-detail-meta > div + div {
       border-top: none !important;
-      padding-top: 8px !important;
+      padding-top: 10px !important;
     }
     .modal-backdrop .modal-card .ssd-detail-block-title {
-      color: #044a45 !important;
+      color: #033f3b !important;
     }
     .modal-backdrop .modal-card .draft-pre {
       max-height: 44vh;
@@ -775,7 +809,6 @@
       </div>
     </nav>
     <div class="hero-center">
-      <div class="hero-eyebrow" id="heroEyebrow">School of Sustainable Development • UESD, Somanya, Ghana</div>
       <h1 class="hero-title" id="heroTitle">Leading the Way for a Sustainable Future</h1>
       <p class="hero-subtitle" id="heroSubtitle">
         Verified fully funded scholarships, competitions, conferences &amp; workshops, speaker clinics, and application templates curated for UESD students and alumni.
@@ -1066,18 +1099,18 @@
       <img id="mImg" src="./images/campus-uesd.jpeg" alt="Opportunity preview" onerror="this.onerror=null;this.src='./images/campus-uesd.jpeg';" />
       <div class="modal-inner">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-          <span id="mSchool" style="font-size:0.78rem; font-weight:800; padding:5px 13px; border-radius:999px;">SSD</span>
-          <button type="button" id="closeDetailModalBtn" onclick="closeModal()" style="border:none; outline:none; background:rgba(255,255,255,0.65); width:32px; height:32px; border-radius:50%; cursor:pointer; font-weight:700; color:#041c18;">✕</button>
+          <span id="mSchool" style="font-size:0.88rem; font-weight:900; padding:6px 15px; border-radius:999px;">SSD</span>
+          <button type="button" id="closeDetailModalBtn" onclick="closeModal()" style="border:none; outline:none; background:rgba(255,255,255,0.65); width:32px; height:32px; border-radius:50%; cursor:pointer; font-weight:800; color:#041c18;">✕</button>
         </div>
-        <h3 id="mTitle" style="font-family:'Outfit',sans-serif; font-size:1.3rem; margin-bottom:8px;"></h3>
-        <p id="mDesc" style="font-size:0.92rem; line-height:1.58; margin-bottom:8px;"></p>
-        <div class="ssd-detail-meta" style="margin-bottom:10px;">
+        <h3 id="mTitle" style="font-family:'Outfit',sans-serif; font-size:1.68rem; font-weight:900; margin-bottom:10px;"></h3>
+        <p id="mDesc" style="font-size:1.03rem; font-weight:800; line-height:1.62; margin-bottom:14px;"></p>
+        <div class="ssd-detail-meta" style="margin-bottom:12px;">
           <div><strong>Host Country / Region:</strong> <span id="mCountry"></span></div>
           <div><strong>Deadline:</strong> <span id="mDeadline"></span></div>
-          <div><strong>Eligibility &amp; Notes:</strong><div id="mNotes" style="margin-top:4px;"></div></div>
+          <div><strong>Eligibility &amp; Notes:</strong><div id="mNotes" style="margin-top:6px;"></div></div>
         </div>
         <div style="display:flex; gap:10px;">
-          <a id="mOfficialLink" class="ssd-detail-portal-cta" href="#" target="_blank" rel="noopener noreferrer" style="flex:1; width:100%; text-align:center; padding:12px; border-radius:14px; text-decoration:none; font-weight:700;">Visit Official Portal ↗</a>
+          <a id="mOfficialLink" class="ssd-detail-portal-cta" href="#" target="_blank" rel="noopener noreferrer" style="flex:1; width:100%; text-align:center; padding:13px; border-radius:14px; text-decoration:none; font-weight:800; font-size:1rem;">Visit Official Portal ↗</a>
         </div>
       </div>
     </div>
@@ -1326,12 +1359,12 @@
         if (bullets.length) {
           blocks.push(`<div class="ssd-detail-note-group">
             <span class="ssd-detail-block-title">Requirements</span>
-            <ul class="ssd-detail-list">${bullets.map((b) => `<li>${escapeHtml(b)}</li>`).join("")}</ul>
+            <ul class="ssd-detail-list">${bullets.map((b) => `<li><strong>${escapeHtml(b)}</strong></li>`).join("")}</ul>
           </div>`);
         }
         blocks.push(`<div class="ssd-detail-note-group">
           <span class="ssd-detail-block-title">For More Information</span>
-          <div>Use the Visit Official Portal button below for full guidelines and application forms.</div>
+          <div><strong>Use the Visit Official Portal button below for full guidelines and application forms.</strong></div>
         </div>`);
         return blocks.join("");
       }
@@ -1339,7 +1372,7 @@
         const reqItems = splitBulletItems(parsed.requirements);
         blocks.push(`<div class="ssd-detail-note-group">
           <span class="ssd-detail-block-title">Requirements</span>
-          <ul class="ssd-detail-list">${reqItems.map((b) => `<li>${escapeHtml(b)}</li>`).join("")}</ul>
+          <ul class="ssd-detail-list">${reqItems.map((b) => `<li><strong>${escapeHtml(b)}</strong></li>`).join("")}</ul>
         </div>`);
       }
       if (parsed.budget) {
@@ -1351,13 +1384,13 @@
           const budgetItems = splitBulletItems(parsed.budget);
           blocks.push(`<div class="ssd-detail-note-group">
             <span class="ssd-detail-block-title">${escapeHtml(label)}</span>
-            <ul class="ssd-detail-list">${budgetItems.map((b) => `<li>${escapeHtml(b)}</li>`).join("")}</ul>
+            <ul class="ssd-detail-list">${budgetItems.map((b) => `<li><strong>${escapeHtml(b)}</strong></li>`).join("")}</ul>
           </div>`);
         } else {
           const paras = parsed.budget.split(/\n+/).map((p) => p.trim()).filter(Boolean);
           blocks.push(`<div class="ssd-detail-note-group">
             <span class="ssd-detail-block-title">${escapeHtml(label)}</span>
-            ${paras.map((p) => `<p style="margin:4px 0 0;">${escapeHtml(p)}</p>`).join("")}
+            ${paras.map((p) => `<p style="margin:4px 0 0;"><strong>${escapeHtml(p)}</strong></p>`).join("")}
           </div>`);
         }
       }
@@ -1365,7 +1398,7 @@
         const steps = splitNumberedSteps(parsed.howToApply);
         blocks.push(`<div class="ssd-detail-note-group">
           <span class="ssd-detail-block-title">How to Apply</span>
-          <ol class="ssd-detail-steps">${steps.map((s) => `<li>${escapeHtml(s)}</li>`).join("")}</ol>
+          <ol class="ssd-detail-steps">${steps.map((s) => `<li><strong>${escapeHtml(s)}</strong></li>`).join("")}</ol>
         </div>`);
       }
       const infoText = parsed.forMoreInfo
@@ -1373,7 +1406,7 @@
         : "Use the Visit Official Portal button below for full guidelines and application forms.";
       blocks.push(`<div class="ssd-detail-note-group">
         <span class="ssd-detail-block-title">For More Information</span>
-        <div>${escapeHtml(infoText)}</div>
+        <div><strong>${escapeHtml(infoText)}</strong></div>
       </div>`);
       return blocks.join("");
     }
@@ -1589,7 +1622,7 @@
         const rows = [];
         const fundingInfo = formatFieldList(item.funding || item.badge || item.award || item.benefits);
         const notesHtml = renderStructuredNotesHtml(item, category);
-        if (fundingInfo) rows.push(`<div class="ssd-detail-row"><strong>Funding, Prizes &amp; Benefits</strong><span>${escapeHtml(fundingInfo)}</span></div>`);
+        if (fundingInfo) rows.push(`<div class="ssd-detail-row"><span class="ssd-detail-block-title">Funding, Prizes &amp; Benefits</span><strong>${escapeHtml(fundingInfo)}</strong></div>`);
         if (notesHtml) rows.push(`<div class="ssd-detail-row">${notesHtml}</div>`);
         if (rows.length) return `<div class="ssd-detail-sections">${rows.join("")}</div>`;
       }
@@ -1600,17 +1633,17 @@
       const tracksInfo = formatFieldList(item.tracks || item.themes || item.topics || item.focusAreas || item.eligibleDegrees);
       const eligibilityInfo = formatFieldList(item.eligibility || item.requirements || item.whoCanApply || item.criteria);
       const notesInfo = formatFieldList(item.notes || item.tips || item.deadlineNotes || item.applicationNotes);
-      if (organizer) rows.push(`<div class="ssd-detail-row"><strong>Organizer / Host</strong><span>${escapeHtml(organizer)}</span></div>`);
-      if (formatInfo) rows.push(`<div class="ssd-detail-row"><strong>Format &amp; Setting</strong><span>${escapeHtml(formatInfo)}</span></div>`);
-      if (fundingInfo) rows.push(`<div class="ssd-detail-row"><strong>Funding, Prizes &amp; Benefits</strong><span>${escapeHtml(fundingInfo)}</span></div>`);
-      if (tracksInfo) rows.push(`<div class="ssd-detail-row"><strong>Focus Areas &amp; Tracks</strong><span>${escapeHtml(tracksInfo)}</span></div>`);
-      if (eligibilityInfo) rows.push(`<div class="ssd-detail-row"><strong>Eligibility &amp; Requirements</strong><span>${escapeHtml(eligibilityInfo)}</span></div>`);
-      if (notesInfo) rows.push(`<div class="ssd-detail-row"><strong>Important Notes</strong><span>${escapeHtml(stripUrls(notesInfo))}</span></div>`);
+      if (organizer) rows.push(`<div class="ssd-detail-row"><span class="ssd-detail-block-title">Organizer / Host</span><strong>${escapeHtml(organizer)}</strong></div>`);
+      if (formatInfo) rows.push(`<div class="ssd-detail-row"><span class="ssd-detail-block-title">Format &amp; Setting</span><strong>${escapeHtml(formatInfo)}</strong></div>`);
+      if (fundingInfo) rows.push(`<div class="ssd-detail-row"><span class="ssd-detail-block-title">Funding, Prizes &amp; Benefits</span><strong>${escapeHtml(fundingInfo)}</strong></div>`);
+      if (tracksInfo) rows.push(`<div class="ssd-detail-row"><span class="ssd-detail-block-title">Focus Areas &amp; Tracks</span><strong>${escapeHtml(tracksInfo)}</strong></div>`);
+      if (eligibilityInfo) rows.push(`<div class="ssd-detail-row"><span class="ssd-detail-block-title">Eligibility &amp; Requirements</span><strong>${escapeHtml(eligibilityInfo)}</strong></div>`);
+      if (notesInfo) rows.push(`<div class="ssd-detail-row"><span class="ssd-detail-block-title">Important Notes</span><strong>${escapeHtml(stripUrls(notesInfo))}</strong></div>`);
       if (!rows.length) {
         const fallbackText = category === "Competitions"
           ? "Open to student and early-career innovators aligned with sustainability tracks. Review team size, pitch/proposal deliverables, and judging rubrics on the official portal before submitting."
           : "Open to students, researchers, and practitioners in sustainability fields. Confirm registration tiers, travel/fellowship support, and abstract or session deadlines on the official portal.";
-        rows.push(`<div class="ssd-detail-row"><strong>Overview &amp; Next Steps</strong><span>${escapeHtml(fallbackText)}</span></div>`);
+        rows.push(`<div class="ssd-detail-row"><span class="ssd-detail-block-title">Overview &amp; Next Steps</span><strong>${escapeHtml(fallbackText)}</strong></div>`);
       }
       return `<div class="ssd-detail-sections">${rows.join("")}</div>`;
     }
