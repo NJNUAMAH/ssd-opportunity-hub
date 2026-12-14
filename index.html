@@ -189,14 +189,10 @@
 
     /* Water-Refracted Hero Search Capsule with UESD Green CTA */
     .hero-search-bar {
-      background: linear-gradient(
-        135deg,
-        rgba(255, 255, 255, 0.28) 0%,
-        rgba(235, 247, 239, 0.12) 100%
-      ) !important;
-      backdrop-filter: var(--water-refract) !important;
-      -webkit-backdrop-filter: var(--water-refract) !important;
-      box-shadow: 0 18px 40px rgba(6, 26, 14, 0.24) !important;
+      background: rgba(255, 255, 255, 0.22) !important;
+      backdrop-filter: blur(12px) saturate(125%) !important;
+      -webkit-backdrop-filter: blur(12px) saturate(125%) !important;
+      box-shadow: none !important;
     }
 
     .hero-search-bar input {
@@ -214,9 +210,9 @@
     }
 
     .hero-search-btn {
-      background: linear-gradient(135deg, var(--uesd-green) 0%, var(--uesd-green-dark) 100%) !important;
+      background: var(--uesd-green) !important;
       color: #ffffff !important;
-      box-shadow: 0 8px 20px rgba(6, 38, 19, 0.32) !important;
+      box-shadow: none !important;
     }
 
     .hero-search-btn:hover {
@@ -253,7 +249,7 @@
       backdrop-filter: var(--water-refract) !important;
       -webkit-backdrop-filter: var(--water-refract) !important;
       color: var(--water-ink) !important;
-      box-shadow: 0 12px 28px rgba(6, 38, 19, 0.10) !important;
+      box-shadow: 0 10px 24px rgba(6, 38, 19, 0.08) !important;
     }
 
     .category-dock .cat-label {
@@ -310,7 +306,13 @@
       transform: translateX(0) scaleX(0) !important;
     }
 
-    /* Hide Liquid Lens & Specular Overlays to Eliminate Shape Outlines */
+    /* Hide Liquid Lens, Pseudo-Element Rims & Specular Overlays */
+    .hero-search-bar::before,
+    .hero-search-bar::after,
+    .hero-search-btn::before,
+    .hero-search-btn::after,
+    .category-dock::before,
+    .category-dock::after,
     .category-dock .ssd-liquid-lens,
     .welcome-glass-banner::after,
     .compact-hub-card::after,
