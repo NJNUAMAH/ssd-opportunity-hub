@@ -16,31 +16,31 @@
       color-scheme: light only !important;
       forced-color-adjust: none;
       --water-bg-base: #dff4f0;
-      --water-ink: #06211c;
-      --water-ink-soft: rgba(6, 33, 28, 0.84);
-      --water-accent: #056651;
+      --water-ink: #041b17;
+      --water-ink-soft: rgba(4, 27, 23, 0.9);
+      --water-accent: #045443;
       --water-film: linear-gradient(
         145deg,
-        rgba(255, 255, 255, 0.24) 0%,
-        rgba(235, 252, 250, 0.08) 48%,
-        rgba(186, 242, 236, 0.16) 100%
+        rgba(255, 255, 255, 0.34) 0%,
+        rgba(235, 252, 250, 0.16) 48%,
+        rgba(186, 242, 236, 0.24) 100%
       );
       --water-film-elevated: linear-gradient(
         155deg,
-        rgba(255, 255, 255, 0.34) 0%,
-        rgba(232, 252, 249, 0.14) 50%,
-        rgba(186, 242, 236, 0.22) 100%
+        rgba(255, 255, 255, 0.42) 0%,
+        rgba(232, 252, 249, 0.22) 50%,
+        rgba(186, 242, 236, 0.30) 100%
       );
       --water-droplet-pill: linear-gradient(
         180deg,
-        rgba(255, 255, 255, 0.46) 0%,
-        rgba(224, 250, 246, 0.12) 60%,
-        rgba(165, 243, 252, 0.22) 100%
+        rgba(255, 255, 255, 0.56) 0%,
+        rgba(224, 250, 246, 0.22) 60%,
+        rgba(165, 243, 252, 0.30) 100%
       );
       --water-deep-tint: linear-gradient(
         145deg,
-        rgba(8, 44, 38, 0.24) 0%,
-        rgba(6, 30, 28, 0.14) 100%
+        rgba(5, 34, 29, 0.52) 0%,
+        rgba(4, 24, 22, 0.38) 100%
       );
       --water-refract: blur(8px) saturate(165%) contrast(1.06) brightness(1.03);
       --water-refract-modal: blur(14px) saturate(175%) contrast(1.05) brightness(1.02);
@@ -73,7 +73,7 @@
 
     /* Global borderless surface reset */
     :is(
-      .navbar, .navbar .nav-links button, .hero-eyebrow, .hero-search-bar,
+      .navbar, .navbar .nav-links button, .hero-search-bar,
       .hero-search-btn, .category-dock, .category-dock .cat-tile,
       .welcome-glass-banner, .compact-hub-card, .resource-panel,
       .crafted-split, .opp-card, .guide-glass-tile, .resource-card,
@@ -90,7 +90,7 @@
       outline: none !important;
     }
 
-    /* Top bar: clean hover/focus/active/selection without yellow box */
+    /* Top bar: clean hover/focus/active/selection without yellow box + crisp text */
     .navbar,
     .navbar * {
       --accent: transparent;
@@ -98,14 +98,21 @@
       -webkit-tap-highlight-color: transparent;
     }
 
+    .navbar .brand-text,
+    .navbar .nav-links button.nav-link-btn {
+      color: #ffffff !important;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.42);
+      font-weight: 700;
+    }
+
     .navbar .nav-links button.nav-link-btn {
       background: transparent !important;
-      color: inherit;
       font: inherit;
       padding: 8px 14px;
       border-radius: 999px;
       cursor: pointer;
       box-shadow: none !important;
+      transition: background 140ms ease, color 140ms ease;
     }
 
     .navbar .nav-links button.nav-link-btn:hover,
@@ -113,11 +120,10 @@
     .navbar .nav-links button.nav-link-btn:focus-visible,
     .navbar .nav-links button.nav-link-btn:active,
     .navbar .nav-links button.nav-link-btn.active-link {
-      background: rgba(255, 255, 255, 0.16) !important;
+      background: rgba(255, 255, 255, 0.20) !important;
+      color: #ffffff !important;
       box-shadow: none !important;
       outline: none !important;
-      backdrop-filter: blur(6px) !important;
-      -webkit-backdrop-filter: blur(6px) !important;
     }
 
     .navbar :is(a, button, .nav-link-btn, .nav-cta)::selection,
@@ -129,13 +135,13 @@
     .modal-close-btn {
       border: none;
       outline: none;
-      background: rgba(255, 255, 255, 0.45);
+      background: rgba(255, 255, 255, 0.65);
       width: 32px;
       height: 32px;
       border-radius: 50%;
       cursor: pointer;
       font-weight: 700;
-      color: #0b2224;
+      color: #041b17;
       flex: 0 0 auto;
     }
 
@@ -158,24 +164,39 @@
       background: var(--water-deep-tint) !important;
       backdrop-filter: var(--water-refract) !important;
       -webkit-backdrop-filter: var(--water-refract) !important;
-      box-shadow: inset 0 -6px 14px rgba(56, 189, 248, 0.14), 0 12px 30px rgba(4, 24, 22, 0.18) !important;
+      box-shadow: inset 0 -6px 14px rgba(56, 189, 248, 0.14), 0 12px 30px rgba(4, 24, 22, 0.24) !important;
       border-radius: 999px !important;
     }
 
     .navbar a, .navbar button { pointer-events: auto !important; cursor: pointer !important; }
 
+    /* Plain, unboxed eyebrow text (no pill/shape behind School of Sustainable Development) */
     .hero-eyebrow {
-      background: rgba(255, 255, 255, 0.16) !important;
-      backdrop-filter: var(--water-refract) !important;
-      -webkit-backdrop-filter: var(--water-refract) !important;
-      box-shadow: 0 8px 22px rgba(4, 24, 22, 0.16) !important;
+      background: transparent !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      box-shadow: none !important;
+      border: none !important;
+      padding: 0 !important;
+      border-radius: 0 !important;
+      color: #fef08a !important;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
+    }
+
+    .hero-title,
+    .hero-subtitle {
+      color: #ffffff !important;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.55);
     }
 
     .hero-search-bar {
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.24) 0%, rgba(224, 252, 248, 0.10) 100%) !important;
+      background: linear-gradient(135deg, rgba(6, 28, 25, 0.56) 0%, rgba(10, 48, 43, 0.42) 100%) !important;
       backdrop-filter: var(--water-refract) !important;
       -webkit-backdrop-filter: var(--water-refract) !important;
-      box-shadow: inset 0 -6px 14px rgba(56, 189, 248, 0.16), 0 16px 38px rgba(4, 24, 22, 0.20) !important;
+      box-shadow: inset 0 -6px 14px rgba(56, 189, 248, 0.16), 0 16px 38px rgba(4, 24, 22, 0.24) !important;
     }
 
     .hero-search-bar input {
@@ -206,8 +227,8 @@
       box-shadow: var(--water-shadow) !important;
     }
 
-    .category-dock .cat-label { color: var(--water-ink) !important; text-shadow: 0 1px 0 rgba(255, 255, 255, 0.65); }
-    .category-dock .cat-count { color: var(--water-accent) !important; }
+    .category-dock .cat-label { color: #041b17 !important; font-weight: 700; text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85); }
+    .category-dock .cat-count { color: #045443 !important; font-weight: 700; }
 
     .category-dock .cat-tile,
     .category-dock .cat-tile * {
@@ -297,7 +318,7 @@
     }
 
     :is(.disclosure-toolbar, .ethics-box, .stat-card-mini) {
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.24) 0%, rgba(224, 250, 246, 0.10) 100%) !important;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.42) 0%, rgba(224, 250, 246, 0.22) 100%) !important;
       backdrop-filter: var(--water-refract) !important;
       -webkit-backdrop-filter: var(--water-refract) !important;
       box-shadow: 0 8px 20px rgba(4, 36, 32, 0.06) !important;
@@ -317,7 +338,7 @@
 
     :is(.search-results-dropdown, .search-popup, .hero-search-results, #searchPopup, #searchResults, #searchDropdown, [id*="searchPopup"], [id*="searchResults"], [class*="search-dropdown"], [class*="search-popup"]) {
       z-index: 12700 !important;
-      background: linear-gradient(155deg, rgba(255, 255, 255, 0.44) 0%, rgba(232, 252, 249, 0.24) 100%) !important;
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.72) 0%, rgba(232, 252, 249, 0.56) 100%) !important;
       backdrop-filter: var(--water-refract-modal) !important;
       -webkit-backdrop-filter: var(--water-refract-modal) !important;
       border: none !important;
@@ -328,14 +349,14 @@
     .floating-chat-wrap, #chatPanel { z-index: 11000 !important; }
 
     #chatPanel {
-      background: linear-gradient(160deg, rgba(255, 255, 255, 0.38) 0%, rgba(232, 252, 249, 0.18) 52%, rgba(186, 242, 236, 0.28) 100%) !important;
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.72) 0%, rgba(232, 252, 249, 0.56) 52%, rgba(186, 242, 236, 0.64) 100%) !important;
       backdrop-filter: var(--water-refract-modal) !important;
       -webkit-backdrop-filter: var(--water-refract-modal) !important;
       box-shadow: inset 6px 0 16px rgba(56, 189, 248, 0.16), inset -6px 0 16px rgba(45, 212, 191, 0.14), 0 24px 58px rgba(4, 32, 28, 0.20) !important;
     }
 
     #chatPanel :is(.chip-btn, .panel-input-form) {
-      background: rgba(255, 255, 255, 0.34) !important;
+      background: rgba(255, 255, 255, 0.65) !important;
       backdrop-filter: blur(8px) saturate(170%) !important;
       -webkit-backdrop-filter: blur(8px) saturate(170%) !important;
       box-shadow: 0 4px 12px rgba(4, 32, 28, 0.06) !important;
@@ -364,10 +385,10 @@
     @media (max-width: 640px) { #oppGrid { grid-template-columns: 1fr; } }
 
     .ssd-fallback-card {
-      --card-bg-a: rgba(255, 255, 255, 0.26);
-      --card-bg-b: rgba(214, 248, 242, 0.12);
-      --card-ink: #06211c;
-      --card-accent: #056651;
+      --card-bg-a: rgba(255, 255, 255, 0.44);
+      --card-bg-b: rgba(214, 248, 242, 0.26);
+      --card-ink: #041b17;
+      --card-accent: #045443;
       position: relative;
       overflow: hidden;
       background: linear-gradient(150deg, var(--card-bg-a) 0%, var(--card-bg-b) 100%) !important;
@@ -387,7 +408,7 @@
       margin: 0;
       font-size: 0.88rem;
       color: var(--card-ink);
-      opacity: 0.88;
+      opacity: 0.94;
       line-height: 1.5;
       display: -webkit-box;
       -webkit-line-clamp: 4;
@@ -405,7 +426,7 @@
       gap: 12px;
     }
 
-    .ssd-fallback-meta-lines { display: flex; flex-direction: column; gap: 4px; font-size: 0.8rem; font-weight: 600; color: var(--card-accent); min-width: 0; }
+    .ssd-fallback-meta-lines { display: flex; flex-direction: column; gap: 4px; font-size: 0.8rem; font-weight: 700; color: var(--card-accent); min-width: 0; }
     .ssd-fallback-meta-line { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
     .ssd-detail-sections { display: grid; gap: 10px; margin-top: 2px; }
@@ -422,7 +443,7 @@
       justify-content: center;
       padding: 18px;
       z-index: 12000 !important;
-      background: rgba(6, 26, 24, 0.20);
+      background: rgba(6, 26, 24, 0.28);
       backdrop-filter: blur(8px) saturate(145%);
       -webkit-backdrop-filter: blur(8px) saturate(145%);
     }
@@ -436,7 +457,7 @@
       --pic-cta-a: 11, 122, 117;
       --pic-cta-b: 75, 58, 122;
       --pic-cta-ink: #ffffff;
-      --pic-ink: #0b2224;
+      --pic-ink: #041b17;
       position: relative;
       isolation: isolate;
       display: flex;
@@ -450,9 +471,9 @@
       scrollbar-width: none;
       border-radius: 30px !important;
       background:
-        radial-gradient(120% 70% at 14% 0%, rgba(255, 255, 255, 0.42) 0%, rgba(var(--pic-dominant), 0.34) 48%, transparent 74%),
-        radial-gradient(110% 70% at 88% 12%, rgba(var(--pic-secondary), 0.36) 0%, transparent 68%),
-        linear-gradient(165deg, rgba(var(--pic-dominant), 0.48) 0%, rgba(var(--pic-secondary), 0.54) 100%) !important;
+        radial-gradient(120% 70% at 14% 0%, rgba(255, 255, 255, 0.72) 0%, rgba(var(--pic-dominant), 0.62) 48%, transparent 74%),
+        radial-gradient(110% 70% at 88% 12%, rgba(var(--pic-secondary), 0.64) 0%, transparent 68%),
+        linear-gradient(165deg, rgba(var(--pic-dominant), 0.78) 0%, rgba(var(--pic-secondary), 0.84) 100%) !important;
       backdrop-filter: var(--water-refract-modal) !important;
       -webkit-backdrop-filter: var(--water-refract-modal) !important;
       box-shadow: inset 0 -10px 22px rgba(var(--pic-line-rgb), 0.12), 0 28px 72px rgba(6, 22, 24, 0.24) !important;
@@ -475,7 +496,7 @@
     }
 
     .modal-backdrop .modal-card .modal-inner { position: relative; z-index: 1; flex: 1 0 auto; background: transparent !important; color: var(--pic-ink) !important; }
-    .modal-backdrop .modal-card .modal-inner :is(h3, p, li, div, .draft-pre) { color: var(--pic-ink) !important; text-shadow: 0 1px 0 rgba(255, 255, 255, 0.45); }
+    .modal-backdrop .modal-card .modal-inner :is(h3, p, li, div, .draft-pre) { color: var(--pic-ink) !important; text-shadow: 0 1px 0 rgba(255, 255, 255, 0.65); }
 
     .modal-backdrop .modal-card :is(.ssd-detail-meta, .ssd-detail-row, .ssd-detail-note-group, .draft-pre) {
       display: flex;
@@ -496,14 +517,14 @@
     .modal-backdrop .modal-card .draft-pre { max-height: 44vh; overflow-y: auto; white-space: pre-wrap; padding: 14px 0 !important; }
 
     .modal-backdrop .modal-card :is(.res-badge, #mSchool) {
-      background: rgba(255, 255, 255, 0.42) !important;
+      background: rgba(255, 255, 255, 0.72) !important;
       backdrop-filter: blur(6px) !important;
       -webkit-backdrop-filter: blur(6px) !important;
       color: rgb(var(--pic-line-rgb, 11, 122, 117)) !important;
     }
 
     .modal-backdrop .modal-card .btn-outline-uesd {
-      background: rgba(255, 255, 255, 0.36) !important;
+      background: rgba(255, 255, 255, 0.66) !important;
       backdrop-filter: blur(8px) !important;
       -webkit-backdrop-filter: blur(8px) !important;
       color: var(--pic-ink) !important;
@@ -558,7 +579,7 @@
             <line x1="3" y1="18" x2="21" y2="18"></line>
           </svg>
         </button>
-        <a href="#" class="brand" onclick="collapseAllSections(); closeMobileNav();">
+        <a href="#" class="brand" data-nav-action="home">
           <span class="brand-logo-wrap">
             <img src="./images/logo.png?v=8" alt="SSD Opportunity Hub Crest" onerror="this.onerror=null;this.src='./images/campus-uesd.jpeg';" />
           </span>
@@ -572,11 +593,11 @@
         </svg>
       </button>
       <div class="nav-links" id="navLinksMenu">
-        <button type="button" class="nav-link-btn active-link" onclick="collapseAllSections(); closeMobileNav();">Home</button>
-        <button type="button" class="nav-link-btn" onclick="toggleDisclosure('eventsDisclosure', true); closeMobileNav();">Events</button>
-        <button type="button" class="nav-link-btn" onclick="toggleDisclosure('resourceDisclosure', true); closeMobileNav();">Resource Center</button>
-        <button type="button" class="nav-link-btn" onclick="toggleDisclosure('aboutDisclosure', true); closeMobileNav();">About</button>
-        <button type="button" class="nav-link-btn nav-cta" onclick="openSubmitOpportunityModal(); closeMobileNav();">+ Submit an Opportunity</button>
+        <button type="button" class="nav-link-btn active-link" data-nav-action="home">Home</button>
+        <button type="button" class="nav-link-btn" data-nav-action="disclosure" data-target="eventsDisclosure">Events</button>
+        <button type="button" class="nav-link-btn" data-nav-action="disclosure" data-target="resourceDisclosure">Resource Center</button>
+        <button type="button" class="nav-link-btn" data-nav-action="disclosure" data-target="aboutDisclosure">About</button>
+        <button type="button" class="nav-link-btn nav-cta" data-nav-action="submit">+ Submit an Opportunity</button>
       </div>
     </nav>
 
@@ -662,7 +683,7 @@
           <p>Learn about our mission for School of Sustainable Development students and alumni, speaker series, and direct contact details.</p>
         </div>
         <div>
-          <button type="button" class="btn-details" id="aboutToggleBtn" onclick="toggleDisclosure('aboutDisclosure')">Read About the Hub ↓</button>
+          <button type="button" class="btn-details" id="aboutToggleBtn" onclick="toggleDisclosure('aboutDisclosure', true)">Read About the Hub ↓</button>
         </div>
       </div>
       <div class="compact-hub-card">
@@ -672,7 +693,7 @@
           <p>Speaker series, application clinics, live webinars, and scholarship success stories from SSD seniors and alumni.</p>
         </div>
         <div>
-          <button type="button" class="btn-details" id="eventsToggleBtn" onclick="toggleDisclosure('eventsDisclosure')">Open Events ↓</button>
+          <button type="button" class="btn-details" id="eventsToggleBtn" onclick="toggleDisclosure('eventsDisclosure', true)">Open Events ↓</button>
         </div>
       </div>
     </div>
@@ -978,6 +999,11 @@
     let lockResourceOpen = false;
     let lastDetailTriggerTs = 0;
 
+    function setActiveNavItem(el) {
+      document.querySelectorAll(".navbar .nav-link-btn").forEach((btn) => btn.classList.remove("active-link"));
+      if (el && el.classList?.contains("nav-link-btn")) el.classList.add("active-link");
+    }
+
     function getDataPools() {
       const s = Array.isArray(window.SCHOLARSHIP_ITEMS) ? window.SCHOLARSHIP_ITEMS : (typeof SCHOLARSHIP_ITEMS !== "undefined" ? SCHOLARSHIP_ITEMS : []);
       const c = Array.isArray(window.COMPETITION_ITEMS) ? window.COMPETITION_ITEMS
@@ -1158,14 +1184,8 @@
         tile.style.removeProperty("background");
         tile.style.removeProperty("box-shadow");
         tile.style.removeProperty("transform");
-        if (document.activeElement === tile) tile.blur();
       });
       hideStrayDockIndicators();
-    }
-
-    function sweepDockClear() {
-      clearDockActiveState();
-      [40, 160, 320].forEach((ms) => setTimeout(clearDockActiveState, ms));
     }
 
     function isPanelVisible(panel) {
@@ -1374,7 +1394,7 @@
       if (typeof origHideOpportunities === "function") try { origHideOpportunities.apply(this, arguments); } catch (_) {}
       lockOppOpen = false;
       applyPanelOpenState(document.getElementById("opportunitiesDisclosure"), false);
-      sweepDockClear();
+      clearDockActiveState();
       scrollToTopIfNoPanelsOpen();
     };
 
@@ -1382,10 +1402,11 @@
     window.collapseAllSections = function () {
       lockOppOpen = false;
       lockResourceOpen = false;
-      applyPanelOpenState(document.getElementById("opportunitiesDisclosure"), false);
-      applyPanelOpenState(document.getElementById("resourceDisclosure"), false);
+      ["opportunitiesDisclosure", "eventsDisclosure", "resourceDisclosure", "aboutDisclosure"].forEach((id) => {
+        applyPanelOpenState(document.getElementById(id), false);
+      });
       if (typeof origCollapseAllSections === "function") try { origCollapseAllSections.apply(this, arguments); } catch (_) {}
-      sweepDockClear();
+      clearDockActiveState();
       scrollToTopIfNoPanelsOpen();
     };
 
@@ -1397,8 +1418,37 @@
       if (id === "opportunitiesDisclosure") lockOppOpen = nextOpen;
       if (typeof origToggleDisclosure === "function") try { origToggleDisclosure.apply(this, arguments); } catch (_) {}
       applyPanelOpenState(panel, nextOpen);
-      if (!nextOpen) { sweepDockClear(); scrollToTopIfNoPanelsOpen(); }
+      if (nextOpen && panel) {
+        panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      } else if (!nextOpen) {
+        clearDockActiveState();
+        scrollToTopIfNoPanelsOpen();
+      }
     };
+
+    // Single-click handler for top navbar items (avoids double-click / focus-blur issues)
+    document.addEventListener("click", function (e) {
+      const navEl = e.target.closest?.(".navbar [data-nav-action]");
+      if (!navEl) return;
+      e.preventDefault();
+      e.stopPropagation();
+      const action = navEl.getAttribute("data-nav-action");
+      if (action === "home") {
+        setActiveNavItem(document.querySelector('.navbar .nav-link-btn[data-nav-action="home"]'));
+        window.collapseAllSections();
+      } else if (action === "disclosure") {
+        const targetId = navEl.getAttribute("data-target");
+        setActiveNavItem(navEl);
+        window.toggleDisclosure(targetId, true, navEl);
+      } else if (action === "submit") {
+        if (typeof window.openSubmitOpportunityModal === "function") {
+          window.openSubmitOpportunityModal();
+        } else {
+          forceShowModal(document.getElementById("submitOpportunityModal"));
+        }
+      }
+      if (typeof window.closeMobileNav === "function") window.closeMobileNav();
+    }, true);
 
     function renderFallbackGrid(cat) {
       const grid = document.getElementById("oppGrid");
@@ -1614,7 +1664,7 @@
       el.style.setProperty("--pic-cta-a", `${ctaA.r}, ${ctaA.g}, ${ctaA.b}`);
       el.style.setProperty("--pic-cta-b", `${ctaB.r}, ${ctaB.g}, ${ctaB.b}`);
       el.style.setProperty("--pic-cta-ink", (relativeLuminance(ctaA) * 0.6 + relativeLuminance(ctaB) * 0.4) > 0.22 ? "#0d1b1e" : "#ffffff");
-      el.style.setProperty("--pic-ink", isLight ? "#0b2224" : "#f4faf8");
+      el.style.setProperty("--pic-ink", isLight ? "#041b17" : "#f4faf8");
     }
     function syncModalPalette(card) {
       if (!card) return;
@@ -1629,10 +1679,10 @@
         const src = card.getAttribute("data-img-src") || img?.currentSrc || img?.getAttribute("src") || "";
         sampleImagePalette(src, img).then((pal) => {
           const isLight = relativeLuminance(pal.dominant) > 0.35;
-          card.style.setProperty("--card-bg-a", `rgba(${pal.dominant.r}, ${pal.dominant.g}, ${pal.dominant.b}, 0.28)`);
-          card.style.setProperty("--card-bg-b", `rgba(${pal.secondary.r}, ${pal.secondary.g}, ${pal.secondary.b}, 0.14)`);
+          card.style.setProperty("--card-bg-a", `rgba(${pal.dominant.r}, ${pal.dominant.g}, ${pal.dominant.b}, 0.44)`);
+          card.style.setProperty("--card-bg-b", `rgba(${pal.secondary.r}, ${pal.secondary.g}, ${pal.secondary.b}, 0.26)`);
           card.style.setProperty("--card-accent", toHex(pal.accent));
-          card.style.setProperty("--card-ink", isLight ? "#06211c" : "#f4faf8");
+          card.style.setProperty("--card-ink", isLight ? "#041b17" : "#f4faf8");
         });
       });
     }
