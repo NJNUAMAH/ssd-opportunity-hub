@@ -16,7 +16,7 @@
       color-scheme: light only !important;
       forced-color-adjust: none;
 
-      /* Refined UESD Institutional Palette (Richer Forest Green, Antique Gold & Sage Mist) */
+      /* Refined UESD Institutional Palette */
       --uesd-green: #0b3d20;
       --uesd-green-dark: #062613;
       --uesd-green-mid: #14542f;
@@ -24,38 +24,38 @@
       --uesd-gold-deep: #8b5e08;
       --uesd-gold-soft: #ead6a2;
 
-      /* Liquid Water Surface Tokens */
+      /* Watery Glass Surface Tokens (Low-Alpha Refraction, No Harsh Borders) */
       --water-bg-base: #eaf2ec;
       --water-ink: #061d10;
       --water-ink-soft: rgba(6, 29, 16, 0.82);
       --water-accent: var(--uesd-green);
 
-      /* Clear Liquid Water Films (Slightly Richer Tone, Zero Edge Outlines) */
       --water-film: linear-gradient(
-        150deg,
-        rgba(232, 243, 236, 0.72) 0%,
-        rgba(218, 235, 224, 0.56) 55%,
-        rgba(238, 232, 214, 0.46) 100%
+        155deg,
+        rgba(255, 255, 255, 0.36) 0%,
+        rgba(216, 237, 224, 0.20) 58%,
+        rgba(241, 231, 202, 0.16) 100%
       );
       --water-film-elevated: linear-gradient(
-        155deg,
-        rgba(238, 246, 241, 0.82) 0%,
-        rgba(222, 238, 228, 0.64) 55%,
-        rgba(240, 234, 216, 0.52) 100%
+        160deg,
+        rgba(255, 255, 255, 0.38) 0%,
+        rgba(214, 238, 224, 0.22) 52%,
+        rgba(244, 232, 198, 0.18) 100%
       );
       --water-droplet-pill: linear-gradient(
         180deg,
-        rgba(235, 245, 238, 0.86) 0%,
-        rgba(210, 231, 218, 0.68) 100%
+        rgba(255, 255, 255, 0.52) 0%,
+        rgba(212, 235, 222, 0.28) 100%
       );
 
-      /* Optical Blur Without Inset "Shape Outline" Rings */
-      --water-refract: blur(12px) saturate(126%) contrast(1.03);
-      --water-refract-modal: blur(16px) saturate(128%) contrast(1.03);
-      --water-rim: none;
-      --water-rim-soft: none;
-      --water-shadow: 0 14px 32px rgba(6, 38, 19, 0.08);
-      --water-shadow-hover: 0 20px 42px rgba(6, 38, 19, 0.13);
+      --water-refract: blur(16px) saturate(148%) contrast(1.03);
+      --water-refract-modal: blur(18px) saturate(152%) contrast(1.03);
+      --water-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.55),
+        0 14px 34px rgba(6, 38, 19, 0.10);
+      --water-shadow-hover:
+        inset 0 1px 1px rgba(255, 255, 255, 0.72),
+        0 20px 44px rgba(6, 38, 19, 0.14);
     }
 
     html,
@@ -109,8 +109,8 @@
     }
 
     .glass-orb {
-      opacity: 0.32 !important;
-      filter: blur(46px) saturate(85%) !important;
+      opacity: 0.34 !important;
+      filter: blur(46px) saturate(92%) !important;
       pointer-events: none !important;
     }
 
@@ -189,10 +189,16 @@
 
     /* Water-Refracted Hero Search Capsule with UESD Green CTA */
     .hero-search-bar {
-      background: rgba(255, 255, 255, 0.22) !important;
-      backdrop-filter: blur(12px) saturate(125%) !important;
-      -webkit-backdrop-filter: blur(12px) saturate(125%) !important;
-      box-shadow: none !important;
+      background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.26) 0%,
+        rgba(220, 239, 227, 0.14) 100%
+      ) !important;
+      backdrop-filter: blur(14px) saturate(145%) !important;
+      -webkit-backdrop-filter: blur(14px) saturate(145%) !important;
+      box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.45),
+        0 10px 26px rgba(6, 26, 14, 0.18) !important;
     }
 
     .hero-search-bar input {
@@ -212,7 +218,7 @@
     .hero-search-btn {
       background: var(--uesd-green) !important;
       color: #ffffff !important;
-      box-shadow: none !important;
+      box-shadow: 0 6px 16px rgba(6, 38, 19, 0.22) !important;
     }
 
     .hero-search-btn:hover {
@@ -241,15 +247,18 @@
       forced-color-adjust: none;
     }
 
-    /* Liquid Water Category Dock (Zero Edge Outlines) */
+    /* Liquid Water Category Dock (Overflow Visible for Floating Lens) */
     .category-dock {
       position: relative !important;
-      overflow: hidden !important;
+      overflow: visible !important;
       background: var(--water-film-elevated) !important;
-      backdrop-filter: var(--water-refract) !important;
-      -webkit-backdrop-filter: var(--water-refract) !important;
+      backdrop-filter: blur(18px) saturate(155%) contrast(1.04) !important;
+      -webkit-backdrop-filter: blur(18px) saturate(155%) contrast(1.04) !important;
       color: var(--water-ink) !important;
-      box-shadow: 0 10px 24px rgba(6, 38, 19, 0.08) !important;
+      box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.65),
+        inset 0 -8px 18px rgba(11, 61, 32, 0.08),
+        0 14px 34px rgba(6, 38, 19, 0.12) !important;
     }
 
     .category-dock .cat-label {
@@ -270,34 +279,28 @@
       cursor: pointer !important;
     }
 
-    .category-dock .cat-tile,
-    .category-dock .cat-tile.active,
-    .category-dock .cat-tile.is-active,
-    .category-dock .cat-tile.selected,
-    .category-dock .cat-tile:hover,
-    .category-dock .cat-tile:focus,
-    .category-dock .cat-tile:focus-visible,
-    .category-dock .cat-tile.ssd-cleared,
-    .category-dock .cat-tile.ssd-cleared:hover,
-    .category-dock .cat-tile.ssd-cleared:focus,
-    .category-dock .cat-tile.ssd-cleared:focus-visible {
+    .category-dock .cat-tile {
       background: transparent !important;
-      background-color: transparent !important;
-      background-image: none !important;
-      box-shadow: none !important;
       border: none !important;
       outline: none !important;
-      transform: none !important;
+      box-shadow: none !important;
+      transition: transform 200ms ease, background 200ms ease !important;
+    }
+
+    .category-dock .cat-tile:hover,
+    .category-dock .cat-tile:focus-visible,
+    .category-dock .cat-tile.active,
+    .category-dock .cat-tile.is-active,
+    .category-dock .cat-tile.selected {
+      background: rgba(255, 255, 255, 0.16) !important;
+      border-radius: 999px !important;
+      transform: translateY(-1px) !important;
+      box-shadow: none !important;
     }
 
     .category-dock .cat-tile::before,
-    .category-dock .cat-tile::after,
-    .category-dock .cat-tile.ssd-cleared::before,
-    .category-dock .cat-tile.ssd-cleared::after {
-      opacity: 0 !important;
-      transform: scale(0) !important;
-      background: transparent !important;
-      box-shadow: none !important;
+    .category-dock .cat-tile::after {
+      display: none !important;
     }
 
     .category-dock .ssd-dock-indicator.ssd-hidden {
@@ -306,14 +309,42 @@
       transform: translateX(0) scaleX(0) !important;
     }
 
-    /* Hide Liquid Lens, Pseudo-Element Rims & Specular Overlays */
+    /* Sliding Liquid Bubble Lens inside Category Dock */
+    .category-dock .ssd-liquid-lens {
+      position: absolute !important;
+      top: 0;
+      left: 0;
+      z-index: 9999 !important;
+      display: block !important;
+      opacity: 0;
+      pointer-events: none !important;
+      border-radius: 999px !important;
+      background: radial-gradient(
+        120% 110% at 30% 20%,
+        rgba(255, 255, 255, 0.72) 0%,
+        rgba(219, 242, 228, 0.34) 55%,
+        rgba(11, 61, 32, 0.08) 100%
+      ) !important;
+      backdrop-filter: blur(10px) saturate(165%) brightness(1.06) !important;
+      -webkit-backdrop-filter: blur(10px) saturate(165%) brightness(1.06) !important;
+      box-shadow:
+        inset 0 1.5px 2px rgba(255, 255, 255, 0.85),
+        inset 0 -4px 10px rgba(11, 61, 32, 0.12),
+        0 8px 20px rgba(6, 38, 19, 0.12) !important;
+      transition:
+        transform 320ms cubic-bezier(0.22, 1.25, 0.36, 1),
+        width 320ms cubic-bezier(0.22, 1.25, 0.36, 1),
+        height 320ms cubic-bezier(0.22, 1.25, 0.36, 1),
+        opacity 200ms ease !important;
+    }
+
+    /* Hide stray pseudo-element rims on other elements */
     .hero-search-bar::before,
     .hero-search-bar::after,
     .hero-search-btn::before,
     .hero-search-btn::after,
     .category-dock::before,
     .category-dock::after,
-    .category-dock .ssd-liquid-lens,
     .welcome-glass-banner::after,
     .compact-hub-card::after,
     .opp-card::after,
@@ -381,12 +412,14 @@
     .stat-card-mini {
       background: linear-gradient(
         145deg,
-        rgba(232, 243, 236, 0.68) 0%,
-        rgba(218, 235, 224, 0.48) 100%
+        rgba(255, 255, 255, 0.34) 0%,
+        rgba(218, 235, 224, 0.18) 100%
       ) !important;
       backdrop-filter: var(--water-refract) !important;
       -webkit-backdrop-filter: var(--water-refract) !important;
-      box-shadow: 0 8px 20px rgba(6, 38, 19, 0.06) !important;
+      box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.45),
+        0 8px 20px rgba(6, 38, 19, 0.06) !important;
     }
 
     .stat-card-mini strong,
@@ -404,9 +437,11 @@
     .hide-panel-btn,
     .event-pill-btn:not(.active) {
       background: var(--water-droplet-pill) !important;
-      backdrop-filter: blur(8px) saturate(120%) !important;
-      -webkit-backdrop-filter: blur(8px) saturate(120%) !important;
-      box-shadow: 0 6px 16px rgba(6, 38, 19, 0.08) !important;
+      backdrop-filter: blur(8px) saturate(125%) !important;
+      -webkit-backdrop-filter: blur(8px) saturate(125%) !important;
+      box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.6),
+        0 6px 16px rgba(6, 38, 19, 0.08) !important;
       color: var(--uesd-green) !important;
       font-weight: 700 !important;
     }
@@ -468,8 +503,8 @@
       z-index: 2;
       background: linear-gradient(
         155deg,
-        rgba(232, 243, 236, 0.85) 0%,
-        rgba(212, 232, 220, 0.72) 100%
+        rgba(255, 255, 255, 0.55) 0%,
+        rgba(212, 232, 220, 0.38) 100%
       ) !important;
       color: var(--water-ink) !important;
       backdrop-filter: var(--water-refract) !important;
@@ -499,8 +534,8 @@
       background-color: transparent !important;
       background-image: linear-gradient(
         180deg,
-        rgba(234, 242, 236, 0.45) 0%,
-        rgba(218, 235, 224, 0.55) 100%
+        rgba(255, 255, 255, 0.16) 0%,
+        rgba(218, 235, 224, 0.24) 100%
       ) !important;
     }
 
@@ -509,7 +544,7 @@
     #chatPanel .chat-messages .bot-msg,
     #chatPanel .chat-messages .assistant-msg,
     #chatPanel .chat-messages [class*="message"] {
-      background: rgba(238, 246, 241, 0.86) !important;
+      background: rgba(255, 255, 255, 0.58) !important;
       backdrop-filter: var(--water-refract) !important;
       -webkit-backdrop-filter: var(--water-refract) !important;
       color: var(--water-ink) !important;
@@ -519,7 +554,7 @@
     #chatPanel .quick-chips {
       position: relative;
       z-index: 2;
-      background: rgba(222, 238, 228, 0.65) !important;
+      background: rgba(222, 238, 228, 0.35) !important;
       backdrop-filter: var(--water-refract) !important;
       -webkit-backdrop-filter: var(--water-refract) !important;
     }
@@ -536,7 +571,7 @@
     #chatPanel .panel-input-form {
       position: relative;
       z-index: 2;
-      background: rgba(218, 235, 224, 0.72) !important;
+      background: rgba(218, 235, 224, 0.42) !important;
       backdrop-filter: var(--water-refract) !important;
       -webkit-backdrop-filter: var(--water-refract) !important;
     }
@@ -568,9 +603,9 @@
       background:
         radial-gradient(900px 360px at 18% 12%, rgba(11, 61, 32, 0.18) 0%, transparent 65%),
         radial-gradient(820px 340px at 84% 20%, rgba(179, 125, 18, 0.15) 0%, transparent 66%),
-        linear-gradient(180deg, rgba(234, 242, 236, 0.56) 0%, rgba(206, 228, 214, 0.82) 100%) !important;
-      backdrop-filter: blur(18px) saturate(122%) contrast(1.03) !important;
-      -webkit-backdrop-filter: blur(18px) saturate(122%) contrast(1.03) !important;
+        linear-gradient(180deg, rgba(234, 242, 236, 0.42) 0%, rgba(206, 228, 214, 0.68) 100%) !important;
+      backdrop-filter: blur(18px) saturate(135%) contrast(1.03) !important;
+      -webkit-backdrop-filter: blur(18px) saturate(135%) contrast(1.03) !important;
       border-top: none !important;
     }
 
@@ -591,11 +626,13 @@
 
     footer.liquid-forest-footer .footer-direct-copy {
       background: var(--water-film-elevated) !important;
-      backdrop-filter: blur(16px) saturate(126%) !important;
-      -webkit-backdrop-filter: blur(16px) saturate(126%) !important;
+      backdrop-filter: blur(16px) saturate(142%) !important;
+      -webkit-backdrop-filter: blur(16px) saturate(142%) !important;
       border-radius: 28px !important;
       padding: 26px 30px !important;
-      box-shadow: 0 18px 42px rgba(6, 38, 19, 0.10) !important;
+      box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.55),
+        0 18px 42px rgba(6, 38, 19, 0.10) !important;
     }
 
     footer.liquid-forest-footer .footer-glass-heading {
@@ -619,18 +656,20 @@
     footer.liquid-forest-footer .footer-bottom-copyright {
       background: var(--water-droplet-pill) !important;
       color: var(--uesd-green-dark) !important;
-      backdrop-filter: blur(12px) saturate(126%) !important;
-      -webkit-backdrop-filter: blur(12px) saturate(126%) !important;
+      backdrop-filter: blur(12px) saturate(135%) !important;
+      -webkit-backdrop-filter: blur(12px) saturate(135%) !important;
       box-shadow: 0 8px 20px rgba(6, 38, 19, 0.08) !important;
     }
 
-    /* UESD Gold-Infused Liquid Water Droplet Chat Launcher (No Shape Outlines) */
+    /* UESD Gold-Infused Liquid Water Droplet Chat Launcher */
     .yellow-bubble-btn,
     .yellow-bubble-btn.is-refracting {
-      background: linear-gradient(145deg, #f3e4bc 0%, #dfeedd 100%) !important;
-      backdrop-filter: blur(12px) saturate(128%) !important;
-      -webkit-backdrop-filter: blur(12px) saturate(128%) !important;
-      box-shadow: 0 12px 26px rgba(6, 38, 19, 0.18) !important;
+      background: linear-gradient(145deg, rgba(243, 228, 188, 0.88) 0%, rgba(223, 238, 221, 0.82) 100%) !important;
+      backdrop-filter: blur(12px) saturate(135%) !important;
+      -webkit-backdrop-filter: blur(12px) saturate(135%) !important;
+      box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.72),
+        0 12px 26px rgba(6, 38, 19, 0.18) !important;
       transform-origin: center;
       will-change: transform, box-shadow;
       transition: box-shadow 220ms ease, filter 220ms ease;
@@ -677,8 +716,8 @@
     }
 
     .ssd-fallback-card {
-      --card-bg-a: rgba(232, 243, 236, 0.72);
-      --card-bg-b: rgba(218, 235, 224, 0.56);
+      --card-bg-a: rgba(255, 255, 255, 0.36);
+      --card-bg-b: rgba(216, 237, 224, 0.20);
       --card-ink: #061d10;
       --card-accent: #0b3d20;
       position: relative;
@@ -818,12 +857,14 @@
       scrollbar-width: none;
       border-radius: 30px !important;
       background:
-        radial-gradient(120% 70% at 14% 0%, rgba(255, 255, 255, 0.56) 0%, rgba(var(--pic-dominant), 0.56) 48%, transparent 74%),
-        radial-gradient(110% 70% at 88% 12%, rgba(var(--pic-secondary), 0.58) 0%, transparent 68%),
-        linear-gradient(165deg, rgba(var(--pic-dominant), 0.78) 0%, rgba(var(--pic-secondary), 0.84) 100%) !important;
+        radial-gradient(120% 70% at 14% 0%, rgba(255, 255, 255, 0.56) 0%, rgba(var(--pic-dominant), 0.52) 48%, transparent 74%),
+        radial-gradient(110% 70% at 88% 12%, rgba(var(--pic-secondary), 0.54) 0%, transparent 68%),
+        linear-gradient(165deg, rgba(var(--pic-dominant), 0.68) 0%, rgba(var(--pic-secondary), 0.74) 100%) !important;
       backdrop-filter: var(--water-refract-modal) !important;
       -webkit-backdrop-filter: var(--water-refract-modal) !important;
-      box-shadow: 0 28px 72px rgba(6, 29, 16, 0.24) !important;
+      box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.65),
+        0 28px 72px rgba(6, 29, 16, 0.24) !important;
       color: var(--pic-ink) !important;
     }
 
@@ -1078,6 +1119,7 @@
   </header>
   <div class="category-dock-wrap">
     <div class="category-dock">
+      <span class="ssd-liquid-lens" aria-hidden="true"></span>
       <button type="button" class="cat-tile" data-cat="ALL">
         <span class="cat-icon">🌍</span>
         <span class="cat-label">All SSD Calls</span>
@@ -1425,6 +1467,8 @@
     let lastDetailTriggerTs = 0;
     let lastSingleActionKey = "";
     let lastSingleActionTs = 0;
+    let pinnedDockTile = null;
+
     function runSingleAction(key, fn) {
       const now = Date.now();
       if (key === lastSingleActionKey && now - lastSingleActionTs < 240) return;
@@ -1584,7 +1628,7 @@
       sections.requirements = buckets.requirements.join("\n").trim();
       sections.budget = buckets.budget.join("\n").trim();
       sections.howToApply = buckets.howToApply.join("\n").trim();
-      sections.forMoreInfo = buckets.forMoreInfo.join("\n").trim();
+      sections.forEachMoreInfo = buckets.forMoreInfo.join("\n").trim();
       const hasAny = sections.requirements || sections.budget || sections.howToApply || sections.forMoreInfo;
       return hasAny ? sections : null;
     }
@@ -1660,24 +1704,49 @@
         el.style.setProperty("pointer-events", "none", "important");
       });
     }
+    function ensureLiquidLens() {
+      const dock = document.querySelector(".category-dock");
+      if (!dock) return null;
+      let lens = dock.querySelector(".ssd-liquid-lens");
+      if (!lens) {
+        lens = document.createElement("span");
+        lens.className = "ssd-liquid-lens";
+        lens.setAttribute("aria-hidden", "true");
+        dock.prepend(lens);
+      }
+      return lens;
+    }
+    function moveDockLensTo(tile) {
+      const dock = document.querySelector(".category-dock");
+      const lens = ensureLiquidLens();
+      if (!dock || !lens) return;
+      if (!tile) {
+        lens.style.opacity = "0";
+        return;
+      }
+      const dockRect = dock.getBoundingClientRect();
+      const tileRect = tile.getBoundingClientRect();
+      const left = tileRect.left - dockRect.left;
+      const top = tileRect.top - dockRect.top;
+      lens.style.width = `${tileRect.width}px`;
+      lens.style.height = `${tileRect.height}px`;
+      lens.style.transform = `translate3d(${left}px, ${top}px, 0)`;
+      lens.style.opacity = "1";
+    }
     function clearDockActiveState() {
       document.querySelectorAll(".category-dock .cat-tile").forEach((tile) => {
         tile.classList.remove("active", "is-active", "selected", "current");
-        tile.classList.add("ssd-cleared");
         tile.removeAttribute("aria-pressed");
         tile.removeAttribute("aria-selected");
         tile.removeAttribute("aria-current");
-        tile.removeAttribute("data-active");
-        tile.removeAttribute("data-selected");
-        tile.style.removeProperty("background");
-        tile.style.removeProperty("background-color");
-        tile.style.removeProperty("background-image");
-        tile.style.removeProperty("box-shadow");
-        tile.style.removeProperty("border-color");
-        tile.style.removeProperty("outline");
-        tile.style.removeProperty("transform");
       });
       hideStrayDockIndicators();
+      if (pinnedDockTile) {
+        moveDockLensTo(pinnedDockTile);
+      } else {
+        const lens = ensureLiquidLens();
+        if (lens) lens.style.opacity = "0";
+      }
     }
     function sweepDockClear() {
       clearDockActiveState();
@@ -1721,6 +1790,7 @@
     }
     function closeOpportunitiesPanel() {
       lockOppOpen = false;
+      pinnedDockTile = null;
       applyPanelOpenState(document.getElementById("opportunitiesDisclosure"), false);
       sweepDockClear();
       scrollToTopIfNoPanelsOpen();
@@ -1999,6 +2069,7 @@
     window.collapseAllSections = function () {
       lockOppOpen = false;
       lockResourceOpen = false;
+      pinnedDockTile = null;
       applyPanelOpenState(document.getElementById("opportunitiesDisclosure"), false);
       applyPanelOpenState(document.getElementById("resourceDisclosure"), false);
       applyPanelOpenState(document.getElementById("eventsDisclosure"), false);
@@ -2030,6 +2101,10 @@
     const origRevealCategory = window.revealCategory;
     window.revealCategory = function (cat, el) {
       activeCategory = cat || "ALL";
+      if (el && el.classList && el.classList.contains("cat-tile")) {
+        pinnedDockTile = el;
+        moveDockLensTo(el);
+      }
       openOpportunitiesPanel();
       if (typeof origRevealCategory === "function") { try { origRevealCategory.apply(this, arguments); } catch (_) {} }
       setTimeout(() => {
@@ -2093,7 +2168,10 @@
       const cat = tile.getAttribute("data-cat");
       if (!cat) return;
       runSingleAction("dock:" + cat, () => {
+        pinnedDockTile = tile;
         clearDockActiveState();
+        tile.classList.add("active", "is-active");
+        moveDockLensTo(tile);
         if (cat === "Resource Center") {
           openResourcePanel();
           setActiveNavAction("resources");
@@ -2171,7 +2249,10 @@
       const hideBtn = e.target && e.target.closest ? e.target.closest(".hide-panel-btn") : null;
       if (hideBtn) {
         const panel = hideBtn.closest(".disclosure-panel");
-        if (panel && panel.id === "opportunitiesDisclosure") lockOppOpen = false;
+        if (panel && panel.id === "opportunitiesDisclosure") {
+          lockOppOpen = false;
+          pinnedDockTile = null;
+        }
         if (panel && panel.id === "resourceDisclosure") lockResourceOpen = false;
         if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
         sweepDockClear();
@@ -2235,7 +2316,22 @@
     document.addEventListener("DOMContentLoaded", function () {
       const dock = document.querySelector(".category-dock");
       if (dock) {
+        ensureLiquidLens();
         hideStrayDockIndicators();
+        dock.querySelectorAll(".cat-tile").forEach((tile) => {
+          tile.addEventListener("pointerenter", () => moveDockLensTo(tile));
+          tile.addEventListener("focus", () => moveDockLensTo(tile));
+        });
+        dock.addEventListener("pointerleave", () => {
+          if (pinnedDockTile) moveDockLensTo(pinnedDockTile);
+          else {
+            const lens = ensureLiquidLens();
+            if (lens) lens.style.opacity = "0";
+          }
+        });
+        window.addEventListener("resize", () => {
+          if (pinnedDockTile) moveDockLensTo(pinnedDockTile);
+        });
         new MutationObserver(hideStrayDockIndicators).observe(dock, { childList: true, subtree: false });
       }
       const oppPanel = document.getElementById("opportunitiesDisclosure");
@@ -2387,8 +2483,8 @@
         sampleImagePalette(src, img).then((pal) => {
           const isLight = relativeLuminance(pal.dominant) > 0.35;
           const lineRgb = toLineRgb(relativeLuminance(pal.accent) > relativeLuminance(pal.accent2) ? pal.accent2 : pal.accent, isLight);
-          card.style.setProperty("--card-bg-a", `rgba(${pal.dominant.r}, ${pal.dominant.g}, ${pal.dominant.b}, 0.66)`);
-          card.style.setProperty("--card-bg-b", `rgba(${pal.secondary.r}, ${pal.secondary.g}, ${pal.secondary.b}, 0.48)`);
+          card.style.setProperty("--card-bg-a", `rgba(${pal.dominant.r}, ${pal.dominant.g}, ${pal.dominant.b}, 0.42)`);
+          card.style.setProperty("--card-bg-b", `rgba(${pal.secondary.r}, ${pal.secondary.g}, ${pal.secondary.b}, 0.26)`);
           card.style.setProperty("--card-accent", toHex(lineRgb));
           card.style.setProperty("--card-ink", isLight ? "#061d10" : "#f4faf6");
           card.style.setProperty("border", "none", "important");
