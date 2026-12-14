@@ -16,68 +16,88 @@
       color-scheme: light only !important;
       forced-color-adjust: none;
 
-      /* Refined Academic & Institutional Palette */
-      --pro-bg-base: #f4f6f5;
-      --pro-surface: rgba(255, 255, 255, 0.78);
-      --pro-surface-elevated: rgba(255, 255, 255, 0.90);
-      --pro-surface-subtle: rgba(248, 250, 249, 0.85);
-      --pro-ink: #0f172a;
-      --pro-ink-soft: #475569;
-      --pro-accent: #0b4635;
-      --pro-accent-hover: #083528;
-      --pro-accent-soft: rgba(11, 70, 53, 0.08);
-      --pro-gold-muted: #926c15;
-      --pro-border: 1px solid rgba(15, 23, 42, 0.08);
-      --pro-border-strong: 1px solid rgba(11, 70, 53, 0.16);
+      /* Executive Mist & Forest Slate Base (gives glass real depth to refract without neon colors) */
+      --water-bg-base: #e7eeec;
+      --water-ink: #0c1f1c;
+      --water-ink-soft: rgba(12, 31, 28, 0.78);
+      --water-accent: #064e3b;
+      --water-accent-hover: #04392b;
+      --water-gold: #855c12;
 
-      /* Subtle Frosted Glass Filters */
-      --glass-refract: blur(14px) saturate(115%);
-      --glass-refract-modal: blur(18px) saturate(120%);
+      /* Clear Liquid Water-Glass Films (low opacity + high specular edge) */
+      --water-film: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.56) 0%,
+        rgba(255, 255, 255, 0.22) 48%,
+        rgba(226, 238, 235, 0.34) 100%
+      );
+      --water-film-elevated: linear-gradient(
+        155deg,
+        rgba(255, 255, 255, 0.68) 0%,
+        rgba(255, 255, 255, 0.28) 52%,
+        rgba(224, 236, 233, 0.42) 100%
+      );
+      --water-droplet-pill: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.76) 0%,
+        rgba(255, 255, 255, 0.30) 58%,
+        rgba(218, 232, 229, 0.44) 100%
+      );
 
-      /* Clean Architectural Elevation */
-      --pro-shadow:
-        0 1px 2px rgba(15, 23, 42, 0.04),
-        0 10px 28px -6px rgba(15, 23, 42, 0.06);
-      --pro-shadow-hover:
-        0 4px 8px rgba(15, 23, 42, 0.05),
-        0 18px 36px -8px rgba(11, 70, 53, 0.12);
+      /* True Optical Refraction */
+      --water-refract: blur(12px) saturate(135%) contrast(1.03) brightness(1.02);
+      --water-refract-modal: blur(18px) saturate(140%) contrast(1.03) brightness(1.02);
+
+      /* Crisp Specular Rim + Inner Water Caustic Shadow */
+      --water-rim: 1px solid rgba(255, 255, 255, 0.78);
+      --water-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.92),
+        inset 0 -10px 22px rgba(6, 78, 59, 0.05),
+        inset 6px 0 14px rgba(255, 255, 255, 0.45),
+        inset -6px 0 14px rgba(148, 163, 184, 0.14),
+        0 14px 34px rgba(12, 31, 28, 0.08);
+      --water-shadow-hover:
+        inset 0 1px 1px rgba(255, 255, 255, 0.98),
+        inset 0 -12px 26px rgba(6, 78, 59, 0.08),
+        inset 8px 0 18px rgba(255, 255, 255, 0.55),
+        inset -8px 0 18px rgba(180, 138, 42, 0.10),
+        0 20px 44px rgba(12, 31, 28, 0.13);
     }
 
     html,
     body {
       color-scheme: light only !important;
       forced-color-adjust: none;
+      /* Soft architectural light-caustic gradients for the glass panels to refract */
       background:
-        radial-gradient(900px 520px at 10% 8%, rgba(11, 70, 53, 0.05) 0%, transparent 65%),
-        radial-gradient(850px 500px at 90% 15%, rgba(148, 163, 184, 0.09) 0%, transparent 65%),
-        radial-gradient(800px 480px at 50% 85%, rgba(11, 70, 53, 0.04) 0%, transparent 70%),
-        var(--pro-bg-base) !important;
+        radial-gradient(680px 440px at 12% 16%, rgba(16, 94, 73, 0.12) 0%, transparent 66%),
+        radial-gradient(740px 480px at 88% 20%, rgba(100, 128, 135, 0.14) 0%, transparent 66%),
+        radial-gradient(700px 460px at 48% 54%, rgba(255, 255, 255, 0.65) 0%, transparent 68%),
+        radial-gradient(640px 440px at 84% 78%, rgba(16, 94, 73, 0.10) 0%, transparent 66%),
+        radial-gradient(660px 440px at 14% 84%, rgba(180, 145, 72, 0.09) 0%, transparent 66%),
+        var(--water-bg-base) !important;
       background-attachment: fixed !important;
-      color: var(--pro-ink) !important;
+      color: var(--water-ink) !important;
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
     }
 
-    /* Reset heavy overrides and apply clean hairline borders */
-    .navbar,
-    .navbar .nav-links a,
-    .navbar .nav-links button,
-    .hero-eyebrow,
-    .hero-search-btn,
-    .category-dock .cat-tile,
-    .btn-outline-uesd,
-    .btn-details,
-    .hide-panel-btn,
-    .event-pill-btn,
-    #chatPanel .chip-btn,
-    .yellow-bubble-btn {
-      border: none !important;
-      outline: none !important;
+    /* Ambient refracting orbs (desaturated sage & warm slate instead of neon mint/yellow) */
+    .glass-orb {
+      opacity: 0.45 !important;
+      filter: blur(46px) saturate(85%) !important;
+      pointer-events: none !important;
     }
 
-    .glass-orb {
-      opacity: 0.22 !important;
-      filter: blur(64px) saturate(95%) !important;
-      pointer-events: none !important;
+    .orb-green {
+      background: radial-gradient(circle, rgba(16, 94, 73, 0.28), transparent 70%) !important;
+    }
+
+    .orb-gold {
+      background: radial-gradient(circle, rgba(180, 142, 68, 0.22), transparent 70%) !important;
+    }
+
+    .orb-mint {
+      background: radial-gradient(circle, rgba(100, 128, 135, 0.24), transparent 70%) !important;
     }
 
     .hero-bg,
@@ -100,6 +120,7 @@
       backdrop-filter: none !important;
       -webkit-backdrop-filter: none !important;
       box-shadow: none !important;
+      border: none !important;
       border-radius: 0 !important;
     }
 
@@ -108,7 +129,7 @@
       pointer-events: auto !important;
       cursor: pointer !important;
       color: #ffffff !important;
-      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.55);
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
       -webkit-tap-highlight-color: transparent;
     }
 
@@ -116,6 +137,7 @@
     .navbar .nav-links button {
       background: transparent !important;
       box-shadow: none !important;
+      border: none !important;
       border-radius: 0 !important;
       font-weight: 600 !important;
     }
@@ -129,20 +151,20 @@
       color: #e2e8f0 !important;
       text-decoration: underline;
       text-underline-offset: 6px;
-      text-decoration-thickness: 2px;
     }
 
     .navbar .nav-links a.nav-cta {
       background: rgba(255, 255, 255, 0.16) !important;
-      border: 1px solid rgba(255, 255, 255, 0.35) !important;
+      border: 1px solid rgba(255, 255, 255, 0.42) !important;
       padding: 8px 16px !important;
       border-radius: 999px !important;
       text-decoration: none !important;
-      backdrop-filter: blur(8px) !important;
+      backdrop-filter: blur(10px) !important;
+      -webkit-backdrop-filter: blur(10px) !important;
     }
 
     .navbar .nav-links a.nav-cta:hover {
-      background: rgba(255, 255, 255, 0.26) !important;
+      background: rgba(255, 255, 255, 0.28) !important;
       color: #ffffff !important;
     }
 
@@ -153,16 +175,22 @@
     .hero-title,
     .hero-subtitle {
       color: #ffffff !important;
-      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.55);
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.60);
     }
 
-    /* Hero Search Bar */
+    /* Hero Glass Search Bar */
     .hero-search-bar {
-      background: rgba(255, 255, 255, 0.92) !important;
-      border: 1px solid rgba(255, 255, 255, 0.6) !important;
-      backdrop-filter: var(--glass-refract) !important;
-      -webkit-backdrop-filter: var(--glass-refract) !important;
-      box-shadow: 0 14px 34px rgba(15, 23, 42, 0.22) !important;
+      background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.30) 0%,
+        rgba(255, 255, 255, 0.14) 100%
+      ) !important;
+      border: 1px solid rgba(255, 255, 255, 0.48) !important;
+      backdrop-filter: blur(14px) saturate(140%) !important;
+      -webkit-backdrop-filter: blur(14px) saturate(140%) !important;
+      box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.55),
+        0 16px 38px rgba(4, 24, 22, 0.24) !important;
     }
 
     .hero-search-bar input {
@@ -171,26 +199,25 @@
       outline: none !important;
       box-shadow: none !important;
       border-radius: 999px;
-      color: var(--pro-ink) !important;
-      font-weight: 500;
+      color: #ffffff !important;
     }
 
     .hero-search-bar input::placeholder {
-      color: var(--pro-ink-soft) !important;
+      color: rgba(255, 255, 255, 0.90) !important;
     }
 
     .hero-search-btn {
-      background: var(--pro-accent) !important;
+      background: var(--water-accent) !important;
       color: #ffffff !important;
+      border: 1px solid rgba(255, 255, 255, 0.22) !important;
       font-weight: 600 !important;
-      transition: background 180ms ease !important;
     }
 
     .hero-search-btn:hover {
-      background: var(--pro-accent-hover) !important;
+      background: var(--water-accent-hover) !important;
     }
 
-    /* Category Dock */
+    /* Floating Water-Glass Category Dock */
     .category-dock-wrap {
       position: relative !important;
       z-index: 9999 !important;
@@ -216,23 +243,21 @@
     .category-dock {
       position: relative !important;
       overflow: hidden !important;
-      background: var(--pro-surface-elevated) !important;
-      border: var(--pro-border) !important;
-      backdrop-filter: var(--glass-refract) !important;
-      -webkit-backdrop-filter: var(--glass-refract) !important;
-      color: var(--pro-ink) !important;
-      box-shadow: var(--pro-shadow) !important;
+      background: var(--water-film-elevated) !important;
+      border: var(--water-rim) !important;
+      backdrop-filter: var(--water-refract) !important;
+      -webkit-backdrop-filter: var(--water-refract) !important;
+      color: var(--water-ink) !important;
+      box-shadow: var(--water-shadow) !important;
     }
 
     .category-dock .cat-label {
-      color: var(--pro-ink) !important;
-      font-weight: 700 !important;
-      text-shadow: none !important;
+      color: var(--water-ink) !important;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85);
     }
 
     .category-dock .cat-count {
-      color: var(--pro-accent) !important;
-      font-weight: 600 !important;
+      color: var(--water-accent) !important;
     }
 
     .category-dock .cat-tile,
@@ -279,7 +304,7 @@
       transform: translateX(0) scaleX(0) !important;
     }
 
-    /* Subtle Frosted Pill Lens */
+    /* Full Refractive Liquid Water Droplet Lens (Crystal + Forest Tint) */
     .category-dock .ssd-liquid-lens {
       position: absolute !important;
       top: 6px;
@@ -291,15 +316,21 @@
       cursor: default !important;
       z-index: 9998 !important;
       opacity: 0;
-      transform: translate3d(0, 0, 0) scale(0.96);
+      transform: translate3d(0, 0, 0) scale(0.94);
       transition: opacity 180ms ease, border-radius 220ms cubic-bezier(0.22, 1, 0.36, 1) !important;
       will-change: transform, width, box-shadow;
-      border: 1px solid rgba(11, 70, 53, 0.12) !important;
+      border: 1px solid rgba(255, 255, 255, 0.85) !important;
       outline: none !important;
-      background: rgba(11, 70, 53, 0.06) !important;
-      backdrop-filter: blur(6px) !important;
-      -webkit-backdrop-filter: blur(6px) !important;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04) !important;
+      background:
+        radial-gradient(120% 90% at 26% 14%, rgba(255, 255, 255, 0.82) 0%, rgba(255, 255, 255, 0.16) 52%, rgba(6, 78, 59, 0.08) 100%);
+      backdrop-filter: url(#ssdLiquidRefract) blur(8px) saturate(145%) contrast(1.05) brightness(1.03) !important;
+      -webkit-backdrop-filter: blur(8px) saturate(145%) contrast(1.05) brightness(1.03) !important;
+      box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.95),
+        inset 0 -7px 14px rgba(6, 78, 59, 0.08),
+        inset 6px 0 12px rgba(255, 255, 255, 0.55),
+        inset -6px 0 12px rgba(148, 163, 184, 0.18),
+        0 8px 20px rgba(12, 31, 28, 0.10);
     }
 
     .category-dock.is-lens-active .ssd-liquid-lens {
@@ -310,7 +341,7 @@
       border-radius: 28px !important;
     }
 
-    /* Primary Cards & Containers */
+    /* Translucent Water-Glass Cards & Specular Glint */
     .welcome-glass-banner,
     .compact-hub-card,
     .resource-panel,
@@ -320,51 +351,37 @@
     .resource-card,
     .event-card {
       position: relative;
-      background: var(--pro-surface) !important;
-      border: var(--pro-border) !important;
-      backdrop-filter: var(--glass-refract) !important;
-      -webkit-backdrop-filter: var(--glass-refract) !important;
-      box-shadow: var(--pro-shadow) !important;
-      color: var(--pro-ink) !important;
-      transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms ease, border-color 220ms ease !important;
+      background: var(--water-film) !important;
+      border: var(--water-rim) !important;
+      backdrop-filter: var(--water-refract) !important;
+      -webkit-backdrop-filter: var(--water-refract) !important;
+      box-shadow: var(--water-shadow) !important;
+      color: var(--water-ink) !important;
+      transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 240ms ease, background 240ms ease !important;
     }
 
     .welcome-glass-banner {
-      border-radius: 24px !important;
+      border-radius: 30px !important;
       overflow: hidden;
     }
 
-    .welcome-glass-tag,
-    .res-badge {
-      background: var(--pro-accent-soft) !important;
-      color: var(--pro-accent) !important;
-      border: 1px solid rgba(11, 70, 53, 0.14) !important;
-      font-weight: 700 !important;
-      letter-spacing: 0.04em;
-    }
-
-    .res-badge.draft {
-      background: rgba(146, 108, 21, 0.09) !important;
-      color: var(--pro-gold-muted) !important;
-      border: 1px solid rgba(146, 108, 21, 0.18) !important;
-    }
-
-    .welcome-glass-lead {
-      color: var(--pro-accent) !important;
-      font-weight: 700 !important;
-    }
-
-    .welcome-glass-copy,
-    .compact-hub-card p {
-      color: var(--pro-ink-soft) !important;
-    }
-
+    /* Specular glass light reflection restored on top-left edge */
     .welcome-glass-banner::after,
     .compact-hub-card::after,
     .opp-card::after,
     .ssd-fallback-card::after {
-      content: none !important;
-      display: none !important;
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      background: radial-gradient(
+        95% 58% at 16% 0%,
+        rgba(255, 255, 255, 0.52) 0%,
+        rgba(255, 255, 255, 0.06) 55%,
+        transparent 100%
+      );
+      z-index: 0;
     }
 
     .welcome-glass-banner > *,
@@ -375,58 +392,83 @@
       z-index: 1;
     }
 
+    .welcome-glass-tag,
+    .res-badge {
+      background: rgba(6, 78, 59, 0.09) !important;
+      color: var(--water-accent) !important;
+      border: 1px solid rgba(6, 78, 59, 0.16) !important;
+      font-weight: 700 !important;
+    }
+
+    .res-badge.draft {
+      background: rgba(133, 92, 18, 0.09) !important;
+      color: var(--water-gold) !important;
+      border: 1px solid rgba(133, 92, 18, 0.18) !important;
+    }
+
+    .welcome-glass-lead {
+      color: var(--water-accent) !important;
+    }
+
+    .welcome-glass-copy,
+    .compact-hub-card p {
+      color: var(--water-ink-soft) !important;
+    }
+
     .compact-hub-card:hover,
     .opp-card:hover,
     .guide-glass-tile:hover,
     .resource-card:hover,
     .event-card:hover,
     .ssd-fallback-card:hover {
-      transform: translateY(-3px) !important;
-      border-color: rgba(11, 70, 53, 0.22) !important;
-      box-shadow: var(--pro-shadow-hover) !important;
+      transform: translateY(-4px) !important;
+      box-shadow: var(--water-shadow-hover) !important;
     }
 
     .disclosure-toolbar,
     .ethics-box,
     .stat-card-mini {
-      background: var(--pro-surface-subtle) !important;
-      border: var(--pro-border) !important;
-      backdrop-filter: var(--glass-refract) !important;
-      -webkit-backdrop-filter: var(--glass-refract) !important;
-      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04) !important;
+      background: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.54) 0%,
+        rgba(232, 241, 239, 0.28) 100%
+      ) !important;
+      border: var(--water-rim) !important;
+      backdrop-filter: var(--water-refract) !important;
+      -webkit-backdrop-filter: var(--water-refract) !important;
+      box-shadow: 0 8px 20px rgba(12, 31, 28, 0.05) !important;
     }
 
-    /* Buttons */
+    /* Water-Droplet Buttons */
     .btn-outline-uesd,
     .hide-panel-btn,
     .event-pill-btn:not(.active) {
-      background: #ffffff !important;
-      border: 1px solid rgba(15, 23, 42, 0.14) !important;
-      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05) !important;
-      color: var(--pro-ink) !important;
+      background: var(--water-droplet-pill) !important;
+      border: var(--water-rim) !important;
+      backdrop-filter: blur(10px) saturate(135%) !important;
+      -webkit-backdrop-filter: blur(10px) saturate(135%) !important;
+      box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.9),
+        inset 0 -4px 10px rgba(6, 78, 59, 0.06),
+        0 6px 16px rgba(12, 31, 28, 0.07) !important;
+      color: var(--water-ink) !important;
       font-weight: 600 !important;
-      transition: background 180ms ease, border-color 180ms ease !important;
-    }
-
-    .btn-outline-uesd:hover,
-    .hide-panel-btn:hover,
-    .event-pill-btn:not(.active):hover {
-      background: #f8fafc !important;
-      border-color: rgba(11, 70, 53, 0.32) !important;
     }
 
     .btn-details,
     .event-pill-btn.active {
-      background: var(--pro-accent) !important;
+      background: var(--water-accent) !important;
       color: #ffffff !important;
+      border: 1px solid rgba(255, 255, 255, 0.25) !important;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.28),
+        0 10px 22px rgba(6, 78, 59, 0.22) !important;
       font-weight: 600 !important;
-      box-shadow: 0 4px 12px rgba(11, 70, 53, 0.18) !important;
-      transition: background 180ms ease, transform 180ms ease !important;
     }
 
     .btn-details:hover,
     .event-pill-btn.active:hover {
-      background: var(--pro-accent-hover) !important;
+      background: var(--water-accent-hover) !important;
     }
 
     /* Search Dropdown */
@@ -441,14 +483,14 @@
     [class*="search-dropdown"],
     [class*="search-popup"] {
       z-index: 12700 !important;
-      background: var(--pro-surface-elevated) !important;
-      border: var(--pro-border) !important;
-      backdrop-filter: var(--glass-refract-modal) !important;
-      -webkit-backdrop-filter: var(--glass-refract-modal) !important;
-      box-shadow: var(--pro-shadow-hover) !important;
+      background: var(--water-film-elevated) !important;
+      border: var(--water-rim) !important;
+      backdrop-filter: var(--water-refract-modal) !important;
+      -webkit-backdrop-filter: var(--water-refract-modal) !important;
+      box-shadow: var(--water-shadow-hover) !important;
     }
 
-    /* Monarch AI Chat Panel — Executive Slate & Emerald Glass */
+    /* Monarch AI Chat Panel — Crystal Water-Glass + Forest Emerald */
     .floating-chat-wrap,
     #chatPanel {
       z-index: 11000 !important;
@@ -457,54 +499,68 @@
     #chatPanel {
       position: relative;
       overflow: hidden;
-      border-radius: 22px !important;
-      background: var(--pro-surface-elevated) !important;
-      border: var(--pro-border) !important;
-      backdrop-filter: var(--glass-refract-modal) !important;
-      -webkit-backdrop-filter: var(--glass-refract-modal) !important;
-      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.16) !important;
-      color: var(--pro-ink) !important;
+      border-radius: 26px !important;
+      background: var(--water-film-elevated) !important;
+      border: var(--water-rim) !important;
+      backdrop-filter: var(--water-refract-modal) !important;
+      -webkit-backdrop-filter: var(--water-refract-modal) !important;
+      box-shadow: var(--water-shadow-hover) !important;
+      color: var(--water-ink) !important;
     }
 
     #chatPanel::after {
-      content: none !important;
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      background: radial-gradient(
+        110% 65% at 22% 0%,
+        rgba(255, 255, 255, 0.56) 0%,
+        rgba(255, 255, 255, 0.08) 55%,
+        transparent 100%
+      );
+      z-index: 0;
     }
 
     #chatPanel .panel-top {
       position: relative;
       z-index: 2;
-      background: #ffffff !important;
-      border-bottom: 1px solid rgba(15, 23, 42, 0.08) !important;
-      color: var(--pro-ink) !important;
-      box-shadow: none !important;
+      background: linear-gradient(
+        155deg,
+        rgba(255, 255, 255, 0.72) 0%,
+        rgba(232, 242, 239, 0.45) 100%
+      ) !important;
+      color: var(--water-ink) !important;
+      backdrop-filter: var(--water-refract) !important;
+      -webkit-backdrop-filter: var(--water-refract) !important;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.65) !important;
     }
 
     #chatPanel .panel-dot {
-      background: var(--pro-accent) !important;
-      box-shadow: 0 0 0 3px rgba(11, 70, 53, 0.15) !important;
+      background: var(--water-accent) !important;
     }
 
     #chatPanel .panel-title {
-      color: var(--pro-ink) !important;
-      font-weight: 700 !important;
-      text-shadow: none !important;
+      color: var(--water-ink) !important;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85);
     }
 
     #chatPanel .panel-top .panel-icon-btn {
-      background: #f1f5f9 !important;
-      color: var(--pro-ink) !important;
-      border: 1px solid rgba(15, 23, 42, 0.08) !important;
-      box-shadow: none !important;
-    }
-
-    #chatPanel .panel-top .panel-icon-btn:hover {
-      background: #e2e8f0 !important;
+      background: var(--water-droplet-pill) !important;
+      color: var(--water-ink) !important;
+      border: var(--water-rim) !important;
+      box-shadow: 0 4px 12px rgba(12, 31, 28, 0.06) !important;
     }
 
     #chatPanel .chat-messages {
       position: relative;
       z-index: 1;
-      background: #f8faf9 !important;
+      background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.30) 0%,
+        rgba(231, 238, 236, 0.44) 100%
+      ) !important;
     }
 
     #chatPanel .chat-messages > div,
@@ -512,99 +568,127 @@
     #chatPanel .chat-messages .bot-msg,
     #chatPanel .chat-messages .assistant-msg,
     #chatPanel .chat-messages [class*="message"] {
-      background: #ffffff !important;
-      border: 1px solid rgba(15, 23, 42, 0.07) !important;
-      backdrop-filter: none !important;
-      -webkit-backdrop-filter: none !important;
-      color: var(--pro-ink) !important;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03) !important;
+      background: var(--water-film-elevated) !important;
+      border: var(--water-rim) !important;
+      backdrop-filter: var(--water-refract) !important;
+      -webkit-backdrop-filter: var(--water-refract) !important;
+      color: var(--water-ink) !important;
+      box-shadow: var(--water-shadow) !important;
     }
 
     #chatPanel .quick-chips {
       position: relative;
       z-index: 2;
-      background: #ffffff !important;
-      border-top: 1px solid rgba(15, 23, 42, 0.06) !important;
+      background: rgba(255, 255, 255, 0.36) !important;
+      backdrop-filter: var(--water-refract) !important;
+      -webkit-backdrop-filter: var(--water-refract) !important;
     }
 
     #chatPanel .chip-btn {
-      background: #f1f5f9 !important;
-      color: var(--pro-ink) !important;
+      background: var(--water-droplet-pill) !important;
+      color: var(--water-ink) !important;
       font-weight: 600 !important;
-      border: 1px solid rgba(15, 23, 42, 0.08) !important;
-      box-shadow: none !important;
-    }
-
-    #chatPanel .chip-btn:hover {
-      background: var(--pro-accent-soft) !important;
-      color: var(--pro-accent) !important;
-      border-color: rgba(11, 70, 53, 0.2) !important;
+      border: var(--water-rim) !important;
+      box-shadow: 0 4px 10px rgba(12, 31, 28, 0.06) !important;
     }
 
     #chatPanel .panel-input-form {
       position: relative;
       z-index: 2;
-      background: #ffffff !important;
-      border-top: 1px solid rgba(15, 23, 42, 0.08) !important;
+      background: rgba(255, 255, 255, 0.46) !important;
+      backdrop-filter: var(--water-refract) !important;
+      -webkit-backdrop-filter: var(--water-refract) !important;
     }
 
     #chatPanel .panel-input-form input {
-      background: #f8fafc !important;
-      color: var(--pro-ink) !important;
-      border: 1px solid rgba(15, 23, 42, 0.12) !important;
-      box-shadow: none !important;
+      background: var(--water-droplet-pill) !important;
+      color: var(--water-ink) !important;
+      border: var(--water-rim) !important;
+      box-shadow: 0 4px 12px rgba(12, 31, 28, 0.05) !important;
     }
 
     #chatPanel .panel-input-form input::placeholder {
-      color: var(--pro-ink-soft) !important;
+      color: var(--water-ink-soft) !important;
     }
 
     #chatPanel .arrow-submit-btn {
-      background: var(--pro-accent) !important;
+      background: var(--water-accent) !important;
       color: #ffffff !important;
-      border: none !important;
-      box-shadow: 0 2px 8px rgba(11, 70, 53, 0.22) !important;
+      border: 1px solid rgba(255, 255, 255, 0.3) !important;
+      box-shadow: 0 4px 12px rgba(6, 78, 59, 0.22) !important;
     }
 
-    #chatPanel .arrow-submit-btn:hover {
-      background: var(--pro-accent-hover) !important;
-    }
-
-    /* Executive Chat Launcher Button (Replaces Neon Yellow Bubble) */
+    /* Refractive Water-Droplet Chat Launcher (Executive Forest Emerald Glass) */
     .yellow-bubble-btn {
-      background: var(--pro-accent) !important;
-      color: #ffffff !important;
-      border: 1px solid rgba(255, 255, 255, 0.25) !important;
-      box-shadow: 0 10px 26px rgba(11, 70, 53, 0.30) !important;
+      background:
+        radial-gradient(120% 95% at 28% 18%, rgba(255, 255, 255, 0.36) 0%, rgba(6, 78, 59, 0.90) 55%, rgba(4, 57, 43, 0.96) 100%) !important;
+      border: 1px solid rgba(255, 255, 255, 0.55) !important;
+      backdrop-filter: blur(10px) saturate(140%) !important;
+      -webkit-backdrop-filter: blur(10px) saturate(140%) !important;
+      box-shadow:
+        inset 0 2px 3px rgba(255, 255, 255, 0.55),
+        inset 0 -6px 14px rgba(2, 28, 22, 0.45),
+        0 14px 32px rgba(6, 78, 59, 0.32) !important;
       transform-origin: center;
       will-change: transform, box-shadow;
-      transition: background 200ms ease, box-shadow 220ms ease !important;
+      transition: box-shadow 220ms ease, filter 220ms ease;
     }
 
     .yellow-bubble-btn svg {
       stroke: #ffffff !important;
     }
 
-    .yellow-bubble-btn:hover,
     .yellow-bubble-btn.is-refracting {
-      background: var(--pro-accent-hover) !important;
-      box-shadow: 0 14px 32px rgba(11, 70, 53, 0.38) !important;
+      background:
+        radial-gradient(120% 95% at 28% 18%, rgba(255, 255, 255, 0.52) 0%, rgba(11, 95, 72, 0.88) 52%, rgba(6, 78, 59, 0.95) 100%) !important;
+      backdrop-filter: url(#ssdLiquidRefract) blur(10px) saturate(155%) !important;
+      -webkit-backdrop-filter: blur(10px) saturate(155%) !important;
+      box-shadow:
+        inset 0 2px 4px rgba(255, 255, 255, 0.72),
+        inset 0 -8px 18px rgba(2, 28, 22, 0.48),
+        0 18px 42px rgba(6, 78, 59, 0.38) !important;
     }
 
-    /* Institutional Architectural Footer */
+    /* Glassy Architectural Footer (Restored Translucent Glass Prism without Neon Cyan) */
     footer.liquid-forest-footer {
       position: relative !important;
       overflow: hidden !important;
-      background: #eef2f0 !important;
-      border-top: 1px solid rgba(15, 23, 42, 0.09) !important;
-      box-shadow: none !important;
+      background:
+        radial-gradient(900px 360px at 18% 12%, rgba(16, 94, 73, 0.14) 0%, transparent 65%),
+        radial-gradient(820px 340px at 84% 20%, rgba(100, 128, 135, 0.15) 0%, transparent 66%),
+        radial-gradient(760px 320px at 52% 90%, rgba(180, 142, 68, 0.10) 0%, transparent 68%),
+        linear-gradient(180deg, rgba(231, 238, 236, 0.35) 0%, rgba(208, 222, 218, 0.65) 100%) !important;
+      backdrop-filter: blur(18px) saturate(135%) contrast(1.03) !important;
+      -webkit-backdrop-filter: blur(18px) saturate(135%) contrast(1.03) !important;
+      border-top: 1px solid rgba(255, 255, 255, 0.72) !important;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.85),
+        inset 0 18px 40px rgba(255, 255, 255, 0.30) !important;
     }
 
     footer.liquid-forest-footer .forest-canopy-far,
     footer.liquid-forest-footer .forest-canopy-mid,
-    footer.liquid-forest-footer .forest-foreground-cutout,
-    footer.liquid-forest-footer::before {
+    footer.liquid-forest-footer .forest-foreground-cutout {
       display: none !important;
+    }
+
+    footer.liquid-forest-footer::before {
+      content: "" !important;
+      position: absolute !important;
+      inset: 0 !important;
+      pointer-events: none !important;
+      background:
+        conic-gradient(
+          from 160deg at 50% 0%,
+          rgba(255, 255, 255, 0.42),
+          rgba(148, 163, 184, 0.12),
+          rgba(16, 94, 73, 0.12),
+          rgba(180, 142, 68, 0.10),
+          rgba(255, 255, 255, 0.42)
+        ) !important;
+      mix-blend-mode: screen !important;
+      opacity: 0.7 !important;
+      z-index: 0 !important;
     }
 
     footer.liquid-forest-footer .footer-forest-stage {
@@ -613,38 +697,44 @@
     }
 
     footer.liquid-forest-footer .footer-direct-copy {
-      background: #ffffff !important;
-      border: var(--pro-border) !important;
-      border-radius: 20px !important;
-      padding: 28px 32px !important;
-      box-shadow: var(--pro-shadow) !important;
+      background: var(--water-film-elevated) !important;
+      border: var(--water-rim) !important;
+      backdrop-filter: blur(16px) saturate(140%) !important;
+      -webkit-backdrop-filter: blur(16px) saturate(140%) !important;
+      border-radius: 28px !important;
+      padding: 26px 30px !important;
+      box-shadow: var(--water-shadow) !important;
     }
 
     footer.liquid-forest-footer .footer-glass-heading {
-      color: var(--pro-ink) !important;
-      text-shadow: none !important;
+      color: var(--water-ink) !important;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85) !important;
     }
 
     footer.liquid-forest-footer .footer-glass-heading span {
-      color: var(--pro-accent) !important;
+      color: var(--water-accent) !important;
     }
 
     footer.liquid-forest-footer .footer-glass-summary,
     footer.liquid-forest-footer .footer-glass-contact {
-      color: var(--pro-ink-soft) !important;
+      color: var(--water-ink-soft) !important;
       text-shadow: none !important;
     }
 
     footer.liquid-forest-footer .footer-glass-contact a {
-      color: var(--pro-accent) !important;
+      color: var(--water-accent) !important;
       font-weight: 700 !important;
     }
 
     footer.liquid-forest-footer .footer-bottom-copyright {
-      background: transparent !important;
-      color: var(--pro-ink-soft) !important;
-      font-weight: 600 !important;
-      box-shadow: none !important;
+      background: var(--water-droplet-pill) !important;
+      border: var(--water-rim) !important;
+      color: var(--water-ink) !important;
+      backdrop-filter: blur(12px) saturate(135%) !important;
+      -webkit-backdrop-filter: blur(12px) saturate(135%) !important;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.85),
+        0 8px 20px rgba(12, 31, 28, 0.08) !important;
     }
 
     /* Modals & Disclosure Panels */
@@ -697,41 +787,40 @@
       }
     }
 
-    /* Opportunity Cards */
+    /* Translucent Water-Glass Opportunity Cards */
     .ssd-fallback-card {
-      --card-bg-a: rgba(255, 255, 255, 0.92);
-      --card-bg-b: rgba(248, 250, 249, 0.88);
-      --card-ink: #0f172a;
-      --card-accent: #0b4635;
+      --card-bg-a: rgba(255, 255, 255, 0.56);
+      --card-bg-b: rgba(226, 238, 235, 0.28);
+      --card-ink: #0c1f1c;
+      --card-accent: #064e3b;
       position: relative;
       overflow: hidden;
-      background: linear-gradient(160deg, var(--card-bg-a) 0%, var(--card-bg-b) 100%) !important;
-      border: var(--pro-border) !important;
-      backdrop-filter: var(--glass-refract) !important;
-      -webkit-backdrop-filter: var(--glass-refract) !important;
-      border-radius: 20px;
-      padding: 22px;
+      background: linear-gradient(150deg, var(--card-bg-a) 0%, var(--card-bg-b) 100%) !important;
+      border: var(--water-rim) !important;
+      backdrop-filter: var(--water-refract) !important;
+      -webkit-backdrop-filter: var(--water-refract) !important;
+      border-radius: 26px;
+      padding: 20px;
       display: flex;
       flex-direction: column;
       gap: 10px;
-      box-shadow: var(--pro-shadow) !important;
-      transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms ease, border-color 220ms ease !important;
+      box-shadow: var(--water-shadow) !important;
+      transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 240ms ease !important;
     }
 
     .ssd-fallback-card h4 {
       margin: 0;
       font-family: 'Outfit', sans-serif;
       font-size: 1.05rem;
-      font-weight: 700;
-      line-height: 1.35;
-      color: var(--pro-ink);
+      line-height: 1.3;
+      color: var(--card-ink);
     }
 
     .ssd-fallback-desc {
       margin: 0;
       font-size: 0.88rem;
-      color: var(--pro-ink-soft);
-      line-height: 1.55;
+      color: var(--water-ink-soft);
+      line-height: 1.5;
       display: -webkit-box;
       -webkit-line-clamp: 4;
       -webkit-box-orient: vertical;
@@ -741,7 +830,7 @@
     .ssd-fallback-footer {
       margin-top: auto;
       padding-top: 12px;
-      border-top: 1px solid rgba(15, 23, 42, 0.06) !important;
+      border-top: none !important;
       display: flex;
       align-items: flex-end;
       justify-content: space-between;
@@ -752,8 +841,8 @@
       display: flex;
       flex-direction: column;
       gap: 4px;
-      font-size: 0.79rem;
-      font-weight: 600;
+      font-size: 0.8rem;
+      font-weight: 700;
       color: var(--card-accent);
       min-width: 0;
     }
@@ -776,7 +865,7 @@
       padding: 0;
       display: grid;
       gap: 6px;
-      font-weight: 500 !important;
+      font-weight: 600 !important;
     }
 
     .ssd-detail-list {
@@ -790,9 +879,9 @@
     .ssd-detail-block-title {
       display: block;
       font-family: 'Outfit', sans-serif;
-      font-weight: 700 !important;
-      color: var(--pro-accent) !important;
-      font-size: 0.84rem !important;
+      font-weight: 800 !important;
+      color: var(--water-accent) !important;
+      font-size: 0.88rem !important;
       text-transform: uppercase;
       letter-spacing: 0.06em;
       margin-bottom: 6px;
@@ -815,22 +904,23 @@
       justify-content: center;
       padding: 18px;
       z-index: 12000 !important;
-      background: rgba(15, 23, 42, 0.45);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
+      background: rgba(12, 31, 28, 0.28);
+      backdrop-filter: blur(10px) saturate(130%);
+      -webkit-backdrop-filter: blur(10px) saturate(130%);
     }
 
+    /* Translucent Frosted-Water Modals */
     .modal-backdrop .modal-card {
-      --pic-dominant: 252, 253, 253;
-      --pic-secondary: 244, 247, 246;
-      --pic-accent: #0b4635;
-      --pic-accent-2: #1e293b;
-      --pic-line-rgb: 11, 70, 53;
-      --pic-line-alpha: 0.25;
-      --pic-cta-a: 11, 70, 53;
-      --pic-cta-b: 15, 23, 42;
+      --pic-dominant: 245, 249, 248;
+      --pic-secondary: 226, 238, 235;
+      --pic-accent: #064e3b;
+      --pic-accent-2: #1e3a34;
+      --pic-line-rgb: 6, 78, 59;
+      --pic-line-alpha: 0.45;
+      --pic-cta-a: 6, 78, 59;
+      --pic-cta-b: 18, 58, 49;
       --pic-cta-ink: #ffffff;
-      --pic-ink: #0f172a;
+      --pic-ink: #0c1f1c;
       position: relative;
       isolation: isolate;
       display: flex;
@@ -842,13 +932,18 @@
       overscroll-behavior: contain;
       -webkit-overflow-scrolling: touch;
       scrollbar-width: none;
-      border-radius: 24px !important;
-      border: 1px solid rgba(255, 255, 255, 0.65) !important;
+      border-radius: 30px !important;
+      border: 1px solid rgba(255, 255, 255, 0.82) !important;
       background:
-        linear-gradient(170deg, rgba(var(--pic-dominant), 0.96) 0%, rgba(var(--pic-secondary), 0.98) 100%) !important;
-      backdrop-filter: var(--glass-refract-modal) !important;
-      -webkit-backdrop-filter: var(--glass-refract-modal) !important;
-      box-shadow: 0 24px 64px rgba(15, 23, 42, 0.24) !important;
+        radial-gradient(120% 70% at 14% 0%, rgba(255, 255, 255, 0.72) 0%, rgba(var(--pic-dominant), 0.56) 48%, transparent 74%),
+        radial-gradient(110% 70% at 88% 12%, rgba(var(--pic-secondary), 0.58) 0%, transparent 68%),
+        linear-gradient(165deg, rgba(var(--pic-dominant), 0.72) 0%, rgba(var(--pic-secondary), 0.78) 100%) !important;
+      backdrop-filter: var(--water-refract-modal) !important;
+      -webkit-backdrop-filter: var(--water-refract-modal) !important;
+      box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.92),
+        inset 0 -10px 22px rgba(var(--pic-line-rgb), 0.10),
+        0 28px 72px rgba(12, 31, 28, 0.24) !important;
       color: var(--pic-ink) !important;
     }
 
@@ -872,8 +967,8 @@
       object-fit: cover;
       border: none !important;
       outline: none !important;
-      -webkit-mask-image: linear-gradient(to bottom, #000 72%, rgba(0, 0, 0, 0) 100%);
-      mask-image: linear-gradient(to bottom, #000 72%, rgba(0, 0, 0, 0) 100%);
+      -webkit-mask-image: linear-gradient(to bottom, #000 66%, rgba(0, 0, 0, 0.22) 90%, rgba(0, 0, 0, 0) 100%);
+      mask-image: linear-gradient(to bottom, #000 66%, rgba(0, 0, 0, 0.22) 90%, rgba(0, 0, 0, 0) 100%);
     }
 
     .modal-backdrop .modal-card .modal-inner {
@@ -883,7 +978,7 @@
       background: transparent !important;
       border: none !important;
       box-shadow: none !important;
-      color: var(--pro-ink) !important;
+      color: var(--pic-ink) !important;
     }
 
     #detailModal .modal-card .modal-inner,
@@ -894,34 +989,34 @@
     #detailModal .modal-card .modal-inner span,
     #detailModal .modal-card .modal-inner strong,
     .modal-backdrop .modal-card .modal-inner .draft-pre {
-      font-weight: 500 !important;
-      color: var(--pro-ink) !important;
-      text-shadow: none !important;
+      font-weight: 600 !important;
+      color: var(--pic-ink) !important;
+      text-shadow: 0 1px 2px rgba(255, 255, 255, 0.85);
     }
 
     #detailModal .modal-card #mTitle {
       font-family: 'Outfit', sans-serif !important;
-      font-size: 1.55rem !important;
+      font-size: 1.62rem !important;
       font-weight: 800 !important;
-      line-height: 1.22 !important;
+      line-height: 1.2 !important;
       letter-spacing: -0.015em;
-      color: var(--pro-ink) !important;
+      color: #071916 !important;
       margin-bottom: 10px !important;
     }
 
     #detailModal .modal-card #mDesc {
-      font-size: 0.98rem !important;
-      font-weight: 500 !important;
-      line-height: 1.65 !important;
-      color: var(--pro-ink-soft) !important;
+      font-size: 1rem !important;
+      font-weight: 600 !important;
+      line-height: 1.62 !important;
+      color: #16332e !important;
       margin-bottom: 14px !important;
     }
 
     #detailModal .modal-card #mSchool {
-      font-size: 0.82rem !important;
-      font-weight: 700 !important;
-      padding: 5px 14px !important;
-      letter-spacing: 0.03em;
+      font-size: 0.84rem !important;
+      font-weight: 800 !important;
+      padding: 6px 15px !important;
+      letter-spacing: 0.02em;
     }
 
     .modal-backdrop .modal-card .ssd-detail-meta,
@@ -937,65 +1032,70 @@
       box-shadow: none !important;
       border-radius: 0 !important;
       padding: 8px 0 !important;
-      font-size: 0.94rem;
-      font-weight: 500 !important;
+      font-size: 0.95rem;
+      font-weight: 600 !important;
       line-height: 1.62;
-      color: var(--pro-ink) !important;
+      color: var(--pic-ink) !important;
     }
 
     #detailModal .modal-card .ssd-detail-meta > div > strong {
       display: inline-block;
       font-family: 'Outfit', sans-serif;
-      font-size: 0.96rem !important;
-      font-weight: 700 !important;
-      color: var(--pro-accent) !important;
+      font-size: 0.98rem !important;
+      font-weight: 800 !important;
+      color: var(--water-accent) !important;
       letter-spacing: 0.01em;
       margin-right: 4px;
     }
 
     .modal-backdrop .modal-card .ssd-detail-meta > div + div {
-      border-top: 1px solid rgba(15, 23, 42, 0.07) !important;
-      padding-top: 12px !important;
+      border-top: 1px solid rgba(12, 31, 28, 0.07) !important;
+      padding-top: 10px !important;
     }
 
     .modal-backdrop .modal-card .ssd-detail-block-title {
-      color: var(--pro-accent) !important;
+      color: var(--water-accent) !important;
     }
 
     .modal-backdrop .modal-card .draft-pre {
       max-height: 44vh;
       overflow-y: auto;
       white-space: pre-wrap;
-      background: #f8fafc !important;
-      border: 1px solid rgba(15, 23, 42, 0.08) !important;
-      border-radius: 12px !important;
-      padding: 16px !important;
+      padding: 14px 0 !important;
     }
 
     .modal-backdrop .modal-card .res-badge,
     .modal-backdrop .modal-card #mSchool {
-      background: var(--pro-accent-soft) !important;
-      color: var(--pro-accent) !important;
-      border: 1px solid rgba(11, 70, 53, 0.15) !important;
+      background: rgba(255, 255, 255, 0.82) !important;
+      border: 1px solid rgba(6, 78, 59, 0.16) !important;
+      backdrop-filter: blur(8px) !important;
+      -webkit-backdrop-filter: blur(8px) !important;
+      color: var(--water-accent) !important;
       text-shadow: none !important;
-      box-shadow: none !important;
+    }
+
+    .modal-backdrop .modal-card .btn-outline-uesd {
+      background: rgba(255, 255, 255, 0.72) !important;
+      border: 1px solid rgba(255, 255, 255, 0.85) !important;
+      backdrop-filter: blur(8px) !important;
+      -webkit-backdrop-filter: blur(8px) !important;
+      box-shadow: 0 4px 12px rgba(12, 31, 28, 0.08) !important;
+      color: var(--pic-ink) !important;
     }
 
     .modal-backdrop .modal-card .ssd-detail-portal-cta,
     #detailModal .modal-card #mOfficialLink,
     #detailModal .modal-card a[href*="official"],
     #eventModal .modal-card #evActionLink {
-      background: var(--pro-accent) !important;
-      color: #ffffff !important;
+      background: linear-gradient(
+        135deg,
+        rgb(var(--pic-cta-a, 6, 78, 59)) 0%,
+        rgb(var(--pic-cta-b, 18, 58, 49)) 100%
+      ) !important;
+      color: var(--pic-cta-ink, #ffffff) !important;
       text-shadow: none !important;
-      box-shadow: 0 6px 18px rgba(11, 70, 53, 0.22) !important;
-      transition: background 200ms ease, box-shadow 200ms ease;
-    }
-
-    .modal-backdrop .modal-card .ssd-detail-portal-cta:hover,
-    #detailModal .modal-card #mOfficialLink:hover,
-    #eventModal .modal-card #evActionLink:hover {
-      background: var(--pro-accent-hover) !important;
+      box-shadow: 0 10px 24px rgba(var(--pic-cta-a, 6, 78, 59), 0.25) !important;
+      transition: background 240ms ease, color 240ms ease, box-shadow 240ms ease;
     }
 
     @media (min-width: 900px) {
@@ -1035,7 +1135,7 @@
       <filter id="ssdLiquidRefract" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
         <feTurbulence type="fractalNoise" baseFrequency="0.012 0.018" numOctaves="2" seed="7" result="noise" />
         <feGaussianBlur in="noise" stdDeviation="2.2" result="softNoise" />
-        <feDisplacementMap id="ssdRefractMap" in="SourceGraphic" in2="softNoise" scale="12" xChannelSelector="R" yChannelSelector="G" />
+        <feDisplacementMap id="ssdRefractMap" in="SourceGraphic" in2="softNoise" scale="24" xChannelSelector="R" yChannelSelector="G" />
       </filter>
     </defs>
   </svg>
@@ -1086,7 +1186,7 @@
       </div>
     </div>
     <svg class="hero-treeline" viewBox="0 0 1440 90" preserveAspectRatio="none">
-      <path fill="#f4f6f5" d="M0,90 L0,58 L35,34 L62,58 L95,22 L128,60 L170,38 L210,64 L265,26 L310,62 L370,42 L420,66 L485,20 L540,62 L610,40 L670,65 L740,28 L800,60 L875,35 L940,64 L1015,24 L1080,62 L1150,38 L1220,65 L1295,28 L1360,60 L1410,38 L1440,58 L1440,90 Z"></path>
+      <path fill="#e7eeec" d="M0,90 L0,58 L35,34 L62,58 L95,22 L128,60 L170,38 L210,64 L265,26 L310,62 L370,42 L420,66 L485,20 L540,62 L610,40 L670,65 L740,28 L800,60 L875,35 L940,64 L1015,24 L1080,62 L1150,38 L1220,65 L1295,28 L1360,60 L1410,38 L1440,58 L1440,90 Z"></path>
     </svg>
   </header>
   <div class="category-dock-wrap">
@@ -1136,7 +1236,7 @@
       <div class="disclosure-toolbar">
         <div>
           <strong id="gridHeading" style="font-family:'Outfit',sans-serif; font-size:1.1rem;">Verified Opportunities</strong>
-          <span id="resultsSummary" style="display:block; font-size:0.82rem; color:var(--pro-ink-soft);">Click Details on any card for deadlines, eligibility, and official portal links</span>
+          <span id="resultsSummary" style="display:block; font-size:0.82rem; color:var(--water-ink-soft);">Click Details on any card for deadlines, eligibility, and official portal links</span>
         </div>
         <button type="button" class="hide-panel-btn" onclick="hideOpportunities()">Hide Opportunities ✕</button>
       </div>
@@ -1171,7 +1271,7 @@
         <div class="disclosure-toolbar" style="margin-bottom:14px;">
           <div>
             <strong style="font-family:'Outfit',sans-serif; font-size:1.15rem;">Events — Speaker Clinics, Webinars &amp; Senior Stories</strong>
-            <span style="display:block; font-size:0.83rem; color:var(--pro-ink-soft);">Online sessions and scholar stories hosted for UESD SSD students and alumni</span>
+            <span style="display:block; font-size:0.83rem; color:var(--water-ink-soft);">Online sessions and scholar stories hosted for UESD SSD students and alumni</span>
           </div>
           <button type="button" class="hide-panel-btn" onclick="toggleDisclosure('eventsDisclosure', false)">Hide Events ✕</button>
         </div>
@@ -1188,7 +1288,7 @@
         <div class="disclosure-toolbar" style="margin-bottom:14px;">
           <div>
             <strong style="font-family:'Outfit',sans-serif; font-size:1.15rem;">Resource Center, Guides, Templates &amp; Sample Drafts</strong>
-            <span style="display:block; font-size:0.83rem; color:var(--pro-ink-soft);">Click any guide tile or draft card below to read structured sections and copy directly</span>
+            <span style="display:block; font-size:0.83rem; color:var(--water-ink-soft);">Click any guide tile or draft card below to read structured sections and copy directly</span>
           </div>
           <button type="button" class="hide-panel-btn" onclick="toggleDisclosure('resourceDisclosure', false)">Hide Resource Center ✕</button>
         </div>
@@ -1204,7 +1304,7 @@
             <li>Follow the provider's word limit, file format, naming convention, and submission method. Never invent grades, awards, research experience, publications, financial circumstances, or leadership roles.</li>
             <li>Ask referees for permission before sharing their contact details and give them sufficient time to prepare a recommendation.</li>
           </ul>
-          <small style="color:var(--pro-ink-soft);">
+          <small style="color:var(--water-ink-soft);">
             <strong>Disclaimer:</strong> All drafted materials are educational templates and fictional examples prepared for SSD Opportunity Hub. They do not guarantee admission or scholarship selection. Always consult the official opportunity announcement and personalise every document truthfully.
           </small>
         </div>
@@ -1246,7 +1346,7 @@
           </div>
           <div class="stat-card-mini">
             <strong>The Monarch Assistant</strong>
-            <span>Click the emerald chat button at the bottom-left to filter opportunities by host country, check live deadlines, or get step-by-step application coaching.</span>
+            <span>Click the emerald glass chat droplet at the bottom-left to filter opportunities by host country, check live deadlines, or get step-by-step application coaching.</span>
           </div>
         </div>
       </div>
@@ -1272,7 +1372,7 @@
       <div class="modal-inner">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px;">
           <span id="evType" class="res-badge">Event</span>
-          <button type="button" onclick="closeEventModal()" style="border:1px solid rgba(15,23,42,0.12); outline:none; background:#ffffff; width:32px; height:32px; border-radius:50%; cursor:pointer; font-weight:700; color:#0f172a;">✕</button>
+          <button type="button" onclick="closeEventModal()" style="border:1px solid rgba(255,255,255,0.85); outline:none; background:rgba(255,255,255,0.75); width:32px; height:32px; border-radius:50%; cursor:pointer; font-weight:700; color:#0c1f1c;">✕</button>
         </div>
         <h3 id="evTitle" style="font-family:'Outfit',sans-serif; font-size:1.3rem; margin-bottom:8px;"></h3>
         <p id="evSummary" style="font-size:0.92rem; line-height:1.6; margin-bottom:14px;"></p>
@@ -1286,7 +1386,7 @@
           <ul id="evHighlights" style="margin-left:18px; line-height:1.55;"></ul>
         </div>
         <div style="display:flex; gap:10px;">
-          <a id="evActionLink" class="ssd-detail-portal-cta" href="https://forms.gle/i3Zi9vHBMrDKo7V17" target="_blank" rel="noopener noreferrer" style="flex:1; text-align:center; padding:12px; border-radius:12px; text-decoration:none; font-weight:600;">Join / Inquire ↗</a>
+          <a id="evActionLink" class="ssd-detail-portal-cta" href="https://forms.gle/i3Zi9vHBMrDKo7V17" target="_blank" rel="noopener noreferrer" style="flex:1; text-align:center; padding:12px; border-radius:14px; text-decoration:none; font-weight:700;">Join / Inquire ↗</a>
           <button type="button" class="btn-outline-uesd" onclick="closeEventModal()">Close</button>
         </div>
       </div>
@@ -1297,7 +1397,7 @@
       <div class="modal-inner">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px;">
           <span class="res-badge draft">SSD Contributor Portal</span>
-          <button type="button" onclick="closeSubmitOpportunityModal()" style="border:1px solid rgba(15,23,42,0.12); outline:none; background:#ffffff; width:32px; height:32px; border-radius:50%; cursor:pointer; font-weight:700; color:#0f172a;">✕</button>
+          <button type="button" onclick="closeSubmitOpportunityModal()" style="border:1px solid rgba(255,255,255,0.85); outline:none; background:rgba(255,255,255,0.75); width:32px; height:32px; border-radius:50%; cursor:pointer; font-weight:700; color:#0c1f1c;">✕</button>
         </div>
         <h3 style="font-family:'Outfit',sans-serif; font-size:1.35rem; margin-bottom:8px;">Submit an Opportunity</h3>
         <p style="font-size:0.92rem; line-height:1.6; margin-bottom:16px;">
@@ -1305,10 +1405,10 @@
         </p>
         <div class="ssd-detail-row" style="margin-bottom:16px; word-break:break-all;">
           <strong>Contributor Form:</strong>
-          <a href="https://forms.gle/i3Zi9vHBMrDKo7V17" target="_blank" rel="noopener noreferrer" style="color:var(--pro-accent); font-weight:600;">https://forms.gle/i3Zi9vHBMrDKo7V17</a>
+          <a href="https://forms.gle/i3Zi9vHBMrDKo7V17" target="_blank" rel="noopener noreferrer" style="color:var(--water-accent); font-weight:700;">https://forms.gle/i3Zi9vHBMrDKo7V17</a>
         </div>
         <div style="display:flex; gap:10px;">
-          <a href="https://forms.gle/i3Zi9vHBMrDKo7V17" target="_blank" rel="noopener noreferrer" style="flex:1; text-align:center; background:var(--pro-accent); color:#fff; padding:12px; border-radius:12px; text-decoration:none; font-weight:600;">Request Contributor Access ↗</a>
+          <a href="https://forms.gle/i3Zi9vHBMrDKo7V17" target="_blank" rel="noopener noreferrer" style="flex:1; text-align:center; background:var(--water-accent); color:#fff; padding:12px; border-radius:14px; text-decoration:none; font-weight:700;">Request Contributor Access ↗</a>
           <button type="button" id="copySubmitFormBtn" class="btn-outline-uesd" onclick="copySubmitFormLink()">Copy Link</button>
         </div>
       </div>
@@ -1319,7 +1419,7 @@
       <div class="modal-inner">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px;">
           <span id="cbBadge" class="res-badge">SSD Category Spotlight</span>
-          <button type="button" onclick="closeCategoryBriefing()" style="border:1px solid rgba(15,23,42,0.12); outline:none; background:#ffffff; width:32px; height:32px; border-radius:50%; cursor:pointer; font-weight:700; color:#0f172a;">✕</button>
+          <button type="button" onclick="closeCategoryBriefing()" style="border:1px solid rgba(255,255,255,0.85); outline:none; background:rgba(255,255,255,0.75); width:32px; height:32px; border-radius:50%; cursor:pointer; font-weight:700; color:#0c1f1c;">✕</button>
         </div>
         <h3 id="cbTitle" style="font-family:'Outfit',sans-serif; font-size:1.35rem; margin-bottom:6px;"></h3>
         <p id="cbSubtitle" style="font-size:0.9rem; margin-bottom:16px;"></p>
@@ -1350,18 +1450,18 @@
       <img id="mImg" src="./images/campus-uesd.jpeg" alt="Opportunity preview" onerror="this.onerror=null;this.src='./images/campus-uesd.jpeg';" />
       <div class="modal-inner">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-          <span id="mSchool" style="font-size:0.82rem; font-weight:700; padding:5px 14px; border-radius:999px;">SSD</span>
-          <button type="button" id="closeDetailModalBtn" onclick="closeModal()" style="border:1px solid rgba(15,23,42,0.12); outline:none; background:#ffffff; width:32px; height:32px; border-radius:50%; cursor:pointer; font-weight:700; color:#0f172a;">✕</button>
+          <span id="mSchool" style="font-size:0.84rem; font-weight:800; padding:6px 15px; border-radius:999px;">SSD</span>
+          <button type="button" id="closeDetailModalBtn" onclick="closeModal()" style="border:1px solid rgba(255,255,255,0.85); outline:none; background:rgba(255,255,255,0.75); width:32px; height:32px; border-radius:50%; cursor:pointer; font-weight:800; color:#0c1f1c;">✕</button>
         </div>
-        <h3 id="mTitle" style="font-family:'Outfit',sans-serif; font-size:1.55rem; font-weight:800; margin-bottom:10px;"></h3>
-        <p id="mDesc" style="font-size:0.98rem; line-height:1.65; margin-bottom:14px;"></p>
+        <h3 id="mTitle" style="font-family:'Outfit',sans-serif; font-size:1.62rem; font-weight:800; margin-bottom:10px;"></h3>
+        <p id="mDesc" style="font-size:1rem; line-height:1.62; margin-bottom:14px;"></p>
         <div class="ssd-detail-meta" style="margin-bottom:12px;">
           <div><strong>Host Country / Region:</strong> <span id="mCountry"></span></div>
           <div><strong>Deadline:</strong> <span id="mDeadline"></span></div>
           <div><strong>Eligibility &amp; Notes:</strong><div id="mNotes" style="margin-top:6px;"></div></div>
         </div>
         <div style="display:flex; gap:10px;">
-          <a id="mOfficialLink" class="ssd-detail-portal-cta" href="#" target="_blank" rel="noopener noreferrer" style="flex:1; width:100%; text-align:center; padding:13px; border-radius:12px; text-decoration:none; font-weight:600; font-size:0.96rem;">Visit Official Portal ↗</a>
+          <a id="mOfficialLink" class="ssd-detail-portal-cta" href="#" target="_blank" rel="noopener noreferrer" style="flex:1; width:100%; text-align:center; padding:13px; border-radius:14px; text-decoration:none; font-weight:700; font-size:0.98rem;">Visit Official Portal ↗</a>
         </div>
       </div>
     </div>
@@ -1371,7 +1471,7 @@
       <div class="modal-inner">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
           <span id="rBadge" class="res-badge">Guide</span>
-          <button type="button" onclick="closeResourceModal()" style="border:1px solid rgba(15,23,42,0.12); outline:none; background:#ffffff; width:32px; height:32px; border-radius:50%; cursor:pointer; font-weight:700; color:#0f172a;">✕</button>
+          <button type="button" onclick="closeResourceModal()" style="border:1px solid rgba(255,255,255,0.85); outline:none; background:rgba(255,255,255,0.75); width:32px; height:32px; border-radius:50%; cursor:pointer; font-weight:700; color:#0c1f1c;">✕</button>
         </div>
         <h3 id="rTitle" style="font-family:'Outfit',sans-serif; font-size:1.25rem; margin-bottom:6px;"></h3>
         <p id="rSummary" style="font-size:0.88rem;"></p>
@@ -1415,7 +1515,7 @@
       </form>
     </div>
     <button type="button" class="yellow-bubble-btn" id="toggleBubbleBtn" aria-label="Open The Monarch">
-      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
         <path d="M5 6.5C5 5.12 6.12 4 7.5 4h9C17.88 4 19 5.12 19 6.5v7c0 1.38-1.12 2.5-2.5 2.5H11l-4 3.5V16H7.5C6.12 16 5 14.88 5 13.5v-7z"/>
       </svg>
     </button>
@@ -1610,12 +1710,12 @@
         if (bullets.length) {
           blocks.push(`<div class="ssd-detail-note-group">
             <span class="ssd-detail-block-title">Requirements</span>
-            <ul class="ssd-detail-list">${bullets.map((b) => `<li>${escapeHtml(b)}</li>`).join("")}</ul>
+            <ul class="ssd-detail-list">${bullets.map((b) => `<li><strong>${escapeHtml(b)}</strong></li>`).join("")}</ul>
           </div>`);
         }
         blocks.push(`<div class="ssd-detail-note-group">
           <span class="ssd-detail-block-title">For More Information</span>
-          <div>Use the Visit Official Portal button below for full guidelines and application forms.</div>
+          <div><strong>Use the Visit Official Portal button below for full guidelines and application forms.</strong></div>
         </div>`);
         return blocks.join("");
       }
@@ -1623,7 +1723,7 @@
         const reqItems = splitBulletItems(parsed.requirements);
         blocks.push(`<div class="ssd-detail-note-group">
           <span class="ssd-detail-block-title">Requirements</span>
-          <ul class="ssd-detail-list">${reqItems.map((b) => `<li>${escapeHtml(b)}</li>`).join("")}</ul>
+          <ul class="ssd-detail-list">${reqItems.map((b) => `<li><strong>${escapeHtml(b)}</strong></li>`).join("")}</ul>
         </div>`);
       }
       if (parsed.budget) {
@@ -1635,13 +1735,13 @@
           const budgetItems = splitBulletItems(parsed.budget);
           blocks.push(`<div class="ssd-detail-note-group">
             <span class="ssd-detail-block-title">${escapeHtml(label)}</span>
-            <ul class="ssd-detail-list">${budgetItems.map((b) => `<li>${escapeHtml(b)}</li>`).join("")}</ul>
+            <ul class="ssd-detail-list">${budgetItems.map((b) => `<li><strong>${escapeHtml(b)}</strong></li>`).join("")}</ul>
           </div>`);
         } else {
           const paras = parsed.budget.split(/\n+/).map((p) => p.trim()).filter(Boolean);
           blocks.push(`<div class="ssd-detail-note-group">
             <span class="ssd-detail-block-title">${escapeHtml(label)}</span>
-            ${paras.map((p) => `<p style="margin:4px 0 0;">${escapeHtml(p)}</p>`).join("")}
+            ${paras.map((p) => `<p style="margin:4px 0 0;"><strong>${escapeHtml(p)}</strong></p>`).join("")}
           </div>`);
         }
       }
@@ -1649,7 +1749,7 @@
         const steps = splitNumberedSteps(parsed.howToApply);
         blocks.push(`<div class="ssd-detail-note-group">
           <span class="ssd-detail-block-title">How to Apply</span>
-          <ol class="ssd-detail-steps">${steps.map((s) => `<li>${escapeHtml(s)}</li>`).join("")}</ol>
+          <ol class="ssd-detail-steps">${steps.map((s) => `<li><strong>${escapeHtml(s)}</strong></li>`).join("")}</ol>
         </div>`);
       }
       const infoText = parsed.forMoreInfo
@@ -1657,7 +1757,7 @@
         : "Use the Visit Official Portal button below for full guidelines and application forms.";
       blocks.push(`<div class="ssd-detail-note-group">
         <span class="ssd-detail-block-title">For More Information</span>
-        <div>${escapeHtml(infoText)}</div>
+        <div><strong>${escapeHtml(infoText)}</strong></div>
       </div>`);
       return blocks.join("");
     }
@@ -1873,7 +1973,7 @@
         const rows = [];
         const fundingInfo = formatFieldList(item.funding || item.badge || item.award || item.benefits);
         const notesHtml = renderStructuredNotesHtml(item, category);
-        if (fundingInfo) rows.push(`<div class="ssd-detail-row"><span class="ssd-detail-block-title">Funding, Prizes &amp; Benefits</span><div>${escapeHtml(fundingInfo)}</div></div>`);
+        if (fundingInfo) rows.push(`<div class="ssd-detail-row"><span class="ssd-detail-block-title">Funding, Prizes &amp; Benefits</span><strong>${escapeHtml(fundingInfo)}</strong></div>`);
         if (notesHtml) rows.push(`<div class="ssd-detail-row">${notesHtml}</div>`);
         if (rows.length) return `<div class="ssd-detail-sections">${rows.join("")}</div>`;
       }
@@ -1884,17 +1984,17 @@
       const tracksInfo = formatFieldList(item.tracks || item.themes || item.topics || item.focusAreas || item.eligibleDegrees);
       const eligibilityInfo = formatFieldList(item.eligibility || item.requirements || item.whoCanApply || item.criteria);
       const notesInfo = formatFieldList(item.notes || item.tips || item.deadlineNotes || item.applicationNotes);
-      if (organizer) rows.push(`<div class="ssd-detail-row"><span class="ssd-detail-block-title">Organizer / Host</span><div>${escapeHtml(organizer)}</div></div>`);
-      if (formatInfo) rows.push(`<div class="ssd-detail-row"><span class="ssd-detail-block-title">Format &amp; Setting</span><div>${escapeHtml(formatInfo)}</div></div>`);
-      if (fundingInfo) rows.push(`<div class="ssd-detail-row"><span class="ssd-detail-block-title">Funding, Prizes &amp; Benefits</span><div>${escapeHtml(fundingInfo)}</div></div>`);
-      if (tracksInfo) rows.push(`<div class="ssd-detail-row"><span class="ssd-detail-block-title">Focus Areas &amp; Tracks</span><div>${escapeHtml(tracksInfo)}</div></div>`);
-      if (eligibilityInfo) rows.push(`<div class="ssd-detail-row"><span class="ssd-detail-block-title">Eligibility &amp; Requirements</span><div>${escapeHtml(eligibilityInfo)}</div></div>`);
-      if (notesInfo) rows.push(`<div class="ssd-detail-row"><span class="ssd-detail-block-title">Important Notes</span><div>${escapeHtml(stripUrls(notesInfo))}</div></div>`);
+      if (organizer) rows.push(`<div class="ssd-detail-row"><span class="ssd-detail-block-title">Organizer / Host</span><strong>${escapeHtml(organizer)}</strong></div>`);
+      if (formatInfo) rows.push(`<div class="ssd-detail-row"><span class="ssd-detail-block-title">Format &amp; Setting</span><strong>${escapeHtml(formatInfo)}</strong></div>`);
+      if (fundingInfo) rows.push(`<div class="ssd-detail-row"><span class="ssd-detail-block-title">Funding, Prizes &amp; Benefits</span><strong>${escapeHtml(fundingInfo)}</strong></div>`);
+      if (tracksInfo) rows.push(`<div class="ssd-detail-row"><span class="ssd-detail-block-title">Focus Areas &amp; Tracks</span><strong>${escapeHtml(tracksInfo)}</strong></div>`);
+      if (eligibilityInfo) rows.push(`<div class="ssd-detail-row"><span class="ssd-detail-block-title">Eligibility &amp; Requirements</span><strong>${escapeHtml(eligibilityInfo)}</strong></div>`);
+      if (notesInfo) rows.push(`<div class="ssd-detail-row"><span class="ssd-detail-block-title">Important Notes</span><strong>${escapeHtml(stripUrls(notesInfo))}</strong></div>`);
       if (!rows.length) {
         const fallbackText = category === "Competitions"
           ? "Open to student and early-career innovators aligned with sustainability tracks. Review team size, pitch/proposal deliverables, and judging rubrics on the official portal before submitting."
           : "Open to students, researchers, and practitioners in sustainability fields. Confirm registration tiers, travel/fellowship support, and abstract or session deadlines on the official portal.";
-        rows.push(`<div class="ssd-detail-row"><span class="ssd-detail-block-title">Overview &amp; Next Steps</span><div>${escapeHtml(fallbackText)}</div></div>`);
+        rows.push(`<div class="ssd-detail-row"><span class="ssd-detail-block-title">Overview &amp; Next Steps</span><strong>${escapeHtml(fallbackText)}</strong></div>`);
       }
       return `<div class="ssd-detail-sections">${rows.join("")}</div>`;
     }
@@ -1971,8 +2071,8 @@
           const t = it.title || it.name || "Opportunity";
           const dl = it.deadline || "Check official portal";
           return `<button type="button" data-opp-title="${escapeHtml(t)}" style="text-align:left; width:100%; background:transparent; border:none; outline:none; padding:10px 4px; display:flex; justify-content:space-between; gap:10px;">
-            <strong style="color:var(--pro-ink); font-size:0.86rem;">${escapeHtml(t)}</strong>
-            <span style="color:var(--pro-accent); font-size:0.78rem; white-space:nowrap;">${escapeHtml(dl)}</span>
+            <strong style="color:var(--pic-ink); font-size:0.86rem;">${escapeHtml(t)}</strong>
+            <span style="color:var(--pic-accent); font-size:0.78rem; white-space:nowrap;">${escapeHtml(dl)}</span>
           </button>`;
         }).join("");
       }
@@ -2278,21 +2378,43 @@
       lens.className = "ssd-liquid-lens";
       lens.setAttribute("aria-hidden", "true");
       dock.prepend(lens);
+      const refractMap = document.getElementById("ssdRefractMap");
       let targetX = 0, targetW = 128, currentX = 0, currentW = 128, velocityX = 0;
-      let pressScale = 1, targetPress = 1, isHovering = false, rafId = null;
+      let pressScale = 1, targetPress = 1, pointerNormX = 0.5, isHovering = false, rafId = null;
       function getTileMetrics(tile) {
         const dockRect = dock.getBoundingClientRect();
         const r = tile.getBoundingClientRect();
-        return { x: r.left - dockRect.left - 4, w: r.width + 8 };
+        return { x: r.left - dockRect.left - 6, w: r.width + 12 };
       }
       function step() {
-        const force = (targetX - currentX) * 0.22;
+        const force = (targetX - currentX) * 0.19;
         velocityX = (velocityX + force) * 0.72;
         currentX += velocityX;
-        currentW += (targetW - currentW) * 0.26;
+        currentW += (targetW - currentW) * 0.24;
         pressScale += (targetPress - pressScale) * 0.25;
+        const speed = Math.min(28, Math.abs(velocityX));
+        const stretchX = (1 + speed * 0.014) * pressScale;
+        const squashY = (1 / Math.sqrt(Math.max(0.85, stretchX))) * pressScale;
+        const skew = Math.max(-5, Math.min(5, -velocityX * 0.28));
         lens.style.width = `${Math.max(56, currentW)}px`;
-        lens.style.transform = `translate3d(${currentX.toFixed(2)}px, 0, 0) scale(${pressScale.toFixed(3)})`;
+        lens.style.transform =
+          `translate3d(${currentX.toFixed(2)}px, 0, 0) ` +
+          `scale(${stretchX.toFixed(3)}, ${squashY.toFixed(3)}) ` +
+          `skewX(${skew.toFixed(2)}deg)`;
+        if (refractMap) {
+          const dynamicScale = 16 + speed * 0.85 + (targetPress > 1 ? 8 : 0);
+          refractMap.setAttribute("scale", dynamicScale.toFixed(1));
+        }
+        const shift = (pointerNormX - 0.5) * 24;
+        lens.style.background =
+          `radial-gradient(130% 95% at ${(25 + pointerNormX * 50).toFixed(0)}% 16%, ` +
+          `rgba(255,255,255,0.84) 0%, rgba(255,255,255,0.18) 52%, rgba(6,78,59,0.10) 100%)`;
+        lens.style.boxShadow =
+          `inset 0 1px 1px rgba(255,255,255,0.95), ` +
+          `inset 0 -8px 16px rgba(6,78,59,0.09), ` +
+          `inset ${(-7 + shift * 0.35).toFixed(1)}px 0 14px rgba(255,255,255,0.62), ` +
+          `inset ${(7 + shift * 0.35).toFixed(1)}px 0 14px rgba(180,142,68,0.14), ` +
+          `0 12px 26px rgba(12,31,28,0.11)`;
         if (isHovering || Math.abs(targetX - currentX) > 0.35 || Math.abs(velocityX) > 0.12 || Math.abs(targetPress - pressScale) > 0.01) {
           rafId = requestAnimationFrame(step);
         } else {
@@ -2306,11 +2428,13 @@
         const m = getTileMetrics(tile);
         if (!isHovering) { currentX = m.x; currentW = m.w; velocityX = 0; }
         targetX = m.x; targetW = m.w; isHovering = true;
+        const rect = tile.getBoundingClientRect();
+        pointerNormX = Math.min(1, Math.max(0, (e.clientX - rect.left) / Math.max(1, rect.width)));
         dock.classList.add("is-lens-active");
         startLoop();
       });
       dock.addEventListener("pointerdown", function () {
-        targetPress = 0.98;
+        targetPress = 1.08;
         dock.classList.add("is-lens-pressed");
         startLoop();
       });
@@ -2349,14 +2473,14 @@
       function start() { if (!raf) raf = requestAnimationFrame(step); }
       bubble.addEventListener("pointermove", (e) => {
         const r = bubble.getBoundingClientRect();
-        tx = ((e.clientX - (r.left + r.width / 2)) / (r.width / 2)) * 3;
-        ty = ((e.clientY - (r.top + r.height / 2)) / (r.height / 2)) * 3;
-        ts = 1.05;
+        tx = ((e.clientX - (r.left + r.width / 2)) / (r.width / 2)) * 5;
+        ty = ((e.clientY - (r.top + r.height / 2)) / (r.height / 2)) * 5;
+        ts = 1.07;
         bubble.classList.add("is-refracting");
         start();
       });
-      bubble.addEventListener("pointerdown", () => { ts = 0.95; bubble.classList.add("is-refracting"); start(); });
-      bubble.addEventListener("pointerup", () => { ts = 1.05; start(); });
+      bubble.addEventListener("pointerdown", () => { ts = 0.92; bubble.classList.add("is-refracting"); start(); });
+      bubble.addEventListener("pointerup", () => { ts = 1.08; start(); });
       bubble.addEventListener("pointerleave", () => { tx = 0; ty = 0; ts = 1; bubble.classList.remove("is-refracting"); start(); });
     }
     if (document.readyState === "loading") {
@@ -2374,10 +2498,10 @@
   (function () {
     "use strict";
     const DEFAULT_PALETTE = {
-      dominant: { r: 252, g: 253, b: 253 },
-      secondary: { r: 244, g: 247, b: 246 },
-      accent: { r: 11, g: 70, b: 53 },
-      accent2: { r: 15, g: 23, b: 42 }
+      dominant: { r: 245, g: 249, b: 248 },
+      secondary: { r: 226, g: 238, b: 235 },
+      accent: { r: 6, g: 78, b: 59 },
+      accent2: { r: 18, g: 58, b: 49 }
     };
     const paletteCache = new Map();
     function mixWithWhite(rgb, ratio) {
@@ -2385,6 +2509,14 @@
         r: Math.round(rgb.r * (1 - ratio) + 255 * ratio),
         g: Math.round(rgb.g * (1 - ratio) + 255 * ratio),
         b: Math.round(rgb.b * (1 - ratio) + 255 * ratio)
+      };
+    }
+    function desaturateRgb(rgb, amount) {
+      const gray = Math.round(rgb.r * 0.299 + rgb.g * 0.587 + rgb.b * 0.114);
+      return {
+        r: Math.round(rgb.r * (1 - amount) + gray * amount),
+        g: Math.round(rgb.g * (1 - amount) + gray * amount),
+        b: Math.round(rgb.b * (1 - amount) + gray * amount)
       };
     }
     function toHex({ r, g, b }) {
@@ -2397,6 +2529,16 @@
         return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
       };
       return 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
+    }
+    function toButtonRgb(rgb, targetMaxChannel) {
+      const muted = desaturateRgb(rgb, 0.45);
+      const peak = Math.max(muted.r, muted.g, muted.b, 1);
+      const scale = peak > targetMaxChannel ? targetMaxChannel / peak : Math.min(1.05, targetMaxChannel / peak);
+      return {
+        r: Math.round(Math.min(255, muted.r * scale)),
+        g: Math.round(Math.min(255, muted.g * scale)),
+        b: Math.round(Math.min(255, muted.b * scale))
+      };
     }
     function extractFromCanvas(sourceImg) {
       const canvas = document.createElement("canvas");
@@ -2423,14 +2565,22 @@
         b: Math.round(b.b / b.count),
         count: b.count
       })).sort((a, b) => b.count - a.count);
-      const domRaw = sorted[0] || DEFAULT_PALETTE.dominant;
-      const secRaw = sorted.find((b) => Math.hypot(b.r - domRaw.r, b.g - domRaw.g, b.b - domRaw.b) > 28) || sorted[1] || domRaw;
-      /* 92% white mix for subtle, professional, barely-there institutional tint */
+      const domRaw = desaturateRgb(sorted[0] || DEFAULT_PALETTE.dominant, 0.55);
+      const secRaw = desaturateRgb(
+        sorted.find((b) => Math.hypot(b.r - domRaw.r, b.g - domRaw.g, b.b - domRaw.b) > 28) || sorted[1] || domRaw,
+        0.55
+      );
+      candidates.sort((a, b) => b.sat - a.sat);
+      const accent = desaturateRgb(candidates[0] || domRaw, 0.45);
+      const accent2 = desaturateRgb(
+        candidates.find((c) => Math.hypot(c.r - accent.r, c.g - accent.g, c.b - accent.b) > 55) || secRaw,
+        0.45
+      );
       return {
-        dominant: mixWithWhite(domRaw, 0.93),
-        secondary: mixWithWhite(secRaw, 0.91),
-        accent: { r: 11, g: 70, b: 53 },
-        accent2: { r: 15, g: 23, b: 42 }
+        dominant: mixWithWhite(domRaw, 0.84),
+        secondary: mixWithWhite(secRaw, 0.82),
+        accent,
+        accent2
       };
     }
     function sampleImagePalette(src, existingImg) {
@@ -2455,16 +2605,17 @@
     }
     function applyPaletteToElement(el, pal) {
       if (!el || !pal) return;
-      const { dominant, secondary } = pal;
+      const { dominant, secondary, accent, accent2 } = pal;
+      const ctaA = toButtonRgb(accent, 105), ctaB = toButtonRgb(accent2, 85);
       el.style.setProperty("--pic-dominant", `${dominant.r}, ${dominant.g}, ${dominant.b}`);
       el.style.setProperty("--pic-secondary", `${secondary.r}, ${secondary.g}, ${secondary.b}`);
-      el.style.setProperty("--pic-accent", "#0b4635");
-      el.style.setProperty("--pic-accent-2", "#0f172a");
-      el.style.setProperty("--pic-line-rgb", "11, 70, 53");
-      el.style.setProperty("--pic-cta-a", "11, 70, 53");
-      el.style.setProperty("--pic-cta-b", "8, 53, 40");
+      el.style.setProperty("--pic-accent", "#064e3b");
+      el.style.setProperty("--pic-accent-2", "#1e3a34");
+      el.style.setProperty("--pic-line-rgb", "6, 78, 59");
+      el.style.setProperty("--pic-cta-a", `${ctaA.r}, ${ctaA.g}, ${ctaA.b}`);
+      el.style.setProperty("--pic-cta-b", `${ctaB.r}, ${ctaB.g}, ${ctaB.b}`);
       el.style.setProperty("--pic-cta-ink", "#ffffff");
-      el.style.setProperty("--pic-ink", "#0f172a");
+      el.style.setProperty("--pic-ink", "#0c1f1c");
     }
     function syncModalPalette(card) {
       if (!card) return;
@@ -2483,10 +2634,10 @@
         const img = card.querySelector("img");
         const src = card.getAttribute("data-img-src") || (img && (img.currentSrc || img.src)) || "";
         sampleImagePalette(src, img).then((pal) => {
-          card.style.setProperty("--card-bg-a", `rgba(${pal.dominant.r}, ${pal.dominant.g}, ${pal.dominant.b}, 0.94)`);
-          card.style.setProperty("--card-bg-b", `rgba(${pal.secondary.r}, ${pal.secondary.g}, ${pal.secondary.b}, 0.90)`);
-          card.style.setProperty("--card-accent", "#0b4635");
-          card.style.setProperty("--card-ink", "#0f172a");
+          card.style.setProperty("--card-bg-a", `rgba(${pal.dominant.r}, ${pal.dominant.g}, ${pal.dominant.b}, 0.58)`);
+          card.style.setProperty("--card-bg-b", `rgba(${pal.secondary.r}, ${pal.secondary.g}, ${pal.secondary.b}, 0.30)`);
+          card.style.setProperty("--card-accent", "#064e3b");
+          card.style.setProperty("--card-ink", "#0c1f1c");
         });
       });
     }
