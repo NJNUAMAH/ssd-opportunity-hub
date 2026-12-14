@@ -15,56 +15,151 @@
     :root {
       color-scheme: light only !important;
       forced-color-adjust: none;
+
+      /* Unified Clear Liquid Glass Design System */
+      --lg-bg-base: #e6f4ee;
+      --lg-ink: #0a221b;
+      --lg-ink-soft: rgba(10, 34, 27, 0.78);
+      --lg-accent: #076e52;
+
+      --lg-glass-clear: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.56) 0%,
+        rgba(242, 252, 248, 0.34) 52%,
+        rgba(224, 247, 238, 0.44) 100%
+      );
+      --lg-glass-elevated: linear-gradient(
+        155deg,
+        rgba(255, 255, 255, 0.68) 0%,
+        rgba(244, 252, 249, 0.46) 55%,
+        rgba(226, 246, 238, 0.56) 100%
+      );
+      --lg-glass-pill: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.74) 0%,
+        rgba(240, 250, 246, 0.42) 100%
+      );
+      --lg-glass-dark: linear-gradient(
+        145deg,
+        rgba(12, 42, 34, 0.42) 0%,
+        rgba(8, 30, 24, 0.28) 100%
+      );
+
+      --lg-blur: blur(22px) saturate(185%) contrast(1.04);
+      --lg-blur-heavy: blur(28px) saturate(195%) contrast(1.05);
+      --lg-border: 1px solid rgba(255, 255, 255, 0.82);
+      --lg-border-soft: 1px solid rgba(255, 255, 255, 0.62);
+
+      --lg-shadow:
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.94),
+        inset 0 -8px 18px rgba(10, 92, 68, 0.06),
+        inset 4px 0 12px rgba(56, 189, 248, 0.09),
+        inset -4px 0 12px rgba(251, 191, 36, 0.08),
+        0 14px 36px rgba(6, 28, 20, 0.10);
+
+      --lg-shadow-hover:
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.98),
+        inset 0 -8px 20px rgba(10, 92, 68, 0.09),
+        inset 6px 0 14px rgba(56, 189, 248, 0.16),
+        inset -6px 0 14px rgba(251, 191, 36, 0.14),
+        0 20px 44px rgba(6, 28, 20, 0.15);
     }
+
     html,
     body {
       color-scheme: light only !important;
       forced-color-adjust: none;
-      background-color: #edf7f2 !important;
-      color: #0b241d !important;
+      background:
+        radial-gradient(900px 560px at 8% 12%, rgba(110, 231, 183, 0.34) 0%, transparent 65%),
+        radial-gradient(840px 540px at 92% 24%, rgba(125, 211, 252, 0.28) 0%, transparent 65%),
+        radial-gradient(960px 620px at 50% 62%, rgba(253, 230, 138, 0.24) 0%, transparent 68%),
+        radial-gradient(880px 520px at 18% 88%, rgba(52, 211, 153, 0.26) 0%, transparent 65%),
+        var(--lg-bg-base) !important;
+      background-attachment: fixed !important;
+      color: var(--lg-ink) !important;
     }
-    .glass-orb,
+
+    /* Ambient Refractive Orbs behind Glass */
+    .glass-orb {
+      opacity: 0.72 !important;
+      filter: blur(54px) saturate(145%) !important;
+      pointer-events: none !important;
+    }
     .hero-bg,
     .hero-gradient,
     .hero-treeline,
     .welcome-glass-media {
       pointer-events: none !important;
     }
+
+    /* 1. Liquid Glass Navbar & Search Pill */
     .navbar {
       position: relative !important;
       z-index: 10800 !important;
       pointer-events: auto !important;
+      background: var(--lg-glass-dark) !important;
+      backdrop-filter: var(--lg-blur) !important;
+      -webkit-backdrop-filter: var(--lg-blur) !important;
+      border: 1px solid rgba(255, 255, 255, 0.34) !important;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.45),
+        0 12px 32px rgba(4, 18, 13, 0.22) !important;
+      border-radius: 999px !important;
     }
     .navbar a,
     .navbar button {
       pointer-events: auto !important;
       cursor: pointer !important;
     }
+    .navbar .nav-links a:hover,
+    .navbar .nav-links a.active-link {
+      background: rgba(255, 255, 255, 0.22) !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55) !important;
+      backdrop-filter: blur(12px) !important;
+      -webkit-backdrop-filter: blur(12px) !important;
+    }
+
+    .hero-eyebrow {
+      background: rgba(255, 255, 255, 0.20) !important;
+      backdrop-filter: blur(16px) saturate(175%) !important;
+      -webkit-backdrop-filter: blur(16px) saturate(175%) !important;
+      border: 1px solid rgba(255, 255, 255, 0.48) !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65), 0 8px 24px rgba(4, 18, 13, 0.18) !important;
+    }
+
+    .hero-search-bar {
+      background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.28) 0%,
+        rgba(255, 255, 255, 0.14) 100%
+      ) !important;
+      backdrop-filter: var(--lg-blur-heavy) !important;
+      -webkit-backdrop-filter: var(--lg-blur-heavy) !important;
+      border: 1px solid rgba(255, 255, 255, 0.58) !important;
+      box-shadow:
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.72),
+        inset 0 -4px 12px rgba(6, 36, 26, 0.14),
+        0 18px 42px rgba(4, 20, 14, 0.26) !important;
+    }
+    .hero-search-bar input {
+      background: transparent !important;
+      background-color: transparent !important;
+      border: none !important;
+      outline: none !important;
+      box-shadow: none !important;
+      border-radius: 999px;
+      color: #ffffff !important;
+    }
+    .hero-search-bar input::placeholder {
+      color: rgba(255, 255, 255, 0.88) !important;
+    }
+
+    /* 2. Floating Category Dock with Clear Liquid Lens */
     .category-dock-wrap {
       position: relative !important;
       z-index: 9999 !important;
       isolation: isolate !important;
       pointer-events: auto !important;
-    }
-    .category-dock,
-    .category-dock .cat-tile,
-    .category-dock .cat-tile * {
-      position: relative !important;
-      z-index: 10000 !important;
-      pointer-events: auto !important;
-      cursor: pointer !important;
-    }
-    .search-results-dropdown,
-    .search-popup,
-    .hero-search-results,
-    #searchPopup,
-    #searchResults,
-    #searchDropdown,
-    [id*="searchPopup"],
-    [id*="searchResults"],
-    [class*="search-dropdown"],
-    [class*="search-popup"] {
-      z-index: 12700 !important;
     }
     .category-dock,
     .category-dock .cat-tile,
@@ -83,15 +178,25 @@
     .category-dock {
       position: relative !important;
       overflow: hidden !important;
-      background: rgba(244, 251, 248, 0.92) !important;
-      color: #0b241d !important;
-      border-color: rgba(255, 255, 255, 0.85) !important;
+      background: var(--lg-glass-elevated) !important;
+      backdrop-filter: var(--lg-blur-heavy) !important;
+      -webkit-backdrop-filter: var(--lg-blur-heavy) !important;
+      color: var(--lg-ink) !important;
+      border: var(--lg-border) !important;
+      box-shadow: var(--lg-shadow) !important;
     }
     .category-dock .cat-label {
-      color: #0b241d !important;
+      color: var(--lg-ink) !important;
     }
     .category-dock .cat-count {
-      color: #047857 !important;
+      color: var(--lg-accent) !important;
+    }
+    .category-dock .cat-tile,
+    .category-dock .cat-tile * {
+      position: relative !important;
+      z-index: 10000 !important;
+      pointer-events: auto !important;
+      cursor: pointer !important;
     }
     .category-dock .cat-tile,
     .category-dock .cat-tile.active,
@@ -141,35 +246,137 @@
       transition: opacity 210ms ease;
       will-change: transform, width, box-shadow;
       background:
-        radial-gradient(125% 95% at 28% 16%, rgba(255, 255, 255, 0.78) 0%, rgba(255, 255, 255, 0.14) 54%, rgba(209, 250, 229, 0.22) 100%);
-      backdrop-filter: blur(9px) saturate(165%) contrast(1.06);
-      -webkit-backdrop-filter: blur(9px) saturate(165%) contrast(1.06);
-      border: 1px solid rgba(255, 255, 255, 0.88);
+        radial-gradient(125% 95% at 28% 16%, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0.16) 54%, rgba(209, 250, 229, 0.26) 100%);
+      backdrop-filter: blur(11px) saturate(180%) contrast(1.06);
+      -webkit-backdrop-filter: blur(11px) saturate(180%) contrast(1.06);
+      border: 1px solid rgba(255, 255, 255, 0.92);
       box-shadow:
-        inset 0 1px 1px rgba(255, 255, 255, 0.96),
-        inset 0 -6px 14px rgba(16, 138, 92, 0.12),
-        inset 5px 0 11px rgba(56, 189, 248, 0.22),
-        inset -5px 0 11px rgba(251, 146, 60, 0.18),
-        0 10px 24px rgba(6, 28, 20, 0.12);
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.98),
+        inset 0 -6px 14px rgba(16, 138, 92, 0.14),
+        inset 5px 0 11px rgba(56, 189, 248, 0.24),
+        inset -5px 0 11px rgba(251, 146, 60, 0.20),
+        0 10px 24px rgba(6, 28, 20, 0.13);
     }
     .category-dock.is-lens-active .ssd-liquid-lens {
       opacity: 1;
     }
-    .hero-search-bar input {
-      background: transparent !important;
-      background-color: transparent !important;
-      border: none !important;
-      outline: none !important;
-      box-shadow: none !important;
-      border-radius: 999px;
-      color: #ffffff !important;
+
+    /* 3. Clear Liquid Glass Panels, Cards & Tiles Across Entire Page */
+    .welcome-glass-banner,
+    .compact-hub-card,
+    .resource-panel,
+    .crafted-split,
+    .opp-card,
+    .guide-glass-tile,
+    .resource-card,
+    .event-card {
+      background: var(--lg-glass-clear) !important;
+      backdrop-filter: var(--lg-blur) !important;
+      -webkit-backdrop-filter: var(--lg-blur) !important;
+      border: var(--lg-border) !important;
+      box-shadow: var(--lg-shadow) !important;
+      color: var(--lg-ink) !important;
+      transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 240ms ease, background 240ms ease !important;
     }
-    .hero-search-bar input::placeholder {
-      color: rgba(255, 255, 255, 0.82) !important;
+    .welcome-glass-banner {
+      border-radius: 30px !important;
     }
-    .modal-backdrop.open { display: flex !important; opacity: 1 !important; visibility: visible !important; pointer-events: auto !important; }
+    .compact-hub-card:hover,
+    .opp-card:hover,
+    .guide-glass-tile:hover,
+    .resource-card:hover,
+    .event-card:hover,
+    .ssd-fallback-card:hover {
+      transform: translateY(-4px) !important;
+      box-shadow: var(--lg-shadow-hover) !important;
+    }
+
+    .disclosure-toolbar,
+    .ethics-box,
+    .stat-card-mini {
+      background: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.62) 0%,
+        rgba(240, 250, 246, 0.36) 100%
+      ) !important;
+      backdrop-filter: blur(18px) saturate(175%) !important;
+      -webkit-backdrop-filter: blur(18px) saturate(175%) !important;
+      border: var(--lg-border-soft) !important;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.9),
+        0 8px 22px rgba(6, 28, 20, 0.07) !important;
+    }
+
+    /* Liquid Glass Buttons & Pills */
+    .btn-outline-uesd,
+    .hide-panel-btn,
+    .event-pill-btn:not(.active) {
+      background: var(--lg-glass-pill) !important;
+      backdrop-filter: blur(14px) saturate(170%) !important;
+      -webkit-backdrop-filter: blur(14px) saturate(170%) !important;
+      border: var(--lg-border) !important;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.94),
+        0 6px 16px rgba(6, 28, 20, 0.08) !important;
+      color: var(--lg-ink) !important;
+    }
+    .btn-details,
+    .event-pill-btn.active {
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.45),
+        0 10px 22px rgba(7, 110, 82, 0.24) !important;
+    }
+
+    /* Search Dropdown */
+    .search-results-dropdown,
+    .search-popup,
+    .hero-search-results,
+    #searchPopup,
+    #searchResults,
+    #searchDropdown,
+    [id*="searchPopup"],
+    [id*="searchResults"],
+    [class*="search-dropdown"],
+    [class*="search-popup"] {
+      z-index: 12700 !important;
+      background: var(--lg-glass-elevated) !important;
+      backdrop-filter: var(--lg-blur-heavy) !important;
+      -webkit-backdrop-filter: var(--lg-blur-heavy) !important;
+      border: var(--lg-border) !important;
+      box-shadow: var(--lg-shadow-hover) !important;
+    }
+
+    /* 4. Monarch Floating Chat Panel in Clear Liquid Glass */
     .floating-chat-wrap,
-    #chatPanel { z-index: 11000 !important; }
+    #chatPanel {
+      z-index: 11000 !important;
+    }
+    #chatPanel {
+      background: linear-gradient(
+        160deg,
+        rgba(255, 255, 255, 0.72) 0%,
+        rgba(240, 251, 246, 0.52) 55%,
+        rgba(226, 246, 238, 0.62) 100%
+      ) !important;
+      backdrop-filter: var(--lg-blur-heavy) !important;
+      -webkit-backdrop-filter: var(--lg-blur-heavy) !important;
+      border: var(--lg-border) !important;
+      box-shadow:
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.96),
+        inset 4px 0 14px rgba(56, 189, 248, 0.12),
+        inset -4px 0 14px rgba(251, 191, 36, 0.12),
+        0 24px 60px rgba(6, 26, 20, 0.22) !important;
+    }
+    #chatPanel .chip-btn,
+    #chatPanel .panel-input-form {
+      background: rgba(255, 255, 255, 0.66) !important;
+      backdrop-filter: blur(14px) saturate(170%) !important;
+      -webkit-backdrop-filter: blur(14px) saturate(170%) !important;
+      border: var(--lg-border-soft) !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92) !important;
+    }
+
+    .modal-backdrop.open { display: flex !important; opacity: 1 !important; visibility: visible !important; pointer-events: auto !important; }
     #eventModal img { object-fit: cover; object-position: 50% 20%; }
     .disclosure-panel {
       display: none;
@@ -203,18 +410,21 @@
       }
     }
     .ssd-fallback-card {
-      --card-bg-a: rgba(235, 246, 242, 0.92);
-      --card-bg-b: rgba(220, 236, 234, 0.88);
-      --card-ink: #132220;
-      --card-accent: #0b7a75;
-      background: linear-gradient(160deg, var(--card-bg-a) 0%, var(--card-bg-b) 100%);
-      border: none;
-      border-radius: 20px;
-      padding: 18px;
+      --card-bg-a: rgba(255, 255, 255, 0.62);
+      --card-bg-b: rgba(232, 248, 242, 0.42);
+      --card-ink: #0a221b;
+      --card-accent: #076e52;
+      background: linear-gradient(150deg, var(--card-bg-a) 0%, var(--card-bg-b) 100%) !important;
+      backdrop-filter: var(--lg-blur) !important;
+      -webkit-backdrop-filter: var(--lg-blur) !important;
+      border: var(--lg-border) !important;
+      border-radius: 24px;
+      padding: 20px;
       display: flex;
       flex-direction: column;
       gap: 10px;
-      box-shadow: 0 10px 26px rgba(10, 28, 26, 0.08);
+      box-shadow: var(--lg-shadow) !important;
+      transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 240ms ease !important;
     }
     .ssd-fallback-card h4 {
       margin: 0;
@@ -227,7 +437,7 @@
       margin: 0;
       font-size: 0.88rem;
       color: var(--card-ink);
-      opacity: 0.8;
+      opacity: 0.82;
       line-height: 1.5;
       display: -webkit-box;
       -webkit-line-clamp: 4;
@@ -291,7 +501,7 @@
       cursor: pointer;
     }
 
-    /* Per-picture glassmorphism modals — zero rectangular box outlines, dashed picture-colored dividers */
+    /* 5. Per-Picture Clear Liquid Glass Modals */
     #detailModal.open,
     #resourceModal.open,
     #submitOpportunityModal.open,
@@ -302,9 +512,9 @@
       justify-content: center;
       padding: 18px;
       z-index: 12000 !important;
-      background: rgba(10, 22, 24, 0.36);
-      backdrop-filter: blur(12px) saturate(135%);
-      -webkit-backdrop-filter: blur(12px) saturate(135%);
+      background: rgba(8, 22, 18, 0.28);
+      backdrop-filter: blur(14px) saturate(145%);
+      -webkit-backdrop-filter: blur(14px) saturate(145%);
     }
     .modal-backdrop .modal-card {
       --pic-dominant: 222, 236, 233;
@@ -330,16 +540,19 @@
       overscroll-behavior: contain;
       -webkit-overflow-scrolling: touch;
       scrollbar-width: none;
-      border-radius: 28px !important;
-      border: 1px solid rgba(255, 255, 255, 0.52) !important;
+      border-radius: 30px !important;
+      border: 1px solid rgba(255, 255, 255, 0.78) !important;
       outline: none !important;
       background:
-        radial-gradient(125% 75% at 14% 0%, rgba(var(--pic-dominant), 0.92) 0%, transparent 62%),
-        radial-gradient(110% 70% at 88% 12%, rgba(var(--pic-secondary), 0.88) 0%, transparent 64%),
-        linear-gradient(170deg, rgba(var(--pic-dominant), 0.92) 0%, rgba(var(--pic-secondary), 0.94) 100%) !important;
-      backdrop-filter: blur(24px) saturate(165%) !important;
-      -webkit-backdrop-filter: blur(24px) saturate(165%) !important;
-      box-shadow: 0 26px 70px rgba(8, 18, 20, 0.3) !important;
+        radial-gradient(125% 75% at 14% 0%, rgba(255, 255, 255, 0.56) 0%, rgba(var(--pic-dominant), 0.64) 45%, transparent 72%),
+        radial-gradient(110% 70% at 88% 12%, rgba(var(--pic-secondary), 0.62) 0%, transparent 68%),
+        linear-gradient(165deg, rgba(var(--pic-dominant), 0.74) 0%, rgba(var(--pic-secondary), 0.78) 100%) !important;
+      backdrop-filter: blur(28px) saturate(190%) contrast(1.04) !important;
+      -webkit-backdrop-filter: blur(28px) saturate(190%) contrast(1.04) !important;
+      box-shadow:
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.96),
+        inset 0 -10px 22px rgba(var(--pic-line-rgb), 0.10),
+        0 28px 72px rgba(8, 18, 20, 0.28) !important;
       color: var(--pic-ink) !important;
     }
     .modal-backdrop .modal-card::-webkit-scrollbar {
@@ -400,7 +613,6 @@
       line-height: 1.58;
       color: var(--pic-ink) !important;
     }
-    /* Explicit gradient-dashed section dividers (immune to border-top resets and pale image hues) */
     .modal-backdrop .modal-card .ssd-section-divider,
     .modal-backdrop .modal-card .ssd-detail-meta > div + div::before {
       content: "";
@@ -436,14 +648,19 @@
     }
     .modal-backdrop .modal-card .res-badge,
     .modal-backdrop .modal-card #mSchool {
-      background: rgba(255, 255, 255, 0.72) !important;
+      background: rgba(255, 255, 255, 0.68) !important;
+      backdrop-filter: blur(10px) !important;
+      -webkit-backdrop-filter: blur(10px) !important;
       color: rgb(var(--pic-line-rgb, 11, 122, 117)) !important;
-      border: none !important;
-      box-shadow: none !important;
+      border: 1px solid rgba(255, 255, 255, 0.85) !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
     }
     .modal-backdrop .modal-card .btn-outline-uesd {
-      background: rgba(255, 255, 255, 0.65) !important;
-      border: none !important;
+      background: rgba(255, 255, 255, 0.62) !important;
+      backdrop-filter: blur(12px) !important;
+      -webkit-backdrop-filter: blur(12px) !important;
+      border: 1px solid rgba(255, 255, 255, 0.85) !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92) !important;
       color: var(--pic-ink) !important;
     }
     .modal-backdrop .modal-card .ssd-detail-portal-cta,
@@ -456,8 +673,10 @@
         rgb(var(--pic-cta-b, var(--pic-secondary))) 100%
       ) !important;
       color: var(--pic-cta-ink, #ffffff) !important;
-      border: 1px solid rgba(255, 255, 255, 0.28) !important;
-      box-shadow: 0 10px 24px rgba(var(--pic-cta-a, 18, 33, 36), 0.28) !important;
+      border: 1px solid rgba(255, 255, 255, 0.42) !important;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.48),
+        0 10px 24px rgba(var(--pic-cta-a, 18, 33, 36), 0.28) !important;
       transition: background 240ms ease, color 240ms ease, box-shadow 240ms ease;
     }
     @media (min-width: 900px) {
@@ -543,7 +762,7 @@
       </div>
     </div>
     <svg class="hero-treeline" viewBox="0 0 1440 90" preserveAspectRatio="none">
-      <path fill="#edf7f2" d="M0,90 L0,58 L35,34 L62,58 L95,22 L128,60 L170,38 L210,64 L265,26 L310,62 L370,42 L420,66 L485,20 L540,62 L610,40 L670,65 L740,28 L800,60 L875,35 L940,64 L1015,24 L1080,62 L1150,38 L1220,65 L1295,28 L1360,60 L1410,38 L1440,58 L1440,90 Z"></path>
+      <path fill="#e6f4ee" d="M0,90 L0,58 L35,34 L62,58 L95,22 L128,60 L170,38 L210,64 L265,26 L310,62 L370,42 L420,66 L485,20 L540,62 L610,40 L670,65 L740,28 L800,60 L875,35 L940,64 L1015,24 L1080,62 L1150,38 L1220,65 L1295,28 L1360,60 L1410,38 L1440,58 L1440,90 Z"></path>
     </svg>
   </header>
   <div class="category-dock-wrap">
@@ -1922,11 +2141,11 @@
         const ratio = Math.min(1, Math.max(0, (e.clientX - rect.left) / Math.max(1, rect.width)));
         const shift = (ratio - 0.5) * 20;
         lens.style.boxShadow = `
-          inset 0 1px 1px rgba(255, 255, 255, 0.96),
-          inset 0 -6px 14px rgba(16, 138, 92, 0.12),
-          inset ${(-6 + shift).toFixed(1)}px 0 12px rgba(56, 189, 248, 0.25),
-          inset ${(6 + shift).toFixed(1)}px 0 12px rgba(251, 146, 60, 0.21),
-          0 10px 24px rgba(6, 28, 20, 0.12)
+          inset 0 1.5px 1px rgba(255, 255, 255, 0.98),
+          inset 0 -6px 14px rgba(16, 138, 92, 0.14),
+          inset ${(-6 + shift).toFixed(1)}px 0 12px rgba(56, 189, 248, 0.26),
+          inset ${(6 + shift).toFixed(1)}px 0 12px rgba(251, 146, 60, 0.22),
+          0 10px 24px rgba(6, 28, 20, 0.13)
         `;
         startLoop();
       });
@@ -2143,10 +2362,10 @@
           const isLight = relativeLuminance(pal.dominant) > 0.35;
           const lineSource = relativeLuminance(pal.accent) > relativeLuminance(pal.accent2) ? pal.accent2 : pal.accent;
           const lineRgb = toLineRgb(lineSource, isLight);
-          card.style.setProperty("--card-bg-a", `rgba(${pal.dominant.r}, ${pal.dominant.g}, ${pal.dominant.b}, 0.92)`);
-          card.style.setProperty("--card-bg-b", `rgba(${pal.secondary.r}, ${pal.secondary.g}, ${pal.secondary.b}, 0.88)`);
+          card.style.setProperty("--card-bg-a", `rgba(${pal.dominant.r}, ${pal.dominant.g}, ${pal.dominant.b}, 0.64)`);
+          card.style.setProperty("--card-bg-b", `rgba(${pal.secondary.r}, ${pal.secondary.g}, ${pal.secondary.b}, 0.48)`);
           card.style.setProperty("--card-accent", toHex(lineRgb));
-          card.style.setProperty("--card-ink", isLight ? "#132220" : "#f4faf8");
+          card.style.setProperty("--card-ink", isLight ? "#0a221b" : "#f4faf8");
           const footer = card.querySelector(".ssd-fallback-footer");
           if (footer) {
             footer.style.borderTopColor = `rgba(${lineRgb.r}, ${lineRgb.g}, ${lineRgb.b}, ${isLight ? 0.55 : 0.68})`;
