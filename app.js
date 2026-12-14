@@ -69,6 +69,14 @@
   let s3dTimer = null;
   let dockSyncFn = null;
   let dockClearFn = null;
+
+  // Exposed hook so external scripts (e.g. liquid-water / canvas helpers) can trigger ripples
+  window.ssdTriggerWaterRipple = function (clientX, clientY, strength = 1) {
+    const canvas = document.getElementById("ssdWaterCanvas");
+    if (!canvas || typeof canvas.__ssdRipple !== "function") return;
+    canvas.__ssdRipple(clientX, clientY, strength);
+  };
+
   function toggleMobileNav() {
     const menu = document.getElementById("navLinksMenu");
     const btn = document.getElementById("mobileMenuBtn");
@@ -1120,6 +1128,7 @@
       targetW = m.w;
       targetH = m.h;
       scheduleTick();
+      window.ssdTriggerWaterRipple(e.clientX, e.clientY, 1.1);
     });
     dock.addEventListener("pointermove", (e) => {
       if (!isScrubbing || e.pointerId !== activePointerId) return;
@@ -2025,6 +2034,90 @@
       applyHeroBackground(validImages[heroBgIndex]);
     }, 9000);
   }
+  function initWaterRippleCanvas() {
+    const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    if (reduceMotion) return;
+    let canvas = document.getElementById("ssdWaterCanvas");
+    if (!canvas) {
+      canvas = document.createElement("canvas");
+      canvas.id = "ssdWaterCanvas";
+      canvas.setAttribute("aria-hidden", "true");
+      document.body.prepend(canvas);
+    }
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    const ripples = [];
+    let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    function resize() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.floor(window.innerWidth * dpr);
+      canvas.height = Math.floor(window.innerHeight * dpr);
+      canvas.style.width = `${window.innerWidth}px`;
+      canvas.style.height = `${window.innerHeight}px`;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function addRipple(x, y, strength = 1) {
+      ripples.push({
+        x,
+        y,
+        radius: 6,
+        maxRadius: 150 * strength,
+        alpha: 0.34 * strength,
+        speed: 3.1 * strength
+      });
+      if (ripples.length > 24) ripples.shift();
+    }
+
+    canvas.__ssdRipple = addRipple;
+    resize();
+    window.addEventListener("resize", resize, { passive: true });
+
+    let lastMoveRipple = 0;
+    document.addEventListener(
+      "pointerdown",
+      (e) => {
+        if (e.target.closest("#chatPanel, .modal-backdrop.open")) return;
+        addRipple(e.clientX, e.clientY, 1.05);
+      },
+      { passive: true }
+    );
+    document.addEventListener(
+      "pointermove",
+      (e) => {
+        const now = performance.now();
+        if (now - lastMoveRipple < 140) return;
+        if (e.target.closest(".category-dock, .vapor-pane, .vapor-photo-event, .opp-card")) {
+          lastMoveRipple = now;
+          addRipple(e.clientX, e.clientY, 0.42);
+        }
+      },
+      { passive: true }
+    );
+
+    function draw() {
+      ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      for (let i = ripples.length - 1; i >= 0; i--) {
+        const r = ripples[i];
+        r.radius += r.speed;
+        const progress = r.radius / r.maxRadius;
+        const currentAlpha = r.alpha * (1 - progress);
+        if (progress >= 1 || currentAlpha <= 0.005) {
+          ripples.splice(i, 1);
+          continue;
+        }
+        ctx.beginPath();
+        ctx.arc(r.x, r.y, r.radius, 0, Math.PI * 2);
+        ctx.strokeStyle = `rgba(110, 231, 183, ${currentAlpha.toFixed(3)})`;
+        ctx.lineWidth = 1.6;
+        ctx.stroke();
+      }
+      requestAnimationFrame(draw);
+    }
+    requestAnimationFrame(draw);
+  }
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape") {
       closeModal();
@@ -2039,7 +2132,9 @@
     injectHubDynamicStyles();
     upgradeNavbarSubmitCta();
     startHeroRotation();
+    initWaterRippleCanvas();
     initLiquidCategoryDock();
+    setActiveDockTile("ALL", null, false);
     clearDockSelection();
     const search = document.getElementById("searchInput");
     if (search) search.addEventListener("input", handleSearchInput);
