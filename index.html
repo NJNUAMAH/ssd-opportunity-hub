@@ -389,11 +389,7 @@
     [class*="search-dropdown"],
     [class*="search-popup"] {
       z-index: 12700 !important;
-      background: linear-gradient(
-        155deg,
-        rgba(232, 244, 232, 0.94) 0%,
-        rgba(202, 229, 206, 0.92) 100%
-      ) !important;
+      background: var(--water-film-elevated) !important;
       backdrop-filter: var(--water-refract-modal) !important;
       -webkit-backdrop-filter: var(--water-refract-modal) !important;
       border: none !important;
@@ -404,50 +400,67 @@
     #chatPanel {
       z-index: 11000 !important;
     }
-    /* Soft sage-mint glass matching the reference screenshot */
+    /* Exact Category Bar glass design applied to Monarch AI */
     #chatPanel {
       position: relative;
       overflow: hidden;
-      background:
-        linear-gradient(
-          180deg,
-          rgba(28, 72, 65, 0.88) 0%,
-          rgba(164, 184, 186, 0.78) 24%,
-          rgba(222, 243, 224, 0.90) 62%,
-          rgba(196, 228, 202, 0.94) 100%
-        ) !important;
-      backdrop-filter: blur(18px) saturate(145%) contrast(1.03) !important;
-      -webkit-backdrop-filter: blur(18px) saturate(145%) contrast(1.03) !important;
-      box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.65),
-        0 24px 58px rgba(4, 32, 28, 0.28) !important;
+      border-radius: 26px !important;
+      background: var(--water-film-elevated) !important;
+      backdrop-filter: var(--water-refract-modal) !important;
+      -webkit-backdrop-filter: var(--water-refract-modal) !important;
+      box-shadow: var(--water-shadow-hover) !important;
+      color: var(--water-ink) !important;
+    }
+    #chatPanel::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      background: radial-gradient(
+        110% 65% at 22% 0%,
+        rgba(255, 255, 255, 0.42) 0%,
+        rgba(224, 252, 248, 0.10) 55%,
+        transparent 100%
+      );
+      z-index: 0;
     }
     #chatPanel .panel-top {
       position: relative;
       z-index: 2;
       background: linear-gradient(
-        180deg,
-        rgba(22, 58, 52, 0.84) 0%,
-        rgba(38, 86, 77, 0.66) 100%
+        155deg,
+        rgba(255, 255, 255, 0.46) 0%,
+        rgba(204, 248, 243, 0.28) 55%,
+        rgba(165, 243, 252, 0.24) 100%
       ) !important;
-      color: #ffffff !important;
-      backdrop-filter: blur(12px) saturate(140%) !important;
-      -webkit-backdrop-filter: blur(12px) saturate(140%) !important;
+      color: var(--water-ink) !important;
+      backdrop-filter: var(--water-refract) !important;
+      -webkit-backdrop-filter: var(--water-refract) !important;
+      box-shadow: inset 0 -1px 0 rgba(4, 84, 67, 0.08) !important;
+    }
+    #chatPanel .panel-title {
+      color: var(--water-ink) !important;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85);
     }
     #chatPanel .panel-top .panel-icon-btn {
-      background: rgba(255, 255, 255, 0.18) !important;
-      color: #ffffff !important;
-      border: 1px solid rgba(255, 255, 255, 0.22) !important;
+      background: var(--water-droplet-pill) !important;
+      color: var(--water-ink) !important;
+      border: none !important;
+      outline: none !important;
+      box-shadow:
+        inset 0 -4px 10px rgba(56, 189, 248, 0.14),
+        0 4px 12px rgba(4, 36, 32, 0.08) !important;
     }
     #chatPanel .chat-messages {
       position: relative;
       z-index: 1;
-      background-color: rgba(214, 236, 217, 0.72) !important;
+      background-color: transparent !important;
       background-image: linear-gradient(
         180deg,
-        rgba(176, 198, 194, 0.42) 0%,
-        rgba(224, 244, 226, 0.74) 45%,
-        rgba(204, 234, 209, 0.84) 100%
+        rgba(255, 255, 255, 0.22) 0%,
+        rgba(223, 244, 240, 0.34) 55%,
+        rgba(186, 242, 236, 0.28) 100%
       ) !important;
     }
     #chatPanel .chat-messages > div,
@@ -455,37 +468,65 @@
     #chatPanel .chat-messages .bot-msg,
     #chatPanel .chat-messages .assistant-msg,
     #chatPanel .chat-messages [class*="message"] {
-      background-color: rgba(244, 247, 244, 0.94) !important;
-      color: #0b221d !important;
-      box-shadow: 0 8px 20px rgba(7, 42, 34, 0.12) !important;
+      background: var(--water-film-elevated) !important;
+      background-color: rgba(235, 252, 250, 0.56) !important;
+      backdrop-filter: var(--water-refract) !important;
+      -webkit-backdrop-filter: var(--water-refract) !important;
+      color: var(--water-ink) !important;
+      box-shadow: var(--water-shadow) !important;
     }
     #chatPanel .quick-chips {
       position: relative;
       z-index: 2;
-      background: rgba(206, 233, 210, 0.82) !important;
-      backdrop-filter: blur(12px) saturate(145%) !important;
-      -webkit-backdrop-filter: blur(12px) saturate(145%) !important;
+      background: linear-gradient(
+        180deg,
+        rgba(232, 252, 249, 0.28) 0%,
+        rgba(186, 242, 236, 0.36) 100%
+      ) !important;
+      backdrop-filter: var(--water-refract) !important;
+      -webkit-backdrop-filter: var(--water-refract) !important;
     }
     #chatPanel .chip-btn {
-      background: rgba(248, 252, 248, 0.96) !important;
-      color: #0b221d !important;
+      background: var(--water-droplet-pill) !important;
+      color: var(--water-ink) !important;
       font-weight: 700 !important;
-      box-shadow: 0 4px 12px rgba(6, 40, 32, 0.10) !important;
+      border: none !important;
+      outline: none !important;
+      box-shadow:
+        inset 0 -4px 10px rgba(56, 189, 248, 0.14),
+        0 4px 12px rgba(4, 36, 32, 0.08) !important;
     }
     #chatPanel .panel-input-form {
       position: relative;
       z-index: 2;
-      background: rgba(196, 226, 201, 0.90) !important;
-      backdrop-filter: blur(12px) saturate(145%) !important;
-      -webkit-backdrop-filter: blur(12px) saturate(145%) !important;
+      background: linear-gradient(
+        155deg,
+        rgba(255, 255, 255, 0.38) 0%,
+        rgba(186, 242, 236, 0.30) 100%
+      ) !important;
+      backdrop-filter: var(--water-refract) !important;
+      -webkit-backdrop-filter: var(--water-refract) !important;
     }
     #chatPanel .panel-input-form input {
-      background: rgba(248, 252, 248, 0.96) !important;
-      color: #0b221d !important;
+      background: var(--water-droplet-pill) !important;
+      color: var(--water-ink) !important;
+      border: none !important;
+      outline: none !important;
+      box-shadow:
+        inset 0 -4px 10px rgba(56, 189, 248, 0.12),
+        0 4px 12px rgba(4, 36, 32, 0.06) !important;
+    }
+    #chatPanel .panel-input-form input::placeholder {
+      color: var(--water-ink-soft) !important;
     }
     #chatPanel .arrow-submit-btn {
-      background: rgba(244, 250, 245, 0.96) !important;
-      color: #0b3d30 !important;
+      background: var(--water-droplet-pill) !important;
+      color: var(--water-accent) !important;
+      border: none !important;
+      outline: none !important;
+      box-shadow:
+        inset 0 -4px 10px rgba(56, 189, 248, 0.16),
+        0 4px 12px rgba(4, 36, 32, 0.09) !important;
     }
     .yellow-bubble-btn {
       transform-origin: center;
