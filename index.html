@@ -391,8 +391,8 @@
       z-index: 12700 !important;
       background: linear-gradient(
         155deg,
-        rgba(255, 255, 255, 0.68) 0%,
-        rgba(232, 252, 249, 0.48) 100%
+        rgba(255, 255, 255, 0.84) 0%,
+        rgba(232, 252, 249, 0.74) 100%
       ) !important;
       backdrop-filter: var(--water-refract-modal) !important;
       -webkit-backdrop-filter: var(--water-refract-modal) !important;
@@ -405,25 +405,47 @@
       z-index: 11000 !important;
     }
     #chatPanel {
-      background: linear-gradient(
-        160deg,
-        rgba(255, 255, 255, 0.62) 0%,
-        rgba(232, 252, 249, 0.42) 52%,
-        rgba(186, 242, 236, 0.50) 100%
-      ) !important;
-      backdrop-filter: url(#ssdLiquidRefract) var(--water-refract-modal) !important;
-      -webkit-backdrop-filter: var(--water-refract-modal) !important;
+      position: relative;
+      overflow: hidden;
+      background:
+        linear-gradient(
+          165deg,
+          rgba(242, 253, 251, 0.94) 0%,
+          rgba(224, 247, 243, 0.91) 55%,
+          rgba(203, 240, 235, 0.95) 100%
+        ) !important;
+      backdrop-filter: blur(18px) saturate(155%) contrast(1.04) !important;
+      -webkit-backdrop-filter: blur(18px) saturate(155%) contrast(1.04) !important;
       box-shadow:
-        inset 6px 0 16px rgba(56, 189, 248, 0.16),
+        inset 0 1px 0 rgba(255, 255, 255, 0.78),
+        inset 6px 0 16px rgba(56, 189, 248, 0.14),
         inset -6px 0 16px rgba(45, 212, 191, 0.14),
-        0 24px 58px rgba(4, 32, 28, 0.20) !important;
+        0 24px 58px rgba(4, 32, 28, 0.28) !important;
+    }
+    #chatPanel .chat-messages {
+      position: relative;
+      z-index: 1;
+      background-color: rgba(246, 253, 251, 0.82) !important;
+      background-image: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.42) 0%,
+        rgba(242, 252, 250, 0.68) 100%
+      ) !important;
+    }
+    #chatPanel .panel-top,
+    #chatPanel .quick-chips,
+    #chatPanel .panel-input-form {
+      position: relative;
+      z-index: 2;
+      background: rgba(242, 252, 250, 0.90) !important;
+      backdrop-filter: blur(12px) saturate(150%) !important;
+      -webkit-backdrop-filter: blur(12px) saturate(150%) !important;
     }
     #chatPanel .chip-btn,
     #chatPanel .panel-input-form {
-      background: rgba(255, 255, 255, 0.52) !important;
-      backdrop-filter: blur(8px) saturate(170%) !important;
-      -webkit-backdrop-filter: blur(8px) saturate(170%) !important;
-      box-shadow: 0 4px 12px rgba(4, 32, 28, 0.06) !important;
+      background: rgba(255, 255, 255, 0.90) !important;
+      color: #041c18 !important;
+      box-shadow: 0 4px 12px rgba(4, 32, 28, 0.10) !important;
     }
     .yellow-bubble-btn {
       transform-origin: center;
