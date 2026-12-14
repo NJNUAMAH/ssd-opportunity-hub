@@ -528,6 +528,89 @@
         inset 0 -4px 10px rgba(56, 189, 248, 0.16),
         0 4px 12px rgba(4, 36, 32, 0.09) !important;
     }
+    /* Glassy Prism Footer (replaces solid mountain silhouette) */
+    footer.liquid-forest-footer {
+      position: relative !important;
+      overflow: hidden !important;
+      background:
+        radial-gradient(900px 360px at 18% 12%, rgba(45, 212, 191, 0.34) 0%, transparent 65%),
+        radial-gradient(820px 340px at 84% 20%, rgba(56, 189, 248, 0.30) 0%, transparent 66%),
+        radial-gradient(760px 320px at 52% 90%, rgba(251, 191, 36, 0.16) 0%, transparent 68%),
+        linear-gradient(180deg, rgba(223, 244, 240, 0.25) 0%, rgba(167, 235, 226, 0.62) 100%) !important;
+      backdrop-filter: blur(18px) saturate(175%) contrast(1.04) !important;
+      -webkit-backdrop-filter: blur(18px) saturate(175%) contrast(1.04) !important;
+      border-top: 1px solid rgba(255, 255, 255, 0.52) !important;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.72),
+        inset 0 18px 40px rgba(255, 255, 255, 0.22) !important;
+    }
+    footer.liquid-forest-footer .forest-canopy-far,
+    footer.liquid-forest-footer .forest-canopy-mid,
+    footer.liquid-forest-footer .forest-foreground-cutout {
+      display: none !important;
+    }
+    footer.liquid-forest-footer::before {
+      content: "" !important;
+      position: absolute !important;
+      inset: 0 !important;
+      pointer-events: none !important;
+      background:
+        conic-gradient(
+          from 160deg at 50% 0%,
+          rgba(255, 255, 255, 0.32),
+          rgba(56, 189, 248, 0.16),
+          rgba(45, 212, 191, 0.22),
+          rgba(251, 191, 36, 0.12),
+          rgba(255, 255, 255, 0.32)
+        ) !important;
+      mix-blend-mode: screen !important;
+      opacity: 0.7 !important;
+      z-index: 0 !important;
+    }
+    footer.liquid-forest-footer .footer-forest-stage {
+      position: relative !important;
+      z-index: 1 !important;
+    }
+    footer.liquid-forest-footer .footer-direct-copy {
+      background: linear-gradient(
+        150deg,
+        rgba(255, 255, 255, 0.56) 0%,
+        rgba(224, 252, 248, 0.32) 55%,
+        rgba(186, 242, 236, 0.42) 100%
+      ) !important;
+      backdrop-filter: blur(16px) saturate(180%) !important;
+      -webkit-backdrop-filter: blur(16px) saturate(180%) !important;
+      border-radius: 28px !important;
+      padding: 26px 30px !important;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.8),
+        0 18px 42px rgba(4, 36, 32, 0.12) !important;
+    }
+    footer.liquid-forest-footer .footer-glass-heading {
+      color: var(--water-ink) !important;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85) !important;
+    }
+    footer.liquid-forest-footer .footer-glass-heading span {
+      color: #d97706 !important;
+    }
+    footer.liquid-forest-footer .footer-glass-summary,
+    footer.liquid-forest-footer .footer-glass-contact {
+      color: var(--water-ink-soft) !important;
+      text-shadow: none !important;
+    }
+    footer.liquid-forest-footer .footer-glass-contact a {
+      color: var(--water-accent) !important;
+      font-weight: 800 !important;
+    }
+    footer.liquid-forest-footer .footer-bottom-copyright {
+      background: var(--water-droplet-pill) !important;
+      color: var(--water-ink) !important;
+      backdrop-filter: blur(12px) saturate(175%) !important;
+      -webkit-backdrop-filter: blur(12px) saturate(175%) !important;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.78),
+        0 8px 20px rgba(4, 36, 32, 0.10) !important;
+    }
     .yellow-bubble-btn {
       transform-origin: center;
       will-change: transform, box-shadow;
@@ -1114,22 +1197,6 @@
     </div>
   </section>
   <footer class="liquid-forest-footer">
-    <svg width="0" height="0" style="position:absolute;" aria-hidden="true">
-      <defs>
-        <clipPath id="ssdCanopyFarClip" clipPathUnits="objectBoundingBox">
-          <path d="M 0,0.42 L 0.04,0.22 L 0.08,0.36 L 0.13,0.16 L 0.18,0.34 L 0.24,0.12 L 0.30,0.32 L 0.37,0.14 L 0.44,0.30 L 0.51,0.10 L 0.58,0.28 L 0.65,0.14 L 0.72,0.32 L 0.79,0.12 L 0.86,0.30 L 0.93,0.15 L 1,0.34 L 1,1 L 0,1 Z" />
-        </clipPath>
-        <clipPath id="ssdCanopyMidClip" clipPathUnits="objectBoundingBox">
-          <path d="M 0,0.58 L 0.03,0.34 L 0.06,0.54 L 0.10,0.28 L 0.14,0.52 L 0.19,0.24 L 0.24,0.50 L 0.29,0.22 L 0.34,0.48 L 0.40,0.26 L 0.46,0.52 L 0.52,0.20 L 0.57,0.48 L 0.63,0.24 L 0.69,0.50 L 0.75,0.22 L 0.81,0.48 L 0.87,0.26 L 0.93,0.50 L 0.97,0.30 L 1,0.52 L 1,1 L 0,1 Z" />
-        </clipPath>
-        <clipPath id="ssdForestForegroundClip" clipPathUnits="objectBoundingBox">
-          <path d="M 0,0.54 L 0.05,0.50 L 0.08,0.62 L 0.13,0.64 L 0.16,0.82 L 0.20,0.84 L 0.23,0.56 L 0.25,0.46 L 0.27,0.34 L 0.29,0.12 L 0.31,0.34 L 0.33,0.48 L 0.35,0.74 L 0.38,0.72 L 0.40,0.44 L 0.42,0.28 L 0.44,0.46 L 0.46,0.76 L 0.54,0.74 L 0.61,0.76 L 0.64,0.42 L 0.66,0.24 L 0.68,0.44 L 0.70,0.72 L 0.74,0.74 L 0.77,0.38 L 0.79,0.20 L 0.81,0.40 L 0.84,0.68 L 0.88,0.62 L 0.91,0.34 L 0.93,0.24 L 0.95,0.42 L 0.98,0.64 L 1,0.60 L 1,1 L 0,1 Z" />
-        </clipPath>
-      </defs>
-    </svg>
-    <div class="forest-canopy-far" aria-hidden="true"></div>
-    <div class="forest-canopy-mid" aria-hidden="true"></div>
-    <div class="forest-foreground-cutout" aria-hidden="true"></div>
     <div class="footer-forest-stage">
       <div class="footer-direct-copy">
         <div class="footer-glass-heading"><span>SSD</span> Opportunity Hub</div>
