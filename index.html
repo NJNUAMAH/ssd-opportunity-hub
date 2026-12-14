@@ -16,57 +16,46 @@
       color-scheme: light only !important;
       forced-color-adjust: none;
 
-      /* Official UESD Institutional Palette (Forest Green, Gold & Pure White/Mist) */
-      --uesd-green: #0f4c29;
-      --uesd-green-dark: #08331a;
-      --uesd-green-mid: #1a663a;
-      --uesd-gold: #c58f1a;
-      --uesd-gold-deep: #9e6f0e;
-      --uesd-gold-soft: #f5e6bf;
+      /* Refined UESD Institutional Palette (Richer Forest Green, Antique Gold & Sage Mist) */
+      --uesd-green: #0b3d20;
+      --uesd-green-dark: #062613;
+      --uesd-green-mid: #14542f;
+      --uesd-gold: #b37d12;
+      --uesd-gold-deep: #8b5e08;
+      --uesd-gold-soft: #ead6a2;
 
       /* Liquid Water Surface Tokens */
-      --water-bg-base: #f2f7f4;
-      --water-ink: #072213;
-      --water-ink-soft: rgba(7, 34, 19, 0.85);
+      --water-bg-base: #eaf2ec;
+      --water-ink: #061d10;
+      --water-ink-soft: rgba(6, 29, 16, 0.82);
       --water-accent: var(--uesd-green);
 
-      /* Clear Liquid Water Films (Low Opacity + Specular Refraction) */
+      /* Clear Liquid Water Films (Slightly Richer Tone, Zero Edge Outlines) */
       --water-film: linear-gradient(
-        145deg,
-        rgba(255, 255, 255, 0.36) 0%,
-        rgba(245, 251, 247, 0.12) 48%,
-        rgba(220, 237, 226, 0.20) 100%
+        150deg,
+        rgba(232, 243, 236, 0.72) 0%,
+        rgba(218, 235, 224, 0.56) 55%,
+        rgba(238, 232, 214, 0.46) 100%
       );
       --water-film-elevated: linear-gradient(
         155deg,
-        rgba(255, 255, 255, 0.48) 0%,
-        rgba(245, 251, 247, 0.18) 50%,
-        rgba(218, 236, 224, 0.26) 100%
+        rgba(238, 246, 241, 0.82) 0%,
+        rgba(222, 238, 228, 0.64) 55%,
+        rgba(240, 234, 216, 0.52) 100%
       );
       --water-droplet-pill: linear-gradient(
         180deg,
-        rgba(255, 255, 255, 0.60) 0%,
-        rgba(243, 250, 246, 0.18) 58%,
-        rgba(214, 234, 221, 0.28) 100%
+        rgba(235, 245, 238, 0.86) 0%,
+        rgba(210, 231, 218, 0.68) 100%
       );
 
-      /* Optical Water Dispersion & UESD Green/Gold Caustic Rim Shadows */
-      --water-refract: blur(10px) saturate(120%) contrast(1.04) brightness(1.02);
-      --water-refract-modal: blur(16px) saturate(124%) contrast(1.03) brightness(1.02);
+      /* Optical Blur Without Inset "Shape Outline" Rings */
+      --water-refract: blur(12px) saturate(126%) contrast(1.03);
+      --water-refract-modal: blur(16px) saturate(128%) contrast(1.03);
       --water-rim: none;
       --water-rim-soft: none;
-      --water-shadow:
-        inset 0 1px 1px rgba(255, 255, 255, 0.72),
-        inset 0 -10px 22px rgba(15, 76, 41, 0.06),
-        inset 6px 0 14px rgba(15, 76, 41, 0.09),
-        inset -6px 0 14px rgba(197, 143, 26, 0.09),
-        0 14px 34px rgba(7, 34, 19, 0.07);
-      --water-shadow-hover:
-        inset 0 1px 1px rgba(255, 255, 255, 0.84),
-        inset 0 -12px 26px rgba(15, 76, 41, 0.09),
-        inset 8px 0 18px rgba(15, 76, 41, 0.14),
-        inset -8px 0 18px rgba(197, 143, 26, 0.14),
-        0 20px 44px rgba(7, 34, 19, 0.11);
+      --water-shadow: 0 14px 32px rgba(6, 38, 19, 0.08);
+      --water-shadow-hover: 0 20px 42px rgba(6, 38, 19, 0.13);
     }
 
     html,
@@ -74,11 +63,9 @@
       color-scheme: light only !important;
       forced-color-adjust: none;
       background:
-        radial-gradient(680px 440px at 10% 12%, rgba(15, 76, 41, 0.12) 0%, transparent 66%),
-        radial-gradient(760px 500px at 88% 16%, rgba(197, 143, 26, 0.11) 0%, transparent 66%),
-        radial-gradient(700px 480px at 50% 48%, rgba(216, 236, 223, 0.34) 0%, transparent 68%),
-        radial-gradient(640px 460px at 84% 80%, rgba(15, 76, 41, 0.11) 0%, transparent 66%),
-        radial-gradient(660px 440px at 14% 86%, rgba(197, 143, 26, 0.10) 0%, transparent 66%),
+        radial-gradient(720px 460px at 10% 10%, rgba(11, 61, 32, 0.16) 0%, transparent 66%),
+        radial-gradient(760px 500px at 90% 18%, rgba(179, 125, 18, 0.14) 0%, transparent 66%),
+        radial-gradient(740px 500px at 50% 56%, rgba(11, 61, 32, 0.09) 0%, transparent 70%),
         var(--water-bg-base) !important;
       background-attachment: fixed !important;
       color: var(--water-ink) !important;
@@ -209,10 +196,7 @@
       ) !important;
       backdrop-filter: var(--water-refract) !important;
       -webkit-backdrop-filter: var(--water-refract) !important;
-      box-shadow:
-        inset 0 1px 1px rgba(255, 255, 255, 0.60),
-        inset 0 -6px 14px rgba(15, 76, 41, 0.16),
-        0 18px 40px rgba(6, 26, 14, 0.24) !important;
+      box-shadow: 0 18px 40px rgba(6, 26, 14, 0.24) !important;
     }
 
     .hero-search-bar input {
@@ -232,7 +216,7 @@
     .hero-search-btn {
       background: linear-gradient(135deg, var(--uesd-green) 0%, var(--uesd-green-dark) 100%) !important;
       color: #ffffff !important;
-      box-shadow: 0 8px 20px rgba(8, 51, 26, 0.32) !important;
+      box-shadow: 0 8px 20px rgba(6, 38, 19, 0.32) !important;
     }
 
     .hero-search-btn:hover {
@@ -261,7 +245,7 @@
       forced-color-adjust: none;
     }
 
-    /* Liquid Water Category Dock */
+    /* Liquid Water Category Dock (Zero Edge Outlines) */
     .category-dock {
       position: relative !important;
       overflow: hidden !important;
@@ -269,7 +253,7 @@
       backdrop-filter: var(--water-refract) !important;
       -webkit-backdrop-filter: var(--water-refract) !important;
       color: var(--water-ink) !important;
-      box-shadow: var(--water-shadow) !important;
+      box-shadow: 0 12px 28px rgba(6, 38, 19, 0.10) !important;
     }
 
     .category-dock .cat-label {
@@ -326,41 +310,15 @@
       transform: translateX(0) scaleX(0) !important;
     }
 
-    /* Liquid Water Droplet Optical Refraction Lens */
-    .category-dock .ssd-liquid-lens {
-      position: absolute !important;
-      top: 6px;
-      left: 0;
-      width: 120px;
-      height: calc(100% - 12px);
-      border-radius: 999px;
-      pointer-events: none !important;
-      cursor: default !important;
-      z-index: 9998 !important;
-      opacity: 0;
-      transform: translate3d(0, 0, 0) scale(0.94);
-      transition: opacity 180ms ease, border-radius 220ms cubic-bezier(0.22, 1, 0.36, 1) !important;
-      will-change: transform, width, box-shadow;
-      border: none !important;
-      outline: none !important;
-      background:
-        radial-gradient(120% 90% at 26% 14%, rgba(255, 255, 255, 0.78) 0%, rgba(255, 255, 255, 0.08) 48%, rgba(204, 232, 215, 0.22) 100%);
-      backdrop-filter: url(#ssdLiquidRefract) blur(6px) saturate(134%) contrast(1.06) brightness(1.04) !important;
-      -webkit-backdrop-filter: blur(6px) saturate(134%) contrast(1.06) brightness(1.04) !important;
-      box-shadow:
-        inset 0 1px 1px rgba(255, 255, 255, 0.88),
-        inset 0 -7px 14px rgba(15, 76, 41, 0.11),
-        inset 6px 0 12px rgba(15, 76, 41, 0.16),
-        inset -6px 0 12px rgba(197, 143, 26, 0.15),
-        0 8px 20px rgba(7, 34, 19, 0.10);
-    }
-
-    .category-dock.is-lens-active .ssd-liquid-lens {
-      opacity: 1;
-    }
-
-    .category-dock.is-lens-pressed .ssd-liquid-lens {
-      border-radius: 28px !important;
+    /* Hide Liquid Lens & Specular Overlays to Eliminate Shape Outlines */
+    .category-dock .ssd-liquid-lens,
+    .welcome-glass-banner::after,
+    .compact-hub-card::after,
+    .opp-card::after,
+    .ssd-fallback-card::after,
+    #chatPanel::after {
+      display: none !important;
+      box-shadow: none !important;
     }
 
     /* Translucent Liquid Water Panels & Cards */
@@ -388,32 +346,14 @@
 
     .welcome-glass-tag,
     .res-badge {
-      background: rgba(15, 76, 41, 0.11) !important;
-      color: var(--uesd-green) !important;
+      background: rgba(11, 61, 32, 0.14) !important;
+      color: var(--uesd-green-dark) !important;
       font-weight: 800 !important;
     }
 
     .res-badge.draft {
-      background: rgba(197, 143, 26, 0.16) !important;
+      background: rgba(179, 125, 18, 0.18) !important;
       color: var(--uesd-gold-deep) !important;
-    }
-
-    .welcome-glass-banner::after,
-    .compact-hub-card::after,
-    .opp-card::after,
-    .ssd-fallback-card::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      border-radius: inherit;
-      pointer-events: none;
-      background: radial-gradient(
-        90% 55% at 18% 0%,
-        rgba(255, 255, 255, 0.46) 0%,
-        rgba(255, 255, 255, 0.04) 55%,
-        transparent 100%
-      );
-      z-index: 0;
     }
 
     .welcome-glass-banner > *,
@@ -439,12 +379,12 @@
     .stat-card-mini {
       background: linear-gradient(
         145deg,
-        rgba(255, 255, 255, 0.36) 0%,
-        rgba(232, 245, 237, 0.16) 100%
+        rgba(232, 243, 236, 0.68) 0%,
+        rgba(218, 235, 224, 0.48) 100%
       ) !important;
       backdrop-filter: var(--water-refract) !important;
       -webkit-backdrop-filter: var(--water-refract) !important;
-      box-shadow: 0 8px 20px rgba(7, 34, 19, 0.05) !important;
+      box-shadow: 0 8px 20px rgba(6, 38, 19, 0.06) !important;
     }
 
     .stat-card-mini strong,
@@ -464,10 +404,7 @@
       background: var(--water-droplet-pill) !important;
       backdrop-filter: blur(8px) saturate(120%) !important;
       -webkit-backdrop-filter: blur(8px) saturate(120%) !important;
-      box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.76),
-        inset 0 -4px 10px rgba(15, 76, 41, 0.10),
-        0 6px 16px rgba(7, 34, 19, 0.06) !important;
+      box-shadow: 0 6px 16px rgba(6, 38, 19, 0.08) !important;
       color: var(--uesd-green) !important;
       font-weight: 700 !important;
     }
@@ -476,7 +413,7 @@
     .event-pill-btn.active {
       background: linear-gradient(135deg, var(--uesd-green) 0%, var(--uesd-green-dark) 100%) !important;
       color: #ffffff !important;
-      box-shadow: 0 10px 22px rgba(15, 76, 41, 0.24) !important;
+      box-shadow: 0 10px 22px rgba(11, 61, 32, 0.26) !important;
     }
 
     .btn-details:hover,
@@ -524,44 +461,26 @@
       color: var(--water-ink) !important;
     }
 
-    #chatPanel::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      border-radius: inherit;
-      pointer-events: none;
-      background: radial-gradient(
-        110% 65% at 22% 0%,
-        rgba(255, 255, 255, 0.54) 0%,
-        rgba(235, 247, 239, 0.14) 55%,
-        transparent 100%
-      );
-      z-index: 0;
-    }
-
     #chatPanel .panel-top {
       position: relative;
       z-index: 2;
       background: linear-gradient(
         155deg,
-        rgba(255, 255, 255, 0.58) 0%,
-        rgba(225, 242, 231, 0.36) 55%,
-        rgba(210, 234, 219, 0.30) 100%
+        rgba(232, 243, 236, 0.85) 0%,
+        rgba(212, 232, 220, 0.72) 100%
       ) !important;
       color: var(--water-ink) !important;
       backdrop-filter: var(--water-refract) !important;
       -webkit-backdrop-filter: var(--water-refract) !important;
-      box-shadow: inset 0 -1px 0 rgba(15, 76, 41, 0.10) !important;
     }
 
     #chatPanel .panel-dot {
       background: var(--uesd-gold) !important;
-      box-shadow: 0 0 0 3px rgba(197, 143, 26, 0.24) !important;
+      box-shadow: 0 0 0 3px rgba(179, 125, 18, 0.24) !important;
     }
 
     #chatPanel .panel-title {
       color: var(--uesd-green-dark) !important;
-      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.88);
     }
 
     #chatPanel .panel-top .panel-icon-btn {
@@ -569,9 +488,7 @@
       color: var(--uesd-green-dark) !important;
       border: none !important;
       outline: none !important;
-      box-shadow:
-        inset 0 -4px 10px rgba(15, 76, 41, 0.10),
-        0 4px 12px rgba(7, 34, 19, 0.07) !important;
+      box-shadow: 0 4px 12px rgba(6, 38, 19, 0.08) !important;
     }
 
     #chatPanel .chat-messages {
@@ -580,9 +497,8 @@
       background-color: transparent !important;
       background-image: linear-gradient(
         180deg,
-        rgba(255, 255, 255, 0.30) 0%,
-        rgba(242, 247, 244, 0.40) 55%,
-        rgba(220, 237, 226, 0.34) 100%
+        rgba(234, 242, 236, 0.45) 0%,
+        rgba(218, 235, 224, 0.55) 100%
       ) !important;
     }
 
@@ -591,22 +507,17 @@
     #chatPanel .chat-messages .bot-msg,
     #chatPanel .chat-messages .assistant-msg,
     #chatPanel .chat-messages [class*="message"] {
-      background: var(--water-film-elevated) !important;
-      background-color: rgba(246, 251, 248, 0.72) !important;
+      background: rgba(238, 246, 241, 0.86) !important;
       backdrop-filter: var(--water-refract) !important;
       -webkit-backdrop-filter: var(--water-refract) !important;
       color: var(--water-ink) !important;
-      box-shadow: var(--water-shadow) !important;
+      box-shadow: 0 6px 16px rgba(6, 38, 19, 0.06) !important;
     }
 
     #chatPanel .quick-chips {
       position: relative;
       z-index: 2;
-      background: linear-gradient(
-        180deg,
-        rgba(235, 247, 239, 0.34) 0%,
-        rgba(218, 236, 224, 0.42) 100%
-      ) !important;
+      background: rgba(222, 238, 228, 0.65) !important;
       backdrop-filter: var(--water-refract) !important;
       -webkit-backdrop-filter: var(--water-refract) !important;
     }
@@ -617,19 +528,13 @@
       font-weight: 700 !important;
       border: none !important;
       outline: none !important;
-      box-shadow:
-        inset 0 -4px 10px rgba(15, 76, 41, 0.10),
-        0 4px 12px rgba(7, 34, 19, 0.07) !important;
+      box-shadow: 0 4px 12px rgba(6, 38, 19, 0.08) !important;
     }
 
     #chatPanel .panel-input-form {
       position: relative;
       z-index: 2;
-      background: linear-gradient(
-        155deg,
-        rgba(255, 255, 255, 0.48) 0%,
-        rgba(218, 236, 224, 0.36) 100%
-      ) !important;
+      background: rgba(218, 235, 224, 0.72) !important;
       backdrop-filter: var(--water-refract) !important;
       -webkit-backdrop-filter: var(--water-refract) !important;
     }
@@ -639,9 +544,7 @@
       color: var(--water-ink) !important;
       border: none !important;
       outline: none !important;
-      box-shadow:
-        inset 0 -4px 10px rgba(15, 76, 41, 0.09),
-        0 4px 12px rgba(7, 34, 19, 0.06) !important;
+      box-shadow: 0 4px 12px rgba(6, 38, 19, 0.07) !important;
     }
 
     #chatPanel .panel-input-form input::placeholder {
@@ -653,7 +556,7 @@
       color: #ffffff !important;
       border: none !important;
       outline: none !important;
-      box-shadow: 0 4px 12px rgba(15, 76, 41, 0.24) !important;
+      box-shadow: 0 4px 12px rgba(11, 61, 32, 0.24) !important;
     }
 
     /* UESD Liquid Crystal Footer */
@@ -661,16 +564,12 @@
       position: relative !important;
       overflow: hidden !important;
       background:
-        radial-gradient(900px 360px at 18% 12%, rgba(15, 76, 41, 0.14) 0%, transparent 65%),
-        radial-gradient(820px 340px at 84% 20%, rgba(197, 143, 26, 0.12) 0%, transparent 66%),
-        radial-gradient(760px 320px at 52% 90%, rgba(15, 76, 41, 0.08) 0%, transparent 68%),
-        linear-gradient(180deg, rgba(242, 247, 244, 0.36) 0%, rgba(212, 232, 220, 0.72) 100%) !important;
+        radial-gradient(900px 360px at 18% 12%, rgba(11, 61, 32, 0.18) 0%, transparent 65%),
+        radial-gradient(820px 340px at 84% 20%, rgba(179, 125, 18, 0.15) 0%, transparent 66%),
+        linear-gradient(180deg, rgba(234, 242, 236, 0.56) 0%, rgba(206, 228, 214, 0.82) 100%) !important;
       backdrop-filter: blur(18px) saturate(122%) contrast(1.03) !important;
       -webkit-backdrop-filter: blur(18px) saturate(122%) contrast(1.03) !important;
-      border-top: 1px solid rgba(255, 255, 255, 0.65) !important;
-      box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.80),
-        inset 0 18px 40px rgba(255, 255, 255, 0.28) !important;
+      border-top: none !important;
     }
 
     footer.liquid-forest-footer .forest-canopy-far,
@@ -680,22 +579,7 @@
     }
 
     footer.liquid-forest-footer::before {
-      content: "" !important;
-      position: absolute !important;
-      inset: 0 !important;
-      pointer-events: none !important;
-      background:
-        conic-gradient(
-          from 160deg at 50% 0%,
-          rgba(255, 255, 255, 0.42),
-          rgba(15, 76, 41, 0.08),
-          rgba(197, 143, 26, 0.09),
-          rgba(15, 76, 41, 0.06),
-          rgba(255, 255, 255, 0.42)
-        ) !important;
-      mix-blend-mode: screen !important;
-      opacity: 0.65 !important;
-      z-index: 0 !important;
+      display: none !important;
     }
 
     footer.liquid-forest-footer .footer-forest-stage {
@@ -704,24 +588,16 @@
     }
 
     footer.liquid-forest-footer .footer-direct-copy {
-      background: linear-gradient(
-        150deg,
-        rgba(255, 255, 255, 0.66) 0%,
-        rgba(244, 250, 246, 0.40) 55%,
-        rgba(220, 237, 226, 0.50) 100%
-      ) !important;
+      background: var(--water-film-elevated) !important;
       backdrop-filter: blur(16px) saturate(126%) !important;
       -webkit-backdrop-filter: blur(16px) saturate(126%) !important;
       border-radius: 28px !important;
       padding: 26px 30px !important;
-      box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.88),
-        0 18px 42px rgba(7, 34, 19, 0.09) !important;
+      box-shadow: 0 18px 42px rgba(6, 38, 19, 0.10) !important;
     }
 
     footer.liquid-forest-footer .footer-glass-heading {
       color: var(--uesd-green-dark) !important;
-      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.88) !important;
     }
 
     footer.liquid-forest-footer .footer-glass-heading span {
@@ -731,7 +607,6 @@
     footer.liquid-forest-footer .footer-glass-summary,
     footer.liquid-forest-footer .footer-glass-contact {
       color: var(--water-ink-soft) !important;
-      text-shadow: none !important;
     }
 
     footer.liquid-forest-footer .footer-glass-contact a {
@@ -744,22 +619,16 @@
       color: var(--uesd-green-dark) !important;
       backdrop-filter: blur(12px) saturate(126%) !important;
       -webkit-backdrop-filter: blur(12px) saturate(126%) !important;
-      box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.86),
-        0 8px 20px rgba(7, 34, 19, 0.08) !important;
+      box-shadow: 0 8px 20px rgba(6, 38, 19, 0.08) !important;
     }
 
-    /* UESD Gold-Infused Liquid Water Droplet Chat Launcher */
-    .yellow-bubble-btn {
-      background:
-        radial-gradient(120% 95% at 28% 18%, rgba(255, 255, 255, 0.90) 0%, rgba(246, 231, 191, 0.78) 52%, rgba(212, 232, 219, 0.68) 100%) !important;
-      backdrop-filter: blur(12px) saturate(130%) !important;
-      -webkit-backdrop-filter: blur(12px) saturate(130%) !important;
-      box-shadow:
-        inset 0 1px 2px rgba(255, 255, 255, 0.94),
-        inset 0 -6px 14px rgba(15, 76, 41, 0.16),
-        inset 4px 0 10px rgba(255, 255, 255, 0.68),
-        0 14px 32px rgba(7, 34, 19, 0.18) !important;
+    /* UESD Gold-Infused Liquid Water Droplet Chat Launcher (No Shape Outlines) */
+    .yellow-bubble-btn,
+    .yellow-bubble-btn.is-refracting {
+      background: linear-gradient(145deg, #f3e4bc 0%, #dfeedd 100%) !important;
+      backdrop-filter: blur(12px) saturate(128%) !important;
+      -webkit-backdrop-filter: blur(12px) saturate(128%) !important;
+      box-shadow: 0 12px 26px rgba(6, 38, 19, 0.18) !important;
       transform-origin: center;
       will-change: transform, box-shadow;
       transition: box-shadow 220ms ease, filter 220ms ease;
@@ -767,18 +636,6 @@
 
     .yellow-bubble-btn svg {
       stroke: var(--uesd-green-dark) !important;
-    }
-
-    .yellow-bubble-btn.is-refracting {
-      background:
-        radial-gradient(120% 95% at 28% 18%, rgba(255, 255, 255, 0.92) 0%, rgba(246, 231, 191, 0.62) 52%, rgba(204, 230, 214, 0.48) 100%) !important;
-      backdrop-filter: url(#ssdLiquidRefract) blur(12px) saturate(140%) !important;
-      -webkit-backdrop-filter: blur(12px) saturate(140%) !important;
-      box-shadow:
-        inset 0 1px 2px rgba(255, 255, 255, 0.95),
-        inset 0 -8px 18px rgba(15, 76, 41, 0.20),
-        inset 6px 0 14px rgba(255, 255, 255, 0.65),
-        0 18px 42px rgba(7, 34, 19, 0.20) !important;
     }
 
     .modal-backdrop.open { display: flex !important; opacity: 1 !important; visibility: visible !important; pointer-events: auto !important; }
@@ -818,10 +675,10 @@
     }
 
     .ssd-fallback-card {
-      --card-bg-a: rgba(255, 255, 255, 0.36);
-      --card-bg-b: rgba(232, 245, 237, 0.16);
-      --card-ink: #072213;
-      --card-accent: #0f4c29;
+      --card-bg-a: rgba(232, 243, 236, 0.72);
+      --card-bg-b: rgba(218, 235, 224, 0.56);
+      --card-ink: #061d10;
+      --card-accent: #0b3d20;
       position: relative;
       overflow: hidden;
       background: linear-gradient(150deg, var(--card-bg-a) 0%, var(--card-bg-b) 100%) !important;
@@ -930,22 +787,22 @@
       justify-content: center;
       padding: 18px;
       z-index: 12000 !important;
-      background: rgba(7, 34, 19, 0.26);
+      background: rgba(6, 29, 16, 0.28);
       backdrop-filter: blur(8px) saturate(120%);
       -webkit-backdrop-filter: blur(8px) saturate(120%);
     }
 
     .modal-backdrop .modal-card {
-      --pic-dominant: 236, 245, 239;
-      --pic-secondary: 218, 235, 224;
-      --pic-accent: #0f4c29;
-      --pic-accent-2: #9e6f0e;
-      --pic-line-rgb: 15, 76, 41;
+      --pic-dominant: 232, 243, 236;
+      --pic-secondary: 214, 233, 221;
+      --pic-accent: #0b3d20;
+      --pic-accent-2: #8b5e08;
+      --pic-line-rgb: 11, 61, 32;
       --pic-line-alpha: 0.55;
-      --pic-cta-a: 15, 76, 41;
-      --pic-cta-b: 8, 51, 26;
+      --pic-cta-a: 11, 61, 32;
+      --pic-cta-b: 6, 38, 19;
       --pic-cta-ink: #ffffff;
-      --pic-ink: #072213;
+      --pic-ink: #061d10;
       position: relative;
       isolation: isolate;
       display: flex;
@@ -959,15 +816,12 @@
       scrollbar-width: none;
       border-radius: 30px !important;
       background:
-        radial-gradient(120% 70% at 14% 0%, rgba(255, 255, 255, 0.68) 0%, rgba(var(--pic-dominant), 0.50) 48%, transparent 74%),
-        radial-gradient(110% 70% at 88% 12%, rgba(var(--pic-secondary), 0.52) 0%, transparent 68%),
-        linear-gradient(165deg, rgba(var(--pic-dominant), 0.70) 0%, rgba(var(--pic-secondary), 0.76) 100%) !important;
+        radial-gradient(120% 70% at 14% 0%, rgba(255, 255, 255, 0.56) 0%, rgba(var(--pic-dominant), 0.56) 48%, transparent 74%),
+        radial-gradient(110% 70% at 88% 12%, rgba(var(--pic-secondary), 0.58) 0%, transparent 68%),
+        linear-gradient(165deg, rgba(var(--pic-dominant), 0.78) 0%, rgba(var(--pic-secondary), 0.84) 100%) !important;
       backdrop-filter: var(--water-refract-modal) !important;
       -webkit-backdrop-filter: var(--water-refract-modal) !important;
-      box-shadow:
-        inset 0 1px 1px rgba(255, 255, 255, 0.82),
-        inset 0 -10px 22px rgba(var(--pic-line-rgb), 0.11),
-        0 28px 72px rgba(7, 34, 19, 0.24) !important;
+      box-shadow: 0 28px 72px rgba(6, 29, 16, 0.24) !important;
       color: var(--pic-ink) !important;
     }
 
@@ -1015,7 +869,7 @@
     .modal-backdrop .modal-card .modal-inner .draft-pre {
       font-weight: 700 !important;
       color: var(--pic-ink) !important;
-      text-shadow: 0 1px 2px rgba(255, 255, 255, 0.88);
+      text-shadow: 0 1px 2px rgba(255, 255, 255, 0.85);
     }
 
     #detailModal .modal-card #mTitle {
@@ -1032,7 +886,7 @@
       font-size: 1.03rem !important;
       font-weight: 800 !important;
       line-height: 1.62 !important;
-      color: #103520 !important;
+      color: #0e321d !important;
       margin-bottom: 14px !important;
     }
 
@@ -1110,7 +964,7 @@
       background: rgba(255, 255, 255, 0.74) !important;
       backdrop-filter: blur(8px) !important;
       -webkit-backdrop-filter: blur(8px) !important;
-      box-shadow: 0 4px 12px rgba(7, 34, 19, 0.08) !important;
+      box-shadow: 0 4px 12px rgba(6, 29, 16, 0.08) !important;
       color: var(--uesd-green-dark) !important;
     }
 
@@ -1125,7 +979,7 @@
       ) !important;
       color: var(--pic-cta-ink, #ffffff) !important;
       text-shadow: none !important;
-      box-shadow: 0 10px 24px rgba(var(--pic-cta-a, 15, 76, 41), 0.25) !important;
+      box-shadow: 0 10px 24px rgba(var(--pic-cta-a, 11, 61, 32), 0.25) !important;
       transition: background 240ms ease, color 240ms ease, box-shadow 240ms ease;
     }
 
@@ -1217,7 +1071,7 @@
       </div>
     </div>
     <svg class="hero-treeline" viewBox="0 0 1440 90" preserveAspectRatio="none">
-      <path fill="#f2f7f4" d="M0,90 L0,58 L35,34 L62,58 L95,22 L128,60 L170,38 L210,64 L265,26 L310,62 L370,42 L420,66 L485,20 L540,62 L610,40 L670,65 L740,28 L800,60 L875,35 L940,64 L1015,24 L1080,62 L1150,38 L1220,65 L1295,28 L1360,60 L1410,38 L1440,58 L1440,90 Z"></path>
+      <path fill="#eaf2ec" d="M0,90 L0,58 L35,34 L62,58 L95,22 L128,60 L170,38 L210,64 L265,26 L310,62 L370,42 L420,66 L485,20 L540,62 L610,40 L670,65 L740,28 L800,60 L875,35 L940,64 L1015,24 L1080,62 L1150,38 L1220,65 L1295,28 L1360,60 L1410,38 L1440,58 L1440,90 Z"></path>
     </svg>
   </header>
   <div class="category-dock-wrap">
@@ -1403,7 +1257,7 @@
       <div class="modal-inner">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px;">
           <span id="evType" class="res-badge">Event</span>
-          <button type="button" onclick="closeEventModal()" style="border:none; outline:none; background:rgba(255,255,255,0.74); width:32px; height:32px; border-radius:50%; cursor:pointer; font-weight:700; color:#072213;">✕</button>
+          <button type="button" onclick="closeEventModal()" style="border:none; outline:none; background:rgba(255,255,255,0.74); width:32px; height:32px; border-radius:50%; cursor:pointer; font-weight:700; color:#061d10;">✕</button>
         </div>
         <h3 id="evTitle" style="font-family:'Outfit',sans-serif; font-size:1.3rem; margin-bottom:8px;"></h3>
         <p id="evSummary" style="font-size:0.92rem; line-height:1.6; margin-bottom:14px;"></p>
@@ -1428,7 +1282,7 @@
       <div class="modal-inner">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px;">
           <span class="res-badge draft">SSD Contributor Portal</span>
-          <button type="button" onclick="closeSubmitOpportunityModal()" style="border:none; outline:none; background:rgba(255,255,255,0.74); width:32px; height:32px; border-radius:50%; cursor:pointer; font-weight:700; color:#072213;">✕</button>
+          <button type="button" onclick="closeSubmitOpportunityModal()" style="border:none; outline:none; background:rgba(255,255,255,0.74); width:32px; height:32px; border-radius:50%; cursor:pointer; font-weight:700; color:#061d10;">✕</button>
         </div>
         <h3 style="font-family:'Outfit',sans-serif; font-size:1.35rem; margin-bottom:8px;">Submit an Opportunity</h3>
         <p style="font-size:0.92rem; line-height:1.6; margin-bottom:16px;">
@@ -1439,7 +1293,7 @@
           <a href="https://forms.gle/i3Zi9vHBMrDKo7V17" target="_blank" rel="noopener noreferrer" style="color:var(--uesd-green); font-weight:700;">https://forms.gle/i3Zi9vHBMrDKo7V17</a>
         </div>
         <div style="display:flex; gap:10px;">
-          <a href="https://forms.gle/i3Zi9vHBMrDKo7V17" target="_blank" rel="noopener noreferrer" style="flex:1; text-align:center; background:linear-gradient(135deg, #0f4c29, #08331a); color:#fff; padding:12px; border-radius:14px; text-decoration:none; font-weight:700;">Request Contributor Access ↗</a>
+          <a href="https://forms.gle/i3Zi9vHBMrDKo7V17" target="_blank" rel="noopener noreferrer" style="flex:1; text-align:center; background:linear-gradient(135deg, #0b3d20, #062613); color:#fff; padding:12px; border-radius:14px; text-decoration:none; font-weight:700;">Request Contributor Access ↗</a>
           <button type="button" id="copySubmitFormBtn" class="btn-outline-uesd" onclick="copySubmitFormLink()">Copy Link</button>
         </div>
       </div>
@@ -1450,7 +1304,7 @@
       <div class="modal-inner">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px;">
           <span id="cbBadge" class="res-badge">SSD Category Spotlight</span>
-          <button type="button" onclick="closeCategoryBriefing()" style="border:none; outline:none; background:rgba(255,255,255,0.74); width:32px; height:32px; border-radius:50%; cursor:pointer; font-weight:700; color:#072213;">✕</button>
+          <button type="button" onclick="closeCategoryBriefing()" style="border:none; outline:none; background:rgba(255,255,255,0.74); width:32px; height:32px; border-radius:50%; cursor:pointer; font-weight:700; color:#061d10;">✕</button>
         </div>
         <h3 id="cbTitle" style="font-family:'Outfit',sans-serif; font-size:1.35rem; margin-bottom:6px;"></h3>
         <p id="cbSubtitle" style="font-size:0.9rem; margin-bottom:16px;"></p>
@@ -1470,7 +1324,7 @@
         </div>
         <div style="display:flex; flex-wrap:wrap; gap:10px;">
           <button type="button" id="cbBrowseBtn" class="btn-details" style="flex:1; padding:12px;">Browse All Cards in Directory →</button>
-          <button type="button" id="cbTemplateBtn" style="flex:1; background:rgba(245, 230, 191, 0.85); color:#7c5609; border:none; outline:none; padding:12px; border-radius:12px; font-weight:700; font-size:0.82rem; cursor:pointer;">Open Matching Template</button>
+          <button type="button" id="cbTemplateBtn" style="flex:1; background:rgba(234, 214, 162, 0.85); color:#7c5609; border:none; outline:none; padding:12px; border-radius:12px; font-weight:700; font-size:0.82rem; cursor:pointer;">Open Matching Template</button>
           <button type="button" id="cbMonarchBtn" class="btn-outline-uesd" style="flex:1; text-align:center;">Ask Monarch Advisor</button>
         </div>
       </div>
@@ -1482,7 +1336,7 @@
       <div class="modal-inner">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
           <span id="mSchool" style="font-size:0.88rem; font-weight:900; padding:6px 15px; border-radius:999px;">SSD</span>
-          <button type="button" id="closeDetailModalBtn" onclick="closeModal()" style="border:none; outline:none; background:rgba(255,255,255,0.74); width:32px; height:32px; border-radius:50%; cursor:pointer; font-weight:800; color:#072213;">✕</button>
+          <button type="button" id="closeDetailModalBtn" onclick="closeModal()" style="border:none; outline:none; background:rgba(255,255,255,0.74); width:32px; height:32px; border-radius:50%; cursor:pointer; font-weight:800; color:#061d10;">✕</button>
         </div>
         <h3 id="mTitle" style="font-family:'Outfit',sans-serif; font-size:1.68rem; font-weight:900; margin-bottom:10px;"></h3>
         <p id="mDesc" style="font-size:1.03rem; font-weight:800; line-height:1.62; margin-bottom:14px;"></p>
@@ -1502,7 +1356,7 @@
       <div class="modal-inner">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
           <span id="rBadge" class="res-badge">Guide</span>
-          <button type="button" onclick="closeResourceModal()" style="border:none; outline:none; background:rgba(255,255,255,0.74); width:32px; height:32px; border-radius:50%; cursor:pointer; font-weight:700; color:#072213;">✕</button>
+          <button type="button" onclick="closeResourceModal()" style="border:none; outline:none; background:rgba(255,255,255,0.74); width:32px; height:32px; border-radius:50%; cursor:pointer; font-weight:700; color:#061d10;">✕</button>
         </div>
         <h3 id="rTitle" style="font-family:'Outfit',sans-serif; font-size:1.25rem; margin-bottom:6px;"></h3>
         <p id="rSummary" style="font-size:0.88rem;"></p>
@@ -1546,7 +1400,7 @@
       </form>
     </div>
     <button type="button" class="yellow-bubble-btn" id="toggleBubbleBtn" aria-label="Open The Monarch">
-      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#08331a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#062613" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
         <path d="M5 6.5C5 5.12 6.12 4 7.5 4h9C17.88 4 19 5.12 19 6.5v7c0 1.38-1.12 2.5-2.5 2.5H11l-4 3.5V16H7.5C6.12 16 5 14.88 5 13.5v-7z"/>
       </svg>
     </button>
@@ -2401,86 +2255,6 @@
   <script>
   (function () {
     "use strict";
-    function initLiquidDockLens() {
-      const dock = document.querySelector(".category-dock");
-      if (!dock || dock.dataset.liquidLensReady === "1") return;
-      dock.dataset.liquidLensReady = "1";
-      const lens = document.createElement("div");
-      lens.className = "ssd-liquid-lens";
-      lens.setAttribute("aria-hidden", "true");
-      dock.prepend(lens);
-      const refractMap = document.getElementById("ssdRefractMap");
-      let targetX = 0, targetW = 128, currentX = 0, currentW = 128, velocityX = 0;
-      let pressScale = 1, targetPress = 1, pointerNormX = 0.5, isHovering = false, rafId = null;
-      function getTileMetrics(tile) {
-        const dockRect = dock.getBoundingClientRect();
-        const r = tile.getBoundingClientRect();
-        return { x: r.left - dockRect.left - 6, w: r.width + 12 };
-      }
-      function step() {
-        const force = (targetX - currentX) * 0.19;
-        velocityX = (velocityX + force) * 0.72;
-        currentX += velocityX;
-        currentW += (targetW - currentW) * 0.24;
-        pressScale += (targetPress - pressScale) * 0.25;
-        const speed = Math.min(28, Math.abs(velocityX));
-        const stretchX = (1 + speed * 0.014) * pressScale;
-        const squashY = (1 / Math.sqrt(Math.max(0.85, stretchX))) * pressScale;
-        const skew = Math.max(-5, Math.min(5, -velocityX * 0.28));
-        lens.style.width = `${Math.max(56, currentW)}px`;
-        lens.style.transform =
-          `translate3d(${currentX.toFixed(2)}px, 0, 0) ` +
-          `scale(${stretchX.toFixed(3)}, ${squashY.toFixed(3)}) ` +
-          `skewX(${skew.toFixed(2)}deg)`;
-        if (refractMap) {
-          const dynamicScale = 18 + speed * 0.9 + (targetPress > 1 ? 10 : 0);
-          refractMap.setAttribute("scale", dynamicScale.toFixed(1));
-        }
-        const shift = (pointerNormX - 0.5) * 26;
-        lens.style.background =
-          `radial-gradient(130% 95% at ${(25 + pointerNormX * 50).toFixed(0)}% 16%, ` +
-          `rgba(255,255,255,0.80) 0%, rgba(255,255,255,0.10) 50%, rgba(204,232,215,0.22) 100%)`;
-        lens.style.boxShadow =
-          `inset 0 1px 1px rgba(255,255,255,0.90), ` +
-          `inset 0 -8px 16px rgba(15,76,41,0.12), ` +
-          `inset ${(-7 + shift * 0.35).toFixed(1)}px 0 14px rgba(15,76,41,0.18), ` +
-          `inset ${(7 + shift * 0.35).toFixed(1)}px 0 14px rgba(197,143,26,0.16), ` +
-          `0 12px 26px rgba(7,34,19,0.11)`;
-        if (isHovering || Math.abs(targetX - currentX) > 0.35 || Math.abs(velocityX) > 0.12 || Math.abs(targetPress - pressScale) > 0.01) {
-          rafId = requestAnimationFrame(step);
-        } else {
-          rafId = null;
-        }
-      }
-      function startLoop() { if (!rafId) rafId = requestAnimationFrame(step); }
-      dock.addEventListener("pointermove", function (e) {
-        const tile = e.target && e.target.closest ? e.target.closest(".cat-tile") : null;
-        if (!tile) return;
-        const m = getTileMetrics(tile);
-        if (!isHovering) { currentX = m.x; currentW = m.w; velocityX = 0; }
-        targetX = m.x; targetW = m.w; isHovering = true;
-        const rect = tile.getBoundingClientRect();
-        pointerNormX = Math.min(1, Math.max(0, (e.clientX - rect.left) / Math.max(1, rect.width)));
-        dock.classList.add("is-lens-active");
-        startLoop();
-      });
-      dock.addEventListener("pointerdown", function () {
-        targetPress = 1.08;
-        dock.classList.add("is-lens-pressed");
-        startLoop();
-      });
-      window.addEventListener("pointerup", function () {
-        targetPress = 1;
-        dock.classList.remove("is-lens-pressed");
-        startLoop();
-      });
-      dock.addEventListener("pointerleave", function () {
-        isHovering = false;
-        targetPress = 1;
-        dock.classList.remove("is-lens-active", "is-lens-pressed");
-        startLoop();
-      });
-    }
     function initMonarchBubblePhysics() {
       const bubble = document.getElementById("toggleBubbleBtn");
       if (!bubble || bubble.dataset.bubbleSpring === "1") return;
@@ -2515,12 +2289,8 @@
       bubble.addEventListener("pointerleave", () => { tx = 0; ty = 0; ts = 1; bubble.classList.remove("is-refracting"); start(); });
     }
     if (document.readyState === "loading") {
-      document.addEventListener("DOMContentLoaded", () => {
-        initLiquidDockLens();
-        initMonarchBubblePhysics();
-      });
+      document.addEventListener("DOMContentLoaded", initMonarchBubblePhysics);
     } else {
-      initLiquidDockLens();
       initMonarchBubblePhysics();
     }
   })();
@@ -2528,7 +2298,7 @@
   <script>
   (function () {
     "use strict";
-    const DEFAULT_PALETTE = { dominant: { r: 236, g: 245, b: 239 }, secondary: { r: 218, g: 235, b: 224 }, accent: { r: 15, g: 76, b: 41 }, accent2: { r: 158, g: 111, b: 14 } };
+    const DEFAULT_PALETTE = { dominant: { r: 232, g: 243, b: 236 }, secondary: { r: 214, g: 233, b: 221 }, accent: { r: 11, g: 61, b: 32 }, accent2: { r: 139, g: 94, b: 8 } };
     const paletteCache = new Map();
     function mixWithWhite(rgb, ratio) { return { r: Math.round(rgb.r * (1 - ratio) + 255 * ratio), g: Math.round(rgb.g * (1 - ratio) + 255 * ratio), b: Math.round(rgb.b * (1 - ratio) + 255 * ratio) }; }
     function softenRgb(rgb, amount) { const luma = Math.round(rgb.r * 0.299 + rgb.g * 0.587 + rgb.b * 0.114); return { r: Math.round(rgb.r * (1 - amount) + luma * amount), g: Math.round(rgb.g * (1 - amount) + luma * amount), b: Math.round(rgb.b * (1 - amount) + luma * amount) }; }
@@ -2561,7 +2331,7 @@
       candidates.sort((a, b) => b.sat - a.sat);
       const accent = softenRgb(candidates[0] || domRaw, 0.35);
       const accent2 = softenRgb(candidates.find((c) => Math.hypot(c.r - accent.r, c.g - accent.g, c.b - accent.b) > 55) || secRaw, 0.35);
-      return { dominant: mixWithWhite(domRaw, 0.80), secondary: mixWithWhite(secRaw, 0.78), accent, accent2 };
+      return { dominant: mixWithWhite(domRaw, 0.66), secondary: mixWithWhite(secRaw, 0.64), accent, accent2 };
     }
     function sampleImagePalette(src, existingImg) {
       const cleanSrc = String(src || "").trim();
@@ -2593,8 +2363,8 @@
       el.style.setProperty("--pic-line-rgb", `${lineRgb.r}, ${lineRgb.g}, ${lineRgb.b}`);
       el.style.setProperty("--pic-cta-a", `${ctaA.r}, ${ctaA.g}, ${ctaA.b}`);
       el.style.setProperty("--pic-cta-b", `${ctaB.r}, ${ctaB.g}, ${ctaB.b}`);
-      el.style.setProperty("--pic-cta-ink", (relativeLuminance(ctaA) * 0.6 + relativeLuminance(ctaB) * 0.4) > 0.22 ? "#072213" : "#ffffff");
-      el.style.setProperty("--pic-ink", isLightSurface ? "#072213" : "#f4faf6");
+      el.style.setProperty("--pic-cta-ink", (relativeLuminance(ctaA) * 0.6 + relativeLuminance(ctaB) * 0.4) > 0.22 ? "#061d10" : "#ffffff");
+      el.style.setProperty("--pic-ink", isLightSurface ? "#061d10" : "#f4faf6");
     }
     function syncModalPalette(card) {
       if (!card) return;
@@ -2615,10 +2385,10 @@
         sampleImagePalette(src, img).then((pal) => {
           const isLight = relativeLuminance(pal.dominant) > 0.35;
           const lineRgb = toLineRgb(relativeLuminance(pal.accent) > relativeLuminance(pal.accent2) ? pal.accent2 : pal.accent, isLight);
-          card.style.setProperty("--card-bg-a", `rgba(${pal.dominant.r}, ${pal.dominant.g}, ${pal.dominant.b}, 0.32)`);
-          card.style.setProperty("--card-bg-b", `rgba(${pal.secondary.r}, ${pal.secondary.g}, ${pal.secondary.b}, 0.16)`);
+          card.style.setProperty("--card-bg-a", `rgba(${pal.dominant.r}, ${pal.dominant.g}, ${pal.dominant.b}, 0.66)`);
+          card.style.setProperty("--card-bg-b", `rgba(${pal.secondary.r}, ${pal.secondary.g}, ${pal.secondary.b}, 0.48)`);
           card.style.setProperty("--card-accent", toHex(lineRgb));
-          card.style.setProperty("--card-ink", isLight ? "#072213" : "#f4faf6");
+          card.style.setProperty("--card-ink", isLight ? "#061d10" : "#f4faf6");
           card.style.setProperty("border", "none", "important");
           card.style.setProperty("outline", "none", "important");
           const footer = card.querySelector(".ssd-fallback-footer");
