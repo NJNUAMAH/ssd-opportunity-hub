@@ -69,7 +69,6 @@
       --water-shadow: 0 14px 34px rgba(6, 38, 19, 0.10);
       --water-shadow-hover: 0 22px 46px rgba(6, 38, 19, 0.15);
     }
-
     html,
     body {
       color-scheme: light only !important;
@@ -82,7 +81,6 @@
       background-attachment: fixed !important;
       color: var(--water-ink) !important;
     }
-
     /* Live Water Caustics Canvas */
     #ssdWaterCanvas {
       position: fixed;
@@ -94,7 +92,6 @@
       opacity: 0.56;
       mix-blend-mode: soft-light;
     }
-
     header.hero,
     .category-dock-wrap,
     section.section-wrap,
@@ -103,7 +100,6 @@
       position: relative;
       z-index: 2;
     }
-
     /* Borderless Rimless Liquid Glass */
     .navbar,
     .navbar .nav-links a,
@@ -142,7 +138,6 @@
       outline: none !important;
       -webkit-box-reflect: none !important;
     }
-
     .glass-orb {
       opacity: 0.36 !important;
       filter: blur(50px) saturate(105%) !important;
@@ -152,25 +147,21 @@
     }
     .orb-gold { animation-duration: 23s; animation-delay: -5s; }
     .orb-mint { animation-duration: 20s; animation-delay: -10s; }
-
     @keyframes ssdOrbDrift {
       0% { transform: translate3d(0, var(--water-flow-shift, 0px), 0) scale(1); }
       50% { transform: translate3d(26px, calc(-18px + var(--water-flow-shift, 0px)), 0) scale(1.05); }
       100% { transform: translate3d(-22px, calc(14px + var(--water-flow-shift, 0px)), 0) scale(0.97); }
     }
-
     @keyframes ssdSurfaceSheen {
       0% { transform: translateX(-115%) skewX(-18deg); opacity: 0; }
       25% { opacity: 0.45; }
       65% { opacity: 0.18; }
       100% { transform: translateX(225%) skewX(-18deg); opacity: 0; }
     }
-
     @keyframes ssdRipplePulse {
       0% { transform: translate(-50%, -50%) scale(0.2); opacity: 0.48; }
       100% { transform: translate(-50%, -50%) scale(2.4); opacity: 0; }
     }
-
     .hero-bg,
     .hero-gradient,
     .hero-treeline,
@@ -180,7 +171,6 @@
     .forest-rim-glint {
       display: none !important;
     }
-
     /* Top Navigation Bar */
     .navbar {
       position: relative !important;
@@ -221,14 +211,12 @@
       color: #f3c861 !important;
       font-weight: 800 !important;
     }
-
     .hero-eyebrow { display: none !important; }
     .hero-title,
     .hero-subtitle {
       color: #ffffff !important;
       text-shadow: 0 2px 16px rgba(6, 26, 14, 0.72);
     }
-
     /* 1. RIMLESS ULTRA-GLASSY SEARCH BAR */
     .hero-search-bar {
       position: relative;
@@ -277,7 +265,6 @@
     .hero-search-btn:hover {
       background: linear-gradient(135deg, rgba(20, 84, 47, 0.92) 0%, rgba(11, 61, 32, 0.98) 100%) !important;
     }
-
     /* 2. RIMLESS CATEGORY BAR & FLOATING LENS */
     .category-dock-wrap {
       position: relative !important;
@@ -360,7 +347,6 @@
       background: linear-gradient(180deg, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0) 100%);
       pointer-events: none;
     }
-
     /* Translucent Liquid Water Panels & Cards with Live Specular Drift */
     .welcome-glass-banner,
     .compact-hub-card,
@@ -423,7 +409,6 @@
       transform: translateY(-4px) !important;
       box-shadow: var(--water-shadow-hover) !important;
     }
-
     .ssd-tap-ripple {
       position: absolute;
       width: 120px;
@@ -434,7 +419,6 @@
       z-index: 2;
       animation: ssdRipplePulse 680ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
-
     .disclosure-toolbar,
     .ethics-box,
     .stat-card-mini {
@@ -446,7 +430,6 @@
     .stat-card-mini strong,
     .guides-section-heading { color: var(--uesd-green) !important; }
     .stat-card-mini a { color: var(--uesd-gold-deep) !important; font-weight: 800; }
-
     /* UESD Forest Green & Water-Droplet Buttons */
     .btn-outline-uesd,
     .hide-panel-btn,
@@ -469,7 +452,6 @@
       background: linear-gradient(135deg, var(--uesd-green-mid) 0%, var(--uesd-green) 100%) !important;
     }
     .crafted-left h2 span { color: var(--uesd-green) !important; }
-
     .search-results-dropdown,
     .search-popup,
     .hero-search-results,
@@ -486,10 +468,8 @@
       -webkit-backdrop-filter: var(--water-refract-modal) !important;
       box-shadow: 0 22px 48px rgba(6, 38, 19, 0.18) !important;
     }
-
     .floating-chat-wrap,
     #chatPanel { z-index: 11000 !important; }
-
     /* Monarch AI Panel */
     #chatPanel {
       position: relative;
@@ -557,7 +537,6 @@
       background: linear-gradient(135deg, var(--uesd-green) 0%, var(--uesd-green-dark) 100%) !important;
       color: #ffffff !important;
     }
-
     /* Footer */
     footer.liquid-forest-footer {
       position: relative !important;
@@ -591,7 +570,6 @@
       background: var(--water-droplet-pill) !important;
       color: var(--uesd-green-dark) !important;
     }
-
     /* Monarch Droplet Launcher */
     .yellow-bubble-btn,
     .yellow-bubble-btn.is-refracting {
@@ -603,7 +581,6 @@
       will-change: transform, box-shadow;
     }
     .yellow-bubble-btn svg { stroke: var(--uesd-green-dark) !important; }
-
     .modal-backdrop.open { display: flex !important; opacity: 1 !important; visibility: visible !important; pointer-events: auto !important; }
     #eventModal img { object-fit: cover; object-position: 50% 20%; }
     .disclosure-panel { display: none; }
@@ -617,7 +594,6 @@
       visibility: visible !important;
     }
     .disclosure-panel.is-closed { display: none !important; }
-
     #oppGrid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -626,7 +602,6 @@
     }
     @media (max-width: 1024px) { #oppGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     @media (max-width: 640px) { #oppGrid { grid-template-columns: 1fr; } }
-
     .ssd-fallback-card {
       --card-bg-a: rgba(255, 255, 255, 0.42);
       --card-bg-b: rgba(216, 237, 224, 0.24);
@@ -675,7 +650,6 @@
       min-width: 0;
     }
     .ssd-fallback-meta-line { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-
     .ssd-detail-sections { display: grid; gap: 14px; margin-top: 4px; }
     .ssd-detail-list,
     .ssd-detail-steps { margin: 6px 0 0 20px; padding: 0; display: grid; gap: 6px; font-weight: 700 !important; }
@@ -691,7 +665,6 @@
       letter-spacing: 0.06em;
       margin-bottom: 6px;
     }
-
     #detailModal.open,
     #resourceModal.open,
     #submitOpportunityModal.open,
@@ -706,7 +679,6 @@
       backdrop-filter: blur(10px) saturate(140%);
       -webkit-backdrop-filter: blur(10px) saturate(140%);
     }
-
     .modal-backdrop .modal-card {
       --pic-dominant: 232, 243, 236;
       --pic-secondary: 214, 233, 221;
@@ -783,7 +755,6 @@
       color: var(--pic-cta-ink, #ffffff) !important;
       text-shadow: none !important;
     }
-
     @media (prefers-reduced-motion: reduce) {
       #ssdWaterCanvas,
       .glass-orb,
@@ -792,7 +763,6 @@
         animation: none !important;
       }
     }
-
     @media (min-width: 900px) {
       #detailModal.open.monarch-side-by-side,
       #resourceModal.open.monarch-side-by-side,
@@ -1063,7 +1033,6 @@
       <div class="footer-bottom-copyright">© 2026 SSD Opportunity Hub</div>
     </div>
   </footer>
-
   <!-- Modals & Monarch Chat (unchanged IDs and handlers) -->
   <div class="modal-backdrop" id="eventModal" onclick="closeEventModal()">
     <div class="modal-card" style="max-width:680px;" onclick="event.stopPropagation()">
@@ -1219,7 +1188,6 @@
       </svg>
     </button>
   </div>
-
   <script src="./scholarships.js?v=8"></script>
   <script src="./competitions.js?v=10"></script>
   <script src="./conferences.js?v=9"></script>
@@ -1227,9 +1195,8 @@
   <script src="./events.js?v=5"></script>
   <script src="./hero-slideshow.js?v=2"></script>
   <script src="./search-popup.js?v=13"></script>
-  <script src="./app.js?v=40"></script>
+  <script src="./app.js?v=41"></script>
   <script src="./monarch.js?v=24"></script>
-
   <!-- Live Water Caustics, Ripples & Scroll Depth Engine -->
   <script>
   (function () {
@@ -1240,14 +1207,12 @@
     const ripples = [];
     let pointerX = 0.5, pointerY = 0.28;
     let rafId = null;
-
     function resizeCanvas() {
       if (!canvas) return;
       const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       canvas.width = Math.floor(window.innerWidth * dpr);
       canvas.height = Math.floor(window.innerHeight * dpr);
     }
-
     function spawnRipple(clientX, clientY) {
       if (reducedMotion) return;
       ripples.push({
@@ -1258,7 +1223,6 @@
         alpha: 0.24
       });
       if (ripples.length > 8) ripples.shift();
-
       const host = document.elementFromPoint(clientX, clientY)?.closest(
         ".ssd-fallback-card, .opp-card, .compact-hub-card, .welcome-glass-banner, .btn-details, .btn-outline-uesd"
       );
@@ -1272,7 +1236,6 @@
         setTimeout(() => dot.remove(), 700);
       }
     }
-
     window.addEventListener("pointermove", (e) => {
       pointerX = e.clientX / Math.max(1, window.innerWidth);
       pointerY = e.clientY / Math.max(1, window.innerHeight);
@@ -1283,13 +1246,11 @@
         card.style.setProperty("--my", `${((e.clientY - r.top) / r.height * 100).toFixed(1)}%`);
       }
     }, { passive: true });
-
     window.addEventListener("pointerdown", (e) => spawnRipple(e.clientX, e.clientY), { passive: true });
     window.addEventListener("scroll", () => {
       const shift = Math.max(-28, Math.min(28, window.scrollY * -0.025));
       document.documentElement.style.setProperty("--water-flow-shift", `${shift.toFixed(1)}px`);
     }, { passive: true });
-
     function renderWater(time) {
       const t = time * 0.00045;
       if (turb && !reducedMotion) {
@@ -1305,8 +1266,6 @@
         ctx.save();
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         ctx.clearRect(0, 0, w, h);
-
-        // Soft flowing caustic ribbons
         for (let i = 0; i < 4; i++) {
           const cx = w * (0.2 + i * 0.22 + Math.sin(t * (0.8 + i * 0.17) + i) * 0.08);
           const cy = h * (0.28 + Math.cos(t * (0.65 + i * 0.13) + i * 1.7) * 0.18);
@@ -1326,8 +1285,6 @@
           ctx.arc(cx, cy, rad, 0, Math.PI * 2);
           ctx.fill();
         }
-
-        // Subtle pointer-following meniscus glow
         const px = pointerX * w;
         const py = pointerY * h;
         const pGrad = ctx.createRadialGradient(px, py, 12, px, py, 220);
@@ -1337,8 +1294,6 @@
         ctx.beginPath();
         ctx.arc(px, py, 220, 0, Math.PI * 2);
         ctx.fill();
-
-        // Expanding water ripples
         for (let i = ripples.length - 1; i >= 0; i--) {
           const r = ripples[i];
           r.radius += 2.2;
@@ -1354,15 +1309,13 @@
       }
       if (!reducedMotion) rafId = requestAnimationFrame(renderWater);
     }
-
     resizeCanvas();
     window.addEventListener("resize", resizeCanvas, { passive: true });
     renderWater(0);
     window.addEventListener("beforeunload", () => { if (rafId) cancelAnimationFrame(rafId); });
   })();
   </script>
-
-  <!-- Core Hub Controller (preserved from your file) -->
+  <!-- Core Hub Controller -->
   <script>
   (function () {
     "use strict";
@@ -1785,7 +1738,6 @@
     });
   })();
   </script>
-
   <!-- Monarch Bubble Physics & Dynamic Palette Sampling -->
   <script>
   (function () {
@@ -1806,11 +1758,9 @@
       bubble.addEventListener("pointerup", () => { ts = 1.08; start(); });
       bubble.addEventListener("pointerleave", () => { tx = 0; ty = 0; ts = 1; bubble.classList.remove("is-refracting"); start(); });
     }
-
     const DEFAULT_PALETTE = { dominant: { r: 232, g: 243, b: 236 }, secondary: { r: 214, g: 233, b: 221 }, accent: { r: 11, g: 61, b: 32 }, accent2: { r: 139, g: 94, b: 8 } };
     const cache = new Map();
     const mixWhite = (c, r) => ({ r: Math.round(c.r * (1 - r) + 255 * r), g: Math.round(c.g * (1 - r) + 255 * r), b: Math.round(c.b * (1 - r) + 255 * r) });
-    const toHex = ({ r, g, b }) => `#${[r, g, b].map((n) => Math.max(0, Math.min(255, n)).toString(16).padStart(2, "0")).join("")}`;
     const lum = ({ r, g, b }) => { const lin = (c) => (c / 255 <= 0.03928 ? (c / 255) / 12.92 : Math.pow(((c / 255) + 0.055) / 1.055, 2.4)); return 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b); };
     function samplePalette(src, img) {
       if (!src) return Promise.resolve(DEFAULT_PALETTE);
