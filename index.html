@@ -10,47 +10,64 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./style.css?v=40" />
+  <link rel="stylesheet" href="./style.css?v=38" />
   <style>
     :root {
       color-scheme: light only !important;
       forced-color-adjust: none;
-      --glass-base: #0E2B1F;
-      --glass-tint: rgba(255, 255, 255, 0.24);
-      --glass-highlight: rgba(255, 255, 255, 0.72);
-
-      --brand-forest: #174B35;
-      --brand-forest-deep: #0F3525;
-      --brand-white: #FFFFFF;
-      --brand-gold: #D6AC45;
-      --brand-charcoal: #29332D;
-
-      --surface-card: rgba(255, 255, 255, 0.90);
-      --surface-elevated: rgba(255, 255, 255, 0.95);
-      --surface-pill: rgba(255, 255, 255, 0.86);
-      --hairline-forest: rgba(23, 75, 53, 0.14);
-
-      --water-refract: blur(14px) saturate(130%);
-      --water-refract-modal: blur(18px) saturate(135%);
+      /* Crystal-Clear Borderless Water Optical System + Botanical Glass */
+      --water-bg-base: #0b291d;
+      --water-ink: #06211c;
+      --water-ink-soft: rgba(6, 33, 28, 0.84);
+      --water-accent: #056651;
+      --water-film: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.34) 0%,
+        rgba(235, 252, 250, 0.18) 48%,
+        rgba(186, 242, 236, 0.24) 100%
+      );
+      --water-film-elevated: linear-gradient(
+        155deg,
+        rgba(255, 255, 255, 0.46) 0%,
+        rgba(232, 252, 249, 0.26) 50%,
+        rgba(186, 242, 236, 0.32) 100%
+      );
+      --water-droplet-pill: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.56) 0%,
+        rgba(224, 250, 246, 0.24) 60%,
+        rgba(165, 243, 252, 0.30) 100%
+      );
+      --water-deep-tint: linear-gradient(
+        145deg,
+        rgba(8, 44, 38, 0.24) 0%,
+        rgba(6, 30, 28, 0.14) 100%
+      );
+      --water-refract: blur(10px) saturate(155%) contrast(1.04) brightness(1.02);
+      --water-refract-modal: blur(16px) saturate(165%) contrast(1.05) brightness(1.02);
+      --water-rim: none;
+      --water-rim-soft: none;
       --water-shadow:
-        0 12px 32px rgba(9, 28, 20, 0.16),
-        inset 0 1px 0 var(--glass-highlight);
+        inset 0 -10px 22px rgba(6, 148, 136, 0.10),
+        inset 6px 0 14px rgba(56, 189, 248, 0.14),
+        inset -6px 0 14px rgba(45, 212, 191, 0.12),
+        0 14px 34px rgba(4, 36, 32, 0.16);
       --water-shadow-hover:
-        0 20px 46px rgba(9, 28, 20, 0.24),
-        inset 0 1px 0 var(--glass-highlight);
+        inset 0 -12px 26px rgba(6, 148, 136, 0.14),
+        inset 8px 0 18px rgba(56, 189, 248, 0.22),
+        inset -8px 0 18px rgba(251, 191, 36, 0.14),
+        0 20px 44px rgba(4, 36, 32, 0.22);
     }
-
     html,
     body {
       color-scheme: light only !important;
       forced-color-adjust: none;
-      background-color: var(--glass-base) !important;
-      color: var(--brand-charcoal) !important;
+      background-color: var(--water-bg-base) !important;
+      color: var(--water-ink) !important;
       position: relative;
       min-height: 100%;
     }
-
-    /* Full-viewport botanical background cropped slightly to remove white border lines */
+    /* Designer.png glassy background with white border lines cropped out */
     body::before {
       content: "";
       position: fixed;
@@ -59,35 +76,35 @@
       background: url("./images/Designer.png") center center / cover no-repeat;
       transform: scale(1.08);
       transform-origin: center;
-      filter: saturate(1.08) contrast(1.03);
       pointer-events: none;
     }
-
-    /* Translucent liquid-glass veil so content reads cleanly over the ferns & gold waves */
     body::after {
       content: "";
       position: fixed;
       inset: 0;
       z-index: -1;
       background:
-        radial-gradient(900px 560px at 16% 18%, rgba(245, 250, 248, 0.22) 0%, transparent 65%),
-        radial-gradient(780px 520px at 88% 76%, rgba(214, 172, 69, 0.12) 0%, transparent 68%),
-        linear-gradient(180deg, rgba(12, 41, 29, 0.34) 0%, rgba(15, 53, 37, 0.48) 100%);
+        radial-gradient(640px 420px at 12% 14%, rgba(45, 212, 191, 0.18) 0%, transparent 66%),
+        radial-gradient(720px 480px at 88% 18%, rgba(56, 189, 248, 0.14) 0%, transparent 66%),
+        linear-gradient(180deg, rgba(8, 34, 24, 0.28) 0%, rgba(11, 41, 29, 0.42) 100%);
       backdrop-filter: blur(5px);
       -webkit-backdrop-filter: blur(5px);
       pointer-events: none;
     }
-
-    .glass-orb {
-      opacity: 0.32 !important;
-      filter: blur(72px) !important;
-      pointer-events: none !important;
+    header.hero,
+    section.section-wrap,
+    footer.liquid-forest-footer {
+      position: relative;
+      z-index: 1;
     }
-
-    .hero-treeline path {
-      fill: rgba(245, 250, 248, 0.92) !important;
-    }
-
+    /* Global Shape Outline Suppression */
+    .navbar,
+    .navbar .nav-links a,
+    .hero-eyebrow,
+    .hero-search-bar,
+    .hero-search-btn,
+    .category-dock,
+    .category-dock .cat-tile,
     .welcome-glass-banner,
     .compact-hub-card,
     .resource-panel,
@@ -96,45 +113,1051 @@
     .guide-glass-tile,
     .resource-card,
     .event-card,
+    .disclosure-toolbar,
+    .ethics-box,
+    .stat-card-mini,
+    .btn-outline-uesd,
+    .btn-details,
+    .hide-panel-btn,
+    .event-pill-btn,
+    #chatPanel,
+    #chatPanel .chip-btn,
+    #chatPanel .panel-input-form,
+    .yellow-bubble-btn,
+    .modal-backdrop .modal-card,
+    .modal-backdrop .modal-card .res-badge,
+    .modal-backdrop .modal-card #mSchool,
+    .modal-backdrop .modal-card .ssd-detail-portal-cta,
     .ssd-fallback-card {
-      background: var(--surface-card) !important;
+      border: none !important;
+      outline: none !important;
+    }
+    /* Caustic Water Light Pools Floating Behind the Glass */
+    .glass-orb {
+      opacity: 0.45 !important;
+      filter: blur(42px) saturate(150%) !important;
+      pointer-events: none !important;
+    }
+    .hero-bg,
+    .hero-gradient,
+    .hero-treeline,
+    .welcome-glass-media {
+      pointer-events: none !important;
+    }
+    .forest-rim-glint {
+      display: none !important;
+    }
+    /* 1. Borderless Top Navbar Sitting Directly on the Page & Search Bar */
+    .navbar {
+      position: relative !important;
+      z-index: 10800 !important;
+      pointer-events: auto !important;
+      background: transparent !important;
+      background-image: none !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      box-shadow: none !important;
+      border-radius: 0 !important;
+    }
+    .navbar a,
+    .navbar button {
+      pointer-events: auto !important;
+      cursor: pointer !important;
+    }
+    .navbar .nav-links a:hover,
+    .navbar .nav-links a.active-link {
+      background: transparent !important;
+      box-shadow: none !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+    }
+    .hero-eyebrow {
+      background: transparent !important;
+      background-image: none !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      box-shadow: none !important;
+      border-radius: 0 !important;
+      padding-left: 0 !important;
+      padding-right: 0 !important;
+    }
+    .hero-search-bar {
+      background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.30) 0%,
+        rgba(224, 252, 248, 0.16) 100%
+      ) !important;
       backdrop-filter: var(--water-refract) !important;
       -webkit-backdrop-filter: var(--water-refract) !important;
-      border: 1px solid var(--hairline-forest) !important;
-      box-shadow: var(--water-shadow) !important;
-      color: var(--brand-charcoal) !important;
+      box-shadow:
+        inset 0 -6px 14px rgba(56, 189, 248, 0.16),
+        0 16px 38px rgba(4, 24, 22, 0.24) !important;
     }
-
+    .hero-search-bar input {
+      background: transparent !important;
+      background-color: transparent !important;
+      border: none !important;
+      outline: none !important;
+      box-shadow: none !important;
+      border-radius: 999px;
+      color: #ffffff !important;
+    }
+    .hero-search-bar input::placeholder {
+      color: rgba(255, 255, 255, 0.92) !important;
+    }
+    /* 2. Floating Category Dock with Pure Borderless Water-Drop Lens */
+    .category-dock-wrap {
+      position: relative !important;
+      z-index: 9999 !important;
+      isolation: isolate !important;
+      pointer-events: auto !important;
+    }
     .category-dock,
+    .category-dock .cat-tile,
     .hero-search-bar,
-    #chatPanel,
-    .modal-backdrop .modal-card {
-      background: var(--surface-elevated) !important;
+    .hero-search-bar input,
+    .compact-hub-card,
+    .resource-panel,
+    .crafted-split,
+    .modal-card,
+    .chat-panel,
+    .panel-input-form,
+    .panel-input-form input {
+      color-scheme: light only !important;
+      forced-color-adjust: none;
+    }
+    .category-dock {
+      position: relative !important;
+      overflow: hidden !important;
+      background: var(--water-film-elevated) !important;
+      backdrop-filter: var(--water-refract) !important;
+      -webkit-backdrop-filter: var(--water-refract) !important;
+      color: var(--water-ink) !important;
+      box-shadow: var(--water-shadow) !important;
+    }
+    .category-dock .cat-label {
+      color: var(--water-ink) !important;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.65);
+    }
+    .category-dock .cat-count {
+      color: var(--water-accent) !important;
+    }
+    .category-dock .cat-tile,
+    .category-dock .cat-tile * {
+      position: relative !important;
+      z-index: 10000 !important;
+      pointer-events: auto !important;
+      cursor: pointer !important;
+    }
+    .category-dock .cat-tile,
+    .category-dock .cat-tile.active,
+    .category-dock .cat-tile.is-active,
+    .category-dock .cat-tile.selected,
+    .category-dock .cat-tile:hover,
+    .category-dock .cat-tile:focus,
+    .category-dock .cat-tile:focus-visible,
+    .category-dock .cat-tile.ssd-cleared,
+    .category-dock .cat-tile.ssd-cleared:hover,
+    .category-dock .cat-tile.ssd-cleared:focus,
+    .category-dock .cat-tile.ssd-cleared:focus-visible {
+      background: transparent !important;
+      background-color: transparent !important;
+      background-image: none !important;
+      box-shadow: none !important;
+      border: none !important;
+      outline: none !important;
+      transform: none !important;
+    }
+    .category-dock .cat-tile::before,
+    .category-dock .cat-tile::after,
+    .category-dock .cat-tile.ssd-cleared::before,
+    .category-dock .cat-tile.ssd-cleared::after {
+      opacity: 0 !important;
+      transform: scale(0) !important;
+      background: transparent !important;
+      box-shadow: none !important;
+    }
+    .category-dock .ssd-dock-indicator.ssd-hidden {
+      opacity: 0 !important;
+      width: 0 !important;
+      transform: translateX(0) scaleX(0) !important;
+    }
+    .category-dock .ssd-liquid-lens {
+      position: absolute !important;
+      top: 6px;
+      left: 0;
+      width: 120px;
+      height: calc(100% - 12px);
+      border-radius: 999px;
+      pointer-events: none !important;
+      cursor: default !important;
+      z-index: 9998 !important;
+      opacity: 0;
+      transform: translate3d(0, 0, 0) scale(0.94);
+      transition: opacity 190ms ease;
+      will-change: transform, width, box-shadow;
+      border: none !important;
+      outline: none !important;
+      background:
+        radial-gradient(120% 90% at 26% 14%, rgba(255, 255, 255, 0.56) 0%, rgba(255, 255, 255, 0.04) 48%, rgba(165, 243, 252, 0.16) 100%);
+      backdrop-filter: blur(4px) saturate(185%) contrast(1.08) brightness(1.04);
+      -webkit-backdrop-filter: blur(4px) saturate(185%) contrast(1.08) brightness(1.04);
+      box-shadow:
+        inset 0 -7px 14px rgba(14, 165, 233, 0.16),
+        inset 6px 0 12px rgba(56, 189, 248, 0.24),
+        inset -6px 0 12px rgba(45, 212, 191, 0.20),
+        0 8px 20px rgba(4, 36, 32, 0.11);
+    }
+    .category-dock.is-lens-active .ssd-liquid-lens {
+      opacity: 1;
+    }
+    /* 3. Crystal-Clear Borderless Water Panels, Cards & Tiles */
+    .welcome-glass-banner,
+    .compact-hub-card,
+    .resource-panel,
+    .crafted-split,
+    .opp-card,
+    .guide-glass-tile,
+    .resource-card,
+    .event-card {
+      position: relative;
+      background: var(--water-film) !important;
+      backdrop-filter: var(--water-refract) !important;
+      -webkit-backdrop-filter: var(--water-refract) !important;
+      box-shadow: var(--water-shadow) !important;
+      color: var(--water-ink) !important;
+      transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 240ms ease, background 240ms ease !important;
+    }
+    .welcome-glass-banner {
+      border-radius: 30px !important;
+      overflow: hidden;
+    }
+    .welcome-glass-banner::after,
+    .compact-hub-card::after,
+    .opp-card::after,
+    .ssd-fallback-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      background: radial-gradient(
+        90% 55% at 18% 0%,
+        rgba(255, 255, 255, 0.34) 0%,
+        rgba(255, 255, 255, 0.03) 55%,
+        transparent 100%
+      );
+      z-index: 0;
+    }
+    .welcome-glass-banner > *,
+    .compact-hub-card > *,
+    .opp-card > *,
+    .ssd-fallback-card > * {
+      position: relative;
+      z-index: 1;
+    }
+    .compact-hub-card:hover,
+    .opp-card:hover,
+    .guide-glass-tile:hover,
+    .resource-card:hover,
+    .event-card:hover,
+    .ssd-fallback-card:hover {
+      transform: translateY(-4px) !important;
+      box-shadow: var(--water-shadow-hover) !important;
+    }
+    .disclosure-toolbar,
+    .ethics-box,
+    .stat-card-mini {
+      background: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.38) 0%,
+        rgba(224, 250, 246, 0.22) 100%
+      ) !important;
+      backdrop-filter: var(--water-refract) !important;
+      -webkit-backdrop-filter: var(--water-refract) !important;
+      box-shadow: 0 8px 20px rgba(4, 36, 32, 0.08) !important;
+    }
+    /* Borderless Water-Droplet Buttons & Pills */
+    .btn-outline-uesd,
+    .hide-panel-btn,
+    .event-pill-btn:not(.active) {
+      background: var(--water-droplet-pill) !important;
+      backdrop-filter: blur(8px) saturate(170%) !important;
+      -webkit-backdrop-filter: blur(8px) saturate(170%) !important;
+      box-shadow:
+        inset 0 -4px 10px rgba(56, 189, 248, 0.12),
+        0 6px 16px rgba(4, 36, 32, 0.08) !important;
+      color: var(--water-ink) !important;
+    }
+    .btn-details,
+    .event-pill-btn.active {
+      box-shadow: 0 10px 22px rgba(5, 102, 81, 0.24) !important;
+    }
+    /* Search Dropdown */
+    .search-results-dropdown,
+    .search-popup,
+    .hero-search-results,
+    #searchPopup,
+    #searchResults,
+    #searchDropdown,
+    [id*="searchPopup"],
+    [id*="searchResults"],
+    [class*="search-dropdown"],
+    [class*="search-popup"] {
+      z-index: 12700 !important;
+      background: linear-gradient(
+        155deg,
+        rgba(255, 255, 255, 0.56) 0%,
+        rgba(232, 252, 249, 0.36) 100%
+      ) !important;
       backdrop-filter: var(--water-refract-modal) !important;
       -webkit-backdrop-filter: var(--water-refract-modal) !important;
-      border: 1px solid var(--hairline-forest) !important;
+      border: none !important;
+      outline: none !important;
+      box-shadow: var(--water-shadow-hover) !important;
     }
-
-    .category-dock .ssd-liquid-lens {
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.82) 0%, rgba(214, 172, 69, 0.20) 100%);
-      backdrop-filter: blur(8px) saturate(125%);
-      -webkit-backdrop-filter: blur(8px) saturate(125%);
+    /* 4. Monarch Floating Chat Panel in Borderless Water Glass */
+    .floating-chat-wrap,
+    #chatPanel {
+      z-index: 11000 !important;
     }
-
-    .liquid-forest-footer {
-      background: linear-gradient(180deg, rgba(15, 53, 37, 0.86) 0%, rgba(9, 28, 20, 0.96) 100%) !important;
-      backdrop-filter: blur(12px) !important;
-      -webkit-backdrop-filter: blur(12px) !important;
+    #chatPanel {
+      background: linear-gradient(
+        160deg,
+        rgba(255, 255, 255, 0.52) 0%,
+        rgba(232, 252, 249, 0.30) 52%,
+        rgba(186, 242, 236, 0.38) 100%
+      ) !important;
+      backdrop-filter: var(--water-refract-modal) !important;
+      -webkit-backdrop-filter: var(--water-refract-modal) !important;
+      box-shadow:
+        inset 6px 0 16px rgba(56, 189, 248, 0.16),
+        inset -6px 0 16px rgba(45, 212, 191, 0.14),
+        0 24px 58px rgba(4, 32, 28, 0.24) !important;
+    }
+    #chatPanel .chip-btn,
+    #chatPanel .panel-input-form {
+      background: rgba(255, 255, 255, 0.44) !important;
+      backdrop-filter: blur(8px) saturate(170%) !important;
+      -webkit-backdrop-filter: blur(8px) saturate(170%) !important;
+      box-shadow: 0 4px 12px rgba(4, 32, 28, 0.06) !important;
+    }
+    .modal-backdrop.open { display: flex !important; opacity: 1 !important; visibility: visible !important; pointer-events: auto !important; }
+    #eventModal img { object-fit: cover; object-position: 50% 20%; }
+    .disclosure-panel {
+      display: none;
+    }
+    .disclosure-panel.is-open,
+    .disclosure-panel.open,
+    .disclosure-panel.revealed {
+      display: block !important;
+      opacity: 1 !important;
+      max-height: none !important;
+      overflow: visible !important;
+      visibility: visible !important;
+    }
+    .disclosure-panel.is-closed {
+      display: none !important;
+    }
+    #oppGrid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+      min-height: 48px;
+    }
+    @media (max-width: 1024px) {
+      #oppGrid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @media (max-width: 640px) {
+      #oppGrid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .ssd-fallback-card {
+      --card-bg-a: rgba(255, 255, 255, 0.40);
+      --card-bg-b: rgba(214, 248, 242, 0.24);
+      --card-ink: #06211c;
+      --card-accent: #056651;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(150deg, var(--card-bg-a) 0%, var(--card-bg-b) 100%) !important;
+      backdrop-filter: var(--water-refract) !important;
+      -webkit-backdrop-filter: var(--water-refract) !important;
+      border-radius: 26px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: var(--water-shadow) !important;
+      transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 240ms ease !important;
+    }
+    .ssd-fallback-card h4 {
+      margin: 0;
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.05rem;
+      line-height: 1.3;
+      color: var(--card-ink);
+    }
+    .ssd-fallback-desc {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--card-ink);
+      opacity: 0.90;
+      line-height: 1.5;
+      display: -webkit-box;
+      -webkit-line-clamp: 4;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .ssd-fallback-footer {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: none !important;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .ssd-fallback-meta-lines {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--card-accent);
+      min-width: 0;
+    }
+    .ssd-fallback-meta-line {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .ssd-detail-sections {
+      display: grid;
+      gap: 10px;
+      margin-top: 2px;
+    }
+    .ssd-detail-list,
+    .ssd-detail-steps {
+      margin: 4px 0 0 18px;
+      padding: 0;
+      display: grid;
+      gap: 4px;
+    }
+    .ssd-detail-list {
+      list-style: disc;
+    }
+    .ssd-detail-steps {
+      list-style: decimal;
+    }
+    .ssd-detail-block-title {
+      display: block;
+      font-weight: 800;
+      color: var(--pic-accent, #0b7a75);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 4px;
+    }
+    #cbDeadlineList > *,
+    #cbDeadlineList button,
+    #cbDeadlineList a,
+    #cbDeadlineList [role="button"] {
+      cursor: pointer;
+    }
+    /* 5. Per-Picture Borderless Clear Water Modals */
+    #detailModal.open,
+    #resourceModal.open,
+    #submitOpportunityModal.open,
+    #eventModal.open,
+    #categoryBriefingModal.open {
+      display: flex !important;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 12000 !important;
+      background: rgba(6, 26, 24, 0.28);
+      backdrop-filter: blur(8px) saturate(145%);
+      -webkit-backdrop-filter: blur(8px) saturate(145%);
+    }
+    .modal-backdrop .modal-card {
+      --pic-dominant: 222, 236, 233;
+      --pic-secondary: 196, 218, 222;
+      --pic-accent: #0b7a75;
+      --pic-accent-2: #4b3a7a;
+      --pic-line-rgb: 11, 122, 117;
+      --pic-line-alpha: 0.68;
+      --pic-cta-a: 11, 122, 117;
+      --pic-cta-b: 75, 58, 122;
+      --pic-cta-ink: #ffffff;
+      --pic-ink: #0b2224;
+      position: relative;
+      isolation: isolate;
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      max-height: min(88vh, 840px);
+      overflow-y: auto !important;
+      overflow-x: hidden;
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      border-radius: 30px !important;
+      background:
+        radial-gradient(120% 70% at 14% 0%, rgba(255, 255, 255, 0.56) 0%, rgba(var(--pic-dominant), 0.48) 48%, transparent 74%),
+        radial-gradient(110% 70% at 88% 12%, rgba(var(--pic-secondary), 0.48) 0%, transparent 68%),
+        linear-gradient(165deg, rgba(var(--pic-dominant), 0.68) 0%, rgba(var(--pic-secondary), 0.72) 100%) !important;
+      backdrop-filter: var(--water-refract-modal) !important;
+      -webkit-backdrop-filter: var(--water-refract-modal) !important;
+      box-shadow:
+        inset 0 -10px 22px rgba(var(--pic-line-rgb), 0.12),
+        0 28px 72px rgba(6, 22, 24, 0.28) !important;
+      color: var(--pic-ink) !important;
+    }
+    .modal-backdrop .modal-card::-webkit-scrollbar {
+      display: none;
+    }
+    .modal-backdrop .modal-card::before,
+    .modal-backdrop .modal-card::after {
+      content: none !important;
+      display: none !important;
+    }
+    .modal-backdrop .modal-card > img {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      flex: 0 0 auto;
+      min-height: 205px;
+      max-height: 275px;
+      object-fit: cover;
+      border: none !important;
+      outline: none !important;
+      -webkit-mask-image: linear-gradient(to bottom, #000 64%, rgba(0, 0, 0, 0.22) 90%, rgba(0, 0, 0, 0) 100%);
+      mask-image: linear-gradient(to bottom, #000 64%, rgba(0, 0, 0, 0.22) 90%, rgba(0, 0, 0, 0) 100%);
+    }
+    .modal-backdrop .modal-card .modal-inner {
+      position: relative;
+      z-index: 1;
+      flex: 1 0 auto;
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+      color: var(--pic-ink) !important;
+    }
+    .modal-backdrop .modal-card .modal-inner h3,
+    .modal-backdrop .modal-card .modal-inner p,
+    .modal-backdrop .modal-card .modal-inner li,
+    .modal-backdrop .modal-card .modal-inner div,
+    .modal-backdrop .modal-card .draft-pre {
+      color: var(--pic-ink) !important;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.45);
+    }
+    .modal-backdrop .modal-card .ssd-detail-meta,
+    .modal-backdrop .modal-card .ssd-detail-row,
+    .modal-backdrop .modal-card .ssd-detail-note-group,
+    .modal-backdrop .modal-card .draft-pre {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: transparent !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      border: none !important;
+      outline: none !important;
+      box-shadow: none !important;
+      border-radius: 0 !important;
+      padding: 6px 0 !important;
+      font-size: 0.89rem;
+      line-height: 1.58;
+      color: var(--pic-ink) !important;
+    }
+    .modal-backdrop .modal-card .ssd-section-divider,
+    .modal-backdrop .modal-card .ssd-detail-meta > div + div::before {
+      display: none !important;
+    }
+    .modal-backdrop .modal-card .ssd-detail-meta > div + div {
+      border-top: none !important;
+      padding-top: 8px !important;
+    }
+    .modal-backdrop .modal-card .ssd-detail-block-title {
+      color: rgb(var(--pic-line-rgb, 11, 122, 117)) !important;
+    }
+    .modal-backdrop .modal-card .draft-pre {
+      max-height: 44vh;
+      overflow-y: auto;
+      white-space: pre-wrap;
+      border: none !important;
+      padding: 14px 0 !important;
+    }
+    .modal-backdrop .modal-card .res-badge,
+    .modal-backdrop .modal-card #mSchool {
+      background: rgba(255, 255, 255, 0.52) !important;
+      backdrop-filter: blur(6px) !important;
+      -webkit-backdrop-filter: blur(6px) !important;
+      color: rgb(var(--pic-line-rgb, 11, 122, 117)) !important;
+      box-shadow: none !important;
+    }
+    .modal-backdrop .modal-card .btn-outline-uesd {
+      background: rgba(255, 255, 255, 0.46) !important;
+      backdrop-filter: blur(8px) !important;
+      -webkit-backdrop-filter: blur(8px) !important;
+      box-shadow: 0 4px 12px rgba(4, 32, 28, 0.08) !important;
+      color: var(--pic-ink) !important;
+    }
+    .modal-backdrop .modal-card .ssd-detail-portal-cta,
+    #detailModal .modal-card #mOfficialLink,
+    #detailModal .modal-card a[href*="official"],
+    #eventModal .modal-card #evActionLink {
+      background: linear-gradient(
+        135deg,
+        rgb(var(--pic-cta-a, var(--pic-dominant))) 0%,
+        rgb(var(--pic-cta-b, var(--pic-secondary))) 100%
+      ) !important;
+      color: var(--pic-cta-ink, #ffffff) !important;
+      box-shadow: 0 10px 24px rgba(var(--pic-cta-a, 18, 33, 36), 0.28) !important;
+      transition: background 240ms ease, color 240ms ease, box-shadow 240ms ease;
+    }
+    @media (min-width: 900px) {
+      #detailModal.open.monarch-side-by-side,
+      #resourceModal.open.monarch-side-by-side,
+      #submitOpportunityModal.open.monarch-side-by-side,
+      #eventModal.open.monarch-side-by-side {
+        justify-content: flex-end;
+        padding-right: 32px;
+        padding-left: 430px;
+      }
+      #detailModal.open.monarch-side-by-side .modal-card,
+      #resourceModal.open.monarch-side-by-side .modal-card,
+      #submitOpportunityModal.open.monarch-side-by-side .modal-card,
+      #eventModal.open.monarch-side-by-side .modal-card {
+        width: 100%;
+        max-width: 720px;
+        margin: 0;
+      }
     }
   </style>
+  <script>
+    window.__SSD_SCRIPT_ERRORS__ = [];
+    window.addEventListener("error", function (ev) {
+      const src = (ev.target && (ev.target.src || ev.target.href)) || ev.filename || "script";
+      window.__SSD_SCRIPT_ERRORS__.push({
+        message: ev.message || "Failed to load resource",
+        filename: src,
+        lineno: ev.lineno || 0
+      });
+    }, true);
+  </script>
 </head>
 <body>
-  <!-- Keep all sections, modals, Monarch widget, and scripts from your html_3.docx document -->
-  <script>
-    (function () {
-      const target = "./images/Designer.png";
-      document.documentElement.style.setProperty("--ssd-bg-image", `url("${target}")`);
-    })();
-  </script>
+  <div class="glass-orb orb-green" aria-hidden="true"></div>
+  <div class="glass-orb orb-gold" aria-hidden="true"></div>
+  <div class="glass-orb orb-mint" aria-hidden="true"></div>
+  <header class="hero">
+    <div class="hero-bg" id="heroBg"></div>
+    <div class="hero-gradient"></div>
+    <nav class="navbar">
+      <div class="nav-left-group">
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open navigation menu" aria-expanded="false" onclick="toggleMobileNav()">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+        <a href="#" class="brand" onclick="collapseAllSections(); closeMobileNav();">
+          <span class="brand-logo-wrap">
+            <img src="./images/logo.png?v=8" alt="SSD Opportunity Hub Crest" onerror="this.onerror=null;this.src='./images/campus-uesd.jpeg';" />
+          </span>
+          <span class="brand-text">SSD <span>Opportunity Hub</span></span>
+        </a>
+      </div>
+      <button type="button" class="mobile-search-btn" aria-label="Jump to search" onclick="focusMobileSearch()">
+        <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="7"></circle>
+          <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+        </svg>
+      </button>
+      <div class="nav-links" id="navLinksMenu">
+        <a role="button" tabindex="0" onclick="collapseAllSections(); closeMobileNav();" class="active-link">Home</a>
+        <a role="button" tabindex="0" onclick="toggleDisclosure('eventsDisclosure', true); closeMobileNav();">Events</a>
+        <a role="button" tabindex="0" onclick="toggleDisclosure('aboutDisclosure', true); closeMobileNav();">About</a>
+        <a role="button" tabindex="0" onclick="openSubmitOpportunityModal(); closeMobileNav();" class="nav-cta">+ Submit an Opportunity</a>
+      </div>
+    </nav>
+    <div class="hero-center">
+      <div class="hero-eyebrow" id="heroEyebrow">School of Sustainable Development • UESD, Somanya, Ghana</div>
+      <h1 class="hero-title" id="heroTitle">Leading the Way for a Sustainable Future</h1>
+      <p class="hero-subtitle" id="heroSubtitle">
+        Verified fully funded scholarships, competitions, conferences &amp; workshops, speaker clinics, and application templates curated for UESD students and alumni.
+      </p>
+      <div class="hero-search-bar">
+        <input type="text" id="searchInput" placeholder="Search Oxford, Erasmus, Hult Prize, ETH Zurich, water, climate..." autocomplete="off" />
+        <button type="button" class="hero-search-btn" onclick="openSearchPopup()">Search</button>
+      </div>
+    </div>
+    <svg class="hero-treeline" viewBox="0 0 1440 90" preserveAspectRatio="none">
+      <path fill="rgba(245, 250, 248, 0.92)" d="M0,90 L0,58 L35,34 L62,58 L95,22 L128,60 L170,38 L210,64 L265,26 L310,62 L370,42 L420,66 L485,20 L540,62 L610,40 L670,65 L740,28 L800,60 L875,35 L940,64 L1015,24 L1080,62 L1150,38 L1220,65 L1295,28 L1360,60 L1410,38 L1440,58 L1440,90 Z"></path>
+    </svg>
+  </header>
+  <div class="category-dock-wrap">
+    <div class="category-dock">
+      <button type="button" class="cat-tile" data-cat="ALL" onclick="revealCategory('ALL', this)">
+        <span class="cat-icon">🌍</span>
+        <span class="cat-label">All SSD Calls</span>
+        <span class="cat-count">39 Verified</span>
+      </button>
+      <button type="button" class="cat-tile" data-cat="Scholarship" onclick="revealCategory('Scholarship', this)">
+        <span class="cat-icon">🎓</span>
+        <span class="cat-label">Scholarships</span>
+        <span class="cat-count">21 Awards</span>
+      </button>
+      <button type="button" class="cat-tile" data-cat="Competitions" onclick="revealCategory('Competitions', this)">
+        <span class="cat-icon">🏆</span>
+        <span class="cat-label">Competitions</span>
+        <span class="cat-count">8 Challenges</span>
+      </button>
+      <button type="button" class="cat-tile" data-cat="Conferences and Workshops" onclick="revealCategory('Conferences and Workshops', this)">
+        <span class="cat-icon">🎤</span>
+        <span class="cat-label">Conferences &amp; Workshops</span>
+        <span class="cat-count">10 Forums</span>
+      </button>
+      <button type="button" class="cat-tile" data-cat="Resource Center" onclick="toggleDisclosure('resourceDisclosure', true, this)">
+        <span class="cat-icon">📚</span>
+        <span class="cat-label">Resource Center</span>
+        <span class="cat-count">Guides &amp; Drafts</span>
+      </button>
+    </div>
+  </div>
+  <section class="section-wrap" id="opportunitiesSection">
+    <div class="welcome-glass-banner" id="welcomeGlassBanner">
+      <div class="welcome-glass-media" aria-hidden="true">
+        <img src="./images/ssd-scholar-guide.jpg" alt="SSD scholar guidance at UESD" onerror="this.onerror=null;this.src='./images/campus-uesd.jpeg';" />
+      </div>
+      <div class="welcome-glass-content">
+        <span class="welcome-glass-tag">School of Sustainable Development • UESD</span>
+        <h3>Welcome to SSD Opportunity Hub</h3>
+        <p class="welcome-glass-lead">Your gateway to global opportunities.</p>
+        <p class="welcome-glass-copy">
+          The School of Sustainable Development (SSD) Opportunity Hub connects students, graduates, and emerging changemakers to verified scholarships, fellowships, internships, competitions, and international conferences that strengthen research, career readiness, and real-world impact. You do not have to navigate this hub alone, let <strong>Monarch</strong>, your local AI guide, point the way, narrow your search, and surface the right call at every step.
+        </p>
+      </div>
+    </div>
+    <div class="disclosure-panel" id="opportunitiesDisclosure" style="margin-top:24px;">
+      <div class="disclosure-toolbar">
+        <div>
+          <strong id="gridHeading" style="font-family:'Outfit',sans-serif; font-size:1.1rem;">Verified Opportunities</strong>
+          <span id="resultsSummary" style="display:block; font-size:0.82rem; color:var(--muted);">Click Details on any card for deadlines, eligibility, and official portal links</span>
+        </div>
+        <button type="button" class="hide-panel-btn" onclick="hideOpportunities()">Hide Opportunities ✕</button>
+      </div>
+      <div class="opp-grid" id="oppGrid"></div>
+    </div>
+  </section>
+  <section class="section-wrap" id="hubExtrasSection">
+    <div class="compact-hub-row">
+      <div class="compact-hub-card">
+        <div>
+          <span class="res-badge draft">UESD • Somanya, Ghana</span>
+          <h3 style="margin-top:8px;">About SSD Opportunity Hub &amp; Speaker Clinics</h3>
+          <p>Learn about our mission for School of Sustainable Development students and alumni, speaker series, and direct contact details.</p>
+        </div>
+        <div>
+          <button type="button" class="btn-details" id="aboutToggleBtn" onclick="toggleDisclosure('aboutDisclosure')">Read About the Hub ↓</button>
+        </div>
+      </div>
+      <div class="compact-hub-card">
+        <div>
+          <span class="res-badge">Webinars • Clinics • Alumni Stories</span>
+          <h3 style="margin-top:8px;">Events</h3>
+          <p>Speaker series, application clinics, live webinars, and scholarship success stories from SSD seniors and alumni.</p>
+        </div>
+        <div>
+          <button type="button" class="btn-details" id="eventsToggleBtn" onclick="toggleDisclosure('eventsDisclosure')">Open Events ↓</button>
+        </div>
+      </div>
+    </div>
+    <div class="disclosure-panel" id="eventsDisclosure" style="margin-top:24px;">
+      <div class="resource-panel">
+        <div class="disclosure-toolbar" style="margin-bottom:14px;">
+          <div>
+            <strong style="font-family:'Outfit',sans-serif; font-size:1.15rem;">Events — Speaker Clinics, Webinars &amp; Senior Stories</strong>
+            <span style="display:block; font-size:0.83rem; color:var(--muted);">Online sessions and scholar stories hosted for UESD SSD students and alumni</span>
+          </div>
+          <button type="button" class="hide-panel-btn" onclick="toggleDisclosure('eventsDisclosure', false)">Hide Events ✕</button>
+        </div>
+        <div id="eventsFilterBar" style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:18px;">
+          <button type="button" class="event-pill-btn active" onclick="filterEvents('ALL')">All Events</button>
+          <button type="button" class="event-pill-btn" onclick="filterEvents('Speaker')">Speaker Clinics &amp; Webinars</button>
+          <button type="button" class="event-pill-btn" onclick="filterEvents('Alumni')">Alumni &amp; Senior Stories</button>
+        </div>
+        <div id="eventsGrid"></div>
+      </div>
+    </div>
+    <div class="disclosure-panel" id="resourceDisclosure" style="margin-top:24px;">
+      <div class="resource-panel">
+        <div class="disclosure-toolbar" style="margin-bottom:14px;">
+          <div>
+            <strong style="font-family:'Outfit',sans-serif; font-size:1.15rem;">Resource Center, Guides, Templates &amp; Sample Drafts</strong>
+            <span style="display:block; font-size:0.83rem; color:var(--muted);">Click any guide tile or draft card below to read structured sections and copy directly</span>
+          </div>
+          <button type="button" class="hide-panel-btn" onclick="toggleDisclosure('resourceDisclosure', false)">Hide Resource Center ✕</button>
+        </div>
+        <div class="guides-section-heading">Application Guides (9)</div>
+        <div class="guides-glass-grid" id="guidesGrid"></div>
+        <div class="guides-section-heading">Sample Drafts &amp; Templates (4)</div>
+        <div class="resource-grid" id="resourceGrid"></div>
+        <div class="ethics-box">
+          <strong>How to Use This Resource &amp; Important Disclaimer:</strong>
+          <ul>
+            <li>Read the opportunity announcement and identify the exact document requested, as a motivation letter, statement of purpose, cover letter, and scholarship application letter are not interchangeable.</li>
+            <li>Use each template as a structural guide, not a ready-made personal story, and support claims with genuine examples, projects, responsibilities, or skills.</li>
+            <li>Follow the provider's word limit, file format, naming convention, and submission method. Never invent grades, awards, research experience, publications, financial circumstances, or leadership roles.</li>
+            <li>Ask referees for permission before sharing their contact details and give them sufficient time to prepare a recommendation.</li>
+          </ul>
+          <small style="color:var(--muted);">
+            <strong>Disclaimer:</strong> All drafted materials are educational templates and fictional examples prepared for SSD Opportunity Hub. They do not guarantee admission or scholarship selection. Always consult the official opportunity announcement and personalise every document truthfully.
+          </small>
+        </div>
+      </div>
+    </div>
+    <div class="disclosure-panel" id="aboutDisclosure" style="margin-top:24px;">
+      <div class="crafted-split">
+        <div class="crafted-left">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px; margin-bottom:10px;">
+            <h2>About <span>SSD Opportunity Hub</span>.<br/>UESD, Somanya, Ghana.</h2>
+            <button type="button" class="hide-panel-btn" onclick="toggleDisclosure('aboutDisclosure', false)">Hide ✕</button>
+          </div>
+          <p>
+            The SSD Opportunity Hub is a student-centered digital initiative developed under the leadership of <strong>Prof. Anthony Amoah</strong> and created by <strong>Nicholas Junior Nuamah</strong>, an alumnus of the <strong>School of Sustainable Development (SSD)</strong>, for the SSD and wider student and alumni community at the <strong>University of Environment and Sustainable Development (UESD)</strong>, Somanya, Ghana.
+          </p>
+          <p>
+            <strong>Our Mission:</strong> Many qualified students miss out on life-changing international programmes because opportunities are scattered across dozens of websites, discovered too close to deadlines, or lack practical guidance. We bridge that gap by curating verified, fully funded opportunities aligned with UESD's core programmes in sustainable development, environmental management, water resources, energy, agribusiness, and climate action.
+          </p>
+          <div class="mission-pillars">
+            <div>• <strong>Scholarships &amp; Fellowships:</strong> Fully funded Master's, PhD, and research mobility programmes worldwide.</div>
+            <div>• <strong>Competitions &amp; Hackathons:</strong> Sustainability challenges, climate innovation bootcamps, and student grants.</div>
+            <div>• <strong>Conferences &amp; Workshops:</strong> International youth summits, summer schools, and funded research symposia.</div>
+            <div>• <strong>Speaker Series and Application Clinics:</strong> Live webinars, campus talks, and mentorship sessions featuring accomplished scholars, fellowship alumni, and global opportunity leaders who share practical strategies on winning scholarships and securing competitive international placements.</div>
+          </div>
+          <div class="crafted-actions" style="display:flex; flex-wrap:wrap; gap:10px;">
+            <a href="mailto:njnuamah@jm.uesd.edu.gh" class="btn-outline-uesd">Email: njnuamah@jm.uesd.edu.gh</a>
+            <a href="https://forms.gle/i3Zi9vHBMrDKo7V17" target="_blank" rel="noopener noreferrer" class="btn-details" style="text-decoration:none;">Request Contributor Access ↗</a>
+          </div>
+        </div>
+        <div class="crafted-right">
+          <div class="crafted-right-bg" aria-hidden="true"></div>
+          <div class="stat-card-mini">
+            <strong>Campus Location</strong>
+            <span>School of Sustainable Development, UESD, Somanya, Ghana</span>
+          </div>
+          <div class="stat-card-mini">
+            <strong>Share an Opportunity</strong>
+            <span>Want to share an opportunity? <a href="https://forms.gle/i3Zi9vHBMrDKo7V17" target="_blank" rel="noopener noreferrer">Request contributor access here</a> or reach us at <strong>njnuamah@jm.uesd.edu.gh</strong></span>
+          </div>
+          <div class="stat-card-mini">
+            <strong>The Monarch Assistant</strong>
+            <span>Click the yellow chat circle at the bottom-left to filter opportunities by host country, check live deadlines, or get step-by-step application coaching.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <footer class="liquid-forest-footer">
+    <svg width="0" height="0" style="position:absolute;" aria-hidden="true">
+      <defs>
+        <clipPath id="ssdCanopyFarClip" clipPathUnits="objectBoundingBox">
+          <path d="M 0,0.42 L 0.04,0.22 L 0.08,0.36 L 0.13,0.16 L 0.18,0.34 L 0.24,0.12 L 0.30,0.32 L 0.37,0.14 L 0.44,0.30 L 0.51,0.10 L 0.58,0.28 L 0.65,0.14 L 0.72,0.32 L 0.79,0.12 L 0.86,0.30 L 0.93,0.15 L 1,0.34 L 1,1 L 0,1 Z" />
+        </clipPath>
+        <clipPath id="ssdCanopyMidClip" clipPathUnits="objectBoundingBox">
+          <path d="M 0,0.58 L 0.03,0.34 L 0.06,0.54 L 0.10,0.28 L 0.14,0.52 L 0.19,0.24 L 0.24,0.50 L 0.29,0.22 L 0.34,0.48 L 0.40,0.26 L 0.46,0.52 L 0.52,0.20 L 0.57,0.48 L 0.63,0.24 L 0.69,0.50 L 0.75,0.22 L 0.81,0.48 L 0.87,0.26 L 0.93,0.50 L 0.97,0.30 L 1,0.52 L 1,1 L 0,1 Z" />
+        </clipPath>
+        <clipPath id="ssdForestForegroundClip" clipPathUnits="objectBoundingBox">
+          <path d="M 0,0.54 L 0.05,0.50 L 0.08,0.62 L 0.13,0.64 L 0.16,0.82 L 0.20,0.84 L 0.23,0.56 L 0.25,0.46 L 0.27,0.34 L 0.29,0.12 L 0.31,0.34 L 0.33,0.48 L 0.35,0.74 L 0.38,0.72 L 0.40,0.44 L 0.42,0.28 L 0.44,0.46 L 0.46,0.76 L 0.54,0.74 L 0.61,0.76 L 0.64,0.42 L 0.66,0.24 L 0.68,0.44 L 0.70,0.72 L 0.74,0.74 L 0.77,0.38 L 0.79,0.20 L 0.81,0.40 L 0.84,0.68 L 0.88,0.62 L 0.91,0.34 L 0.93,0.24 L 0.95,0.42 L 0.98,0.64 L 1,0.60 L 1,1 L 0,1 Z" />
+        </clipPath>
+      </defs>
+    </svg>
+    <div class="forest-canopy-far" aria-hidden="true"></div>
+    <div class="forest-canopy-mid" aria-hidden="true"></div>
+    <div class="forest-foreground-cutout" aria-hidden="true"></div>
+    <div class="footer-forest-stage">
+      <div class="footer-direct-copy">
+        <div class="footer-glass-heading"><span>SSD</span> Opportunity Hub</div>
+        <p class="footer-glass-summary">
+          Curated global scholarships, fellowships, competitions, and conferences for students and graduates of the School of Sustainable Development (SSD), UESD.
+        </p>
+        <div class="footer-glass-contact">
+          Location: Somanya, Eastern Region, Ghana | Email: <a href="mailto:njnuamah@jm.uesd.edu.gh">njnuamah@jm.uesd.edu.gh</a>
+        </div>
+      </div>
+      <div class="footer-bottom-copyright">© 2026 SSD Opportunity Hub</div>
+    </div>
+  </footer>
+  <!-- Modals, Monarch widget, and JS controllers remain identical to html_4.docx -->
+  <div class="modal-backdrop" id="eventModal" onclick="closeEventModal()">
+    <div class="modal-card" style="max-width:680px;" onclick="event.stopPropagation()">
+      <img id="evImg" src="./images/prof-amoah.jpg?v=3" alt="Event preview" onerror="this.onerror=null;this.src='./images/campus-uesd.jpeg';" />
+      <div class="modal-inner">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px;">
+          <span id="evType" class="res-badge">Event</span>
+          <button type="button" onclick="closeEventModal()" style="border:none; outline:none; background:rgba(255,255,255,0.45); width:32px; height:32px; border-radius:50%; cursor:pointer; font-weight:700; color:#0b2224;">✕</button>
+        </div>
+        <h3 id="evTitle" style="font-family:'Outfit',sans-serif; font-size:1.3rem; margin-bottom:8px;"></h3>
+        <p id="evSummary" style="font-size:0.92rem; line-height:1.6; margin-bottom:14px;"></p>
+        <div class="ssd-detail-row" style="margin-bottom:14px;">
+          <div><strong>Schedule:</strong> <span id="evDate"></span></div>
+          <div><strong>Venue / Format:</strong> <span id="evLocation"></span></div>
+          <div><strong>Speakers / Hosts:</strong> <span id="evSpeaker"></span></div>
+        </div>
+        <div id="evHighlightsWrap" class="ssd-detail-row" style="margin-bottom:16px;">
+          <strong style="display:block; margin-bottom:2px;">Key Highlights</strong>
+          <ul id="evHighlights" style="margin-left:18px; line-height:1.55;"></ul>
+        </div>
+        <div style="display:flex; gap:10px;">
+          <a id="evActionLink" class="ssd-detail-portal-cta" href="https://forms.gle/i3Zi9vHBMrDKo7V17" target="_blank" rel="noopener noreferrer" style="flex:1; text-align:center; padding:12px; border-radius:14px; text-decoration:none; font-weight:700;">Join / Inquire ↗</a>
+          <button type="button" class="btn-outline-uesd" onclick="closeEventModal()">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="modal-backdrop" id="submitOpportunityModal" onclick="closeSubmitOpportunityModal()">
+    <div class="modal-card" style="max-width:520px;" onclick="event.stopPropagation()">
+      <div class="modal-inner">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px;">
+          <span class="res-badge draft">SSD Contributor Portal</span>
+          <button type="button" onclick="closeSubmitOpportunityModal()" style="border:none; outline:none; background:rgba(255,255,255,0.45); width:32px; height:32px; border-radius:50%; cursor:pointer; font-weight:700; color:#0b2224;">✕</button>
+        </div>
+        <h3 style="font-family:'Outfit',sans-serif; font-size:1.35rem; margin-bottom:8px;">Submit an Opportunity</h3>
+        <p style="font-size:0.92rem; line-height:1.6; margin-bottom:16px;">
+          Want to share an opportunity? Request contributor access here, and help connect UESD School of Sustainable Development students and alumni with verified scholarships, competitions, and conferences.
+        </p>
+        <div class="ssd-detail-row" style="margin-bottom:16px; word-break:break-all;">
+          <strong>Contributor Form:</strong>
+          <a href="https://forms.gle/i3Zi9vHBMrDKo7V17" target="_blank" rel="noopener noreferrer" style="color:var(--pic-accent); font-weight:700;">https://forms.gle/i3Zi9vHBMrDKo7V17</a>
+        </div>
+        <div style="display:flex; gap:10px;">
+          <a href="https://forms.gle/i3Zi9vHBMrDKo7V17" target="_blank" rel="noopener noreferrer" style="flex:1; text-align:center; background:linear-gradient(135deg, #d97706, #b45309); color:#fff; padding:12px; border-radius:14px; text-decoration:none; font-weight:700;">Request Contributor Access ↗</a>
+          <button type="button" id="copySubmitFormBtn" class="btn-outline-uesd" onclick="copySubmitFormLink()">Copy Link</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="modal-backdrop" id="categoryBriefingModal" onclick="closeCategoryBriefing()">
+    <div class="modal-card" style="max-width:740px;" onclick="event.stopPropagation()">
+      <div class="modal-inner">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px;">
+          <span id="cbBadge" class="res-badge">SSD Category Spotlight</span>
+          <button type="button" onclick="closeCategoryBriefing()" style="border:none; outline:none; background:rgba(255,255,255,0.45); width:32px; height:32px; border-radius:50%; cursor:pointer; font-weight:700; color:#0b2224;">✕</button>
+        </div>
+        <h3 id="cbTitle" style="font-family:'Outfit',sans-serif; font-size:1.35rem; margin-bottom:6px;"></h3>
+        <p id="cbSubtitle" style="font-size:0.9rem; margin-bottom:16px;"></p>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:14px; margin-bottom:16px;">
+          <div class="ssd-detail-row">
+            <strong>🌱 UESD / SSD Track Alignment</strong>
+            <div id="cbTracks" style="font-size:0.83rem; line-height:1.55;"></div>
+          </div>
+          <div class="ssd-detail-row">
+            <strong>✅ Application Readiness Checklist</strong>
+            <ul id="cbChecklist" style="font-size:0.83rem; margin-left:16px; line-height:1.55;"></ul>
+          </div>
+        </div>
+        <div class="ssd-detail-row" style="margin-bottom:18px;">
+          <strong>⏳ Featured &amp; Upcoming Calls in This Track (Click to Inspect)</strong>
+          <div id="cbDeadlineList" style="display:flex; flex-direction:column; gap:8px; margin-top:4px;"></div>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:10px;">
+          <button type="button" id="cbBrowseBtn" class="btn-details" style="flex:1; padding:12px;">Browse All Cards in Directory →</button>
+          <button type="button" id="cbTemplateBtn" style="flex:1; background:rgba(254, 243, 199, 0.55); color:#78350f; border:none; outline:none; padding:12px; border-radius:12px; font-weight:700; font-size:0.82rem; cursor:pointer;">Open Matching Template</button>
+          <button type="button" id="cbMonarchBtn" class="btn-outline-uesd" style="flex:1; text-align:center;">Ask Monarch Advisor</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="modal-backdrop" id="detailModal" onclick="closeModal()">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <img id="mImg" src="./images/campus-uesd.jpeg" alt="Opportunity preview" onerror="this.onerror=null;this.src='./images/campus-uesd.jpeg';" />
+      <div class="modal-inner">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <span id="mSchool" style="font-size:0.78rem; font-weight:800; padding:5px 13px; border-radius:999px;">SSD</span>
+          <button type="button" id="closeDetailModalBtn" onclick="closeModal()" style="border:none; outline:none; background:rgba(255,255,255,0.45); width:32px; height:32px; border-radius:50%; cursor:pointer; font-weight:700; color:#0b2224;">✕</button>
+        </div>
+        <h3 id="mTitle" style="font-family:'Outfit',sans-serif; font-size:1.3rem; margin-bottom:8px;"></h3>
+        <p id="mDesc" style="font-size:0.92rem; line-height:1.58; margin-bottom:8px;"></p>
+        <div class="ssd-detail-meta" style="margin-bottom:10px;">
+          <div><strong>Host Country / Region:</strong> <span id="mCountry"></span></div>
+          <div><strong>Deadline:</strong> <span id="mDeadline"></span></div>
+          <div><strong>Eligibility &amp; Notes:</strong><div id="mNotes" style="margin-top:4px;"></div></div>
+        </div>
+        <div style="display:flex; gap:10px;">
+          <a id="mOfficialLink" class="ssd-detail-portal-cta" href="#" target="_blank" rel="noopener noreferrer" style="flex:1; width:100%; text-align:center; padding:12px; border-radius:14px; text-decoration:none; font-weight:700;">Visit Official Portal ↗</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="modal-backdrop" id="resourceModal" onclick="closeResourceModal()">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <div class="modal-inner">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <span id="rBadge" class="res-badge">Guide</span>
+          <button type="button" onclick="closeResourceModal()" style="border:none; outline:none; background:rgba(255,255,255,0.45); width:32px; height:32px; border-radius:50%; cursor:pointer; font-weight:700; color:#0b2224;">✕</button>
+        </div>
+        <h3 id="rTitle" style="font-family:'Outfit',sans-serif; font-size:1.25rem; margin-bottom:6px;"></h3>
+        <p id="rSummary" style="font-size:0.88rem;"></p>
+        <div id="rContent" class="draft-pre"></div>
+        <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:14px;">
+          <button type="button" id="copyResourceBtn" class="btn-details" onclick="copyResourceText()">Copy Text</button>
+          <button type="button" class="btn-outline-uesd" onclick="closeResourceModal()">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="floating-chat-wrap">
+    <div class="chat-panel" id="chatPanel">
+      <div class="panel-top">
+        <div class="panel-top-left">
+          <span class="panel-dot"></span>
+          <span class="panel-title">The Monarch</span>
+        </div>
+        <div class="panel-actions">
+          <button class="panel-icon-btn" type="button" id="resetChatBtn">Reset</button>
+          <button class="panel-icon-btn" type="button" id="closePanelBtn" aria-label="Minimize">✕</button>
+        </div>
+      </div>
+      <div class="chat-messages" id="chatMessages"></div>
+      <div class="quick-chips">
+        <button class="chip-btn" type="button" data-q="What scholarships are currently available?">Scholarships (21)</button>
+        <button class="chip-btn" type="button" data-q="Show all opportunities and their deadlines">Deadlines</button>
+        <button class="chip-btn" type="button" data-q="Competitions">Competitions (8)</button>
+        <button class="chip-btn" type="button" data-q="Conferences and workshops">Conferences (10)</button>
+        <button class="chip-btn" type="button" data-q="Group scholarships by country">By Country</button>
+        <button class="chip-btn" type="button" data-q="Application templates and guides">Templates</button>
+      </div>
+      <form class="panel-input-form" id="chatForm">
+        <input type="text" id="chatInput" placeholder="Ask Monarch about scholarships, deadlines, or guides..." autocomplete="off">
+        <button type="submit" class="arrow-submit-btn" id="sendBtn" aria-label="Send message">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="19" x2="12" y2="5"></line>
+            <polyline points="5 12 12 5 19 12"></polyline>
+          </svg>
+        </button>
+      </form>
+    </div>
+    <button type="button" class="yellow-bubble-btn" id="toggleBubbleBtn" aria-label="Open The Monarch">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#111827" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M5 6.5C5 5.12 6.12 4 7.5 4h9C17.88 4 19 5.12 19 6.5v7c0 1.38-1.12 2.5-2.5 2.5H11l-4 3.5V16H7.5C6.12 16 5 14.88 5 13.5v-7z"/>
+      </svg>
+    </button>
+  </div>
+  <script src="./scholarships.js?v=8"></script>
+  <script src="./competitions.js?v=10"></script>
+  <script src="./conferences.js?v=9"></script>
+  <script src="./resources.js?v=9"></script>
+  <script src="./events.js?v=5"></script>
+  <script src="./hero-slideshow.js?v=2"></script>
+  <script src="./search-popup.js?v=13"></script>
+  <script src="./app.js?v=40"></script>
+  <script src="./monarch.js?v=24"></script>
+  <!-- Keep the rest of the inline controllers from html_4.docx unchanged -->
 </body>
 </html>
