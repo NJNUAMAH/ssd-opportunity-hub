@@ -465,23 +465,6 @@
     .ssd-detail-list, .ssd-detail-steps { margin: 6px 0 0 22px; padding: 0; display: grid; gap: 6px; }
     .ssd-detail-list { list-style: disc; }
     .ssd-detail-steps { list-style: decimal; }
-    .ssd-detail-block-title {
-      display: block;
-      font-family: 'Outfit', sans-serif;
-      font-weight: 900;
-      font-size: 1.12rem !important;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: #b91c1c !important;
-      -webkit-text-fill-color: #b91c1c !important;
-      background: none !important;
-      -webkit-background-clip: initial !important;
-      background-clip: initial !important;
-      border-left: 4px solid #dc2626 !important;
-      padding-left: 10px;
-      margin-bottom: 6px;
-      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.9) !important;
-    }
     #cbDeadlineList > *, #cbDeadlineList button, #cbDeadlineList a, #cbDeadlineList [role="button"] { cursor: pointer; }
     #detailModal.open, #resourceModal.open, #submitOpportunityModal.open, #eventModal.open, #categoryBriefingModal.open {
       display: flex !important; align-items: center; justify-content: center; padding: 18px; z-index: 12000 !important;
@@ -531,64 +514,60 @@
       text-shadow: 0 1px 0 rgba(255, 255, 255, 0.78) !important;
     }
 
-    /* Tier 2: High-Contrast Multicolored Subtitles (Solid Ink + Crisp Accent Stripe) */
+    /* Tier 2: Bold, High-Contrast Gradient Subtitles (No White / No Pale Stops) */
     .modal-backdrop .modal-card .ssd-detail-meta > div > strong,
     .modal-backdrop .modal-card .ssd-detail-row > strong,
     .modal-backdrop .modal-card .ssd-detail-block-title,
     .modal-backdrop .modal-card .modal-inner h4 {
       display: block !important;
+      width: fit-content;
+      max-width: 100%;
       font-family: 'Outfit', sans-serif !important;
       font-size: 1.12rem !important;
       font-weight: 900 !important;
       letter-spacing: 0.05em !important;
       text-transform: uppercase !important;
-      color: #b91c1c !important;
-      -webkit-text-fill-color: #b91c1c !important;
-      background: none !important;
-      -webkit-background-clip: initial !important;
-      background-clip: initial !important;
+      color: transparent !important;
+      -webkit-text-fill-color: transparent !important;
+      background-image: linear-gradient(90deg, #991b1b 0%, #dc2626 52%, #ea580c 100%) !important;
+      -webkit-background-clip: text !important;
+      background-clip: text !important;
       border-left: 4px solid #dc2626 !important;
       padding-left: 10px;
       margin-bottom: 6px;
-      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.92) !important;
+      text-shadow: none !important;
+      filter: drop-shadow(0 1px 0 rgba(6, 33, 28, 0.24));
     }
     .modal-backdrop .modal-card .ssd-detail-meta > div:nth-of-type(1) > strong,
     .modal-backdrop .modal-card .ssd-detail-row:nth-of-type(1) > strong {
-      color: #b91c1c !important;
-      -webkit-text-fill-color: #b91c1c !important;
+      background-image: linear-gradient(90deg, #991b1b 0%, #dc2626 55%, #ea580c 100%) !important;
       border-left-color: #dc2626 !important;
     }
     .modal-backdrop .modal-card .ssd-detail-meta > div:nth-of-type(2) > strong,
     .modal-backdrop .modal-card .ssd-detail-row:nth-of-type(2) > strong {
-      color: #047857 !important;
-      -webkit-text-fill-color: #047857 !important;
+      background-image: linear-gradient(90deg, #065f46 0%, #059669 52%, #0284c7 100%) !important;
       border-left-color: #059669 !important;
     }
     .modal-backdrop .modal-card .ssd-detail-meta > div:nth-of-type(3) > strong,
     .modal-backdrop .modal-card .ssd-detail-row:nth-of-type(3) > strong {
-      color: #6d28d9 !important;
-      -webkit-text-fill-color: #6d28d9 !important;
+      background-image: linear-gradient(90deg, #5b21b6 0%, #7c3aed 55%, #db2777 100%) !important;
       border-left-color: #7c3aed !important;
     }
     .modal-backdrop .modal-card .ssd-detail-note-group:nth-of-type(1) .ssd-detail-block-title {
-      color: #b91c1c !important;
-      -webkit-text-fill-color: #b91c1c !important;
-      border-left-color: #dc2626 !important;
+      background-image: linear-gradient(90deg, #991b1b 0%, #e11d48 100%) !important;
+      border-left-color: #e11d48 !important;
     }
     .modal-backdrop .modal-card .ssd-detail-note-group:nth-of-type(2) .ssd-detail-block-title {
-      color: #b45309 !important;
-      -webkit-text-fill-color: #b45309 !important;
-      border-left-color: #d97706 !important;
+      background-image: linear-gradient(90deg, #b45309 0%, #ea580c 100%) !important;
+      border-left-color: #ea580c !important;
     }
     .modal-backdrop .modal-card .ssd-detail-note-group:nth-of-type(3) .ssd-detail-block-title {
-      color: #0369a1 !important;
-      -webkit-text-fill-color: #0369a1 !important;
-      border-left-color: #0284c7 !important;
+      background-image: linear-gradient(90deg, #0369a1 0%, #4f46e5 100%) !important;
+      border-left-color: #2563eb !important;
     }
     .modal-backdrop .modal-card .ssd-detail-note-group:nth-of-type(4) .ssd-detail-block-title {
-      color: #6d28d9 !important;
-      -webkit-text-fill-color: #6d28d9 !important;
-      border-left-color: #7c3aed !important;
+      background-image: linear-gradient(90deg, #6d28d9 0%, #c026d3 100%) !important;
+      border-left-color: #9333ea !important;
     }
 
     /* Tier 3: Bold Normal Body Text (Same size as subtitles: 1.12rem, bold) */
