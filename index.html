@@ -735,7 +735,7 @@
   <header class="hero">
     <div class="hero-bg" id="heroBg"></div>
     <div class="hero-gradient"></div>
-    <nav class="navbar">
+    <nav class="navbar" aria-label="Primary navigation">
       <div class="nav-left-group">
         <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open navigation menu" aria-expanded="false" onclick="toggleMobileNav()">
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
@@ -744,7 +744,7 @@
             <line x1="3" y1="18" x2="21" y2="18"></line>
           </svg>
         </button>
-        <a href="#" class="brand" onclick="collapseAllSections(); closeMobileNav();">
+        <a href="#top" class="brand" onclick="collapseAllSections(); closeMobileNav();">
           <span class="brand-logo-wrap">
             <img src="./images/logo.png?v=8" alt="SSD Opportunity Hub Crest" onerror="this.onerror=null;this.src='./images/campus-uesd.jpeg';" />
           </span>
@@ -758,13 +758,13 @@
         </svg>
       </button>
       <div class="nav-links" id="navLinksMenu">
-        <a role="button" tabindex="0" onclick="collapseAllSections(); closeMobileNav();" class="active-link">Home</a>
-        <a role="button" tabindex="0" onclick="toggleDisclosure('eventsDisclosure', true); closeMobileNav();">Events</a>
-        <a role="button" tabindex="0" onclick="toggleDisclosure('aboutDisclosure', true); closeMobileNav();">About</a>
-        <a role="button" tabindex="0" onclick="openSubmitOpportunityModal(); closeMobileNav();" class="nav-cta">+ Submit an Opportunity</a>
+        <a href="#top" role="button" tabindex="0" onclick="event.preventDefault(); collapseAllSections(); closeMobileNav();" class="active-link">Home</a>
+        <a href="#eventsDisclosure" role="button" tabindex="0" onclick="event.preventDefault(); toggleDisclosure('eventsDisclosure', true); closeMobileNav();">Events</a>
+        <a href="#aboutDisclosure" role="button" tabindex="0" onclick="event.preventDefault(); toggleDisclosure('aboutDisclosure', true); closeMobileNav();">About</a>
+        <a href="#submit-opportunity" role="button" tabindex="0" onclick="event.preventDefault(); openSubmitOpportunityModal(); closeMobileNav();" class="nav-cta">+ Submit an Opportunity</a>
       </div>
     </nav>
-    <div class="hero-center">
+    <div class="hero-center" id="top">
       <div class="hero-eyebrow" id="heroEyebrow">School of Sustainable Development • UESD, Somanya, Ghana</div>
       <h1 class="hero-title" id="heroTitle">Leading the Way for a Sustainable Future</h1>
       <p class="hero-subtitle" id="heroSubtitle">
@@ -775,12 +775,12 @@
         <button type="button" class="hero-search-btn" onclick="openSearchPopup()">Search</button>
       </div>
     </div>
-    <svg class="hero-treeline" viewBox="0 0 1440 90" preserveAspectRatio="none">
+    <svg class="hero-treeline" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true">
       <path fill="#dff4f0" d="M0,90 L0,58 L35,34 L62,58 L95,22 L128,60 L170,38 L210,64 L265,26 L310,62 L370,42 L420,66 L485,20 L540,62 L610,40 L670,65 L740,28 L800,60 L875,35 L940,64 L1015,24 L1080,62 L1150,38 L1220,65 L1295,28 L1360,60 L1410,38 L1440,58 L1440,90 Z"></path>
     </svg>
   </header>
   <div class="category-dock-wrap">
-    <div class="category-dock">
+    <div class="category-dock" role="toolbar" aria-label="Opportunity categories">
       <button type="button" class="cat-tile" data-cat="ALL" onclick="revealCategory('ALL', this)">
         <span class="cat-icon">🌍</span>
         <span class="cat-label">All SSD Calls</span>
@@ -978,7 +978,7 @@
       <div class="modal-inner">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px;">
           <span id="evType" class="res-badge">Event</span>
-          <button type="button" onclick="closeEventModal()" style="border:none; outline:none; background:rgba(255,255,255,0.45); width:32px; height:32px; border-radius:50%; cursor:pointer; font-weight:700; color:#0b2224;">✕</button>
+          <button type="button" onclick="closeEventModal()" aria-label="Close event modal" style="border:none; outline:none; background:rgba(255,255,255,0.45); width:32px; height:32px; border-radius:50%; cursor:pointer; font-weight:700; color:#0b2224;">✕</button>
         </div>
         <h3 id="evTitle" style="font-family:'Outfit',sans-serif; font-size:1.3rem; margin-bottom:8px;"></h3>
         <p id="evSummary" style="font-size:0.92rem; line-height:1.6; margin-bottom:14px;"></p>
@@ -1003,7 +1003,7 @@
       <div class="modal-inner">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px;">
           <span class="res-badge draft">SSD Contributor Portal</span>
-          <button type="button" onclick="closeSubmitOpportunityModal()" style="border:none; outline:none; background:rgba(255,255,255,0.45); width:32px; height:32px; border-radius:50%; cursor:pointer; font-weight:700; color:#0b2224;">✕</button>
+          <button type="button" onclick="closeSubmitOpportunityModal()" aria-label="Close submit modal" style="border:none; outline:none; background:rgba(255,255,255,0.45); width:32px; height:32px; border-radius:50%; cursor:pointer; font-weight:700; color:#0b2224;">✕</button>
         </div>
         <h3 style="font-family:'Outfit',sans-serif; font-size:1.35rem; margin-bottom:8px;">Submit an Opportunity</h3>
         <p style="font-size:0.92rem; line-height:1.6; margin-bottom:16px;">
@@ -1025,7 +1025,7 @@
       <div class="modal-inner">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px;">
           <span id="cbBadge" class="res-badge">SSD Category Spotlight</span>
-          <button type="button" onclick="closeCategoryBriefing()" style="border:none; outline:none; background:rgba(255,255,255,0.45); width:32px; height:32px; border-radius:50%; cursor:pointer; font-weight:700; color:#0b2224;">✕</button>
+          <button type="button" onclick="closeCategoryBriefing()" aria-label="Close category spotlight" style="border:none; outline:none; background:rgba(255,255,255,0.45); width:32px; height:32px; border-radius:50%; cursor:pointer; font-weight:700; color:#0b2224;">✕</button>
         </div>
         <h3 id="cbTitle" style="font-family:'Outfit',sans-serif; font-size:1.35rem; margin-bottom:6px;"></h3>
         <p id="cbSubtitle" style="font-size:0.9rem; margin-bottom:16px;"></p>
@@ -1057,7 +1057,7 @@
       <div class="modal-inner">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
           <span id="mSchool" style="font-size:0.78rem; font-weight:800; padding:5px 13px; border-radius:999px;">SSD</span>
-          <button type="button" id="closeDetailModalBtn" onclick="closeModal()" style="border:none; outline:none; background:rgba(255,255,255,0.45); width:32px; height:32px; border-radius:50%; cursor:pointer; font-weight:700; color:#0b2224;">✕</button>
+          <button type="button" id="closeDetailModalBtn" aria-label="Close opportunity details" onclick="closeModal()" style="border:none; outline:none; background:rgba(255,255,255,0.45); width:32px; height:32px; border-radius:50%; cursor:pointer; font-weight:700; color:#0b2224;">✕</button>
         </div>
         <h3 id="mTitle" style="font-family:'Outfit',sans-serif; font-size:1.3rem; margin-bottom:8px;"></h3>
         <p id="mDesc" style="font-size:0.92rem; line-height:1.58; margin-bottom:8px;"></p>
@@ -1077,7 +1077,7 @@
       <div class="modal-inner">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
           <span id="rBadge" class="res-badge">Guide</span>
-          <button type="button" onclick="closeResourceModal()" style="border:none; outline:none; background:rgba(255,255,255,0.45); width:32px; height:32px; border-radius:50%; cursor:pointer; font-weight:700; color:#0b2224;">✕</button>
+          <button type="button" onclick="closeResourceModal()" aria-label="Close resource modal" style="border:none; outline:none; background:rgba(255,255,255,0.45); width:32px; height:32px; border-radius:50%; cursor:pointer; font-weight:700; color:#0b2224;">✕</button>
         </div>
         <h3 id="rTitle" style="font-family:'Outfit',sans-serif; font-size:1.25rem; margin-bottom:6px;"></h3>
         <p id="rSummary" style="font-size:0.88rem;"></p>
@@ -1560,7 +1560,7 @@
     function closeBriefingModalSoft() {
       const cbModal = document.getElementById("categoryBriefingModal");
       if (!cbModal) return;
-      cbModal.classList.remove("open");
+      cbModal.classList.remove("open", "monarch-side-by-side");
       clearModalInlineLocks(cbModal);
       cbModal.style.setProperty("display", "none", "important");
     }
@@ -1700,8 +1700,8 @@
         }).join("");
       }
     }
-    function forceCloseDetailModal() {
-      const modal = document.getElementById("detailModal");
+    function forceCloseModalById(id) {
+      const modal = document.getElementById(id);
       if (!modal) return;
       modal.classList.remove("open", "monarch-side-by-side");
       clearModalInlineLocks(modal);
@@ -1715,7 +1715,7 @@
       if (typeof origCloseModal === "function") {
         try { origCloseModal.apply(this, arguments); } catch (_) {}
       }
-      forceCloseDetailModal();
+      forceCloseModalById("detailModal");
     };
     const origCloseCategoryBriefing = window.closeCategoryBriefing;
     window.closeCategoryBriefing = function () {
@@ -1848,9 +1848,9 @@
         const country = item.country || item.region || "Global";
         const deadline = item.deadline || "Check official portal";
         const imgSrc = resolveItemImage(item);
-        const safeTitle = String(title).replace(/"/g, "&quot;");
+        const safeTitle = escapeHtml(title);
         return `<article class="ssd-fallback-card" data-opp-title="${safeTitle}" data-img-src="${escapeHtml(imgSrc)}">
-          <h4>${escapeHtml(title)}</h4>
+          <h4>${safeTitle}</h4>
           <p class="ssd-fallback-desc">${escapeHtml(desc)}</p>
           <div class="ssd-fallback-footer">
             <div class="ssd-fallback-meta-lines">
@@ -1893,15 +1893,18 @@
       }, 70);
     }
     function handleGlobalPointerOrClick(e) {
-      const detailModal = document.getElementById("detailModal");
-      if (detailModal && detailModal.classList.contains("open")) {
-        const isBackdrop = e.target === detailModal;
-        const isCloseBtn = e.target && e.target.closest && e.target.closest("#closeDetailModalBtn, #detailModal button[onclick*='closeModal']");
-        if (isBackdrop || isCloseBtn) {
-          e.preventDefault();
-          e.stopPropagation();
-          forceCloseDetailModal();
-          return;
+      const modalIds = ["detailModal", "resourceModal", "submitOpportunityModal", "eventModal"];
+      for (const id of modalIds) {
+        const modal = document.getElementById(id);
+        if (modal && modal.classList.contains("open")) {
+          const isBackdrop = e.target === modal;
+          const isCloseBtn = e.target && e.target.closest && e.target.closest(`#${id} button[onclick*='close']`);
+          if (isBackdrop || isCloseBtn) {
+            e.preventDefault();
+            e.stopPropagation();
+            forceCloseModalById(id);
+            return;
+          }
         }
       }
       if (e.target && e.target.closest && e.target.closest(".navbar, #categoryBriefingModal")) {
@@ -1936,10 +1939,7 @@
         return;
       }
       if (e.key === "Escape") {
-        const detailModal = document.getElementById("detailModal");
-        if (detailModal && detailModal.classList.contains("open")) {
-          forceCloseDetailModal();
-        }
+        ["detailModal", "resourceModal", "submitOpportunityModal", "eventModal"].forEach(forceCloseModalById);
         closeBriefingModalSoft();
         closeSearchPopupsSoft();
       }
