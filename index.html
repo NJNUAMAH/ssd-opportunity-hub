@@ -469,11 +469,15 @@
       display: block;
       font-family: 'Outfit', sans-serif;
       font-weight: 900;
-      color: #b91c1c !important;
       font-size: 1.12rem !important;
       text-transform: uppercase;
       letter-spacing: 0.06em;
-      border-left: 3px solid #dc2626;
+      background: linear-gradient(90deg, #b91c1c 0%, #d97706 30%, #047857 58%, #0369a1 82%, #6d28d9 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent !important;
+      border-left: 4px solid transparent;
+      border-image: linear-gradient(180deg, #dc2626, #f59e0b, #10b981, #0284c7, #7c3aed) 1;
       padding-left: 10px;
       margin-bottom: 6px;
     }
@@ -507,10 +511,10 @@
     }
     .modal-backdrop .modal-card .modal-inner {
       position: relative; z-index: 1; flex: 1 0 auto; background: transparent !important; border: none !important; box-shadow: none !important;
-      color: #0b2b25 !important; font-size: 1.04rem; line-height: 1.66;
+      color: #0b2b25 !important; font-size: 1.12rem; line-height: 1.68;
     }
 
-    /* Tier 1: Main Modal Titles (Outfit 900, tight tracking, deepest ink) */
+    /* Tier 1: Main Modal Titles */
     .modal-backdrop .modal-card .modal-inner h3,
     .modal-backdrop .modal-card #mTitle,
     .modal-backdrop .modal-card #evTitle,
@@ -526,7 +530,7 @@
       text-shadow: 0 1px 0 rgba(255, 255, 255, 0.78) !important;
     }
 
-    /* Tier 2: Subtitles & Field Labels (Bigger, Extra-Bold Red + Left Accent Bar) */
+    /* Tier 2: Multicolored Subtitles & Field Labels (Extra-Bold + Multicolor Gradient & Accent Bar) */
     .modal-backdrop .modal-card .ssd-detail-meta > div > strong,
     .modal-backdrop .modal-card .ssd-detail-row > strong,
     .modal-backdrop .modal-card .ssd-detail-block-title,
@@ -537,20 +541,41 @@
       font-weight: 900 !important;
       letter-spacing: 0.05em !important;
       text-transform: uppercase !important;
-      color: #b91c1c !important;
-      border-left: 3px solid #dc2626;
+      background: linear-gradient(90deg, #b91c1c 0%, #d97706 30%, #047857 58%, #0369a1 82%, #6d28d9 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent !important;
+      border-left: 4px solid transparent;
+      border-image: linear-gradient(180deg, #dc2626, #f59e0b, #10b981, #0284c7, #7c3aed) 1;
       padding-left: 10px;
       margin-bottom: 6px;
-      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85) !important;
+    }
+    .modal-backdrop .modal-card .ssd-detail-meta > div:nth-of-type(1) > strong,
+    .modal-backdrop .modal-card .ssd-detail-row:nth-of-type(1) > strong {
+      background: linear-gradient(90deg, #b91c1c 0%, #ea580c 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+    }
+    .modal-backdrop .modal-card .ssd-detail-meta > div:nth-of-type(2) > strong,
+    .modal-backdrop .modal-card .ssd-detail-row:nth-of-type(2) > strong {
+      background: linear-gradient(90deg, #047857 0%, #0369a1 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+    }
+    .modal-backdrop .modal-card .ssd-detail-meta > div:nth-of-type(3) > strong,
+    .modal-backdrop .modal-card .ssd-detail-row:nth-of-type(3) > strong {
+      background: linear-gradient(90deg, #6d28d9 0%, #be185d 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
     }
 
-    /* Tier 3: Bold Normal Body Text (700 weight, sentence case, clearly distinct from red subtitles) */
+    /* Tier 3: Bold Normal Body Text (Same size as subtitles: 1.12rem, bold) */
     .modal-backdrop .modal-card .modal-inner p,
     .modal-backdrop .modal-card #mDesc,
     .modal-backdrop .modal-card #evSummary,
     .modal-backdrop .modal-card #cbSubtitle,
     .modal-backdrop .modal-card #rSummary {
-      font-size: 1.04rem !important;
+      font-size: 1.12rem !important;
       font-weight: 700 !important;
       letter-spacing: -0.005em !important;
       line-height: 1.68 !important;
@@ -560,6 +585,7 @@
     .modal-backdrop .modal-card .modal-inner li,
     .modal-backdrop .modal-card .modal-inner div,
     .modal-backdrop .modal-card .draft-pre {
+      font-size: 1.12rem !important;
       font-weight: 700 !important;
       letter-spacing: -0.005em !important;
       color: #0b2b25 !important;
@@ -571,14 +597,14 @@
     .modal-backdrop .modal-card .draft-pre {
       display: flex; flex-direction: column; gap: 6px; background: transparent !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
       border: none !important; outline: none !important; box-shadow: none !important; border-radius: 0 !important; padding: 6px 0 !important;
-      font-size: 1rem !important; font-weight: 700 !important; line-height: 1.65 !important; color: #0b2b25 !important;
+      font-size: 1.12rem !important; font-weight: 700 !important; line-height: 1.65 !important; color: #0b2b25 !important;
     }
     .modal-backdrop .modal-card .ssd-section-divider, .modal-backdrop .modal-card .ssd-detail-meta > div + div::before { display: none !important; }
     .modal-backdrop .modal-card .ssd-detail-meta > div + div { border-top: none !important; padding-top: 12px !important; }
     .modal-backdrop .modal-card .draft-pre { max-height: 44vh; overflow-y: auto; white-space: pre-wrap; border: none !important; padding: 14px 0 !important; }
     .modal-backdrop .modal-card .res-badge, .modal-backdrop .modal-card #mSchool {
       background: rgba(255, 255, 255, 0.72) !important; backdrop-filter: blur(6px) !important; -webkit-backdrop-filter: blur(6px) !important;
-      color: #991b1b !important; font-size: 0.9rem !important; font-weight: 900 !important; padding: 6px 14px !important; box-shadow: none !important;
+      color: #6d28d9 !important; font-size: 0.92rem !important; font-weight: 900 !important; padding: 6px 14px !important; box-shadow: none !important;
     }
     .modal-backdrop .modal-card .btn-outline-uesd {
       background: rgba(255, 255, 255, 0.56) !important; backdrop-filter: blur(8px) !important; -webkit-backdrop-filter: blur(8px) !important;
@@ -893,7 +919,7 @@
         </p>
         <div class="ssd-detail-row" style="margin-bottom:16px; word-break:break-all;">
           <strong>Contributor Form:</strong>
-          <a href="https://forms.gle/i3Zi9vHBMrDKo7V17" target="_blank" rel="noopener noreferrer" style="color:#b91c1c; font-weight:800;">https://forms.gle/i3Zi9vHBMrDKo7V17</a>
+          <a href="https://forms.gle/i3Zi9vHBMrDKo7V17" target="_blank" rel="noopener noreferrer" style="color:#0369a1; font-weight:800;">https://forms.gle/i3Zi9vHBMrDKo7V17</a>
         </div>
         <div style="display:flex; gap:10px;">
           <a href="https://forms.gle/i3Zi9vHBMrDKo7V17" target="_blank" rel="noopener noreferrer" style="flex:1; text-align:center; background:linear-gradient(135deg, #d97706, #b45309); color:#fff; padding:12px; border-radius:14px; text-decoration:none; font-weight:800;">Request Contributor Access ↗</a>
@@ -946,7 +972,7 @@
         <div class="ssd-detail-meta" style="margin-bottom:12px;">
           <div><strong>Host Country / Region:</strong> <span id="mCountry"></span></div>
           <div><strong>Deadline:</strong> <span id="mDeadline"></span></div>
-          <div><strong>Eligibility &amp; Notes:</strong><div id="mNotes" style="margin-top:4px;"></div></div>
+          <div><div id="mNotes" style="margin-top:4px;"></div></div>
         </div>
         <div style="display:flex; gap:10px;">
           <a id="mOfficialLink" class="ssd-detail-portal-cta" href="#" target="_blank" rel="noopener noreferrer" style="flex:1; width:100%; text-align:center; padding:13px; border-radius:14px; text-decoration:none; font-weight:800; font-size:0.98rem;">Visit Official Portal ↗</a>
