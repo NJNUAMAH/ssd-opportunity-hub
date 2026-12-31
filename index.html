@@ -514,21 +514,20 @@
       text-shadow: 0 1px 0 rgba(255, 255, 255, 0.78) !important;
     }
 
-    /* Tier 2: Snug Multi-Gradient Subtitle Pills (Unique per field, no teal-purple portal match, crisp white ink) */
-    .modal-backdrop .modal-card .ssd-detail-meta > div > strong,
+    /* Tier 2: Distinct Multi-Gradient Subtitle Pills (Deadline = Red only; no teal-purple portal match) */
+    .modal-backdrop .modal-card .ssd-detail-meta strong,
     .modal-backdrop .modal-card .ssd-detail-row > strong,
     .modal-backdrop .modal-card .ssd-detail-block-title,
     .modal-backdrop .modal-card .modal-inner h4 {
       display: inline-flex !important;
       align-items: center;
-      align-self: flex-start;
       width: fit-content !important;
       max-width: 100%;
-      padding: 5px 14px !important;
+      padding: 6px 15px !important;
       border-radius: 999px !important;
       border: none !important;
       font-family: 'Outfit', sans-serif !important;
-      font-size: 0.96rem !important;
+      font-size: 0.92rem !important;
       font-weight: 800 !important;
       letter-spacing: 0.05em !important;
       text-transform: uppercase !important;
@@ -536,56 +535,52 @@
       -webkit-text-fill-color: #ffffff !important;
       -webkit-background-clip: border-box !important;
       background-clip: border-box !important;
-      background-image: linear-gradient(95deg, #c2410c 0%, #ea580c 55%, #f59e0b 100%) !important;
+      background: linear-gradient(105deg, #c2410c 0%, #ea580c 55%, #f59e0b 100%) !important;
       box-shadow: 0 6px 16px rgba(194, 65, 12, 0.24) !important;
-      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.22) !important;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25) !important;
       margin-bottom: 4px;
     }
 
-    /* Detail modal metadata rows: Host Country / Region (1), Deadline (2 = RED), Notes (3) */
-    .modal-backdrop .modal-card .ssd-detail-meta > div:nth-of-type(1) > strong {
-      background-image: linear-gradient(95deg, #7c2d12 0%, #c2410c 55%, #ea580c 100%) !important;
-      box-shadow: 0 6px 16px rgba(194, 65, 12, 0.25) !important;
-    }
-    .modal-backdrop .modal-card .ssd-detail-meta > div:nth-of-type(2) > strong {
-      background-image: linear-gradient(95deg, #7f1d1d 0%, #b91c1c 52%, #e11d48 100%) !important;
-      box-shadow: 0 6px 16px rgba(185, 28, 28, 0.28) !important;
-    }
-    .modal-backdrop .modal-card .ssd-detail-meta > div:nth-of-type(3) > strong {
-      background-image: linear-gradient(95deg, #9d174d 0%, #db2777 55%, #f97316 100%) !important;
-      box-shadow: 0 6px 16px rgba(219, 39, 119, 0.25) !important;
+    /* 1. Host Country / Region — Warm Sunset Amber-Tangerine */
+    .modal-backdrop .modal-card .ssd-detail-meta > div:nth-child(1) strong,
+    .modal-backdrop .modal-card [data-field="country"] strong {
+      background: linear-gradient(105deg, #9a3412 0%, #ea580c 52%, #fbbf24 100%) !important;
+      box-shadow: 0 6px 16px rgba(234, 88, 12, 0.28) !important;
     }
 
-    /* Structured note groups inside detail modals */
-    .modal-backdrop .modal-card .ssd-detail-note-group:nth-of-type(1) .ssd-detail-block-title {
-      background-image: linear-gradient(95deg, #b45309 0%, #d97706 55%, #ca8a04 100%) !important;
-      box-shadow: 0 6px 16px rgba(217, 119, 6, 0.25) !important;
-    }
-    .modal-backdrop .modal-card .ssd-detail-note-group:nth-of-type(2) .ssd-detail-block-title {
-      background-image: linear-gradient(95deg, #9d174d 0%, #be185d 55%, #ec4899 100%) !important;
-      box-shadow: 0 6px 16px rgba(190, 24, 93, 0.25) !important;
-    }
-    .modal-backdrop .modal-card .ssd-detail-note-group:nth-of-type(3) .ssd-detail-block-title {
-      background-image: linear-gradient(95deg, #1d4ed8 0%, #2563eb 55%, #38bdf8 100%) !important;
-      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.25) !important;
-    }
-    .modal-backdrop .modal-card .ssd-detail-note-group:nth-of-type(4) .ssd-detail-block-title {
-      background-image: linear-gradient(95deg, #a16207 0%, #ea580c 55%, #f43f5e 100%) !important;
-      box-shadow: 0 6px 16px rgba(234, 88, 12, 0.25) !important;
+    /* 2. Deadline — ONLY subtitle allowed to use Red (Crimson -> Rose -> Coral) */
+    .modal-backdrop .modal-card .ssd-detail-meta > div:nth-child(2) strong,
+    .modal-backdrop .modal-card [data-field="deadline"] strong {
+      background: linear-gradient(105deg, #7f1d1d 0%, #dc2626 55%, #fb7185 100%) !important;
+      box-shadow: 0 6px 16px rgba(220, 38, 38, 0.32) !important;
     }
 
-    /* Generic .ssd-detail-row > strong slots (Events, Submit, Category Briefing) */
+    /* 3. Funding, Prizes & Benefits — Royal Cobalt -> Electric Blue -> Cyan */
+    .modal-backdrop .modal-card .ssd-detail-meta > div:nth-child(3) strong,
     .modal-backdrop .modal-card .ssd-detail-row:nth-of-type(1) > strong {
-      background-image: linear-gradient(95deg, #7c2d12 0%, #c2410c 55%, #ea580c 100%) !important;
-      box-shadow: 0 6px 16px rgba(194, 65, 12, 0.24) !important;
+      background: linear-gradient(105deg, #1e3a8a 0%, #2563eb 55%, #22d3ee 100%) !important;
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.28) !important;
     }
+
+    /* 4. Requirements / Eligibility — Olive -> Lime-Chartreuse -> Gold */
+    .modal-backdrop .modal-card .ssd-detail-note-group:nth-of-type(1) .ssd-detail-block-title,
     .modal-backdrop .modal-card .ssd-detail-row:nth-of-type(2) > strong {
-      background-image: linear-gradient(95deg, #1d4ed8 0%, #2563eb 55%, #38bdf8 100%) !important;
-      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.24) !important;
+      background: linear-gradient(105deg, #365314 0%, #65a30d 55%, #eab308 100%) !important;
+      box-shadow: 0 6px 16px rgba(101, 163, 13, 0.28) !important;
     }
+
+    /* 5. How to Apply / Steps — Berry Magenta -> Fuchsia -> Peach */
+    .modal-backdrop .modal-card .ssd-detail-note-group:nth-of-type(2) .ssd-detail-block-title,
     .modal-backdrop .modal-card .ssd-detail-row:nth-of-type(3) > strong {
-      background-image: linear-gradient(95deg, #9d174d 0%, #db2777 55%, #f97316 100%) !important;
-      box-shadow: 0 6px 16px rgba(219, 39, 119, 0.24) !important;
+      background: linear-gradient(105deg, #831843 0%, #db2777 55%, #fdba74 100%) !important;
+      box-shadow: 0 6px 16px rgba(219, 39, 119, 0.28) !important;
+    }
+
+    /* 6. For More Information — Copper Bronze -> Ochre -> Champagne Gold */
+    .modal-backdrop .modal-card .ssd-detail-note-group:nth-of-type(3) .ssd-detail-block-title,
+    .modal-backdrop .modal-card .ssd-detail-row:nth-of-type(4) > strong {
+      background: linear-gradient(105deg, #78350f 0%, #b45309 52%, #fde047 100%) !important;
+      box-shadow: 0 6px 16px rgba(180, 83, 9, 0.26) !important;
     }
 
     /* Tier 3: Bold Normal Body Text (Same size as subtitles: 1.12rem, bold) */
@@ -1477,6 +1472,14 @@
       if (card) { card.scrollTop = 0; card.style.setProperty("opacity", "1", "important"); card.style.setProperty("visibility", "visible", "important"); }
     }
 
+    function tagDetailMetaRows(modal) {
+      if (!modal) return;
+      const fields = ["country", "deadline", "notes"];
+      modal.querySelectorAll(".modal-card .ssd-detail-meta > div").forEach((row, i) => {
+        row.dataset.field = fields[i] || `meta-${i}`;
+      });
+    }
+
     function populateAndShowDetailModal(entry) {
       const modal = document.getElementById("detailModal");
       if (!modal || !entry || !entry.item) return false;
@@ -1498,6 +1501,7 @@
       if (countryEl) countryEl.textContent = item.country || item.region || item.location || "Global";
       if (deadlineEl) deadlineEl.textContent = item.deadline || item.dates || "Check official portal";
       if (notesEl) notesEl.innerHTML = buildStructuredNotes(item, entry.category);
+      tagDetailMetaRows(modal);
       if (imgEl) {
         const nextSrc = resolveItemImage(item);
         imgEl.removeAttribute("crossorigin");
@@ -1591,6 +1595,7 @@
       if (typeof origOpenDetail === "function") try { origOpenDetail.apply(this, arguments); } catch (_) {}
       const modal = document.getElementById("detailModal");
       if (modal && document.getElementById("mTitle")?.textContent?.trim()) {
+        tagDetailMetaRows(modal);
         const linkEl = document.getElementById("mOfficialLink");
         if (linkEl && !isSafeHttpUrl(linkEl.getAttribute("href"))) setOfficialLinkState(linkEl, "");
         closeBriefingModalSoft(); closeSearchPopupsSoft(); forceShowModal(modal);
