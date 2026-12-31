@@ -10,138 +10,215 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./style.css?v=39" />
+  <link rel="stylesheet" href="./style.css?v=38" />
   <style>
     :root {
       color-scheme: light only !important;
       forced-color-adjust: none;
-      /* iOS-Style Frosted Dark Glass System over Blurred Bg.jpeg */
-      --water-bg-base: #07131a;
-      --water-ink: #f8fafc;
-      --water-ink-soft: rgba(241, 245, 249, 0.88);
-      --water-accent: #6ee7b7;
-      --glass-ios-bg: rgba(12, 22, 28, 0.42);
-      --glass-ios-bg-strong: rgba(12, 22, 28, 0.56);
-      --glass-ios-rim: rgba(255, 255, 255, 0.24);
-      --glass-ios-blur: blur(22px) saturate(165%) contrast(1.04);
-      --glass-ios-blur-modal: blur(28px) saturate(175%) contrast(1.04);
-      --glass-ios-shadow:
-        inset 0 1px 1px rgba(255, 255, 255, 0.30),
-        inset 0 -1px 1px rgba(255, 255, 255, 0.08),
-        0 18px 42px rgba(0, 0, 0, 0.34);
-      --glass-ios-shadow-hover:
-        inset 0 1px 1px rgba(255, 255, 255, 0.42),
-        0 24px 52px rgba(0, 0, 0, 0.46);
+      /* Crystal-Clear Borderless Water Optical System */
+      --water-bg-base: #dff4f0;
+      --water-ink: #06211c;
+      --water-ink-soft: rgba(6, 33, 28, 0.84);
+      --water-accent: #056651;
+      /* Ultra-transparent water film: 8% to 18% opacity so background refracts clearly */
+      --water-film: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.24) 0%,
+        rgba(235, 252, 250, 0.08) 48%,
+        rgba(186, 242, 236, 0.16) 100%
+      );
+      --water-film-elevated: linear-gradient(
+        155deg,
+        rgba(255, 255, 255, 0.34) 0%,
+        rgba(232, 252, 249, 0.14) 50%,
+        rgba(186, 242, 236, 0.22) 100%
+      );
+      --water-droplet-pill: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.46) 0%,
+        rgba(224, 250, 246, 0.12) 60%,
+        rgba(165, 243, 252, 0.22) 100%
+      );
+      --water-deep-tint: linear-gradient(
+        145deg,
+        rgba(8, 44, 38, 0.24) 0%,
+        rgba(6, 30, 28, 0.14) 100%
+      );
+      /* Low-blur optical clarity so shapes behind the water remain sharp */
+      --water-refract: blur(8px) saturate(165%) contrast(1.06) brightness(1.03);
+      --water-refract-modal: blur(14px) saturate(175%) contrast(1.05) brightness(1.02);
+      /* Outlines removed: no solid borders or crisp 1px rim lines */
+      --water-rim: none;
+      --water-rim-soft: none;
+      --water-shadow:
+        inset 0 -10px 22px rgba(6, 148, 136, 0.10),
+        inset 6px 0 14px rgba(56, 189, 248, 0.14),
+        inset -6px 0 14px rgba(45, 212, 191, 0.12),
+        0 14px 34px rgba(4, 36, 32, 0.09);
+      --water-shadow-hover:
+        inset 0 -12px 26px rgba(6, 148, 136, 0.14),
+        inset 8px 0 18px rgba(56, 189, 248, 0.22),
+        inset -8px 0 18px rgba(251, 191, 36, 0.14),
+        0 20px 44px rgba(4, 36, 32, 0.14);
     }
-
     html,
     body {
       color-scheme: light only !important;
       forced-color-adjust: none;
-      background: transparent !important;
+      background:
+        radial-gradient(640px 420px at 12% 14%, rgba(45, 212, 191, 0.34) 0%, transparent 66%),
+        radial-gradient(720px 480px at 88% 18%, rgba(56, 189, 248, 0.30) 0%, transparent 66%),
+        radial-gradient(680px 460px at 48% 52%, rgba(167, 243, 208, 0.36) 0%, transparent 68%),
+        radial-gradient(620px 440px at 84% 78%, rgba(34, 211, 238, 0.28) 0%, transparent 66%),
+        radial-gradient(660px 440px at 14% 84%, rgba(52, 211, 153, 0.30) 0%, transparent 66%),
+        var(--water-bg-base) !important;
+      background-attachment: fixed !important;
       color: var(--water-ink) !important;
     }
-
-    /* Fixed, blurred Bg.jpeg layer behind the entire page */
-    .page-bg-fixed {
-      position: fixed;
-      inset: -24px;
-      z-index: -2;
-      background: url('./images/Bg.jpeg') center center / cover no-repeat;
-      filter: blur(18px) saturate(125%) brightness(0.76);
-      transform: scale(1.05);
-      pointer-events: none;
+    /* Global Shape Outline Suppression */
+    .navbar,
+    .navbar .nav-links a,
+    .hero-eyebrow,
+    .hero-search-bar,
+    .hero-search-btn,
+    .category-dock,
+    .category-dock .cat-tile,
+    .welcome-glass-banner,
+    .compact-hub-card,
+    .resource-panel,
+    .crafted-split,
+    .opp-card,
+    .guide-glass-tile,
+    .resource-card,
+    .event-card,
+    .disclosure-toolbar,
+    .ethics-box,
+    .stat-card-mini,
+    .btn-outline-uesd,
+    .btn-details,
+    .hide-panel-btn,
+    .event-pill-btn,
+    #chatPanel,
+    #chatPanel .chip-btn,
+    #chatPanel .panel-input-form,
+    .yellow-bubble-btn,
+    .modal-backdrop .modal-card,
+    .modal-backdrop .modal-card .res-badge,
+    .modal-backdrop .modal-card #mSchool,
+    .modal-backdrop .modal-card .ssd-detail-portal-cta,
+    .ssd-fallback-card {
+      border: none !important;
+      outline: none !important;
     }
-    .page-bg-scrim {
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      background: radial-gradient(
-        circle at 50% 25%,
-        rgba(8, 18, 26, 0.14) 0%,
-        rgba(5, 12, 18, 0.46) 100%
-      );
-      pointer-events: none;
-    }
-
-    /* Hide legacy floating color orbs so Bg.jpeg dominates cleanly */
+    /* Caustic Water Light Pools Floating Behind the Glass */
     .glass-orb {
-      display: none !important;
-    }
-
-    /* Transparent hero so the blurred page background flows straight through */
-    .hero {
-      background: transparent !important;
+      opacity: 0.85 !important;
+      filter: blur(34px) saturate(165%) !important;
+      pointer-events: none !important;
     }
     .hero-bg,
     .hero-gradient,
-    .hero-treeline {
+    .hero-treeline,
+    .welcome-glass-media {
+      pointer-events: none !important;
+    }
+    .forest-rim-glint {
       display: none !important;
     }
-
-    /* 1. Navbar & Hero Search Bar */
+    /* 1. Borderless Top Navbar Sitting Directly on the Page & Search Bar */
     .navbar {
       position: relative !important;
       z-index: 10800 !important;
+      pointer-events: auto !important;
       background: transparent !important;
+      background-image: none !important;
       backdrop-filter: none !important;
       -webkit-backdrop-filter: none !important;
       box-shadow: none !important;
-      border: none !important;
+      border-radius: 0 !important;
     }
     .navbar a,
     .navbar button {
       pointer-events: auto !important;
       cursor: pointer !important;
     }
+    .navbar .nav-links a:hover,
+    .navbar .nav-links a.active-link {
+      background: transparent !important;
+      box-shadow: none !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+    }
     .hero-eyebrow {
-      background: rgba(12, 22, 28, 0.42) !important;
-      backdrop-filter: blur(16px) saturate(150%) !important;
-      -webkit-backdrop-filter: blur(16px) saturate(150%) !important;
-      border: 1px solid rgba(255, 255, 255, 0.22) !important;
-      color: #fde68a !important;
+      background: transparent !important;
+      background-image: none !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      box-shadow: none !important;
+      border-radius: 0 !important;
+      padding-left: 0 !important;
+      padding-right: 0 !important;
     }
     .hero-search-bar {
-      background: var(--glass-ios-bg) !important;
-      backdrop-filter: var(--glass-ios-blur) !important;
-      -webkit-backdrop-filter: var(--glass-ios-blur) !important;
-      border: 1px solid var(--glass-ios-rim) !important;
-      box-shadow: var(--glass-ios-shadow) !important;
+      background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.24) 0%,
+        rgba(224, 252, 248, 0.10) 100%
+      ) !important;
+      backdrop-filter: var(--water-refract) !important;
+      -webkit-backdrop-filter: var(--water-refract) !important;
+      box-shadow:
+        inset 0 -6px 14px rgba(56, 189, 248, 0.16),
+        0 16px 38px rgba(4, 24, 22, 0.20) !important;
     }
     .hero-search-bar input {
       background: transparent !important;
+      background-color: transparent !important;
       border: none !important;
       outline: none !important;
       box-shadow: none !important;
+      border-radius: 999px;
       color: #ffffff !important;
     }
     .hero-search-bar input::placeholder {
-      color: rgba(241, 245, 249, 0.85) !important;
+      color: rgba(255, 255, 255, 0.92) !important;
     }
-
-    /* 2. Floating Category Dock */
+    /* 2. Floating Category Dock with Pure Borderless Water-Drop Lens */
     .category-dock-wrap {
       position: relative !important;
       z-index: 9999 !important;
       isolation: isolate !important;
       pointer-events: auto !important;
     }
+    .category-dock,
+    .category-dock .cat-tile,
+    .hero-search-bar,
+    .hero-search-bar input,
+    .compact-hub-card,
+    .resource-panel,
+    .crafted-split,
+    .modal-card,
+    .chat-panel,
+    .panel-input-form,
+    .panel-input-form input {
+      color-scheme: light only !important;
+      forced-color-adjust: none;
+    }
     .category-dock {
       position: relative !important;
       overflow: hidden !important;
-      background: var(--glass-ios-bg-strong) !important;
-      backdrop-filter: var(--glass-ios-blur) !important;
-      -webkit-backdrop-filter: var(--glass-ios-blur) !important;
-      border: 1px solid var(--glass-ios-rim) !important;
-      box-shadow: var(--glass-ios-shadow) !important;
-      color: #ffffff !important;
+      background: var(--water-film-elevated) !important;
+      backdrop-filter: var(--water-refract) !important;
+      -webkit-backdrop-filter: var(--water-refract) !important;
+      color: var(--water-ink) !important;
+      box-shadow: var(--water-shadow) !important;
     }
     .category-dock .cat-label {
-      color: #f8fafc !important;
-      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+      color: var(--water-ink) !important;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.65);
     }
     .category-dock .cat-count {
-      color: #6ee7b7 !important;
+      color: var(--water-accent) !important;
     }
     .category-dock .cat-tile,
     .category-dock .cat-tile * {
@@ -152,17 +229,36 @@
     }
     .category-dock .cat-tile,
     .category-dock .cat-tile.active,
+    .category-dock .cat-tile.is-active,
+    .category-dock .cat-tile.selected,
     .category-dock .cat-tile:hover,
-    .category-dock .cat-tile.ssd-cleared {
+    .category-dock .cat-tile:focus,
+    .category-dock .cat-tile:focus-visible,
+    .category-dock .cat-tile.ssd-cleared,
+    .category-dock .cat-tile.ssd-cleared:hover,
+    .category-dock .cat-tile.ssd-cleared:focus,
+    .category-dock .cat-tile.ssd-cleared:focus-visible {
       background: transparent !important;
+      background-color: transparent !important;
+      background-image: none !important;
       box-shadow: none !important;
       border: none !important;
       outline: none !important;
       transform: none !important;
     }
+    .category-dock .cat-tile::before,
+    .category-dock .cat-tile::after,
+    .category-dock .cat-tile.ssd-cleared::before,
+    .category-dock .cat-tile.ssd-cleared::after {
+      opacity: 0 !important;
+      transform: scale(0) !important;
+      background: transparent !important;
+      box-shadow: none !important;
+    }
     .category-dock .ssd-dock-indicator.ssd-hidden {
       opacity: 0 !important;
       width: 0 !important;
+      transform: translateX(0) scaleX(0) !important;
     }
     .category-dock .ssd-liquid-lens {
       position: absolute !important;
@@ -172,20 +268,28 @@
       height: calc(100% - 12px);
       border-radius: 999px;
       pointer-events: none !important;
+      cursor: default !important;
       z-index: 9998 !important;
       opacity: 0;
+      transform: translate3d(0, 0, 0) scale(0.94);
       transition: opacity 190ms ease;
-      background: rgba(255, 255, 255, 0.16);
-      border: 1px solid rgba(255, 255, 255, 0.30);
-      backdrop-filter: blur(8px) saturate(170%);
-      -webkit-backdrop-filter: blur(8px) saturate(170%);
-      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.40);
+      will-change: transform, width, box-shadow;
+      border: none !important;
+      outline: none !important;
+      background:
+        radial-gradient(120% 90% at 26% 14%, rgba(255, 255, 255, 0.56) 0%, rgba(255, 255, 255, 0.04) 48%, rgba(165, 243, 252, 0.16) 100%);
+      backdrop-filter: blur(4px) saturate(185%) contrast(1.08) brightness(1.04);
+      -webkit-backdrop-filter: blur(4px) saturate(185%) contrast(1.08) brightness(1.04);
+      box-shadow:
+        inset 0 -7px 14px rgba(14, 165, 233, 0.16),
+        inset 6px 0 12px rgba(56, 189, 248, 0.24),
+        inset -6px 0 12px rgba(45, 212, 191, 0.20),
+        0 8px 20px rgba(4, 36, 32, 0.11);
     }
     .category-dock.is-lens-active .ssd-liquid-lens {
       opacity: 1;
     }
-
-    /* 3. iOS-Style Glassy Boxes for Every Section & Card */
+    /* 3. Crystal-Clear Borderless Water Panels, Cards & Tiles */
     .welcome-glass-banner,
     .compact-hub-card,
     .resource-panel,
@@ -193,153 +297,255 @@
     .opp-card,
     .guide-glass-tile,
     .resource-card,
-    .res-card,
-    .event-card,
-    .ssd-fallback-card,
-    .disclosure-toolbar,
-    .ethics-box,
-    .stat-card-mini {
+    .event-card {
       position: relative;
-      background: var(--glass-ios-bg) !important;
-      backdrop-filter: var(--glass-ios-blur) !important;
-      -webkit-backdrop-filter: var(--glass-ios-blur) !important;
-      border: 1px solid var(--glass-ios-rim) !important;
-      box-shadow: var(--glass-ios-shadow) !important;
+      background: var(--water-film) !important;
+      backdrop-filter: var(--water-refract) !important;
+      -webkit-backdrop-filter: var(--water-refract) !important;
+      box-shadow: var(--water-shadow) !important;
       color: var(--water-ink) !important;
-      transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms ease, background 220ms ease !important;
+      transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 240ms ease, background 240ms ease !important;
     }
     .welcome-glass-banner {
-      border-radius: 28px !important;
+      border-radius: 30px !important;
       overflow: hidden;
     }
-    .welcome-glass-content h3,
-    .compact-hub-card h3,
-    .opp-card h3,
-    .opp-body h3,
-    .ssd-fallback-card h4,
-    .crafted-left h2,
-    .res-card h4,
-    .guides-section-heading,
-    #gridHeading {
-      color: #ffffff !important;
-      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+    .welcome-glass-banner::after,
+    .compact-hub-card::after,
+    .opp-card::after,
+    .ssd-fallback-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      background: radial-gradient(
+        90% 55% at 18% 0%,
+        rgba(255, 255, 255, 0.34) 0%,
+        rgba(255, 255, 255, 0.03) 55%,
+        transparent 100%
+      );
+      z-index: 0;
     }
-    .welcome-glass-copy,
-    .compact-hub-card p,
-    .opp-body p,
-    .ssd-fallback-desc,
-    .crafted-left p,
-    .res-card p,
-    .ethics-box,
-    .mission-pillars,
-    #resultsSummary {
-      color: var(--water-ink-soft) !important;
-    }
-    .welcome-glass-lead,
-    .opp-location-inline,
-    .ssd-fallback-meta-lines {
-      color: #6ee7b7 !important;
+    .welcome-glass-banner > *,
+    .compact-hub-card > *,
+    .opp-card > *,
+    .ssd-fallback-card > * {
+      position: relative;
+      z-index: 1;
     }
     .compact-hub-card:hover,
     .opp-card:hover,
     .guide-glass-tile:hover,
-    .res-card:hover,
+    .resource-card:hover,
     .event-card:hover,
     .ssd-fallback-card:hover {
-      transform: translateY(-6px) !important;
-      background: var(--glass-ios-bg-strong) !important;
-      box-shadow: var(--glass-ios-shadow-hover) !important;
+      transform: translateY(-4px) !important;
+      box-shadow: var(--water-shadow-hover) !important;
     }
-
-    /* Buttons & Pills */
+    .disclosure-toolbar,
+    .ethics-box,
+    .stat-card-mini {
+      background: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.24) 0%,
+        rgba(224, 250, 246, 0.10) 100%
+      ) !important;
+      backdrop-filter: var(--water-refract) !important;
+      -webkit-backdrop-filter: var(--water-refract) !important;
+      box-shadow: 0 8px 20px rgba(4, 36, 32, 0.06) !important;
+    }
+    /* Borderless Water-Droplet Buttons & Pills */
     .btn-outline-uesd,
     .hide-panel-btn,
-    .event-pill-btn:not(.active),
-    .res-btn {
-      background: rgba(255, 255, 255, 0.14) !important;
-      border: 1px solid rgba(255, 255, 255, 0.26) !important;
-      color: #f8fafc !important;
-      backdrop-filter: blur(12px) !important;
-      -webkit-backdrop-filter: blur(12px) !important;
-    }
-    .btn-outline-uesd:hover,
-    .hide-panel-btn:hover,
-    .event-pill-btn:not(.active):hover,
-    .res-btn:hover {
-      background: rgba(255, 255, 255, 0.24) !important;
-      color: #ffffff !important;
+    .event-pill-btn:not(.active) {
+      background: var(--water-droplet-pill) !important;
+      backdrop-filter: blur(8px) saturate(170%) !important;
+      -webkit-backdrop-filter: blur(8px) saturate(170%) !important;
+      box-shadow:
+        inset 0 -4px 10px rgba(56, 189, 248, 0.12),
+        0 6px 16px rgba(4, 36, 32, 0.08) !important;
+      color: var(--water-ink) !important;
     }
     .btn-details,
     .event-pill-btn.active {
-      box-shadow: 0 10px 24px rgba(5, 102, 81, 0.36) !important;
+      box-shadow: 0 10px 22px rgba(5, 102, 81, 0.24) !important;
     }
-
     /* Search Dropdown */
     .search-results-dropdown,
     .search-popup,
     .hero-search-results,
     #searchPopup,
     #searchResults,
-    #searchDropdown {
+    #searchDropdown,
+    [id*="searchPopup"],
+    [id*="searchResults"],
+    [class*="search-dropdown"],
+    [class*="search-popup"] {
       z-index: 12700 !important;
-      background: rgba(12, 22, 28, 0.78) !important;
-      backdrop-filter: var(--glass-ios-blur-modal) !important;
-      -webkit-backdrop-filter: var(--glass-ios-blur-modal) !important;
-      border: 1px solid var(--glass-ios-rim) !important;
-      color: #f8fafc !important;
-      box-shadow: var(--glass-ios-shadow-hover) !important;
+      background: linear-gradient(
+        155deg,
+        rgba(255, 255, 255, 0.44) 0%,
+        rgba(232, 252, 249, 0.24) 100%
+      ) !important;
+      backdrop-filter: var(--water-refract-modal) !important;
+      -webkit-backdrop-filter: var(--water-refract-modal) !important;
+      border: none !important;
+      outline: none !important;
+      box-shadow: var(--water-shadow-hover) !important;
     }
-
-    /* 4. Monarch Floating Chat Panel */
+    /* 4. Monarch Floating Chat Panel in Borderless Water Glass */
     .floating-chat-wrap,
     #chatPanel {
       z-index: 11000 !important;
     }
     #chatPanel {
-      background: rgba(12, 22, 28, 0.68) !important;
-      backdrop-filter: var(--glass-ios-blur-modal) !important;
-      -webkit-backdrop-filter: var(--glass-ios-blur-modal) !important;
-      border: 1px solid var(--glass-ios-rim) !important;
-      box-shadow: var(--glass-ios-shadow-hover) !important;
+      background: linear-gradient(
+        160deg,
+        rgba(255, 255, 255, 0.38) 0%,
+        rgba(232, 252, 249, 0.18) 52%,
+        rgba(186, 242, 236, 0.28) 100%
+      ) !important;
+      backdrop-filter: var(--water-refract-modal) !important;
+      -webkit-backdrop-filter: var(--water-refract-modal) !important;
+      box-shadow:
+        inset 6px 0 16px rgba(56, 189, 248, 0.16),
+        inset -6px 0 16px rgba(45, 212, 191, 0.14),
+        0 24px 58px rgba(4, 32, 28, 0.20) !important;
     }
     #chatPanel .chip-btn,
     #chatPanel .panel-input-form {
-      background: rgba(255, 255, 255, 0.14) !important;
-      border: 1px solid rgba(255, 255, 255, 0.24) !important;
-      color: #ffffff !important;
+      background: rgba(255, 255, 255, 0.34) !important;
+      backdrop-filter: blur(8px) saturate(170%) !important;
+      -webkit-backdrop-filter: blur(8px) saturate(170%) !important;
+      box-shadow: 0 4px 12px rgba(4, 32, 28, 0.06) !important;
     }
-    #chatPanel .msg.bot {
-      background: rgba(255, 255, 255, 0.90) !important;
-      color: #0f172a !important;
-    }
-
-    /* Grid & Cards */
     .modal-backdrop.open { display: flex !important; opacity: 1 !important; visibility: visible !important; pointer-events: auto !important; }
     #eventModal img { object-fit: cover; object-position: 50% 20%; }
-    .disclosure-panel { display: none; }
+    .disclosure-panel {
+      display: none;
+    }
     .disclosure-panel.is-open,
     .disclosure-panel.open,
-    .disclosure-panel.revealed { display: block !important; opacity: 1 !important; max-height: none !important; overflow: visible !important; visibility: visible !important; }
-    .disclosure-panel.is-closed { display: none !important; }
-    #oppGrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; min-height: 48px; }
-    @media (max-width: 1024px) { #oppGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    @media (max-width: 640px) { #oppGrid { grid-template-columns: 1fr; } }
-
+    .disclosure-panel.revealed {
+      display: block !important;
+      opacity: 1 !important;
+      max-height: none !important;
+      overflow: visible !important;
+      visibility: visible !important;
+    }
+    .disclosure-panel.is-closed {
+      display: none !important;
+    }
+    #oppGrid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+      min-height: 48px;
+    }
+    @media (max-width: 1024px) {
+      #oppGrid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @media (max-width: 640px) {
+      #oppGrid {
+        grid-template-columns: 1fr;
+      }
+    }
     .ssd-fallback-card {
+      --card-bg-a: rgba(255, 255, 255, 0.26);
+      --card-bg-b: rgba(214, 248, 242, 0.12);
+      --card-ink: #06211c;
+      --card-accent: #056651;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(150deg, var(--card-bg-a) 0%, var(--card-bg-b) 100%) !important;
+      backdrop-filter: var(--water-refract) !important;
+      -webkit-backdrop-filter: var(--water-refract) !important;
       border-radius: 26px;
       padding: 20px;
       display: flex;
       flex-direction: column;
       gap: 10px;
+      box-shadow: var(--water-shadow) !important;
+      transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 240ms ease !important;
+    }
+    .ssd-fallback-card h4 {
+      margin: 0;
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.05rem;
+      line-height: 1.3;
+      color: var(--card-ink);
+    }
+    .ssd-fallback-desc {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--card-ink);
+      opacity: 0.88;
+      line-height: 1.5;
+      display: -webkit-box;
+      -webkit-line-clamp: 4;
+      -webkit-box-orient: vertical;
       overflow: hidden;
     }
-    .ssd-fallback-card h4 { margin: 0; font-family: 'Outfit', sans-serif; font-size: 1.05rem; line-height: 1.3; }
-    .ssd-fallback-desc { margin: 0; font-size: 0.88rem; line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
-    .ssd-fallback-footer { margin-top: auto; padding-top: 12px; border-top: 1px solid rgba(255, 255, 255, 0.14); display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
-    .ssd-fallback-meta-lines { display: flex; flex-direction: column; gap: 4px; font-size: 0.8rem; font-weight: 600; min-width: 0; }
-    .ssd-fallback-meta-line { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-
-    /* 5. Frosted Glass Modals */
+    .ssd-fallback-footer {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: none !important;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .ssd-fallback-meta-lines {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--card-accent);
+      min-width: 0;
+    }
+    .ssd-fallback-meta-line {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .ssd-detail-sections {
+      display: grid;
+      gap: 10px;
+      margin-top: 2px;
+    }
+    .ssd-detail-list,
+    .ssd-detail-steps {
+      margin: 4px 0 0 18px;
+      padding: 0;
+      display: grid;
+      gap: 4px;
+    }
+    .ssd-detail-list {
+      list-style: disc;
+    }
+    .ssd-detail-steps {
+      list-style: decimal;
+    }
+    .ssd-detail-block-title {
+      display: block;
+      font-weight: 800;
+      color: var(--pic-accent, #0b7a75);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 4px;
+    }
+    #cbDeadlineList > *,
+    #cbDeadlineList button,
+    #cbDeadlineList a,
+    #cbDeadlineList [role="button"] {
+      cursor: pointer;
+    }
+    /* 5. Per-Picture Borderless Clear Water Modals */
     #detailModal.open,
     #resourceModal.open,
     #submitOpportunityModal.open,
@@ -350,68 +556,146 @@
       justify-content: center;
       padding: 18px;
       z-index: 12000 !important;
-      background: rgba(4, 10, 16, 0.56);
-      backdrop-filter: blur(12px) saturate(140%);
-      -webkit-backdrop-filter: blur(12px) saturate(140%);
+      background: rgba(6, 26, 24, 0.20);
+      backdrop-filter: blur(8px) saturate(145%);
+      -webkit-backdrop-filter: blur(8px) saturate(145%);
     }
     .modal-backdrop .modal-card {
+      --pic-dominant: 222, 236, 233;
+      --pic-secondary: 196, 218, 222;
+      --pic-accent: #0b7a75;
+      --pic-accent-2: #4b3a7a;
+      --pic-line-rgb: 11, 122, 117;
+      --pic-line-alpha: 0.68;
+      --pic-cta-a: 11, 122, 117;
+      --pic-cta-b: 75, 58, 122;
+      --pic-cta-ink: #ffffff;
+      --pic-ink: #0b2224;
       position: relative;
+      isolation: isolate;
       display: flex;
       flex-direction: column;
       width: 100%;
       max-height: min(88vh, 840px);
       overflow-y: auto !important;
-      border-radius: 28px !important;
-      background: rgba(14, 24, 32, 0.78) !important;
-      backdrop-filter: var(--glass-ios-blur-modal) !important;
-      -webkit-backdrop-filter: var(--glass-ios-blur-modal) !important;
-      border: 1px solid var(--glass-ios-rim) !important;
-      box-shadow: var(--glass-ios-shadow-hover) !important;
-      color: #f8fafc !important;
+      overflow-x: hidden;
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      border-radius: 30px !important;
+      background:
+        radial-gradient(120% 70% at 14% 0%, rgba(255, 255, 255, 0.42) 0%, rgba(var(--pic-dominant), 0.34) 48%, transparent 74%),
+        radial-gradient(110% 70% at 88% 12%, rgba(var(--pic-secondary), 0.36) 0%, transparent 68%),
+        linear-gradient(165deg, rgba(var(--pic-dominant), 0.48) 0%, rgba(var(--pic-secondary), 0.54) 100%) !important;
+      backdrop-filter: var(--water-refract-modal) !important;
+      -webkit-backdrop-filter: var(--water-refract-modal) !important;
+      box-shadow:
+        inset 0 -10px 22px rgba(var(--pic-line-rgb), 0.12),
+        0 28px 72px rgba(6, 22, 24, 0.24) !important;
+      color: var(--pic-ink) !important;
+    }
+    .modal-backdrop .modal-card::-webkit-scrollbar {
+      display: none;
+    }
+    .modal-backdrop .modal-card::before,
+    .modal-backdrop .modal-card::after {
+      content: none !important;
+      display: none !important;
+    }
+    .modal-backdrop .modal-card > img {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      flex: 0 0 auto;
+      min-height: 205px;
+      max-height: 275px;
+      object-fit: cover;
+      border: none !important;
+      outline: none !important;
+      -webkit-mask-image: linear-gradient(to bottom, #000 64%, rgba(0, 0, 0, 0.22) 90%, rgba(0, 0, 0, 0) 100%);
+      mask-image: linear-gradient(to bottom, #000 64%, rgba(0, 0, 0, 0.22) 90%, rgba(0, 0, 0, 0) 100%);
+    }
+    .modal-backdrop .modal-card .modal-inner {
+      position: relative;
+      z-index: 1;
+      flex: 1 0 auto;
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+      color: var(--pic-ink) !important;
     }
     .modal-backdrop .modal-card .modal-inner h3,
     .modal-backdrop .modal-card .modal-inner p,
     .modal-backdrop .modal-card .modal-inner li,
     .modal-backdrop .modal-card .modal-inner div,
     .modal-backdrop .modal-card .draft-pre {
-      color: #f1f5f9 !important;
-      text-shadow: none !important;
+      color: var(--pic-ink) !important;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.45);
+    }
+    .modal-backdrop .modal-card .ssd-detail-meta,
+    .modal-backdrop .modal-card .ssd-detail-row,
+    .modal-backdrop .modal-card .ssd-detail-note-group,
+    .modal-backdrop .modal-card .draft-pre {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: transparent !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      border: none !important;
+      outline: none !important;
+      box-shadow: none !important;
+      border-radius: 0 !important;
+      padding: 6px 0 !important;
+      font-size: 0.89rem;
+      line-height: 1.58;
+      color: var(--pic-ink) !important;
+    }
+    .modal-backdrop .modal-card .ssd-section-divider,
+    .modal-backdrop .modal-card .ssd-detail-meta > div + div::before {
+      display: none !important;
+    }
+    .modal-backdrop .modal-card .ssd-detail-meta > div + div {
+      border-top: none !important;
+      padding-top: 8px !important;
     }
     .modal-backdrop .modal-card .ssd-detail-block-title {
-      color: #6ee7b7 !important;
-      display: block;
-      font-weight: 800;
-      font-size: 0.78rem;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      margin-bottom: 4px;
+      color: rgb(var(--pic-line-rgb, 11, 122, 117)) !important;
     }
-    .modal-backdrop .modal-card .ssd-detail-row,
-    .modal-backdrop .modal-card .ssd-detail-meta,
     .modal-backdrop .modal-card .draft-pre {
-      background: rgba(255, 255, 255, 0.07) !important;
-      border: 1px solid rgba(255, 255, 255, 0.14) !important;
-      border-radius: 14px !important;
-      padding: 12px 14px !important;
+      max-height: 44vh;
+      overflow-y: auto;
+      white-space: pre-wrap;
+      border: none !important;
+      padding: 14px 0 !important;
     }
-    .ssd-detail-sections { display: grid; gap: 10px; margin-top: 2px; }
-    .ssd-detail-list, .ssd-detail-steps { margin: 4px 0 0 18px; padding: 0; display: grid; gap: 4px; }
-    .ssd-detail-list { list-style: disc; }
-    .ssd-detail-steps { list-style: decimal; }
-    .back-to-top-btn { color: #f8fafc !important; filter: drop-shadow(0 2px 6px rgba(0,0,0,0.65)) !important; }
-
-    /* Footer sits cleanly on the blurred Bg.jpeg */
-    .liquid-forest-footer {
-      background: rgba(8, 16, 22, 0.50) !important;
-      backdrop-filter: var(--glass-ios-blur) !important;
-      -webkit-backdrop-filter: var(--glass-ios-blur) !important;
-      border-top: 1px solid var(--glass-ios-rim) !important;
+    .modal-backdrop .modal-card .res-badge,
+    .modal-backdrop .modal-card #mSchool {
+      background: rgba(255, 255, 255, 0.42) !important;
+      backdrop-filter: blur(6px) !important;
+      -webkit-backdrop-filter: blur(6px) !important;
+      color: rgb(var(--pic-line-rgb, 11, 122, 117)) !important;
+      box-shadow: none !important;
     }
-    .forest-canopy-far,
-    .forest-canopy-mid,
-    .forest-foreground-cutout,
-    .forest-rim-glint {
-      display: none !important;
+    .modal-backdrop .modal-card .btn-outline-uesd {
+      background: rgba(255, 255, 255, 0.36) !important;
+      backdrop-filter: blur(8px) !important;
+      -webkit-backdrop-filter: blur(8px) !important;
+      box-shadow: 0 4px 12px rgba(4, 32, 28, 0.08) !important;
+      color: var(--pic-ink) !important;
+    }
+    .modal-backdrop .modal-card .ssd-detail-portal-cta,
+    #detailModal .modal-card #mOfficialLink,
+    #detailModal .modal-card a[href*="official"],
+    #eventModal .modal-card #evActionLink {
+      background: linear-gradient(
+        135deg,
+        rgb(var(--pic-cta-a, var(--pic-dominant))) 0%,
+        rgb(var(--pic-cta-b, var(--pic-secondary))) 100%
+      ) !important;
+      color: var(--pic-cta-ink, #ffffff) !important;
+      box-shadow: 0 10px 24px rgba(var(--pic-cta-a, 18, 33, 36), 0.28) !important;
+      transition: background 240ms ease, color 240ms ease, box-shadow 240ms ease;
     }
     @media (min-width: 900px) {
       #detailModal.open.monarch-side-by-side,
@@ -445,11 +729,12 @@
   </script>
 </head>
 <body>
-  <!-- Full-page blurred Bg.jpeg background layer -->
-  <div class="page-bg-fixed" aria-hidden="true"></div>
-  <div class="page-bg-scrim" aria-hidden="true"></div>
-
+  <div class="glass-orb orb-green" aria-hidden="true"></div>
+  <div class="glass-orb orb-gold" aria-hidden="true"></div>
+  <div class="glass-orb orb-mint" aria-hidden="true"></div>
   <header class="hero">
+    <div class="hero-bg" id="heroBg"></div>
+    <div class="hero-gradient"></div>
     <nav class="navbar">
       <div class="nav-left-group">
         <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open navigation menu" aria-expanded="false" onclick="toggleMobileNav()">
@@ -490,8 +775,10 @@
         <button type="button" class="hero-search-btn" onclick="openSearchPopup()">Search</button>
       </div>
     </div>
+    <svg class="hero-treeline" viewBox="0 0 1440 90" preserveAspectRatio="none">
+      <path fill="#dff4f0" d="M0,90 L0,58 L35,34 L62,58 L95,22 L128,60 L170,38 L210,64 L265,26 L310,62 L370,42 L420,66 L485,20 L540,62 L610,40 L670,65 L740,28 L800,60 L875,35 L940,64 L1015,24 L1080,62 L1150,38 L1220,65 L1295,28 L1360,60 L1410,38 L1440,58 L1440,90 Z"></path>
+    </svg>
   </header>
-
   <div class="category-dock-wrap">
     <div class="category-dock">
       <button type="button" class="cat-tile" data-cat="ALL" onclick="revealCategory('ALL', this)">
@@ -521,7 +808,6 @@
       </button>
     </div>
   </div>
-
   <section class="section-wrap" id="opportunitiesSection">
     <div class="welcome-glass-banner" id="welcomeGlassBanner">
       <div class="welcome-glass-media" aria-hidden="true">
@@ -540,14 +826,13 @@
       <div class="disclosure-toolbar">
         <div>
           <strong id="gridHeading" style="font-family:'Outfit',sans-serif; font-size:1.1rem;">Verified Opportunities</strong>
-          <span id="resultsSummary" style="display:block; font-size:0.82rem;">Click Details on any card for deadlines, eligibility, and official portal links</span>
+          <span id="resultsSummary" style="display:block; font-size:0.82rem; color:var(--muted);">Click Details on any card for deadlines, eligibility, and official portal links</span>
         </div>
         <button type="button" class="hide-panel-btn" onclick="hideOpportunities()">Hide Opportunities ✕</button>
       </div>
       <div class="opp-grid" id="oppGrid"></div>
     </div>
   </section>
-
   <section class="section-wrap" id="hubExtrasSection">
     <div class="compact-hub-row">
       <div class="compact-hub-card">
@@ -571,13 +856,12 @@
         </div>
       </div>
     </div>
-
     <div class="disclosure-panel" id="eventsDisclosure" style="margin-top:24px;">
       <div class="resource-panel">
         <div class="disclosure-toolbar" style="margin-bottom:14px;">
           <div>
             <strong style="font-family:'Outfit',sans-serif; font-size:1.15rem;">Events — Speaker Clinics, Webinars &amp; Senior Stories</strong>
-            <span style="display:block; font-size:0.83rem;">Online sessions and scholar stories hosted for UESD SSD students and alumni</span>
+            <span style="display:block; font-size:0.83rem; color:var(--muted);">Online sessions and scholar stories hosted for UESD SSD students and alumni</span>
           </div>
           <button type="button" class="hide-panel-btn" onclick="toggleDisclosure('eventsDisclosure', false)">Hide Events ✕</button>
         </div>
@@ -589,13 +873,12 @@
         <div id="eventsGrid"></div>
       </div>
     </div>
-
     <div class="disclosure-panel" id="resourceDisclosure" style="margin-top:24px;">
       <div class="resource-panel">
         <div class="disclosure-toolbar" style="margin-bottom:14px;">
           <div>
             <strong style="font-family:'Outfit',sans-serif; font-size:1.15rem;">Resource Center, Guides, Templates &amp; Sample Drafts</strong>
-            <span style="display:block; font-size:0.83rem;">Click any guide tile or draft card below to read structured sections and copy directly</span>
+            <span style="display:block; font-size:0.83rem; color:var(--muted);">Click any guide tile or draft card below to read structured sections and copy directly</span>
           </div>
           <button type="button" class="hide-panel-btn" onclick="toggleDisclosure('resourceDisclosure', false)">Hide Resource Center ✕</button>
         </div>
@@ -611,13 +894,12 @@
             <li>Follow the provider's word limit, file format, naming convention, and submission method. Never invent grades, awards, research experience, publications, financial circumstances, or leadership roles.</li>
             <li>Ask referees for permission before sharing their contact details and give them sufficient time to prepare a recommendation.</li>
           </ul>
-          <small>
+          <small style="color:var(--muted);">
             <strong>Disclaimer:</strong> All drafted materials are educational templates and fictional examples prepared for SSD Opportunity Hub. They do not guarantee admission or scholarship selection. Always consult the official opportunity announcement and personalise every document truthfully.
           </small>
         </div>
       </div>
     </div>
-
     <div class="disclosure-panel" id="aboutDisclosure" style="margin-top:24px;">
       <div class="crafted-split">
         <div class="crafted-left">
@@ -660,8 +942,23 @@
       </div>
     </div>
   </section>
-
   <footer class="liquid-forest-footer">
+    <svg width="0" height="0" style="position:absolute;" aria-hidden="true">
+      <defs>
+        <clipPath id="ssdCanopyFarClip" clipPathUnits="objectBoundingBox">
+          <path d="M 0,0.42 L 0.04,0.22 L 0.08,0.36 L 0.13,0.16 L 0.18,0.34 L 0.24,0.12 L 0.30,0.32 L 0.37,0.14 L 0.44,0.30 L 0.51,0.10 L 0.58,0.28 L 0.65,0.14 L 0.72,0.32 L 0.79,0.12 L 0.86,0.30 L 0.93,0.15 L 1,0.34 L 1,1 L 0,1 Z" />
+        </clipPath>
+        <clipPath id="ssdCanopyMidClip" clipPathUnits="objectBoundingBox">
+          <path d="M 0,0.58 L 0.03,0.34 L 0.06,0.54 L 0.10,0.28 L 0.14,0.52 L 0.19,0.24 L 0.24,0.50 L 0.29,0.22 L 0.34,0.48 L 0.40,0.26 L 0.46,0.52 L 0.52,0.20 L 0.57,0.48 L 0.63,0.24 L 0.69,0.50 L 0.75,0.22 L 0.81,0.48 L 0.87,0.26 L 0.93,0.50 L 0.97,0.30 L 1,0.52 L 1,1 L 0,1 Z" />
+        </clipPath>
+        <clipPath id="ssdForestForegroundClip" clipPathUnits="objectBoundingBox">
+          <path d="M 0,0.54 L 0.05,0.50 L 0.08,0.62 L 0.13,0.64 L 0.16,0.82 L 0.20,0.84 L 0.23,0.56 L 0.25,0.46 L 0.27,0.34 L 0.29,0.12 L 0.31,0.34 L 0.33,0.48 L 0.35,0.74 L 0.38,0.72 L 0.40,0.44 L 0.42,0.28 L 0.44,0.46 L 0.46,0.76 L 0.54,0.74 L 0.61,0.76 L 0.64,0.42 L 0.66,0.24 L 0.68,0.44 L 0.70,0.72 L 0.74,0.74 L 0.77,0.38 L 0.79,0.20 L 0.81,0.40 L 0.84,0.68 L 0.88,0.62 L 0.91,0.34 L 0.93,0.24 L 0.95,0.42 L 0.98,0.64 L 1,0.60 L 1,1 L 0,1 Z" />
+        </clipPath>
+      </defs>
+    </svg>
+    <div class="forest-canopy-far" aria-hidden="true"></div>
+    <div class="forest-canopy-mid" aria-hidden="true"></div>
+    <div class="forest-foreground-cutout" aria-hidden="true"></div>
     <div class="footer-forest-stage">
       <div class="footer-direct-copy">
         <div class="footer-glass-heading"><span>SSD</span> Opportunity Hub</div>
@@ -675,15 +972,13 @@
       <div class="footer-bottom-copyright">© 2026 SSD Opportunity Hub</div>
     </div>
   </footer>
-
-  <!-- Modals -->
   <div class="modal-backdrop" id="eventModal" onclick="closeEventModal()">
     <div class="modal-card" style="max-width:680px;" onclick="event.stopPropagation()">
       <img id="evImg" src="./images/prof-amoah.jpg?v=3" alt="Event preview" onerror="this.onerror=null;this.src='./images/campus-uesd.jpeg';" />
       <div class="modal-inner">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px;">
           <span id="evType" class="res-badge">Event</span>
-          <button type="button" onclick="closeEventModal()" style="border:none; outline:none; background:rgba(255,255,255,0.22); width:32px; height:32px; border-radius:50%; cursor:pointer; font-weight:700; color:#ffffff;">✕</button>
+          <button type="button" onclick="closeEventModal()" style="border:none; outline:none; background:rgba(255,255,255,0.45); width:32px; height:32px; border-radius:50%; cursor:pointer; font-weight:700; color:#0b2224;">✕</button>
         </div>
         <h3 id="evTitle" style="font-family:'Outfit',sans-serif; font-size:1.3rem; margin-bottom:8px;"></h3>
         <p id="evSummary" style="font-size:0.92rem; line-height:1.6; margin-bottom:14px;"></p>
@@ -703,13 +998,12 @@
       </div>
     </div>
   </div>
-
   <div class="modal-backdrop" id="submitOpportunityModal" onclick="closeSubmitOpportunityModal()">
     <div class="modal-card" style="max-width:520px;" onclick="event.stopPropagation()">
       <div class="modal-inner">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px;">
           <span class="res-badge draft">SSD Contributor Portal</span>
-          <button type="button" onclick="closeSubmitOpportunityModal()" style="border:none; outline:none; background:rgba(255,255,255,0.22); width:32px; height:32px; border-radius:50%; cursor:pointer; font-weight:700; color:#ffffff;">✕</button>
+          <button type="button" onclick="closeSubmitOpportunityModal()" style="border:none; outline:none; background:rgba(255,255,255,0.45); width:32px; height:32px; border-radius:50%; cursor:pointer; font-weight:700; color:#0b2224;">✕</button>
         </div>
         <h3 style="font-family:'Outfit',sans-serif; font-size:1.35rem; margin-bottom:8px;">Submit an Opportunity</h3>
         <p style="font-size:0.92rem; line-height:1.6; margin-bottom:16px;">
@@ -717,7 +1011,7 @@
         </p>
         <div class="ssd-detail-row" style="margin-bottom:16px; word-break:break-all;">
           <strong>Contributor Form:</strong>
-          <a href="https://forms.gle/i3Zi9vHBMrDKo7V17" target="_blank" rel="noopener noreferrer" style="color:#6ee7b7; font-weight:700;">https://forms.gle/i3Zi9vHBMrDKo7V17</a>
+          <a href="https://forms.gle/i3Zi9vHBMrDKo7V17" target="_blank" rel="noopener noreferrer" style="color:var(--pic-accent); font-weight:700;">https://forms.gle/i3Zi9vHBMrDKo7V17</a>
         </div>
         <div style="display:flex; gap:10px;">
           <a href="https://forms.gle/i3Zi9vHBMrDKo7V17" target="_blank" rel="noopener noreferrer" style="flex:1; text-align:center; background:linear-gradient(135deg, #d97706, #b45309); color:#fff; padding:12px; border-radius:14px; text-decoration:none; font-weight:700;">Request Contributor Access ↗</a>
@@ -726,13 +1020,12 @@
       </div>
     </div>
   </div>
-
   <div class="modal-backdrop" id="categoryBriefingModal" onclick="closeCategoryBriefing()">
     <div class="modal-card" style="max-width:740px;" onclick="event.stopPropagation()">
       <div class="modal-inner">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px;">
           <span id="cbBadge" class="res-badge">SSD Category Spotlight</span>
-          <button type="button" onclick="closeCategoryBriefing()" style="border:none; outline:none; background:rgba(255,255,255,0.22); width:32px; height:32px; border-radius:50%; cursor:pointer; font-weight:700; color:#ffffff;">✕</button>
+          <button type="button" onclick="closeCategoryBriefing()" style="border:none; outline:none; background:rgba(255,255,255,0.45); width:32px; height:32px; border-radius:50%; cursor:pointer; font-weight:700; color:#0b2224;">✕</button>
         </div>
         <h3 id="cbTitle" style="font-family:'Outfit',sans-serif; font-size:1.35rem; margin-bottom:6px;"></h3>
         <p id="cbSubtitle" style="font-size:0.9rem; margin-bottom:16px;"></p>
@@ -752,20 +1045,19 @@
         </div>
         <div style="display:flex; flex-wrap:wrap; gap:10px;">
           <button type="button" id="cbBrowseBtn" class="btn-details" style="flex:1; padding:12px;">Browse All Cards in Directory →</button>
-          <button type="button" id="cbTemplateBtn" style="flex:1; background:rgba(254, 243, 199, 0.22); color:#fde68a; border:1px solid rgba(254,243,199,0.34); padding:12px; border-radius:12px; font-weight:700; font-size:0.82rem; cursor:pointer;">Open Matching Template</button>
+          <button type="button" id="cbTemplateBtn" style="flex:1; background:rgba(254, 243, 199, 0.55); color:#78350f; border:none; outline:none; padding:12px; border-radius:12px; font-weight:700; font-size:0.82rem; cursor:pointer;">Open Matching Template</button>
           <button type="button" id="cbMonarchBtn" class="btn-outline-uesd" style="flex:1; text-align:center;">Ask Monarch Advisor</button>
         </div>
       </div>
     </div>
   </div>
-
   <div class="modal-backdrop" id="detailModal" onclick="closeModal()">
     <div class="modal-card" onclick="event.stopPropagation()">
       <img id="mImg" src="./images/campus-uesd.jpeg" alt="Opportunity preview" onerror="this.onerror=null;this.src='./images/campus-uesd.jpeg';" />
       <div class="modal-inner">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
           <span id="mSchool" style="font-size:0.78rem; font-weight:800; padding:5px 13px; border-radius:999px;">SSD</span>
-          <button type="button" id="closeDetailModalBtn" onclick="closeModal()" style="border:none; outline:none; background:rgba(255,255,255,0.22); width:32px; height:32px; border-radius:50%; cursor:pointer; font-weight:700; color:#ffffff;">✕</button>
+          <button type="button" id="closeDetailModalBtn" onclick="closeModal()" style="border:none; outline:none; background:rgba(255,255,255,0.45); width:32px; height:32px; border-radius:50%; cursor:pointer; font-weight:700; color:#0b2224;">✕</button>
         </div>
         <h3 id="mTitle" style="font-family:'Outfit',sans-serif; font-size:1.3rem; margin-bottom:8px;"></h3>
         <p id="mDesc" style="font-size:0.92rem; line-height:1.58; margin-bottom:8px;"></p>
@@ -780,13 +1072,12 @@
       </div>
     </div>
   </div>
-
   <div class="modal-backdrop" id="resourceModal" onclick="closeResourceModal()">
     <div class="modal-card" onclick="event.stopPropagation()">
       <div class="modal-inner">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
           <span id="rBadge" class="res-badge">Guide</span>
-          <button type="button" onclick="closeResourceModal()" style="border:none; outline:none; background:rgba(255,255,255,0.22); width:32px; height:32px; border-radius:50%; cursor:pointer; font-weight:700; color:#ffffff;">✕</button>
+          <button type="button" onclick="closeResourceModal()" style="border:none; outline:none; background:rgba(255,255,255,0.45); width:32px; height:32px; border-radius:50%; cursor:pointer; font-weight:700; color:#0b2224;">✕</button>
         </div>
         <h3 id="rTitle" style="font-family:'Outfit',sans-serif; font-size:1.25rem; margin-bottom:6px;"></h3>
         <p id="rSummary" style="font-size:0.88rem;"></p>
@@ -798,7 +1089,6 @@
       </div>
     </div>
   </div>
-
   <div class="floating-chat-wrap">
     <div class="chat-panel" id="chatPanel">
       <div class="panel-top">
@@ -836,7 +1126,6 @@
       </svg>
     </button>
   </div>
-
   <script src="./scholarships.js?v=8"></script>
   <script src="./competitions.js?v=10"></script>
   <script src="./conferences.js?v=9"></script>
@@ -846,7 +1135,6 @@
   <script src="./search-popup.js?v=13"></script>
   <script src="./app.js?v=40"></script>
   <script src="./monarch.js?v=24"></script>
-
   <!-- Unified Dock Bar, 3-Column Fallback, Scroll-to-Top & Details Modal Controller -->
   <script>
   (function () {
@@ -855,17 +1143,23 @@
     let lockOppOpen = false;
     let lockResourceOpen = false;
     let lastDetailTriggerTs = 0;
-
     function getDataPools() {
       const s = typeof SCHOLARSHIP_ITEMS !== "undefined" && Array.isArray(SCHOLARSHIP_ITEMS)
-        ? SCHOLARSHIP_ITEMS : (Array.isArray(window.SCHOLARSHIP_ITEMS) ? window.SCHOLARSHIP_ITEMS : []);
+        ? SCHOLARSHIP_ITEMS
+        : (Array.isArray(window.SCHOLARSHIP_ITEMS) ? window.SCHOLARSHIP_ITEMS : []);
       let c = [];
-      if (typeof COMPETITION_ITEMS !== "undefined" && Array.isArray(COMPETITION_ITEMS)) c = COMPETITION_ITEMS;
-      else if (typeof COMPETITIONS_ITEMS !== "undefined" && Array.isArray(COMPETITIONS_ITEMS)) c = COMPETITIONS_ITEMS;
-      else if (Array.isArray(window.COMPETITION_ITEMS)) c = window.COMPETITION_ITEMS;
-      else if (Array.isArray(window.COMPETITIONS_ITEMS)) c = window.COMPETITIONS_ITEMS;
+      if (typeof COMPETITION_ITEMS !== "undefined" && Array.isArray(COMPETITION_ITEMS)) {
+        c = COMPETITION_ITEMS;
+      } else if (typeof COMPETITIONS_ITEMS !== "undefined" && Array.isArray(COMPETITIONS_ITEMS)) {
+        c = COMPETITIONS_ITEMS;
+      } else if (Array.isArray(window.COMPETITION_ITEMS)) {
+        c = window.COMPETITION_ITEMS;
+      } else if (Array.isArray(window.COMPETITIONS_ITEMS)) {
+        c = window.COMPETITIONS_ITEMS;
+      }
       const f = typeof CONFERENCE_ITEMS !== "undefined" && Array.isArray(CONFERENCE_ITEMS)
-        ? CONFERENCE_ITEMS : (Array.isArray(window.CONFERENCE_ITEMS) ? window.CONFERENCE_ITEMS : []);
+        ? CONFERENCE_ITEMS
+        : (Array.isArray(window.CONFERENCE_ITEMS) ? window.CONFERENCE_ITEMS : []);
       return [
         { items: s, label: "Scholarship" },
         { items: c, label: "Competitions" },
@@ -874,22 +1168,35 @@
     }
     function resolveItemImage(item) {
       if (!item || typeof item !== "object") return "./images/campus-uesd.jpeg";
-      for (const c of [item.image, item.img, item.photo, item.cover, item.banner, item.thumbnail]) {
+      const candidates = [item.image, item.img, item.photo, item.cover, item.banner, item.thumbnail];
+      for (const c of candidates) {
         if (typeof c === "string" && c.trim()) return c.trim();
       }
       return "./images/campus-uesd.jpeg";
     }
     function escapeHtml(str) {
-      return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
     }
     function stripUrls(str) {
-      return String(str || "").replace(/https?:\/\/\S+/gi, "").replace(/\bVisit the Official Webpage\s*:?\s*/gi, "").replace(/\s{2,}/g, " ").trim();
+      return String(str || "")
+        .replace(/https?:\/\/\S+/gi, "")
+        .replace(/\bVisit the Official Webpage\s*:?\s*/gi, "")
+        .replace(/\s{2,}/g, " ")
+        .trim();
     }
     function isSafeHttpUrl(raw) {
       const val = String(raw || "").trim();
       if (!val || val === "#") return false;
-      try { const p = new URL(val, window.location.origin); return p.protocol === "https:" || p.protocol === "http:"; }
-      catch (_) { return false; }
+      try {
+        const parsed = new URL(val, window.location.origin);
+        return parsed.protocol === "https:" || parsed.protocol === "http:";
+      } catch (_) {
+        return false;
+      }
     }
     function setOfficialLinkState(linkEl, rawUrl) {
       if (!linkEl) return;
@@ -912,20 +1219,41 @@
       return firstSentence.length > 190 ? firstSentence.slice(0, 187).trimEnd() + "..." : firstSentence;
     }
     function splitBulletItems(raw) {
-      return String(raw || "").replace(/\r\n?/g, "\n").split(/\n+/).map((s) => s.replace(/^\s*[-•*]\s*/, "").trim()).filter(Boolean);
+      return String(raw || "")
+        .replace(/\r\n?/g, "\n")
+        .split(/\n+/)
+        .map((s) => s.replace(/^\s*[-•*]\s*/, "").trim())
+        .filter(Boolean);
     }
     function splitNumberedSteps(raw) {
-      return String(raw || "").replace(/\r\n?/g, "\n").split(/\n+/).map((line) => line.replace(/^\d+\.\s*/, "").trim()).filter(Boolean);
+      return String(raw || "")
+        .replace(/\r\n?/g, "\n")
+        .split(/\n+/)
+        .map((line) => line.replace(/^\d+\.\s*/, "").trim())
+        .filter(Boolean);
     }
     function formatFieldList(val) {
-      return Array.isArray(val) ? val.filter(Boolean).join("\n") : (val ? String(val).trim() : "");
+      if (Array.isArray(val)) return val.filter(Boolean).join("\n");
+      return val ? String(val).trim() : "";
     }
     function parseStructuredNotes(notesText) {
       const text = String(notesText || "").replace(/\r\n?/g, "\n").trim();
       if (!text) return null;
-      const sections = { requirements: "", budget: "", budgetLabel: "Budget", howToApply: "", forMoreInfo: "" };
+      const lines = text.split("\n");
+      const sections = {
+        requirements: "",
+        budget: "",
+        budgetLabel: "Budget",
+        howToApply: "",
+        forMoreInfo: ""
+      };
       let currentKey = null;
-      const buckets = { requirements: [], budget: [], howToApply: [], forMoreInfo: [] };
+      const buckets = {
+        requirements: [],
+        budget: [],
+        howToApply: [],
+        forMoreInfo: []
+      };
       const headingMap = [
         { re: /^(?:requirements|eligibility(?:\s*&\s*requirements)?)\s*[:\-–—]?\s*(.*)$/i, key: "requirements" },
         { re: /^(?:prizes?\s*&\s*benefits)\s*[:\-–—]?\s*(.*)$/i, key: "budget", label: "Prizes & Benefits" },
@@ -933,21 +1261,21 @@
         { re: /^(?:how\s+to\s+apply|application\s+process|registration|submission(?:\s+steps)?)\s*[:\-–—]?\s*(.*)$/i, key: "howToApply" },
         { re: /^(?:for\s+more\s+information|official\s+information|official\s+portal)\s*[:\-–—]?\s*(.*)$/i, key: "forMoreInfo" }
       ];
-      for (const rawLine of text.split("\n")) {
+      for (const rawLine of lines) {
         const line = rawLine.trim();
         if (!line) continue;
-        let matched = false;
+        let matchedHeading = false;
         for (const h of headingMap) {
           const m = line.match(h.re);
           if (m) {
             currentKey = h.key;
             if (h.label) sections.budgetLabel = h.label;
             if (m[1] && m[1].trim()) buckets[currentKey].push(m[1].trim());
-            matched = true;
+            matchedHeading = true;
             break;
           }
         }
-        if (matched) continue;
+        if (matchedHeading) continue;
         if (!currentKey) currentKey = "requirements";
         buckets[currentKey].push(line);
       }
@@ -955,7 +1283,9 @@
       sections.budget = buckets.budget.join("\n").trim();
       sections.howToApply = buckets.howToApply.join("\n").trim();
       sections.forMoreInfo = buckets.forMoreInfo.join("\n").trim();
-      return (sections.requirements || sections.budget || sections.howToApply || sections.forMoreInfo) ? sections : null;
+      const hasAny =
+        sections.requirements || sections.budget || sections.howToApply || sections.forMoreInfo;
+      return hasAny ? sections : null;
     }
     function renderStructuredNotesHtml(item, category) {
       const rawNotes = formatFieldList(item.notes || item.tips || item.eligibility || item.requirements);
@@ -963,19 +1293,59 @@
       const blocks = [];
       if (!parsed) {
         const bullets = splitBulletItems(rawNotes);
-        if (bullets.length) blocks.push(`<div class="ssd-detail-note-group"><span class="ssd-detail-block-title">Requirements</span><ul class="ssd-detail-list">${bullets.map((b) => `<li>${escapeHtml(b)}</li>`).join("")}</ul></div>`);
-        blocks.push(`<div class="ssd-detail-note-group"><span class="ssd-detail-block-title">For More Information</span><div>Use the Visit Official Portal button below for full guidelines and application forms.</div></div>`);
+        if (bullets.length) {
+          blocks.push(`<div class="ssd-detail-note-group">
+            <span class="ssd-detail-block-title">Requirements</span>
+            <ul class="ssd-detail-list">${bullets.map((b) => `<li>${escapeHtml(b)}</li>`).join("")}</ul>
+          </div>`);
+        }
+        blocks.push(`<div class="ssd-detail-note-group">
+          <span class="ssd-detail-block-title">For More Information</span>
+          <div>Use the Visit Official Portal button below for full guidelines and application forms.</div>
+        </div>`);
         return blocks.join("");
       }
-      if (parsed.requirements) blocks.push(`<div class="ssd-detail-note-group"><span class="ssd-detail-block-title">Requirements</span><ul class="ssd-detail-list">${splitBulletItems(parsed.requirements).map((b) => `<li>${escapeHtml(b)}</li>`).join("")}</ul></div>`);
-      if (parsed.budget) {
-        const label = category === "Competitions" && parsed.budgetLabel === "Budget" && (item.prizes || item.prize) ? "Prizes & Benefits" : parsed.budgetLabel;
-        if (/(?:^|\n)\s*[-•*]\s+/m.test(parsed.budget)) blocks.push(`<div class="ssd-detail-note-group"><span class="ssd-detail-block-title">${escapeHtml(label)}</span><ul class="ssd-detail-list">${splitBulletItems(parsed.budget).map((b) => `<li>${escapeHtml(b)}</li>`).join("")}</ul></div>`);
-        else blocks.push(`<div class="ssd-detail-note-group"><span class="ssd-detail-block-title">${escapeHtml(label)}</span>${parsed.budget.split(/\n+/).map((p) => p.trim()).filter(Boolean).map((p) => `<p style="margin:4px 0 0;">${escapeHtml(p)}</p>`).join("")}</div>`);
+      if (parsed.requirements) {
+        const reqItems = splitBulletItems(parsed.requirements);
+        blocks.push(`<div class="ssd-detail-note-group">
+          <span class="ssd-detail-block-title">Requirements</span>
+          <ul class="ssd-detail-list">${reqItems.map((b) => `<li>${escapeHtml(b)}</li>`).join("")}</ul>
+        </div>`);
       }
-      if (parsed.howToApply) blocks.push(`<div class="ssd-detail-note-group"><span class="ssd-detail-block-title">How to Apply</span><ol class="ssd-detail-steps">${splitNumberedSteps(parsed.howToApply).map((s) => `<li>${escapeHtml(s)}</li>`).join("")}</ol></div>`);
-      const infoText = parsed.forMoreInfo ? stripUrls(parsed.forMoreInfo) || "Use the Visit Official Portal button below for full guidelines and application forms." : "Use the Visit Official Portal button below for full guidelines and application forms.";
-      blocks.push(`<div class="ssd-detail-note-group"><span class="ssd-detail-block-title">For More Information</span><div>${escapeHtml(infoText)}</div></div>`);
+      if (parsed.budget) {
+        const label =
+          category === "Competitions" && parsed.budgetLabel === "Budget" && (item.prizes || item.prize)
+            ? "Prizes & Benefits"
+            : parsed.budgetLabel;
+        const hasExplicitBullets = /(?:^|\n)\s*[-•*]\s+/m.test(parsed.budget);
+        if (hasExplicitBullets) {
+          const budgetItems = splitBulletItems(parsed.budget);
+          blocks.push(`<div class="ssd-detail-note-group">
+            <span class="ssd-detail-block-title">${escapeHtml(label)}</span>
+            <ul class="ssd-detail-list">${budgetItems.map((b) => `<li>${escapeHtml(b)}</li>`).join("")}</ul>
+          </div>`);
+        } else {
+          const paras = parsed.budget.split(/\n+/).map((p) => p.trim()).filter(Boolean);
+          blocks.push(`<div class="ssd-detail-note-group">
+            <span class="ssd-detail-block-title">${escapeHtml(label)}</span>
+            ${paras.map((p) => `<p style="margin:4px 0 0;">${escapeHtml(p)}</p>`).join("")}
+          </div>`);
+        }
+      }
+      if (parsed.howToApply) {
+        const steps = splitNumberedSteps(parsed.howToApply);
+        blocks.push(`<div class="ssd-detail-note-group">
+          <span class="ssd-detail-block-title">How to Apply</span>
+          <ol class="ssd-detail-steps">${steps.map((s) => `<li>${escapeHtml(s)}</li>`).join("")}</ol>
+        </div>`);
+      }
+      const infoText = parsed.forMoreInfo
+        ? stripUrls(parsed.forMoreInfo) || "Use the Visit Official Portal button below for full guidelines and application forms."
+        : "Use the Visit Official Portal button below for full guidelines and application forms.";
+      blocks.push(`<div class="ssd-detail-note-group">
+        <span class="ssd-detail-block-title">For More Information</span>
+        <div>${escapeHtml(infoText)}</div>
+      </div>`);
       return blocks.join("");
     }
     function hideStrayDockIndicators() {
@@ -985,6 +1355,8 @@
         el.classList.add("ssd-dock-indicator", "ssd-hidden");
         el.style.setProperty("opacity", "0", "important");
         el.style.setProperty("width", "0", "important");
+        el.style.setProperty("background", "transparent", "important");
+        el.style.setProperty("box-shadow", "none", "important");
         el.style.setProperty("pointer-events", "none", "important");
       });
     }
@@ -992,6 +1364,21 @@
       document.querySelectorAll(".category-dock .cat-tile").forEach((tile) => {
         tile.classList.remove("active", "is-active", "selected", "current");
         tile.classList.add("ssd-cleared");
+        tile.removeAttribute("aria-pressed");
+        tile.removeAttribute("aria-selected");
+        tile.removeAttribute("aria-current");
+        tile.removeAttribute("data-active");
+        tile.removeAttribute("data-selected");
+        tile.style.removeProperty("background");
+        tile.style.removeProperty("background-color");
+        tile.style.removeProperty("background-image");
+        tile.style.removeProperty("box-shadow");
+        tile.style.removeProperty("border-color");
+        tile.style.removeProperty("outline");
+        tile.style.removeProperty("transform");
+        if (document.activeElement === tile) {
+          tile.blur();
+        }
       });
       hideStrayDockIndicators();
     }
@@ -1000,16 +1387,23 @@
       requestAnimationFrame(clearDockActiveState);
       setTimeout(clearDockActiveState, 40);
       setTimeout(clearDockActiveState, 160);
+      setTimeout(clearDockActiveState, 320);
     }
     function isPanelVisible(panel) {
-      if (!panel || panel.classList.contains("is-closed")) return false;
-      const s = getComputedStyle(panel);
-      return s.display !== "none" && s.visibility !== "hidden" && Number(s.opacity || 1) > 0;
+      if (!panel) return false;
+      if (panel.classList.contains("is-closed")) return false;
+      const style = getComputedStyle(panel);
+      return style.display !== "none" && style.visibility !== "hidden" && Number(style.opacity || 1) > 0;
+    }
+    function hasAnyOpenDisclosurePanel() {
+      const ids = ["opportunitiesDisclosure", "eventsDisclosure", "resourceDisclosure", "aboutDisclosure"];
+      return ids.some((id) => isPanelVisible(document.getElementById(id)));
     }
     function scrollToTopIfNoPanelsOpen() {
       requestAnimationFrame(() => {
-        const ids = ["opportunitiesDisclosure", "eventsDisclosure", "resourceDisclosure", "aboutDisclosure"];
-        if (!ids.some((id) => isPanelVisible(document.getElementById(id)))) window.scrollTo({ top: 0, behavior: "smooth" });
+        if (!hasAnyOpenDisclosurePanel()) {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
       });
     }
     function applyPanelOpenState(panel, isOpen) {
@@ -1020,117 +1414,291 @@
         panel.style.setProperty("display", "block", "important");
         panel.style.setProperty("opacity", "1", "important");
         panel.style.setProperty("visibility", "visible", "important");
+        panel.style.setProperty("max-height", "none", "important");
       } else {
         panel.classList.remove("is-open", "open", "revealed");
         panel.classList.add("is-closed");
         panel.style.setProperty("display", "none", "important");
       }
     }
-    function openOpportunitiesPanel() { lockOppOpen = true; applyPanelOpenState(document.getElementById("opportunitiesDisclosure"), true); }
-    function closeOpportunitiesPanel() { lockOppOpen = false; applyPanelOpenState(document.getElementById("opportunitiesDisclosure"), false); sweepDockClear(); scrollToTopIfNoPanelsOpen(); }
-    function openResourcePanel() { lockResourceOpen = true; applyPanelOpenState(document.getElementById("resourceDisclosure"), true); }
+    function openOpportunitiesPanel() {
+      lockOppOpen = true;
+      applyPanelOpenState(document.getElementById("opportunitiesDisclosure"), true);
+    }
+    function closeOpportunitiesPanel() {
+      lockOppOpen = false;
+      applyPanelOpenState(document.getElementById("opportunitiesDisclosure"), false);
+      sweepDockClear();
+      scrollToTopIfNoPanelsOpen();
+    }
+    function openResourcePanel() {
+      lockResourceOpen = true;
+      applyPanelOpenState(document.getElementById("resourceDisclosure"), true);
+    }
+    function closeResourcePanel() {
+      lockResourceOpen = false;
+      applyPanelOpenState(document.getElementById("resourceDisclosure"), false);
+      sweepDockClear();
+      scrollToTopIfNoPanelsOpen();
+    }
     function getItemsForCategory(cat) {
-      const p = getDataPools();
-      if (cat === "Scholarship") return p[0].items;
-      if (cat === "Competitions") return p[1].items;
-      if (cat === "Conferences and Workshops") return p[2].items;
-      return p[0].items.concat(p[1].items, p[2].items);
+      const pools = getDataPools();
+      if (cat === "Scholarship") return pools[0].items;
+      if (cat === "Competitions") return pools[1].items;
+      if (cat === "Conferences and Workshops") return pools[2].items;
+      return pools[0].items.concat(pools[1].items, pools[2].items);
     }
     function isEmptyStateGrid(grid) {
       if (!grid || grid.children.length === 0) return true;
-      const t = (grid.textContent || "").toLowerCase();
-      return t.includes("no matching calls found") || t.includes("verify your data scripts") || t.includes("no opportunities matched");
+      const visibleChildren = Array.from(grid.children).filter(
+        (el) => getComputedStyle(el).display !== "none"
+      );
+      if (visibleChildren.length === 0) return true;
+      const text = (grid.textContent || "").toLowerCase();
+      return (
+        text.includes("no matching calls found") ||
+        text.includes("verify your data scripts") ||
+        text.includes("no opportunities matched")
+      );
     }
     function normalizeTitleKey(str) {
-      return String(str || "").replace(/…|\.{3,}/g, " ").replace(/\b(opportunity|scholarship|competition|conference|workshop|ssd)\b/gi, " ").replace(/[^a-z0-9]+/gi, " ").trim().toLowerCase().replace(/\s+/g, " ");
+      return String(str || "")
+        .replace(/…|\.{3,}/g, " ")
+        .replace(/\b(opportunity|scholarship|competition|conference|workshop|ssd)\b/gi, " ")
+        .replace(/[^a-z0-9]+/gi, " ")
+        .trim()
+        .toLowerCase()
+        .replace(/\s+/g, " ");
     }
     function findOpportunityByKey(keyOrTitle) {
       if (keyOrTitle === null || keyOrTitle === undefined || keyOrTitle === "") return null;
       const pools = getDataPools();
-      if (typeof keyOrTitle === "object" && (keyOrTitle.title || keyOrTitle.name)) return { item: keyOrTitle, category: keyOrTitle.category || "Opportunity" };
+      if (typeof keyOrTitle === "object") {
+        if (keyOrTitle.title || keyOrTitle.name) {
+          return { item: keyOrTitle, category: keyOrTitle.category || "Opportunity" };
+        }
+        return null;
+      }
       const rawStr = String(keyOrTitle).trim();
       const exactNeedle = rawStr.toLowerCase().replace(/\s+/g, " ");
       const normNeedle = normalizeTitleKey(rawStr);
       for (const pool of pools) {
-        const exact = (pool.items || []).find((item) => item && [item.id, item.slug, item.title, item.name].filter(Boolean).map((v) => String(v).trim().toLowerCase().replace(/\s+/g, " ")).includes(exactNeedle));
+        if (!Array.isArray(pool.items)) continue;
+        const exact = pool.items.find((item) => {
+          if (!item || typeof item !== "object") return false;
+          const candidates = [item.id, item.slug, item.title, item.name]
+            .filter((v) => v !== undefined && v !== null)
+            .map((v) => String(v).trim().toLowerCase().replace(/\s+/g, " "));
+          return candidates.includes(exactNeedle);
+        });
         if (exact) return { item: exact, category: pool.label };
       }
       if (normNeedle.length >= 4) {
-        const tokens = normNeedle.split(" ").filter((t) => t.length > 2);
-        let best = null, bestScore = 0;
+        const needleTokens = normNeedle.split(" ").filter((t) => t.length > 2);
+        let best = null;
+        let bestScore = 0;
         for (const pool of pools) {
-          for (const item of (pool.items || [])) {
-            const tn = normalizeTitleKey(item && (item.title || item.name));
-            if (!tn) continue;
-            let score = tn.startsWith(normNeedle) || normNeedle.startsWith(tn) ? 100 : (tn.includes(normNeedle) || normNeedle.includes(tn) ? 80 : (tokens.length ? (tokens.filter((tok) => tn.includes(tok)).length / tokens.length) * 60 : 0));
-            if (score > bestScore) { bestScore = score; best = { item, category: pool.label }; }
+          if (!Array.isArray(pool.items)) continue;
+          for (const item of pool.items) {
+            const titleNorm = normalizeTitleKey(item && (item.title || item.name));
+            if (!titleNorm) continue;
+            let score = 0;
+            if (titleNorm.startsWith(normNeedle) || normNeedle.startsWith(titleNorm)) {
+              score = 100;
+            } else if (titleNorm.includes(normNeedle) || normNeedle.includes(titleNorm)) {
+              score = 80;
+            } else if (needleTokens.length) {
+              const hits = needleTokens.filter((tok) => titleNorm.includes(tok)).length;
+              score = (hits / needleTokens.length) * 60;
+            }
+            if (score > bestScore) {
+              bestScore = score;
+              best = { item, category: pool.label };
+            }
           }
         }
         if (best && bestScore >= 45) return best;
       }
       if (/^\d+$/.test(rawStr)) {
-        const all = []; pools.forEach((p) => p.items.forEach((it) => all.push({ item: it, category: p.label })));
-        if (all[Number(rawStr)]) return all[Number(rawStr)];
+        const idx = Number(rawStr);
+        const all = [];
+        pools.forEach((p) => p.items.forEach((it) => all.push({ item: it, category: p.label })));
+        if (all[idx]) return all[idx];
       }
       return null;
     }
+    function extractRowKey(rowEl) {
+      if (!rowEl) return "";
+      const directAttr =
+        rowEl.getAttribute("data-opp-title") ||
+        rowEl.getAttribute("data-opp-id") ||
+        rowEl.getAttribute("data-id") ||
+        rowEl.getAttribute("data-slug") ||
+        rowEl.getAttribute("data-title");
+      if (directAttr && directAttr.trim()) return directAttr.trim();
+      const onclickAttr = rowEl.getAttribute("onclick") || "";
+      const onclickMatch = onclickAttr.match(/openDetailModal\s*\(\s*(['"`])(.*?)\1|\bopenDetailModal\s*\(\s*(\d+)\s*\)/);
+      if (onclickMatch && (onclickMatch[2] || onclickMatch[3])) {
+        return (onclickMatch[2] || onclickMatch[3]).trim();
+      }
+      const heading = rowEl.querySelector("h1, h2, h3, h4, strong, .title, [class*='title']");
+      if (heading && heading.textContent.trim()) {
+        return heading.textContent.replace(/\s+/g, " ").trim();
+      }
+      const clone = rowEl.cloneNode(true);
+      clone.querySelectorAll(".deadline, [class*='deadline'], [class*='date'], .badge, [class*='badge'], button, svg").forEach((n) => n.remove());
+      return (clone.textContent || "").replace(/\s+/g, " ").trim();
+    }
     function clearModalInlineLocks(modal) {
       if (!modal) return;
-      ["display", "opacity", "visibility", "pointer-events", "z-index"].forEach((k) => modal.style.removeProperty(k));
+      modal.style.removeProperty("display");
+      modal.style.removeProperty("opacity");
+      modal.style.removeProperty("visibility");
+      modal.style.removeProperty("pointer-events");
+      modal.style.removeProperty("z-index");
     }
     function closeBriefingModalSoft() {
-      const m = document.getElementById("categoryBriefingModal");
-      if (m) { m.classList.remove("open"); clearModalInlineLocks(m); m.style.setProperty("display", "none", "important"); }
+      const cbModal = document.getElementById("categoryBriefingModal");
+      if (!cbModal) return;
+      cbModal.classList.remove("open");
+      clearModalInlineLocks(cbModal);
+      cbModal.style.setProperty("display", "none", "important");
     }
     function closeSearchPopupsSoft() {
-      document.querySelectorAll(".search-results-dropdown, .search-popup, .hero-search-results, #searchPopup, #searchResults, #searchDropdown").forEach((p) => {
+      const popups = document.querySelectorAll(
+        ".search-results-dropdown, .search-popup, .hero-search-results, #searchPopup, #searchResults, #searchDropdown, [id*='searchPopup'], [id*='searchResults'], [class*='search-dropdown'], [class*='search-popup']"
+      );
+      popups.forEach((p) => {
         p.classList.remove("open", "active", "show", "visible");
         p.style.setProperty("display", "none", "important");
       });
+    }
+    function buildStructuredNotes(item, category) {
+      if (category === "Scholarship" || category === "Competitions") {
+        const rows = [];
+        const fundingInfo = formatFieldList(item.funding || item.badge || item.award || item.benefits);
+        const notesHtml = renderStructuredNotesHtml(item, category);
+        if (fundingInfo) {
+          rows.push(`<div class="ssd-detail-row"><strong>Funding, Prizes &amp; Benefits</strong><span>${escapeHtml(fundingInfo)}</span></div>`);
+        }
+        if (notesHtml) {
+          rows.push(`<div class="ssd-detail-row">${notesHtml}</div>`);
+        }
+        if (rows.length) {
+          return `<div class="ssd-detail-sections">${rows.join("")}</div>`;
+        }
+      }
+      const rows = [];
+      const organizer = formatFieldList(item.organizer || item.host || item.provider || item.institution);
+      const formatInfo = formatFieldList(item.format || item.mode || item.location || item.venue);
+      const fundingInfo = formatFieldList(item.funding || item.prize || item.prizes || item.award || item.benefits || item.coverage);
+      const tracksInfo = formatFieldList(item.tracks || item.themes || item.topics || item.focusAreas || item.eligibleDegrees);
+      const eligibilityInfo = formatFieldList(item.eligibility || item.requirements || item.whoCanApply || item.criteria);
+      const notesInfo = formatFieldList(item.notes || item.tips || item.deadlineNotes || item.applicationNotes);
+      if (organizer) rows.push(`<div class="ssd-detail-row"><strong>Organizer / Host</strong><span>${escapeHtml(organizer)}</span></div>`);
+      if (formatInfo) rows.push(`<div class="ssd-detail-row"><strong>Format &amp; Setting</strong><span>${escapeHtml(formatInfo)}</span></div>`);
+      if (fundingInfo) rows.push(`<div class="ssd-detail-row"><strong>Funding, Prizes &amp; Benefits</strong><span>${escapeHtml(fundingInfo)}</span></div>`);
+      if (tracksInfo) rows.push(`<div class="ssd-detail-row"><strong>Focus Areas &amp; Tracks</strong><span>${escapeHtml(tracksInfo)}</span></div>`);
+      if (eligibilityInfo) rows.push(`<div class="ssd-detail-row"><strong>Eligibility &amp; Requirements</strong><span>${escapeHtml(eligibilityInfo)}</span></div>`);
+      if (notesInfo) rows.push(`<div class="ssd-detail-row"><strong>Important Notes</strong><span>${escapeHtml(stripUrls(notesInfo))}</span></div>`);
+      if (!rows.length) {
+        const fallbackText =
+          category === "Competitions"
+            ? "Open to student and early-career innovators aligned with sustainability tracks. Review team size, pitch/proposal deliverables, and judging rubrics on the official portal before submitting."
+            : "Open to students, researchers, and practitioners in sustainability fields. Confirm registration tiers, travel/fellowship support, and abstract or session deadlines on the official portal.";
+        rows.push(`<div class="ssd-detail-row"><strong>Overview &amp; Next Steps</strong><span>${escapeHtml(fallbackText)}</span></div>`);
+      }
+      return `<div class="ssd-detail-sections">${rows.join("")}</div>`;
     }
     function forceShowModal(modal) {
       if (!modal) return;
       clearModalInlineLocks(modal);
       modal.classList.add("open");
+      modal.removeAttribute("hidden");
       modal.style.setProperty("display", "flex", "important");
       modal.style.setProperty("opacity", "1", "important");
       modal.style.setProperty("visibility", "visible", "important");
       modal.style.setProperty("pointer-events", "auto", "important");
       modal.style.setProperty("z-index", "12500", "important");
       const card = modal.querySelector(".modal-card");
-      if (card) card.scrollTop = 0;
-    }
-    function buildStructuredNotes(item, category) {
-      const rows = [];
-      const fundingInfo = formatFieldList(item.funding || item.badge || item.award || item.benefits);
-      if (fundingInfo) rows.push(`<div class="ssd-detail-row"><strong>Funding, Prizes &amp; Benefits</strong><span>${escapeHtml(fundingInfo)}</span></div>`);
-      const notesHtml = renderStructuredNotesHtml(item, category);
-      if (notesHtml) rows.push(`<div class="ssd-detail-row">${notesHtml}</div>`);
-      return `<div class="ssd-detail-sections">${rows.join("")}</div>`;
+      if (card) {
+        card.scrollTop = 0;
+        card.style.setProperty("opacity", "1", "important");
+        card.style.setProperty("visibility", "visible", "important");
+      }
     }
     function populateAndShowDetailModal(entry) {
       const modal = document.getElementById("detailModal");
       if (!modal || !entry || !entry.item) return false;
       const now = Date.now();
-      if (now - lastDetailTriggerTs < 120 && modal.classList.contains("open")) return true;
+      if (now - lastDetailTriggerTs < 120 && modal.classList.contains("open")) {
+        return true;
+      }
       lastDetailTriggerTs = now;
       const item = entry.item;
-      const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
-      setTxt("mTitle", item.title || item.name || "Opportunity Details");
-      setTxt("mDesc", item.description || item.summary || item.overview || item.shortDescription || "");
-      setTxt("mSchool", item.funding || item.badge || item.award || entry.category || "SSD");
-      setTxt("mCountry", item.country || item.region || item.location || "Global");
-      setTxt("mDeadline", item.deadline || item.dates || "Check official portal");
+      const titleEl = document.getElementById("mTitle");
+      const descEl = document.getElementById("mDesc");
+      const schoolEl = document.getElementById("mSchool");
+      const countryEl = document.getElementById("mCountry");
+      const deadlineEl = document.getElementById("mDeadline");
       const notesEl = document.getElementById("mNotes");
-      if (notesEl) notesEl.innerHTML = buildStructuredNotes(item, entry.category);
       const imgEl = document.getElementById("mImg");
+      const linkEl = document.getElementById("mOfficialLink");
+      if (titleEl) titleEl.textContent = item.title || item.name || "Opportunity Details";
+      if (descEl) descEl.textContent = item.description || item.summary || item.overview || item.shortDescription || "";
+      if (schoolEl) schoolEl.textContent = item.funding || item.badge || item.award || entry.category || "SSD";
+      if (countryEl) countryEl.textContent = item.country || item.region || item.location || "Global";
+      if (deadlineEl) deadlineEl.textContent = item.deadline || item.dates || "Check official portal";
+      if (notesEl) notesEl.innerHTML = buildStructuredNotes(item, entry.category);
       if (imgEl) {
-        imgEl.onerror = function () { imgEl.onerror = null; imgEl.src = "./images/campus-uesd.jpeg"; };
-        imgEl.src = resolveItemImage(item);
+        const nextSrc = resolveItemImage(item);
+        imgEl.removeAttribute("crossorigin");
+        imgEl.onerror = function () {
+          imgEl.onerror = null;
+          imgEl.src = "./images/campus-uesd.jpeg";
+          if (typeof window.__ssdSyncModalPalette === "function") {
+            window.__ssdSyncModalPalette(modal.querySelector(".modal-card"));
+          }
+        };
+        imgEl.src = nextSrc;
       }
-      setOfficialLinkState(document.getElementById("mOfficialLink"), item.officialLink || item.url || item.link);
-      closeBriefingModalSoft(); closeSearchPopupsSoft(); forceShowModal(modal);
+      const url = item.officialLink || item.url || item.link;
+      setOfficialLinkState(linkEl, url);
+      closeBriefingModalSoft();
+      closeSearchPopupsSoft();
+      forceShowModal(modal);
+      if (typeof window.__ssdSyncModalPalette === "function") {
+        window.__ssdSyncModalPalette(modal.querySelector(".modal-card"));
+      }
       return true;
+    }
+    function populateBriefingFallback(cat) {
+      const cbModal = document.getElementById("categoryBriefingModal");
+      if (!cbModal) return;
+      const titleEl = document.getElementById("cbTitle");
+      const subEl = document.getElementById("cbSubtitle");
+      const badgeEl = document.getElementById("cbBadge");
+      const listEl = document.getElementById("cbDeadlineList");
+      if (titleEl && !titleEl.textContent.trim()) {
+        titleEl.textContent = cat === "Scholarship" ? "Scholarships Spotlight" : cat === "Competitions" ? "Competitions Spotlight" : "Conferences & Workshops Spotlight";
+      }
+      if (subEl && !subEl.textContent.trim()) {
+        subEl.textContent = "Verified opportunities aligned with UESD School of Sustainable Development tracks.";
+      }
+      if (badgeEl && !badgeEl.textContent.trim()) {
+        badgeEl.textContent = cat || "SSD Category Spotlight";
+      }
+      if (listEl && listEl.children.length === 0) {
+        const items = getItemsForCategory(cat).slice(0, 5);
+        listEl.innerHTML = items.map((it) => {
+          const t = it.title || it.name || "Opportunity";
+          const dl = it.deadline || "Check official portal";
+          return `<button type="button" data-opp-title="${escapeHtml(t)}" style="text-align:left; width:100%; background:transparent; border:none; outline:none; padding:10px 4px; display:flex; justify-content:space-between; gap:10px;">
+            <strong style="color:var(--pic-ink); font-size:0.86rem;">${escapeHtml(t)}</strong>
+            <span style="color:var(--pic-accent); font-size:0.78rem; white-space:nowrap;">${escapeHtml(dl)}</span>
+          </button>`;
+        }).join("");
+      }
     }
     function forceCloseDetailModal() {
       const modal = document.getElementById("detailModal");
@@ -1138,90 +1706,383 @@
       modal.classList.remove("open", "monarch-side-by-side");
       clearModalInlineLocks(modal);
       modal.style.setProperty("display", "none", "important");
+      if (document.activeElement instanceof HTMLElement && modal.contains(document.activeElement)) {
+        document.activeElement.blur();
+      }
     }
     const origCloseModal = window.closeModal;
-    window.closeModal = function () { if (typeof origCloseModal === "function") try { origCloseModal.apply(this, arguments); } catch (_) {} forceCloseDetailModal(); };
+    window.closeModal = function () {
+      if (typeof origCloseModal === "function") {
+        try { origCloseModal.apply(this, arguments); } catch (_) {}
+      }
+      forceCloseDetailModal();
+    };
+    const origCloseCategoryBriefing = window.closeCategoryBriefing;
+    window.closeCategoryBriefing = function () {
+      if (typeof origCloseCategoryBriefing === "function") {
+        try { origCloseCategoryBriefing.apply(this, arguments); } catch (_) {}
+      }
+      closeBriefingModalSoft();
+    };
+    const origOpenCategoryBriefing = window.openCategoryBriefing;
+    window.openCategoryBriefing = function (cat) {
+      const cbModal = document.getElementById("categoryBriefingModal");
+      clearModalInlineLocks(cbModal);
+      if (typeof origOpenCategoryBriefing === "function") {
+        try { origOpenCategoryBriefing.apply(this, arguments); } catch (err) {
+          console.warn("[SSD] origOpenCategoryBriefing error:", err);
+        }
+      }
+      populateBriefingFallback(cat);
+      if (cbModal) {
+        forceShowModal(cbModal);
+      }
+    };
     const origHideOpportunities = window.hideOpportunities;
-    window.hideOpportunities = function () { if (typeof origHideOpportunities === "function") try { origHideOpportunities.apply(this, arguments); } catch (_) {} closeOpportunitiesPanel(); };
+    window.hideOpportunities = function () {
+      if (typeof origHideOpportunities === "function") {
+        try { origHideOpportunities.apply(this, arguments); } catch (_) {}
+      }
+      closeOpportunitiesPanel();
+    };
     const origCollapseAllSections = window.collapseAllSections;
     window.collapseAllSections = function () {
-      lockOppOpen = false; lockResourceOpen = false;
+      lockOppOpen = false;
+      lockResourceOpen = false;
       applyPanelOpenState(document.getElementById("opportunitiesDisclosure"), false);
       applyPanelOpenState(document.getElementById("resourceDisclosure"), false);
-      if (typeof origCollapseAllSections === "function") try { origCollapseAllSections.apply(this, arguments); } catch (_) {}
-      sweepDockClear(); scrollToTopIfNoPanelsOpen();
+      if (typeof origCollapseAllSections === "function") {
+        try { origCollapseAllSections.apply(this, arguments); } catch (_) {}
+      }
+      sweepDockClear();
+      scrollToTopIfNoPanelsOpen();
     };
     const origToggleDisclosure = window.toggleDisclosure;
     window.toggleDisclosure = function (id, forceState, el) {
       const panel = document.getElementById(id);
-      const nextOpen = typeof forceState === "boolean" ? forceState : !(panel && getComputedStyle(panel).display !== "none");
-      if (id === "resourceDisclosure") lockResourceOpen = nextOpen;
-      else if (id === "opportunitiesDisclosure") lockOppOpen = nextOpen;
-      if (typeof origToggleDisclosure === "function") try { origToggleDisclosure.apply(this, arguments); } catch (_) {}
+      const currentlyOpen = panel ? getComputedStyle(panel).display !== "none" : false;
+      const nextOpen = typeof forceState === "boolean" ? forceState : !currentlyOpen;
+      if (id === "resourceDisclosure") {
+        lockResourceOpen = nextOpen;
+      } else if (id === "opportunitiesDisclosure") {
+        lockOppOpen = nextOpen;
+      }
+      if (typeof origToggleDisclosure === "function") {
+        try { origToggleDisclosure.apply(this, arguments); } catch (_) {}
+      }
       applyPanelOpenState(panel, nextOpen);
-      if (!nextOpen) { sweepDockClear(); scrollToTopIfNoPanelsOpen(); }
+      if (!nextOpen) {
+        sweepDockClear();
+        scrollToTopIfNoPanelsOpen();
+      }
     };
     const origRevealCategory = window.revealCategory;
     window.revealCategory = function (cat, el) {
-      activeCategory = cat || "ALL"; openOpportunitiesPanel();
-      if (typeof origRevealCategory === "function") try { origRevealCategory.apply(this, arguments); } catch (_) {}
-      setTimeout(() => { openOpportunitiesPanel(); renderFallbackGrid(activeCategory); document.getElementById("opportunitiesDisclosure")?.scrollIntoView({ behavior: "smooth", block: "nearest" }); }, 60);
+      activeCategory = cat || "ALL";
+      openOpportunitiesPanel();
+      if (typeof origRevealCategory === "function") {
+        try { origRevealCategory.apply(this, arguments); } catch (_) {}
+      }
+      setTimeout(() => {
+        openOpportunitiesPanel();
+        renderFallbackGrid(activeCategory);
+        document.getElementById("opportunitiesDisclosure")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }, 60);
     };
     const origOpenDetail = window.openDetailModal;
     window.openDetailModal = function (arg) {
-      const key = typeof arg === "object" && arg !== null ? (arg.id || arg.title || arg.name || "") : arg;
+      const key = typeof arg === "object" && arg !== null
+        ? (arg.id || arg.title || arg.name || "")
+        : arg;
       const found = findOpportunityByKey(key);
-      if (found && populateAndShowDetailModal(found)) return;
-      if (typeof origOpenDetail === "function") try { origOpenDetail.apply(this, arguments); } catch (_) {}
+      if (found && populateAndShowDetailModal(found)) {
+        return;
+      }
+      if (typeof origOpenDetail === "function") {
+        try {
+          origOpenDetail.apply(this, arguments);
+        } catch (_) {}
+      }
+      const modal = document.getElementById("detailModal");
+      const titleText = document.getElementById("mTitle")?.textContent?.trim();
+      if (modal && titleText) {
+        const linkEl = document.getElementById("mOfficialLink");
+        if (linkEl && !isSafeHttpUrl(linkEl.getAttribute("href"))) {
+          setOfficialLinkState(linkEl, "");
+        }
+        closeBriefingModalSoft();
+        closeSearchPopupsSoft();
+        forceShowModal(modal);
+        if (typeof window.__ssdSyncModalPalette === "function") {
+          window.__ssdSyncModalPalette(modal.querySelector(".modal-card"));
+        }
+      }
     };
     function renderFallbackGrid(cat) {
       const grid = document.getElementById("oppGrid");
-      if (!grid || !isEmptyStateGrid(grid)) return;
-      const items = getItemsForCategory(cat);
       const heading = document.getElementById("gridHeading");
       const summary = document.getElementById("resultsSummary");
-      if (heading) heading.textContent = cat === "ALL" ? "All Verified Opportunities" : cat;
+      if (!grid) return;
+      if (!isEmptyStateGrid(grid)) return;
+      const items = getItemsForCategory(cat);
+      if (heading) {
+        heading.textContent = cat === "ALL" ? "All Verified Opportunities" : cat;
+      }
+      if (!items.length) {
+        const scriptErr = (window.__SSD_SCRIPT_ERRORS__ || []).find((e) =>
+          String(e.filename || "").includes("competitions.js")
+        );
+        const detail = scriptErr
+          ? `competitions.js error: ${scriptErr.message}`
+          : "No items found in SCHOLARSHIP_ITEMS / COMPETITION_ITEMS / CONFERENCE_ITEMS.";
+        grid.innerHTML = `<div class="ssd-fallback-card" style="grid-column:1/-1;">
+          <h4>Unable to load opportunities</h4>
+          <p>${escapeHtml(detail)}</p>
+        </div>`;
+        return;
+      }
       if (summary) summary.textContent = `Showing ${items.length} verified items`;
       grid.innerHTML = items.map((item) => {
         const title = item.title || item.name || "Opportunity";
         const desc = summarizeCardCopy(item);
         const country = item.country || item.region || "Global";
         const deadline = item.deadline || "Check official portal";
+        const imgSrc = resolveItemImage(item);
         const safeTitle = String(title).replace(/"/g, "&quot;");
-        return `<article class="ssd-fallback-card" data-opp-title="${safeTitle}">
+        return `<article class="ssd-fallback-card" data-opp-title="${safeTitle}" data-img-src="${escapeHtml(imgSrc)}">
           <h4>${escapeHtml(title)}</h4>
           <p class="ssd-fallback-desc">${escapeHtml(desc)}</p>
           <div class="ssd-fallback-footer">
             <div class="ssd-fallback-meta-lines">
-              <span class="ssd-fallback-meta-line">📍 ${escapeHtml(country)}</span>
-              <span class="ssd-fallback-meta-line">⏳ ${escapeHtml(deadline)}</span>
+              <span class="ssd-fallback-meta-line" title="${escapeHtml(country)}">📍 ${escapeHtml(country)}</span>
+              <span class="ssd-fallback-meta-line" title="${escapeHtml(deadline)}">⏳ ${escapeHtml(deadline)}</span>
             </div>
             <button type="button" class="btn-details" data-opp-title="${safeTitle}">Details</button>
           </div>
         </article>`;
       }).join("");
+      if (typeof window.__ssdSyncCardPalettes === "function") {
+        window.__ssdSyncCardPalettes(grid);
+      }
     }
-    document.addEventListener("click", function (e) {
+    function activateDockTile(tile) {
+      if (!tile) return;
+      const cat = tile.getAttribute("data-cat");
+      if (!cat) return;
+      clearDockActiveState();
+      if (cat === "Resource Center") {
+        openResourcePanel();
+        if (typeof origToggleDisclosure === "function") {
+          try { origToggleDisclosure("resourceDisclosure", true, tile); } catch (_) {}
+        }
+        setTimeout(() => {
+          openResourcePanel();
+          document.getElementById("resourceDisclosure")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }, 70);
+        return;
+      }
+      activeCategory = cat;
+      openOpportunitiesPanel();
+      if (typeof origRevealCategory === "function") {
+        try { origRevealCategory(cat, tile); } catch (_) {}
+      }
+      setTimeout(() => {
+        openOpportunitiesPanel();
+        renderFallbackGrid(activeCategory);
+        document.getElementById("opportunitiesDisclosure")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }, 70);
+    }
+    function handleGlobalPointerOrClick(e) {
       const detailModal = document.getElementById("detailModal");
-      if (detailModal && detailModal.classList.contains("open") && (e.target === detailModal || e.target.closest?.("#closeDetailModalBtn"))) {
-        e.preventDefault(); e.stopPropagation(); forceCloseDetailModal(); return;
+      if (detailModal && detailModal.classList.contains("open")) {
+        const isBackdrop = e.target === detailModal;
+        const isCloseBtn = e.target && e.target.closest && e.target.closest("#closeDetailModalBtn, #detailModal button[onclick*='closeModal']");
+        if (isBackdrop || isCloseBtn) {
+          e.preventDefault();
+          e.stopPropagation();
+          forceCloseDetailModal();
+          return;
+        }
       }
-      const tile = e.target.closest?.(".category-dock .cat-tile[data-cat]");
-      if (tile) {
-        const cat = tile.getAttribute("data-cat");
-        clearDockActiveState();
-        if (cat === "Resource Center") { openResourcePanel(); return; }
-        activeCategory = cat; openOpportunitiesPanel();
-        setTimeout(() => { openOpportunitiesPanel(); renderFallbackGrid(activeCategory); }, 70);
+      if (e.target && e.target.closest && e.target.closest(".navbar, #categoryBriefingModal")) {
+        return;
       }
-      const btn = e.target.closest?.("#oppGrid .btn-details, #oppGrid [data-opp-title]");
-      if (btn) {
-        const key = btn.getAttribute("data-opp-title") || btn.closest(".ssd-fallback-card, .opp-card")?.getAttribute("data-opp-title");
-        const found = findOpportunityByKey(key);
-        if (found) populateAndShowDetailModal(found);
+      const hideBtn = e.target && e.target.closest ? e.target.closest(".hide-panel-btn") : null;
+      if (hideBtn) {
+        const panel = hideBtn.closest(".disclosure-panel");
+        if (panel && panel.id === "opportunitiesDisclosure") {
+          lockOppOpen = false;
+        }
+        if (panel && panel.id === "resourceDisclosure") {
+          lockResourceOpen = false;
+        }
+        if (document.activeElement instanceof HTMLElement) {
+          document.activeElement.blur();
+        }
+        sweepDockClear();
+        setTimeout(scrollToTopIfNoPanelsOpen, 80);
+        return;
       }
-    }, true);
+      const directTile = e.target && e.target.closest ? e.target.closest(".category-dock .cat-tile[data-cat]") : null;
+      if (directTile) {
+        activateDockTile(directTile);
+      }
+    }
+    document.addEventListener("keydown", function (e) {
+      const roleBtn = e.target && e.target.closest ? e.target.closest(".nav-links a[role='button']") : null;
+      if (roleBtn && (e.key === "Enter" || e.key === " ")) {
+        e.preventDefault();
+        roleBtn.click();
+        return;
+      }
+      if (e.key === "Escape") {
+        const detailModal = document.getElementById("detailModal");
+        if (detailModal && detailModal.classList.contains("open")) {
+          forceCloseDetailModal();
+        }
+        closeBriefingModalSoft();
+        closeSearchPopupsSoft();
+      }
+    });
+    document.addEventListener("click", handleGlobalPointerOrClick, true);
+    document.addEventListener("click", function (e) {
+      const searchPopup = e.target && e.target.closest
+        ? e.target.closest(".search-results-dropdown, .search-popup, .hero-search-results, #searchPopup, #searchResults, #searchDropdown, [id*='searchPopup'], [id*='searchResults'], [class*='search-dropdown'], [class*='search-popup']")
+        : null;
+      if (searchPopup) {
+        const row =
+          e.target.closest("[data-opp-title], [data-opp-id], [data-slug], .search-result-item, .result-item") ||
+          e.target.closest("[data-id], li, a, button") ||
+          e.target.closest("div");
+        if (row && row !== searchPopup) {
+          const lookupKey = extractRowKey(row);
+          if (lookupKey) {
+            const found = findOpportunityByKey(lookupKey);
+            if (found && populateAndShowDetailModal(found)) {
+              e.preventDefault();
+              e.stopPropagation();
+              return;
+            }
+            if (typeof origOpenDetail === "function") {
+              try {
+                origOpenDetail.call(window, lookupKey);
+                setTimeout(() => {
+                  const modal = document.getElementById("detailModal");
+                  const titleText = document.getElementById("mTitle")?.textContent?.trim();
+                  if (modal && titleText) {
+                    closeSearchPopupsSoft();
+                    forceShowModal(modal);
+                    if (typeof window.__ssdSyncModalPalette === "function") {
+                      window.__ssdSyncModalPalette(modal.querySelector(".modal-card"));
+                    }
+                  }
+                }, 25);
+              } catch (_) {}
+            }
+          }
+        }
+      }
+      const listContainer = e.target && e.target.closest ? e.target.closest("#cbDeadlineList") : null;
+      if (listContainer) {
+        const row = e.target.closest("button, a, [role='button'], [data-opp-title], [data-opp-id], [data-id], .deadline-row, .cb-row, li, div");
+        if (row && row !== listContainer) {
+          const lookupKey = extractRowKey(row);
+          if (lookupKey) {
+            const found = findOpportunityByKey(lookupKey);
+            if (found && populateAndShowDetailModal(found)) {
+              e.preventDefault();
+              e.stopPropagation();
+              return;
+            }
+            if (typeof origOpenDetail === "function") {
+              try {
+                origOpenDetail.call(window, lookupKey);
+                setTimeout(() => {
+                  const modal = document.getElementById("detailModal");
+                  const titleText = document.getElementById("mTitle")?.textContent?.trim();
+                  if (modal && titleText) {
+                    closeBriefingModalSoft();
+                    forceShowModal(modal);
+                    if (typeof window.__ssdSyncModalPalette === "function") {
+                      window.__ssdSyncModalPalette(modal.querySelector(".modal-card"));
+                    }
+                  }
+                }, 25);
+              } catch (_) {}
+            }
+          }
+        }
+      }
+      const btn = e.target && e.target.closest ? e.target.closest("button, a") : null;
+      if (!btn) return;
+      const card = btn.closest(".opp-card, .ssd-fallback-card, article, [data-opp-title], [data-id]") || btn.parentElement;
+      if (!card || !card.closest("#oppGrid")) return;
+      const isDetailBtn =
+        btn.matches(".btn-details, [data-action='details'], [data-opp-id], [data-opp-title]") ||
+        /details/i.test(btn.textContent || "");
+      if (!isDetailBtn) return;
+      const onclickAttr = btn.getAttribute("onclick") || "";
+      const onclickMatch = onclickAttr.match(/openDetailModal\s*\(\s*(['"`])(.*?)\1|\bopenDetailModal\s*\(\s*(\d+)\s*\)/);
+      const lookupKey =
+        btn.getAttribute("data-opp-title") ||
+        btn.getAttribute("data-opp-id") ||
+        btn.getAttribute("data-title") ||
+        btn.getAttribute("data-id") ||
+        (onclickMatch && (onclickMatch[2] || onclickMatch[3])) ||
+        card.getAttribute("data-opp-title") ||
+        card.getAttribute("data-id") ||
+        card.querySelector("h1, h2, h3, h4, .opp-title, .card-title")?.textContent?.trim();
+      setTimeout(() => {
+        const modal = document.getElementById("detailModal");
+        const isVisible = modal && modal.classList.contains("open") && getComputedStyle(modal).display !== "none" && getComputedStyle(modal).visibility !== "hidden";
+        const currentTitle = document.getElementById("mTitle")?.textContent?.trim();
+        if (isVisible && currentTitle) {
+          forceShowModal(modal);
+          if (typeof window.__ssdSyncModalPalette === "function") {
+            window.__ssdSyncModalPalette(modal.querySelector(".modal-card"));
+          }
+          return;
+        }
+        const found = findOpportunityByKey(lookupKey);
+        if (found) {
+          populateAndShowDetailModal(found);
+        }
+      }, 30);
+    }, false);
     document.addEventListener("DOMContentLoaded", function () {
+      const dock = document.querySelector(".category-dock");
+      if (dock) {
+        hideStrayDockIndicators();
+        new MutationObserver(() => {
+          hideStrayDockIndicators();
+        }).observe(dock, { childList: true, subtree: false });
+      }
+      const oppPanel = document.getElementById("opportunitiesDisclosure");
+      const resPanel = document.getElementById("resourceDisclosure");
+      if (oppPanel) {
+        new MutationObserver(() => {
+          if (lockOppOpen && getComputedStyle(oppPanel).display === "none") {
+            applyPanelOpenState(oppPanel, true);
+          } else if (!lockOppOpen && getComputedStyle(oppPanel).display === "none") {
+            clearDockActiveState();
+          }
+        }).observe(oppPanel, { attributes: true, attributeFilter: ["class", "style"] });
+      }
+      if (resPanel) {
+        new MutationObserver(() => {
+          if (lockResourceOpen && getComputedStyle(resPanel).display === "none") {
+            applyPanelOpenState(resPanel, true);
+          }
+        }).observe(resPanel, { attributes: true, attributeFilter: ["class", "style"] });
+      }
+    });
+  })();
+  </script>
+  <!-- Cursor-Tracking Borderless Water-Drop Lens for Category Dock -->
+  <script>
+  (function () {
+    "use strict";
+    function initLiquidDockLens() {
       const dock = document.querySelector(".category-dock");
       if (!dock || dock.dataset.liquidLensReady === "1") return;
       dock.dataset.liquidLensReady = "1";
@@ -1229,30 +2090,300 @@
       lens.className = "ssd-liquid-lens";
       lens.setAttribute("aria-hidden", "true");
       dock.prepend(lens);
-      let targetX = 0, targetW = 128, currentX = 0, currentW = 128, velocityX = 0, isHovering = false, rafId = null;
+      let targetX = 0;
+      let targetW = 128;
+      let currentX = 0;
+      let currentW = 128;
+      let velocityX = 0;
+      let isHovering = false;
+      let rafId = null;
+      function getTileMetrics(tile) {
+        const dockRect = dock.getBoundingClientRect();
+        const r = tile.getBoundingClientRect();
+        const pad = 4;
+        return {
+          x: r.left - dockRect.left - pad,
+          w: r.width + pad * 2
+        };
+      }
       function step() {
-        velocityX = (velocityX + (targetX - currentX) * 0.16) * 0.74;
+        const stiffness = 0.16;
+        const damping = 0.74;
+        const force = (targetX - currentX) * stiffness;
+        velocityX = (velocityX + force) * damping;
         currentX += velocityX;
         currentW += (targetW - currentW) * 0.22;
+        const stretch = Math.min(1.13, Math.max(0.97, 1 + Math.abs(velocityX) * 0.011));
+        const squashY = 2 - stretch;
         lens.style.width = `${Math.max(52, currentW)}px`;
-        lens.style.transform = `translate3d(${currentX}px, 0, 0)`;
-        if (isHovering || Math.abs(targetX - currentX) > 0.4 || Math.abs(velocityX) > 0.15) rafId = requestAnimationFrame(step);
-        else rafId = null;
+        lens.style.transform = `translate3d(${currentX}px, 0, 0) scale(${stretch.toFixed(3)}, ${squashY.toFixed(3)})`;
+        if (isHovering || Math.abs(targetX - currentX) > 0.4 || Math.abs(velocityX) > 0.15) {
+          rafId = requestAnimationFrame(step);
+        } else {
+          rafId = null;
+        }
+      }
+      function startLoop() {
+        if (!rafId) rafId = requestAnimationFrame(step);
       }
       dock.addEventListener("pointermove", function (e) {
-        const tile = e.target.closest?.(".cat-tile");
+        const tile = e.target && e.target.closest ? e.target.closest(".cat-tile") : null;
         if (!tile) return;
-        const dr = dock.getBoundingClientRect(), r = tile.getBoundingClientRect();
-        targetX = r.left - dr.left - 4; targetW = r.width + 8;
-        if (!isHovering) { currentX = targetX; currentW = targetW; velocityX = 0; }
-        isHovering = true; dock.classList.add("is-lens-active");
-        if (!rafId) rafId = requestAnimationFrame(step);
+        const m = getTileMetrics(tile);
+        if (!isHovering) {
+          currentX = m.x;
+          currentW = m.w;
+          velocityX = 0;
+        }
+        targetX = m.x;
+        targetW = m.w;
+        isHovering = true;
+        dock.classList.add("is-lens-active");
+        const rect = tile.getBoundingClientRect();
+        const ratio = Math.min(1, Math.max(0, (e.clientX - rect.left) / Math.max(1, rect.width)));
+        const shift = (ratio - 0.5) * 20;
+        lens.style.boxShadow = `
+          inset 0 -7px 14px rgba(14, 165, 233, 0.16),
+          inset ${(-6 + shift).toFixed(1)}px 0 12px rgba(56, 189, 248, 0.26),
+          inset ${(6 + shift).toFixed(1)}px 0 12px rgba(45, 212, 191, 0.22),
+          0 8px 20px rgba(4, 36, 32, 0.11)
+        `;
+        startLoop();
       });
       dock.addEventListener("pointerleave", function () {
-        isHovering = false; dock.classList.remove("is-lens-active");
-        if (!rafId) rafId = requestAnimationFrame(step);
+        isHovering = false;
+        dock.classList.remove("is-lens-active");
+        startLoop();
       });
-    });
+    }
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", initLiquidDockLens);
+    } else {
+      initLiquidDockLens();
+    }
+  })();
+  </script>
+  <!-- Exact Per-Picture Color Extraction (Borderless Clear Water Modals, CTA Buttons & Cards) -->
+  <script>
+  (function () {
+    "use strict";
+    const DEFAULT_PALETTE = {
+      dominant: { r: 222, g: 236, b: 233 },
+      secondary: { r: 196, g: 218, b: 222 },
+      accent: { r: 11, g: 122, b: 117 },
+      accent2: { r: 75, g: 58, b: 122 }
+    };
+    const paletteCache = new Map();
+    function mixWithWhite(rgb, ratio) {
+      return {
+        r: Math.round(rgb.r * (1 - ratio) + 255 * ratio),
+        g: Math.round(rgb.g * (1 - ratio) + 255 * ratio),
+        b: Math.round(rgb.b * (1 - ratio) + 255 * ratio)
+      };
+    }
+    function toHex({ r, g, b }) {
+      const h = (n) => Math.max(0, Math.min(255, n)).toString(16).padStart(2, "0");
+      return `#${h(r)}${h(g)}${h(b)}`;
+    }
+    function relativeLuminance({ r, g, b }) {
+      const lin = (c) => {
+        const s = c / 255;
+        return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+      };
+      return 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
+    }
+    function toButtonRgb(rgb, targetMaxChannel = 155) {
+      const peak = Math.max(rgb.r, rgb.g, rgb.b, 1);
+      const scale = peak > targetMaxChannel ? targetMaxChannel / peak : Math.min(1.15, targetMaxChannel / peak);
+      return {
+        r: Math.round(Math.min(255, rgb.r * scale)),
+        g: Math.round(Math.min(255, rgb.g * scale)),
+        b: Math.round(Math.min(255, rgb.b * scale))
+      };
+    }
+    function toLineRgb(rgb, isLightSurface) {
+      if (!isLightSurface) {
+        return {
+          r: Math.min(255, Math.round(rgb.r * 1.25)),
+          g: Math.min(255, Math.round(rgb.g * 1.25)),
+          b: Math.min(255, Math.round(rgb.b * 1.25))
+        };
+      }
+      const peak = Math.max(rgb.r, rgb.g, rgb.b, 1);
+      const scale = peak > 175 ? 175 / peak : 0.72;
+      return {
+        r: Math.round(rgb.r * scale),
+        g: Math.round(rgb.g * scale),
+        b: Math.round(rgb.b * scale)
+      };
+    }
+    function extractFromCanvas(sourceImg) {
+      const canvas = document.createElement("canvas");
+      const size = 28;
+      canvas.width = size;
+      canvas.height = size;
+      const ctx = canvas.getContext("2d", { willReadFrequently: true });
+      if (!ctx) return null;
+      ctx.drawImage(sourceImg, 0, 0, size, size);
+      const data = ctx.getImageData(0, 0, size, size).data;
+      const buckets = new Map();
+      const candidates = [];
+      for (let i = 0; i < data.length; i += 4) {
+        const a = data[i + 3];
+        if (a < 36) continue;
+        const r = data[i], g = data[i + 1], b = data[i + 2];
+        const max = Math.max(r, g, b);
+        const min = Math.min(r, g, b);
+        const sat = max === 0 ? 0 : (max - min) / max;
+        const key = `${r >> 4},${g >> 4},${b >> 4}`;
+        const prev = buckets.get(key) || { count: 0, r: 0, g: 0, b: 0 };
+        prev.count += 1;
+        prev.r += r;
+        prev.g += g;
+        prev.b += b;
+        buckets.set(key, prev);
+        if (sat > 0.22 && max > 35) {
+          candidates.push({ r, g, b, sat, lum: relativeLuminance({ r, g, b }) });
+        }
+      }
+      if (!buckets.size) return null;
+      const sortedBuckets = Array.from(buckets.values())
+        .map((b) => ({
+          r: Math.round(b.r / b.count),
+          g: Math.round(b.g / b.count),
+          b: Math.round(b.b / b.count),
+          count: b.count
+        }))
+        .sort((a, b) => b.count - a.count);
+      const domRaw = sortedBuckets[0] || DEFAULT_PALETTE.dominant;
+      const secRaw =
+        sortedBuckets.find((b) => Math.hypot(b.r - domRaw.r, b.g - domRaw.g, b.b - domRaw.b) > 28) ||
+        sortedBuckets[1] ||
+        domRaw;
+      candidates.sort((a, b) => b.sat - a.sat);
+      const accent = candidates[0] || domRaw;
+      const accent2 =
+        candidates.find((c) => Math.hypot(c.r - accent.r, c.g - accent.g, c.b - accent.b) > 55) ||
+        secRaw;
+      return {
+        dominant: mixWithWhite(domRaw, 0.74),
+        secondary: mixWithWhite(secRaw, 0.72),
+        accent,
+        accent2
+      };
+    }
+    function sampleImagePalette(src, existingImg) {
+      const cleanSrc = String(src || "").trim();
+      if (!cleanSrc) return Promise.resolve(DEFAULT_PALETTE);
+      if (paletteCache.has(cleanSrc)) return Promise.resolve(paletteCache.get(cleanSrc));
+      return new Promise((resolve) => {
+        const done = (pal) => {
+          const finalPal = pal || DEFAULT_PALETTE;
+          paletteCache.set(cleanSrc, finalPal);
+          resolve(finalPal);
+        };
+        if (existingImg && existingImg.complete && existingImg.naturalWidth > 0) {
+          try {
+            const direct = extractFromCanvas(existingImg);
+            if (direct) return done(direct);
+          } catch (_) {}
+        }
+        const probe = new Image();
+        probe.crossOrigin = "anonymous";
+        probe.onload = () => {
+          try {
+            done(extractFromCanvas(probe));
+          } catch (_) {
+            done(DEFAULT_PALETTE);
+          }
+        };
+        probe.onerror = () => done(DEFAULT_PALETTE);
+        probe.src = cleanSrc;
+      });
+    }
+    function applyPaletteToElement(el, pal) {
+      if (!el || !pal) return;
+      const { dominant, secondary, accent, accent2 } = pal;
+      const ctaA = toButtonRgb(accent, 145);
+      const ctaB = toButtonRgb(accent2, 125);
+      const ctaLum = relativeLuminance(ctaA) * 0.6 + relativeLuminance(ctaB) * 0.4;
+      const isLightSurface = relativeLuminance(dominant) > 0.35;
+      const lineSource = relativeLuminance(accent) > relativeLuminance(accent2) ? accent2 : accent;
+      const lineRgb = toLineRgb(lineSource, isLightSurface);
+      el.style.setProperty("--pic-dominant", `${dominant.r}, ${dominant.g}, ${dominant.b}`);
+      el.style.setProperty("--pic-secondary", `${secondary.r}, ${secondary.g}, ${secondary.b}`);
+      el.style.setProperty("--pic-accent", toHex(accent));
+      el.style.setProperty("--pic-accent-2", toHex(accent2));
+      el.style.setProperty("--pic-line-rgb", `${lineRgb.r}, ${lineRgb.g}, ${lineRgb.b}`);
+      el.style.setProperty("--pic-cta-a", `${ctaA.r}, ${ctaA.g}, ${ctaA.b}`);
+      el.style.setProperty("--pic-cta-b", `${ctaB.r}, ${ctaB.g}, ${ctaB.b}`);
+      el.style.setProperty("--pic-cta-ink", ctaLum > 0.22 ? "#0d1b1e" : "#ffffff");
+      el.style.setProperty("--pic-ink", isLightSurface ? "#0b2224" : "#f4faf8");
+    }
+    function syncModalPalette(card) {
+      if (!card) return;
+      const img = card.querySelector(":scope > img");
+      applyPaletteToElement(card, DEFAULT_PALETTE);
+      if (!img) return;
+      const src = img.currentSrc || img.getAttribute("src") || "";
+      sampleImagePalette(src, img).then((pal) => applyPaletteToElement(card, pal));
+      if (!img.dataset.ssdPicBound) {
+        img.dataset.ssdPicBound = "1";
+        img.addEventListener("load", () => {
+          sampleImagePalette(img.currentSrc || img.src, img).then((pal) => applyPaletteToElement(card, pal));
+        });
+        new MutationObserver(() => {
+          sampleImagePalette(img.currentSrc || img.src, img).then((pal) => applyPaletteToElement(card, pal));
+        }).observe(img, { attributes: true, attributeFilter: ["src"] });
+      }
+    }
+    function syncCardPalettes(container) {
+      const root = container || document;
+      root.querySelectorAll(".ssd-fallback-card[data-img-src], .opp-card").forEach((card) => {
+        const img = card.querySelector("img");
+        const src = card.getAttribute("data-img-src") || (img && (img.currentSrc || img.src)) || "";
+        sampleImagePalette(src, img).then((pal) => {
+          const isLight = relativeLuminance(pal.dominant) > 0.35;
+          const lineSource = relativeLuminance(pal.accent) > relativeLuminance(pal.accent2) ? pal.accent2 : pal.accent;
+          const lineRgb = toLineRgb(lineSource, isLight);
+          card.style.setProperty("--card-bg-a", `rgba(${pal.dominant.r}, ${pal.dominant.g}, ${pal.dominant.b}, 0.28)`);
+          card.style.setProperty("--card-bg-b", `rgba(${pal.secondary.r}, ${pal.secondary.g}, ${pal.secondary.b}, 0.14)`);
+          card.style.setProperty("--card-accent", toHex(lineRgb));
+          card.style.setProperty("--card-ink", isLight ? "#06211c" : "#f4faf8");
+          card.style.setProperty("border", "none", "important");
+          card.style.setProperty("outline", "none", "important");
+          const footer = card.querySelector(".ssd-fallback-footer");
+          if (footer) {
+            footer.style.setProperty("border-top", "none", "important");
+          }
+        });
+      });
+    }
+    window.__ssdSyncModalPalette = syncModalPalette;
+    window.__ssdSyncCardPalettes = syncCardPalettes;
+    function init() {
+      document.querySelectorAll(".modal-backdrop .modal-card").forEach(syncModalPalette);
+      syncCardPalettes(document);
+      new MutationObserver((mutations) => {
+        for (const m of mutations) {
+          if (m.type === "attributes" && m.target.classList?.contains("open")) {
+            m.target.querySelectorAll(".modal-card").forEach(syncModalPalette);
+          } else if (m.type === "childList" && m.addedNodes.length) {
+            syncCardPalettes(document);
+          }
+        }
+      }).observe(document.body, {
+        subtree: true,
+        childList: true,
+        attributes: true,
+        attributeFilter: ["class"]
+      });
+    }
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", init);
+    } else {
+      init();
+    }
   })();
   </script>
 </body>
