@@ -514,60 +514,78 @@
       text-shadow: 0 1px 0 rgba(255, 255, 255, 0.78) !important;
     }
 
-    /* Tier 2: Bold, High-Contrast Gradient Subtitles (No White / No Pale Stops) */
+    /* Tier 2: Snug Multi-Gradient Subtitle Pills (Unique per field, no teal-purple portal match, crisp white ink) */
     .modal-backdrop .modal-card .ssd-detail-meta > div > strong,
     .modal-backdrop .modal-card .ssd-detail-row > strong,
     .modal-backdrop .modal-card .ssd-detail-block-title,
     .modal-backdrop .modal-card .modal-inner h4 {
-      display: block !important;
-      width: fit-content;
+      display: inline-flex !important;
+      align-items: center;
+      align-self: flex-start;
+      width: fit-content !important;
       max-width: 100%;
+      padding: 5px 14px !important;
+      border-radius: 999px !important;
+      border: none !important;
       font-family: 'Outfit', sans-serif !important;
-      font-size: 1.12rem !important;
-      font-weight: 900 !important;
+      font-size: 0.96rem !important;
+      font-weight: 800 !important;
       letter-spacing: 0.05em !important;
       text-transform: uppercase !important;
-      color: transparent !important;
-      -webkit-text-fill-color: transparent !important;
-      background-image: linear-gradient(90deg, #991b1b 0%, #dc2626 52%, #ea580c 100%) !important;
-      -webkit-background-clip: text !important;
-      background-clip: text !important;
-      border-left: 4px solid #dc2626 !important;
-      padding-left: 10px;
-      margin-bottom: 6px;
-      text-shadow: none !important;
-      filter: drop-shadow(0 1px 0 rgba(6, 33, 28, 0.24));
+      color: #ffffff !important;
+      -webkit-text-fill-color: #ffffff !important;
+      -webkit-background-clip: border-box !important;
+      background-clip: border-box !important;
+      background-image: linear-gradient(95deg, #c2410c 0%, #ea580c 55%, #f59e0b 100%) !important;
+      box-shadow: 0 6px 16px rgba(194, 65, 12, 0.24) !important;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.22) !important;
+      margin-bottom: 4px;
     }
-    .modal-backdrop .modal-card .ssd-detail-meta > div:nth-of-type(1) > strong,
-    .modal-backdrop .modal-card .ssd-detail-row:nth-of-type(1) > strong {
-      background-image: linear-gradient(90deg, #991b1b 0%, #dc2626 55%, #ea580c 100%) !important;
-      border-left-color: #dc2626 !important;
+
+    /* Detail modal metadata rows: Host Country / Region (1), Deadline (2 = RED), Notes (3) */
+    .modal-backdrop .modal-card .ssd-detail-meta > div:nth-of-type(1) > strong {
+      background-image: linear-gradient(95deg, #7c2d12 0%, #c2410c 55%, #ea580c 100%) !important;
+      box-shadow: 0 6px 16px rgba(194, 65, 12, 0.25) !important;
     }
-    .modal-backdrop .modal-card .ssd-detail-meta > div:nth-of-type(2) > strong,
-    .modal-backdrop .modal-card .ssd-detail-row:nth-of-type(2) > strong {
-      background-image: linear-gradient(90deg, #065f46 0%, #059669 52%, #0284c7 100%) !important;
-      border-left-color: #059669 !important;
+    .modal-backdrop .modal-card .ssd-detail-meta > div:nth-of-type(2) > strong {
+      background-image: linear-gradient(95deg, #7f1d1d 0%, #b91c1c 52%, #e11d48 100%) !important;
+      box-shadow: 0 6px 16px rgba(185, 28, 28, 0.28) !important;
     }
-    .modal-backdrop .modal-card .ssd-detail-meta > div:nth-of-type(3) > strong,
-    .modal-backdrop .modal-card .ssd-detail-row:nth-of-type(3) > strong {
-      background-image: linear-gradient(90deg, #5b21b6 0%, #7c3aed 55%, #db2777 100%) !important;
-      border-left-color: #7c3aed !important;
+    .modal-backdrop .modal-card .ssd-detail-meta > div:nth-of-type(3) > strong {
+      background-image: linear-gradient(95deg, #9d174d 0%, #db2777 55%, #f97316 100%) !important;
+      box-shadow: 0 6px 16px rgba(219, 39, 119, 0.25) !important;
     }
+
+    /* Structured note groups inside detail modals */
     .modal-backdrop .modal-card .ssd-detail-note-group:nth-of-type(1) .ssd-detail-block-title {
-      background-image: linear-gradient(90deg, #991b1b 0%, #e11d48 100%) !important;
-      border-left-color: #e11d48 !important;
+      background-image: linear-gradient(95deg, #b45309 0%, #d97706 55%, #ca8a04 100%) !important;
+      box-shadow: 0 6px 16px rgba(217, 119, 6, 0.25) !important;
     }
     .modal-backdrop .modal-card .ssd-detail-note-group:nth-of-type(2) .ssd-detail-block-title {
-      background-image: linear-gradient(90deg, #b45309 0%, #ea580c 100%) !important;
-      border-left-color: #ea580c !important;
+      background-image: linear-gradient(95deg, #9d174d 0%, #be185d 55%, #ec4899 100%) !important;
+      box-shadow: 0 6px 16px rgba(190, 24, 93, 0.25) !important;
     }
     .modal-backdrop .modal-card .ssd-detail-note-group:nth-of-type(3) .ssd-detail-block-title {
-      background-image: linear-gradient(90deg, #0369a1 0%, #4f46e5 100%) !important;
-      border-left-color: #2563eb !important;
+      background-image: linear-gradient(95deg, #1d4ed8 0%, #2563eb 55%, #38bdf8 100%) !important;
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.25) !important;
     }
     .modal-backdrop .modal-card .ssd-detail-note-group:nth-of-type(4) .ssd-detail-block-title {
-      background-image: linear-gradient(90deg, #6d28d9 0%, #c026d3 100%) !important;
-      border-left-color: #9333ea !important;
+      background-image: linear-gradient(95deg, #a16207 0%, #ea580c 55%, #f43f5e 100%) !important;
+      box-shadow: 0 6px 16px rgba(234, 88, 12, 0.25) !important;
+    }
+
+    /* Generic .ssd-detail-row > strong slots (Events, Submit, Category Briefing) */
+    .modal-backdrop .modal-card .ssd-detail-row:nth-of-type(1) > strong {
+      background-image: linear-gradient(95deg, #7c2d12 0%, #c2410c 55%, #ea580c 100%) !important;
+      box-shadow: 0 6px 16px rgba(194, 65, 12, 0.24) !important;
+    }
+    .modal-backdrop .modal-card .ssd-detail-row:nth-of-type(2) > strong {
+      background-image: linear-gradient(95deg, #1d4ed8 0%, #2563eb 55%, #38bdf8 100%) !important;
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.24) !important;
+    }
+    .modal-backdrop .modal-card .ssd-detail-row:nth-of-type(3) > strong {
+      background-image: linear-gradient(95deg, #9d174d 0%, #db2777 55%, #f97316 100%) !important;
+      box-shadow: 0 6px 16px rgba(219, 39, 119, 0.24) !important;
     }
 
     /* Tier 3: Bold Normal Body Text (Same size as subtitles: 1.12rem, bold) */
