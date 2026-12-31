@@ -10,112 +10,77 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./style.css?v=38" />
+  <link rel="stylesheet" href="./style.css?v=39" />
   <style>
     :root {
       color-scheme: light only !important;
       forced-color-adjust: none;
-      /* Crystal-Clear Borderless Water Optical System */
-      --water-bg-base: #dff4f0;
-      --water-ink: #06211c;
-      --water-ink-soft: rgba(6, 33, 28, 0.84);
-      --water-accent: #056651;
-      /* Ultra-transparent water film: 8% to 18% opacity so background refracts clearly */
-      --water-film: linear-gradient(
-        145deg,
-        rgba(255, 255, 255, 0.24) 0%,
-        rgba(235, 252, 250, 0.08) 48%,
-        rgba(186, 242, 236, 0.16) 100%
-      );
-      --water-film-elevated: linear-gradient(
-        155deg,
-        rgba(255, 255, 255, 0.34) 0%,
-        rgba(232, 252, 249, 0.14) 50%,
-        rgba(186, 242, 236, 0.22) 100%
-      );
-      --water-droplet-pill: linear-gradient(
-        180deg,
-        rgba(255, 255, 255, 0.46) 0%,
-        rgba(224, 250, 246, 0.12) 60%,
-        rgba(165, 243, 252, 0.22) 100%
-      );
-      --water-deep-tint: linear-gradient(
-        145deg,
-        rgba(8, 44, 38, 0.24) 0%,
-        rgba(6, 30, 28, 0.14) 100%
-      );
-      /* Low-blur optical clarity so shapes behind the water remain sharp */
-      --water-refract: blur(8px) saturate(165%) contrast(1.06) brightness(1.03);
-      --water-refract-modal: blur(14px) saturate(175%) contrast(1.05) brightness(1.02);
-      /* Outlines removed: no solid borders or crisp 1px rim lines */
-      --water-rim: none;
-      --water-rim-soft: none;
+      /* Clear Liquid Glass Background + Academic Forest/White/Gold/Charcoal System */
+      --glass-base: #F5FAF8;
+      --glass-tint: rgba(255, 255, 255, 0.35);
+      --aqua-tint: rgba(190, 230, 224, 0.18);
+      --icy-blue-tint: rgba(200, 225, 240, 0.15);
+      --glass-highlight: rgba(255, 255, 255, 0.75);
+
+      --brand-forest: #174B35;
+      --brand-forest-deep: #0F3525;
+      --brand-white: #FFFFFF;
+      --brand-gold: #D6AC45;
+      --brand-charcoal: #29332D;
+
+      --surface-card: rgba(255, 255, 255, 0.94);
+      --surface-elevated: rgba(255, 255, 255, 0.96);
+      --surface-pill: rgba(255, 255, 255, 0.88);
+      --hairline-forest: rgba(23, 75, 53, 0.12);
+
+      --water-refract: blur(10px) saturate(120%);
+      --water-refract-modal: blur(14px) saturate(125%);
       --water-shadow:
-        inset 0 -10px 22px rgba(6, 148, 136, 0.10),
-        inset 6px 0 14px rgba(56, 189, 248, 0.14),
-        inset -6px 0 14px rgba(45, 212, 191, 0.12),
-        0 14px 34px rgba(4, 36, 32, 0.09);
+        0 10px 28px rgba(23, 75, 53, 0.06),
+        inset 0 1px 0 var(--glass-highlight);
       --water-shadow-hover:
-        inset 0 -12px 26px rgba(6, 148, 136, 0.14),
-        inset 8px 0 18px rgba(56, 189, 248, 0.22),
-        inset -8px 0 18px rgba(251, 191, 36, 0.14),
-        0 20px 44px rgba(4, 36, 32, 0.14);
+        0 18px 42px rgba(23, 75, 53, 0.11),
+        inset 0 1px 0 var(--glass-highlight);
     }
     html,
     body {
       color-scheme: light only !important;
       forced-color-adjust: none;
       background:
-        radial-gradient(640px 420px at 12% 14%, rgba(45, 212, 191, 0.34) 0%, transparent 66%),
-        radial-gradient(720px 480px at 88% 18%, rgba(56, 189, 248, 0.30) 0%, transparent 66%),
-        radial-gradient(680px 460px at 48% 52%, rgba(167, 243, 208, 0.36) 0%, transparent 68%),
-        radial-gradient(620px 440px at 84% 78%, rgba(34, 211, 238, 0.28) 0%, transparent 66%),
-        radial-gradient(660px 440px at 14% 84%, rgba(52, 211, 153, 0.30) 0%, transparent 66%),
-        var(--water-bg-base) !important;
+        radial-gradient(760px 480px at 14% 12%, var(--aqua-tint) 0%, transparent 68%),
+        radial-gradient(820px 520px at 88% 18%, var(--icy-blue-tint) 0%, transparent 70%),
+        radial-gradient(720px 480px at 52% 62%, var(--glass-tint) 0%, transparent 72%),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.42) 0%, transparent 34%),
+        var(--glass-base) !important;
       background-attachment: fixed !important;
-      color: var(--water-ink) !important;
+      color: var(--brand-charcoal) !important;
     }
-    /* Global Shape Outline Suppression */
+    /* Subtle shape outline restraint */
     .navbar,
     .navbar .nav-links a,
     .hero-eyebrow,
-    .hero-search-bar,
     .hero-search-btn,
-    .category-dock,
     .category-dock .cat-tile,
-    .welcome-glass-banner,
-    .compact-hub-card,
-    .resource-panel,
-    .crafted-split,
-    .opp-card,
-    .guide-glass-tile,
-    .resource-card,
-    .event-card,
-    .disclosure-toolbar,
-    .ethics-box,
-    .stat-card-mini,
-    .btn-outline-uesd,
-    .btn-details,
     .hide-panel-btn,
     .event-pill-btn,
-    #chatPanel,
     #chatPanel .chip-btn,
     #chatPanel .panel-input-form,
     .yellow-bubble-btn,
-    .modal-backdrop .modal-card,
     .modal-backdrop .modal-card .res-badge,
     .modal-backdrop .modal-card #mSchool,
-    .modal-backdrop .modal-card .ssd-detail-portal-cta,
-    .ssd-fallback-card {
+    .modal-backdrop .modal-card .ssd-detail-portal-cta {
       border: none !important;
       outline: none !important;
     }
-    /* Caustic Water Light Pools Floating Behind the Glass */
+    /* Flowing background-only water glass reflections (no bubbles or waves) */
     .glass-orb {
-      opacity: 0.85 !important;
-      filter: blur(34px) saturate(165%) !important;
+      opacity: 0.65 !important;
+      filter: blur(64px) saturate(115%) !important;
       pointer-events: none !important;
     }
+    .orb-green { background: var(--aqua-tint) !important; }
+    .orb-gold { background: rgba(214, 172, 69, 0.14) !important; }
+    .orb-mint { background: var(--icy-blue-tint) !important; }
     .hero-bg,
     .hero-gradient,
     .hero-treeline,
@@ -125,13 +90,12 @@
     .forest-rim-glint {
       display: none !important;
     }
-    /* 1. Borderless Top Navbar Sitting Directly on the Page & Search Bar */
+    /* 1. Top Navbar & Controlled Hero Search Bar */
     .navbar {
       position: relative !important;
       z-index: 10800 !important;
       pointer-events: auto !important;
       background: transparent !important;
-      background-image: none !important;
       backdrop-filter: none !important;
       -webkit-backdrop-filter: none !important;
       box-shadow: none !important;
@@ -144,46 +108,41 @@
     }
     .navbar .nav-links a:hover,
     .navbar .nav-links a.active-link {
-      background: transparent !important;
-      box-shadow: none !important;
-      backdrop-filter: none !important;
-      -webkit-backdrop-filter: none !important;
+      background: rgba(255, 255, 255, 0.14) !important;
+      color: var(--brand-white) !important;
+    }
+    .navbar .nav-links a.nav-cta {
+      background: var(--brand-gold) !important;
+      color: var(--brand-forest-deep) !important;
     }
     .hero-eyebrow {
+      color: var(--brand-gold) !important;
       background: transparent !important;
-      background-image: none !important;
-      backdrop-filter: none !important;
-      -webkit-backdrop-filter: none !important;
       box-shadow: none !important;
-      border-radius: 0 !important;
-      padding-left: 0 !important;
-      padding-right: 0 !important;
     }
     .hero-search-bar {
-      background: linear-gradient(
-        135deg,
-        rgba(255, 255, 255, 0.24) 0%,
-        rgba(224, 252, 248, 0.10) 100%
-      ) !important;
+      background: var(--surface-elevated) !important;
       backdrop-filter: var(--water-refract) !important;
       -webkit-backdrop-filter: var(--water-refract) !important;
-      box-shadow:
-        inset 0 -6px 14px rgba(56, 189, 248, 0.16),
-        0 16px 38px rgba(4, 24, 22, 0.20) !important;
+      border: 1px solid var(--hairline-forest) !important;
+      box-shadow: 0 14px 34px rgba(15, 53, 37, 0.16) !important;
     }
     .hero-search-bar input {
       background: transparent !important;
-      background-color: transparent !important;
       border: none !important;
       outline: none !important;
       box-shadow: none !important;
       border-radius: 999px;
-      color: #ffffff !important;
+      color: var(--brand-charcoal) !important;
     }
     .hero-search-bar input::placeholder {
-      color: rgba(255, 255, 255, 0.92) !important;
+      color: rgba(41, 51, 45, 0.68) !important;
     }
-    /* 2. Floating Category Dock with Pure Borderless Water-Drop Lens */
+    .hero-search-btn {
+      background: var(--brand-forest) !important;
+      color: var(--brand-white) !important;
+    }
+    /* 2. Floating Category Dock with Restrained Water-Drop Lens */
     .category-dock-wrap {
       position: relative !important;
       z-index: 9999 !important;
@@ -207,18 +166,18 @@
     .category-dock {
       position: relative !important;
       overflow: hidden !important;
-      background: var(--water-film-elevated) !important;
+      background: var(--surface-elevated) !important;
       backdrop-filter: var(--water-refract) !important;
       -webkit-backdrop-filter: var(--water-refract) !important;
-      color: var(--water-ink) !important;
+      border: 1px solid var(--hairline-forest) !important;
+      color: var(--brand-charcoal) !important;
       box-shadow: var(--water-shadow) !important;
     }
     .category-dock .cat-label {
-      color: var(--water-ink) !important;
-      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.65);
+      color: var(--brand-forest) !important;
     }
     .category-dock .cat-count {
-      color: var(--water-accent) !important;
+      color: rgba(41, 51, 45, 0.72) !important;
     }
     .category-dock .cat-tile,
     .category-dock .cat-tile * {
@@ -239,11 +198,7 @@
     .category-dock .cat-tile.ssd-cleared:focus,
     .category-dock .cat-tile.ssd-cleared:focus-visible {
       background: transparent !important;
-      background-color: transparent !important;
-      background-image: none !important;
       box-shadow: none !important;
-      border: none !important;
-      outline: none !important;
       transform: none !important;
     }
     .category-dock .cat-tile::before,
@@ -268,28 +223,20 @@
       height: calc(100% - 12px);
       border-radius: 999px;
       pointer-events: none !important;
-      cursor: default !important;
       z-index: 9998 !important;
       opacity: 0;
-      transform: translate3d(0, 0, 0) scale(0.94);
+      transform: translate3d(0, 0, 0) scale(0.96);
       transition: opacity 190ms ease;
       will-change: transform, width, box-shadow;
-      border: none !important;
-      outline: none !important;
-      background:
-        radial-gradient(120% 90% at 26% 14%, rgba(255, 255, 255, 0.56) 0%, rgba(255, 255, 255, 0.04) 48%, rgba(165, 243, 252, 0.16) 100%);
-      backdrop-filter: blur(4px) saturate(185%) contrast(1.08) brightness(1.04);
-      -webkit-backdrop-filter: blur(4px) saturate(185%) contrast(1.08) brightness(1.04);
-      box-shadow:
-        inset 0 -7px 14px rgba(14, 165, 233, 0.16),
-        inset 6px 0 12px rgba(56, 189, 248, 0.24),
-        inset -6px 0 12px rgba(45, 212, 191, 0.20),
-        0 8px 20px rgba(4, 36, 32, 0.11);
+      background: linear-gradient(180deg, var(--glass-highlight) 0%, var(--aqua-tint) 100%);
+      backdrop-filter: blur(6px) saturate(120%);
+      -webkit-backdrop-filter: blur(6px) saturate(120%);
+      box-shadow: 0 6px 16px rgba(23, 75, 53, 0.08);
     }
     .category-dock.is-lens-active .ssd-liquid-lens {
       opacity: 1;
     }
-    /* 3. Crystal-Clear Borderless Water Panels, Cards & Tiles */
+    /* 3. Controlled Pure-White Content Surfaces & Cards */
     .welcome-glass-banner,
     .compact-hub-card,
     .resource-panel,
@@ -299,33 +246,17 @@
     .resource-card,
     .event-card {
       position: relative;
-      background: var(--water-film) !important;
+      background: var(--surface-card) !important;
       backdrop-filter: var(--water-refract) !important;
       -webkit-backdrop-filter: var(--water-refract) !important;
+      border: 1px solid var(--hairline-forest) !important;
       box-shadow: var(--water-shadow) !important;
-      color: var(--water-ink) !important;
-      transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 240ms ease, background 240ms ease !important;
+      color: var(--brand-charcoal) !important;
+      transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms ease !important;
     }
     .welcome-glass-banner {
-      border-radius: 30px !important;
+      border-radius: 28px !important;
       overflow: hidden;
-    }
-    .welcome-glass-banner::after,
-    .compact-hub-card::after,
-    .opp-card::after,
-    .ssd-fallback-card::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      border-radius: inherit;
-      pointer-events: none;
-      background: radial-gradient(
-        90% 55% at 18% 0%,
-        rgba(255, 255, 255, 0.34) 0%,
-        rgba(255, 255, 255, 0.03) 55%,
-        transparent 100%
-      );
-      z-index: 0;
     }
     .welcome-glass-banner > *,
     .compact-hub-card > *,
@@ -340,36 +271,30 @@
     .resource-card:hover,
     .event-card:hover,
     .ssd-fallback-card:hover {
-      transform: translateY(-4px) !important;
+      transform: translateY(-3px) !important;
       box-shadow: var(--water-shadow-hover) !important;
     }
     .disclosure-toolbar,
     .ethics-box,
     .stat-card-mini {
-      background: linear-gradient(
-        145deg,
-        rgba(255, 255, 255, 0.24) 0%,
-        rgba(224, 250, 246, 0.10) 100%
-      ) !important;
+      background: var(--surface-pill) !important;
       backdrop-filter: var(--water-refract) !important;
       -webkit-backdrop-filter: var(--water-refract) !important;
-      box-shadow: 0 8px 20px rgba(4, 36, 32, 0.06) !important;
+      border: 1px solid var(--hairline-forest) !important;
+      box-shadow: 0 6px 18px rgba(23, 75, 53, 0.05) !important;
     }
-    /* Borderless Water-Droplet Buttons & Pills */
     .btn-outline-uesd,
     .hide-panel-btn,
     .event-pill-btn:not(.active) {
-      background: var(--water-droplet-pill) !important;
-      backdrop-filter: blur(8px) saturate(170%) !important;
-      -webkit-backdrop-filter: blur(8px) saturate(170%) !important;
-      box-shadow:
-        inset 0 -4px 10px rgba(56, 189, 248, 0.12),
-        0 6px 16px rgba(4, 36, 32, 0.08) !important;
-      color: var(--water-ink) !important;
+      background: var(--brand-white) !important;
+      border: 1px solid rgba(23, 75, 53, 0.22) !important;
+      color: var(--brand-forest) !important;
     }
     .btn-details,
     .event-pill-btn.active {
-      box-shadow: 0 10px 22px rgba(5, 102, 81, 0.24) !important;
+      background: var(--brand-forest) !important;
+      color: var(--brand-white) !important;
+      box-shadow: 0 8px 20px rgba(23, 75, 53, 0.18) !important;
     }
     /* Search Dropdown */
     .search-results-dropdown,
@@ -383,42 +308,32 @@
     [class*="search-dropdown"],
     [class*="search-popup"] {
       z-index: 12700 !important;
-      background: linear-gradient(
-        155deg,
-        rgba(255, 255, 255, 0.44) 0%,
-        rgba(232, 252, 249, 0.24) 100%
-      ) !important;
+      background: var(--surface-elevated) !important;
       backdrop-filter: var(--water-refract-modal) !important;
       -webkit-backdrop-filter: var(--water-refract-modal) !important;
-      border: none !important;
-      outline: none !important;
+      border: 1px solid var(--hairline-forest) !important;
       box-shadow: var(--water-shadow-hover) !important;
     }
-    /* 4. Monarch Floating Chat Panel in Borderless Water Glass */
+    /* 4. Monarch Floating Chat Panel */
     .floating-chat-wrap,
     #chatPanel {
       z-index: 11000 !important;
     }
     #chatPanel {
-      background: linear-gradient(
-        160deg,
-        rgba(255, 255, 255, 0.38) 0%,
-        rgba(232, 252, 249, 0.18) 52%,
-        rgba(186, 242, 236, 0.28) 100%
-      ) !important;
+      background: var(--surface-elevated) !important;
       backdrop-filter: var(--water-refract-modal) !important;
       -webkit-backdrop-filter: var(--water-refract-modal) !important;
-      box-shadow:
-        inset 6px 0 16px rgba(56, 189, 248, 0.16),
-        inset -6px 0 16px rgba(45, 212, 191, 0.14),
-        0 24px 58px rgba(4, 32, 28, 0.20) !important;
+      border: 1px solid var(--hairline-forest) !important;
+      box-shadow: 0 22px 54px rgba(15, 53, 37, 0.18) !important;
     }
     #chatPanel .chip-btn,
     #chatPanel .panel-input-form {
-      background: rgba(255, 255, 255, 0.34) !important;
-      backdrop-filter: blur(8px) saturate(170%) !important;
-      -webkit-backdrop-filter: blur(8px) saturate(170%) !important;
-      box-shadow: 0 4px 12px rgba(4, 32, 28, 0.06) !important;
+      background: var(--glass-base) !important;
+      border: 1px solid var(--hairline-forest) !important;
+    }
+    .yellow-bubble-btn {
+      background: var(--brand-gold) !important;
+      color: var(--brand-forest-deep) !important;
     }
     .modal-backdrop.open { display: flex !important; opacity: 1 !important; visibility: visible !important; pointer-events: auto !important; }
     #eventModal img { object-fit: cover; object-position: 50% 20%; }
@@ -454,36 +369,36 @@
       }
     }
     .ssd-fallback-card {
-      --card-bg-a: rgba(255, 255, 255, 0.26);
-      --card-bg-b: rgba(214, 248, 242, 0.12);
-      --card-ink: #06211c;
-      --card-accent: #056651;
+      --card-bg-a: rgba(255, 255, 255, 0.95);
+      --card-bg-b: rgba(245, 250, 248, 0.92);
+      --card-ink: #29332D;
+      --card-accent: #174B35;
       position: relative;
       overflow: hidden;
-      background: linear-gradient(150deg, var(--card-bg-a) 0%, var(--card-bg-b) 100%) !important;
+      background: linear-gradient(160deg, var(--card-bg-a) 0%, var(--card-bg-b) 100%) !important;
       backdrop-filter: var(--water-refract) !important;
       -webkit-backdrop-filter: var(--water-refract) !important;
-      border-radius: 26px;
+      border: 1px solid var(--hairline-forest) !important;
+      border-radius: 24px;
       padding: 20px;
       display: flex;
       flex-direction: column;
       gap: 10px;
       box-shadow: var(--water-shadow) !important;
-      transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 240ms ease !important;
+      transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms ease !important;
     }
     .ssd-fallback-card h4 {
       margin: 0;
       font-family: 'Outfit', sans-serif;
       font-size: 1.05rem;
       line-height: 1.3;
-      color: var(--card-ink);
+      color: var(--brand-forest);
     }
     .ssd-fallback-desc {
       margin: 0;
       font-size: 0.88rem;
-      color: var(--card-ink);
-      opacity: 0.88;
-      line-height: 1.5;
+      color: var(--brand-charcoal);
+      line-height: 1.52;
       display: -webkit-box;
       -webkit-line-clamp: 4;
       -webkit-box-orient: vertical;
@@ -492,7 +407,7 @@
     .ssd-fallback-footer {
       margin-top: auto;
       padding-top: 12px;
-      border-top: none !important;
+      border-top: 1px solid var(--hairline-forest) !important;
       display: flex;
       align-items: flex-end;
       justify-content: space-between;
@@ -533,7 +448,7 @@
     .ssd-detail-block-title {
       display: block;
       font-weight: 800;
-      color: var(--pic-accent, #0b7a75);
+      color: var(--brand-forest);
       font-size: 0.78rem;
       text-transform: uppercase;
       letter-spacing: 0.04em;
@@ -545,7 +460,7 @@
     #cbDeadlineList [role="button"] {
       cursor: pointer;
     }
-    /* 5. Per-Picture Borderless Clear Water Modals */
+    /* 5. Controlled Clear-Glass Modals Anchored to Forest / White / Gold / Charcoal */
     #detailModal.open,
     #resourceModal.open,
     #submitOpportunityModal.open,
@@ -556,21 +471,20 @@
       justify-content: center;
       padding: 18px;
       z-index: 12000 !important;
-      background: rgba(6, 26, 24, 0.20);
-      backdrop-filter: blur(8px) saturate(145%);
-      -webkit-backdrop-filter: blur(8px) saturate(145%);
+      background: rgba(15, 53, 37, 0.30);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
     }
     .modal-backdrop .modal-card {
-      --pic-dominant: 222, 236, 233;
-      --pic-secondary: 196, 218, 222;
-      --pic-accent: #0b7a75;
-      --pic-accent-2: #4b3a7a;
-      --pic-line-rgb: 11, 122, 117;
-      --pic-line-alpha: 0.68;
-      --pic-cta-a: 11, 122, 117;
-      --pic-cta-b: 75, 58, 122;
+      --pic-dominant: 255, 255, 255;
+      --pic-secondary: 245, 250, 248;
+      --pic-accent: #174B35;
+      --pic-accent-2: #D6AC45;
+      --pic-line-rgb: 23, 75, 53;
+      --pic-cta-a: 23, 75, 53;
+      --pic-cta-b: 15, 53, 37;
       --pic-cta-ink: #ffffff;
-      --pic-ink: #0b2224;
+      --pic-ink: #29332D;
       position: relative;
       isolation: isolate;
       display: flex;
@@ -582,16 +496,16 @@
       overscroll-behavior: contain;
       -webkit-overflow-scrolling: touch;
       scrollbar-width: none;
-      border-radius: 30px !important;
-      background:
-        radial-gradient(120% 70% at 14% 0%, rgba(255, 255, 255, 0.42) 0%, rgba(var(--pic-dominant), 0.34) 48%, transparent 74%),
-        radial-gradient(110% 70% at 88% 12%, rgba(var(--pic-secondary), 0.36) 0%, transparent 68%),
-        linear-gradient(165deg, rgba(var(--pic-dominant), 0.48) 0%, rgba(var(--pic-secondary), 0.54) 100%) !important;
+      border-radius: 28px !important;
+      border: 1px solid var(--hairline-forest) !important;
+      background: linear-gradient(
+        168deg,
+        rgba(var(--pic-dominant), 0.97) 0%,
+        rgba(var(--pic-secondary), 0.95) 100%
+      ) !important;
       backdrop-filter: var(--water-refract-modal) !important;
       -webkit-backdrop-filter: var(--water-refract-modal) !important;
-      box-shadow:
-        inset 0 -10px 22px rgba(var(--pic-line-rgb), 0.12),
-        0 28px 72px rgba(6, 22, 24, 0.24) !important;
+      box-shadow: 0 26px 68px rgba(15, 53, 37, 0.22) !important;
       color: var(--pic-ink) !important;
     }
     .modal-backdrop .modal-card::-webkit-scrollbar {
@@ -612,25 +526,22 @@
       object-fit: cover;
       border: none !important;
       outline: none !important;
-      -webkit-mask-image: linear-gradient(to bottom, #000 64%, rgba(0, 0, 0, 0.22) 90%, rgba(0, 0, 0, 0) 100%);
-      mask-image: linear-gradient(to bottom, #000 64%, rgba(0, 0, 0, 0.22) 90%, rgba(0, 0, 0, 0) 100%);
     }
     .modal-backdrop .modal-card .modal-inner {
       position: relative;
       z-index: 1;
       flex: 1 0 auto;
       background: transparent !important;
-      border: none !important;
-      box-shadow: none !important;
       color: var(--pic-ink) !important;
     }
-    .modal-backdrop .modal-card .modal-inner h3,
+    .modal-backdrop .modal-card .modal-inner h3 {
+      color: var(--brand-forest) !important;
+    }
     .modal-backdrop .modal-card .modal-inner p,
     .modal-backdrop .modal-card .modal-inner li,
     .modal-backdrop .modal-card .modal-inner div,
     .modal-backdrop .modal-card .draft-pre {
-      color: var(--pic-ink) !important;
-      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.45);
+      color: var(--brand-charcoal) !important;
     }
     .modal-backdrop .modal-card .ssd-detail-meta,
     .modal-backdrop .modal-card .ssd-detail-row,
@@ -639,50 +550,26 @@
       display: flex;
       flex-direction: column;
       gap: 6px;
-      background: transparent !important;
-      backdrop-filter: none !important;
-      -webkit-backdrop-filter: none !important;
-      border: none !important;
-      outline: none !important;
-      box-shadow: none !important;
-      border-radius: 0 !important;
-      padding: 6px 0 !important;
+      padding: 8px 0 !important;
       font-size: 0.89rem;
       line-height: 1.58;
-      color: var(--pic-ink) !important;
-    }
-    .modal-backdrop .modal-card .ssd-section-divider,
-    .modal-backdrop .modal-card .ssd-detail-meta > div + div::before {
-      display: none !important;
     }
     .modal-backdrop .modal-card .ssd-detail-meta > div + div {
-      border-top: none !important;
-      padding-top: 8px !important;
+      border-top: 1px solid var(--hairline-forest) !important;
+      padding-top: 10px !important;
     }
     .modal-backdrop .modal-card .ssd-detail-block-title {
-      color: rgb(var(--pic-line-rgb, 11, 122, 117)) !important;
-    }
-    .modal-backdrop .modal-card .draft-pre {
-      max-height: 44vh;
-      overflow-y: auto;
-      white-space: pre-wrap;
-      border: none !important;
-      padding: 14px 0 !important;
+      color: var(--brand-forest) !important;
     }
     .modal-backdrop .modal-card .res-badge,
     .modal-backdrop .modal-card #mSchool {
-      background: rgba(255, 255, 255, 0.42) !important;
-      backdrop-filter: blur(6px) !important;
-      -webkit-backdrop-filter: blur(6px) !important;
-      color: rgb(var(--pic-line-rgb, 11, 122, 117)) !important;
-      box-shadow: none !important;
+      background: rgba(214, 172, 69, 0.18) !important;
+      color: var(--brand-forest) !important;
     }
     .modal-backdrop .modal-card .btn-outline-uesd {
-      background: rgba(255, 255, 255, 0.36) !important;
-      backdrop-filter: blur(8px) !important;
-      -webkit-backdrop-filter: blur(8px) !important;
-      box-shadow: 0 4px 12px rgba(4, 32, 28, 0.08) !important;
-      color: var(--pic-ink) !important;
+      background: var(--brand-white) !important;
+      border: 1px solid rgba(23, 75, 53, 0.22) !important;
+      color: var(--brand-forest) !important;
     }
     .modal-backdrop .modal-card .ssd-detail-portal-cta,
     #detailModal .modal-card #mOfficialLink,
@@ -690,12 +577,19 @@
     #eventModal .modal-card #evActionLink {
       background: linear-gradient(
         135deg,
-        rgb(var(--pic-cta-a, var(--pic-dominant))) 0%,
-        rgb(var(--pic-cta-b, var(--pic-secondary))) 100%
+        rgb(var(--pic-cta-a, 23, 75, 53)) 0%,
+        rgb(var(--pic-cta-b, 15, 53, 37)) 100%
       ) !important;
       color: var(--pic-cta-ink, #ffffff) !important;
-      box-shadow: 0 10px 24px rgba(var(--pic-cta-a, 18, 33, 36), 0.28) !important;
-      transition: background 240ms ease, color 240ms ease, box-shadow 240ms ease;
+      box-shadow: 0 10px 22px rgba(23, 75, 53, 0.22) !important;
+    }
+    .liquid-forest-footer {
+      background-color: var(--brand-forest-deep) !important;
+      color: var(--brand-white) !important;
+    }
+    .footer-glass-heading span,
+    .footer-glass-contact a {
+      color: var(--brand-gold) !important;
     }
     @media (min-width: 900px) {
       #detailModal.open.monarch-side-by-side,
@@ -776,7 +670,7 @@
       </div>
     </div>
     <svg class="hero-treeline" viewBox="0 0 1440 90" preserveAspectRatio="none">
-      <path fill="#dff4f0" d="M0,90 L0,58 L35,34 L62,58 L95,22 L128,60 L170,38 L210,64 L265,26 L310,62 L370,42 L420,66 L485,20 L540,62 L610,40 L670,65 L740,28 L800,60 L875,35 L940,64 L1015,24 L1080,62 L1150,38 L1220,65 L1295,28 L1360,60 L1410,38 L1440,58 L1440,90 Z"></path>
+      <path fill="#F5FAF8" d="M0,90 L0,58 L35,34 L62,58 L95,22 L128,60 L170,38 L210,64 L265,26 L310,62 L370,42 L420,66 L485,20 L540,62 L610,40 L670,65 L740,28 L800,60 L875,35 L940,64 L1015,24 L1080,62 L1150,38 L1220,65 L1295,28 L1360,60 L1410,38 L1440,58 L1440,90 Z"></path>
     </svg>
   </header>
   <div class="category-dock-wrap">
@@ -936,7 +830,7 @@
           </div>
           <div class="stat-card-mini">
             <strong>The Monarch Assistant</strong>
-            <span>Click the yellow chat circle at the bottom-left to filter opportunities by host country, check live deadlines, or get step-by-step application coaching.</span>
+            <span>Click the gold chat circle at the bottom-left to filter opportunities by host country, check live deadlines, or get step-by-step application coaching.</span>
           </div>
         </div>
       </div>
@@ -978,7 +872,7 @@
       <div class="modal-inner">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px;">
           <span id="evType" class="res-badge">Event</span>
-          <button type="button" onclick="closeEventModal()" style="border:none; outline:none; background:rgba(255,255,255,0.45); width:32px; height:32px; border-radius:50%; cursor:pointer; font-weight:700; color:#0b2224;">✕</button>
+          <button type="button" onclick="closeEventModal()" style="border:none; outline:none; background:rgba(23,75,53,0.10); width:32px; height:32px; border-radius:50%; cursor:pointer; font-weight:700; color:#174B35;">✕</button>
         </div>
         <h3 id="evTitle" style="font-family:'Outfit',sans-serif; font-size:1.3rem; margin-bottom:8px;"></h3>
         <p id="evSummary" style="font-size:0.92rem; line-height:1.6; margin-bottom:14px;"></p>
@@ -1003,7 +897,7 @@
       <div class="modal-inner">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px;">
           <span class="res-badge draft">SSD Contributor Portal</span>
-          <button type="button" onclick="closeSubmitOpportunityModal()" style="border:none; outline:none; background:rgba(255,255,255,0.45); width:32px; height:32px; border-radius:50%; cursor:pointer; font-weight:700; color:#0b2224;">✕</button>
+          <button type="button" onclick="closeSubmitOpportunityModal()" style="border:none; outline:none; background:rgba(23,75,53,0.10); width:32px; height:32px; border-radius:50%; cursor:pointer; font-weight:700; color:#174B35;">✕</button>
         </div>
         <h3 style="font-family:'Outfit',sans-serif; font-size:1.35rem; margin-bottom:8px;">Submit an Opportunity</h3>
         <p style="font-size:0.92rem; line-height:1.6; margin-bottom:16px;">
@@ -1011,10 +905,10 @@
         </p>
         <div class="ssd-detail-row" style="margin-bottom:16px; word-break:break-all;">
           <strong>Contributor Form:</strong>
-          <a href="https://forms.gle/i3Zi9vHBMrDKo7V17" target="_blank" rel="noopener noreferrer" style="color:var(--pic-accent); font-weight:700;">https://forms.gle/i3Zi9vHBMrDKo7V17</a>
+          <a href="https://forms.gle/i3Zi9vHBMrDKo7V17" target="_blank" rel="noopener noreferrer" style="color:#174B35; font-weight:700;">https://forms.gle/i3Zi9vHBMrDKo7V17</a>
         </div>
         <div style="display:flex; gap:10px;">
-          <a href="https://forms.gle/i3Zi9vHBMrDKo7V17" target="_blank" rel="noopener noreferrer" style="flex:1; text-align:center; background:linear-gradient(135deg, #d97706, #b45309); color:#fff; padding:12px; border-radius:14px; text-decoration:none; font-weight:700;">Request Contributor Access ↗</a>
+          <a href="https://forms.gle/i3Zi9vHBMrDKo7V17" target="_blank" rel="noopener noreferrer" style="flex:1; text-align:center; background:linear-gradient(135deg, #174B35, #0F3525); color:#FFFFFF; padding:12px; border-radius:14px; text-decoration:none; font-weight:700;">Request Contributor Access ↗</a>
           <button type="button" id="copySubmitFormBtn" class="btn-outline-uesd" onclick="copySubmitFormLink()">Copy Link</button>
         </div>
       </div>
@@ -1025,7 +919,7 @@
       <div class="modal-inner">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px;">
           <span id="cbBadge" class="res-badge">SSD Category Spotlight</span>
-          <button type="button" onclick="closeCategoryBriefing()" style="border:none; outline:none; background:rgba(255,255,255,0.45); width:32px; height:32px; border-radius:50%; cursor:pointer; font-weight:700; color:#0b2224;">✕</button>
+          <button type="button" onclick="closeCategoryBriefing()" style="border:none; outline:none; background:rgba(23,75,53,0.10); width:32px; height:32px; border-radius:50%; cursor:pointer; font-weight:700; color:#174B35;">✕</button>
         </div>
         <h3 id="cbTitle" style="font-family:'Outfit',sans-serif; font-size:1.35rem; margin-bottom:6px;"></h3>
         <p id="cbSubtitle" style="font-size:0.9rem; margin-bottom:16px;"></p>
@@ -1045,7 +939,7 @@
         </div>
         <div style="display:flex; flex-wrap:wrap; gap:10px;">
           <button type="button" id="cbBrowseBtn" class="btn-details" style="flex:1; padding:12px;">Browse All Cards in Directory →</button>
-          <button type="button" id="cbTemplateBtn" style="flex:1; background:rgba(254, 243, 199, 0.55); color:#78350f; border:none; outline:none; padding:12px; border-radius:12px; font-weight:700; font-size:0.82rem; cursor:pointer;">Open Matching Template</button>
+          <button type="button" id="cbTemplateBtn" style="flex:1; background:rgba(214, 172, 69, 0.22); color:#174B35; border:none; outline:none; padding:12px; border-radius:12px; font-weight:700; font-size:0.82rem; cursor:pointer;">Open Matching Template</button>
           <button type="button" id="cbMonarchBtn" class="btn-outline-uesd" style="flex:1; text-align:center;">Ask Monarch Advisor</button>
         </div>
       </div>
@@ -1057,7 +951,7 @@
       <div class="modal-inner">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
           <span id="mSchool" style="font-size:0.78rem; font-weight:800; padding:5px 13px; border-radius:999px;">SSD</span>
-          <button type="button" id="closeDetailModalBtn" onclick="closeModal()" style="border:none; outline:none; background:rgba(255,255,255,0.45); width:32px; height:32px; border-radius:50%; cursor:pointer; font-weight:700; color:#0b2224;">✕</button>
+          <button type="button" id="closeDetailModalBtn" onclick="closeModal()" style="border:none; outline:none; background:rgba(23,75,53,0.10); width:32px; height:32px; border-radius:50%; cursor:pointer; font-weight:700; color:#174B35;">✕</button>
         </div>
         <h3 id="mTitle" style="font-family:'Outfit',sans-serif; font-size:1.3rem; margin-bottom:8px;"></h3>
         <p id="mDesc" style="font-size:0.92rem; line-height:1.58; margin-bottom:8px;"></p>
@@ -1077,7 +971,7 @@
       <div class="modal-inner">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
           <span id="rBadge" class="res-badge">Guide</span>
-          <button type="button" onclick="closeResourceModal()" style="border:none; outline:none; background:rgba(255,255,255,0.45); width:32px; height:32px; border-radius:50%; cursor:pointer; font-weight:700; color:#0b2224;">✕</button>
+          <button type="button" onclick="closeResourceModal()" style="border:none; outline:none; background:rgba(23,75,53,0.10); width:32px; height:32px; border-radius:50%; cursor:pointer; font-weight:700; color:#174B35;">✕</button>
         </div>
         <h3 id="rTitle" style="font-family:'Outfit',sans-serif; font-size:1.25rem; margin-bottom:6px;"></h3>
         <p id="rSummary" style="font-size:0.88rem;"></p>
@@ -1121,7 +1015,7 @@
       </form>
     </div>
     <button type="button" class="yellow-bubble-btn" id="toggleBubbleBtn" aria-label="Open The Monarch">
-      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#111827" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#174B35" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
         <path d="M5 6.5C5 5.12 6.12 4 7.5 4h9C17.88 4 19 5.12 19 6.5v7c0 1.38-1.12 2.5-2.5 2.5H11l-4 3.5V16H7.5C6.12 16 5 14.88 5 13.5v-7z"/>
       </svg>
     </button>
@@ -1694,8 +1588,8 @@
           const t = it.title || it.name || "Opportunity";
           const dl = it.deadline || "Check official portal";
           return `<button type="button" data-opp-title="${escapeHtml(t)}" style="text-align:left; width:100%; background:transparent; border:none; outline:none; padding:10px 4px; display:flex; justify-content:space-between; gap:10px;">
-            <strong style="color:var(--pic-ink); font-size:0.86rem;">${escapeHtml(t)}</strong>
-            <span style="color:var(--pic-accent); font-size:0.78rem; white-space:nowrap;">${escapeHtml(dl)}</span>
+            <strong style="color:var(--brand-forest); font-size:0.86rem;">${escapeHtml(t)}</strong>
+            <span style="color:var(--brand-charcoal); font-size:0.78rem; white-space:nowrap;">${escapeHtml(dl)}</span>
           </button>`;
         }).join("");
       }
@@ -2078,7 +1972,7 @@
     });
   })();
   </script>
-  <!-- Cursor-Tracking Borderless Water-Drop Lens for Category Dock -->
+  <!-- Cursor-Tracking Water-Drop Lens for Category Dock -->
   <script>
   (function () {
     "use strict";
@@ -2141,12 +2035,11 @@
         dock.classList.add("is-lens-active");
         const rect = tile.getBoundingClientRect();
         const ratio = Math.min(1, Math.max(0, (e.clientX - rect.left) / Math.max(1, rect.width)));
-        const shift = (ratio - 0.5) * 20;
+        const shift = (ratio - 0.5) * 16;
         lens.style.boxShadow = `
-          inset 0 -7px 14px rgba(14, 165, 233, 0.16),
-          inset ${(-6 + shift).toFixed(1)}px 0 12px rgba(56, 189, 248, 0.26),
-          inset ${(6 + shift).toFixed(1)}px 0 12px rgba(45, 212, 191, 0.22),
-          0 8px 20px rgba(4, 36, 32, 0.11)
+          inset 0 -5px 12px rgba(23, 75, 53, 0.10),
+          inset ${(-4 + shift).toFixed(1)}px 0 10px rgba(255, 255, 255, 0.65),
+          0 6px 16px rgba(23, 75, 53, 0.09)
         `;
         startLoop();
       });
@@ -2163,15 +2056,15 @@
     }
   })();
   </script>
-  <!-- Exact Per-Picture Color Extraction (Borderless Clear Water Modals, CTA Buttons & Cards) -->
+  <!-- Restrained Per-Picture Palette Extraction (Preserves #FFFFFF / #F5FAF8 Glass Contrast) -->
   <script>
   (function () {
     "use strict";
     const DEFAULT_PALETTE = {
-      dominant: { r: 222, g: 236, b: 233 },
-      secondary: { r: 196, g: 218, b: 222 },
-      accent: { r: 11, g: 122, b: 117 },
-      accent2: { r: 75, g: 58, b: 122 }
+      dominant: { r: 255, g: 255, b: 255 },
+      secondary: { r: 245, g: 250, b: 248 },
+      accent: { r: 23, g: 75, b: 53 },
+      accent2: { r: 214, g: 172, b: 69 }
     };
     const paletteCache = new Map();
     function mixWithWhite(rgb, ratio) {
@@ -2191,31 +2084,6 @@
         return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
       };
       return 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
-    }
-    function toButtonRgb(rgb, targetMaxChannel = 155) {
-      const peak = Math.max(rgb.r, rgb.g, rgb.b, 1);
-      const scale = peak > targetMaxChannel ? targetMaxChannel / peak : Math.min(1.15, targetMaxChannel / peak);
-      return {
-        r: Math.round(Math.min(255, rgb.r * scale)),
-        g: Math.round(Math.min(255, rgb.g * scale)),
-        b: Math.round(Math.min(255, rgb.b * scale))
-      };
-    }
-    function toLineRgb(rgb, isLightSurface) {
-      if (!isLightSurface) {
-        return {
-          r: Math.min(255, Math.round(rgb.r * 1.25)),
-          g: Math.min(255, Math.round(rgb.g * 1.25)),
-          b: Math.min(255, Math.round(rgb.b * 1.25))
-        };
-      }
-      const peak = Math.max(rgb.r, rgb.g, rgb.b, 1);
-      const scale = peak > 175 ? 175 / peak : 0.72;
-      return {
-        r: Math.round(rgb.r * scale),
-        g: Math.round(rgb.g * scale),
-        b: Math.round(rgb.b * scale)
-      };
     }
     function extractFromCanvas(sourceImg) {
       const canvas = document.createElement("canvas");
@@ -2261,13 +2129,13 @@
         sortedBuckets[1] ||
         domRaw;
       candidates.sort((a, b) => b.sat - a.sat);
-      const accent = candidates[0] || domRaw;
+      const accent = candidates[0] || DEFAULT_PALETTE.accent;
       const accent2 =
         candidates.find((c) => Math.hypot(c.r - accent.r, c.g - accent.g, c.b - accent.b) > 55) ||
-        secRaw;
+        DEFAULT_PALETTE.accent2;
       return {
-        dominant: mixWithWhite(domRaw, 0.74),
-        secondary: mixWithWhite(secRaw, 0.72),
+        dominant: mixWithWhite(domRaw, 0.92),
+        secondary: mixWithWhite(secRaw, 0.90),
         accent,
         accent2
       };
@@ -2304,21 +2172,16 @@
     function applyPaletteToElement(el, pal) {
       if (!el || !pal) return;
       const { dominant, secondary, accent, accent2 } = pal;
-      const ctaA = toButtonRgb(accent, 145);
-      const ctaB = toButtonRgb(accent2, 125);
-      const ctaLum = relativeLuminance(ctaA) * 0.6 + relativeLuminance(ctaB) * 0.4;
-      const isLightSurface = relativeLuminance(dominant) > 0.35;
-      const lineSource = relativeLuminance(accent) > relativeLuminance(accent2) ? accent2 : accent;
-      const lineRgb = toLineRgb(lineSource, isLightSurface);
       el.style.setProperty("--pic-dominant", `${dominant.r}, ${dominant.g}, ${dominant.b}`);
       el.style.setProperty("--pic-secondary", `${secondary.r}, ${secondary.g}, ${secondary.b}`);
-      el.style.setProperty("--pic-accent", toHex(accent));
+      el.style.setProperty("--pic-accent", toHex(DEFAULT_PALETTE.accent));
       el.style.setProperty("--pic-accent-2", toHex(accent2));
-      el.style.setProperty("--pic-line-rgb", `${lineRgb.r}, ${lineRgb.g}, ${lineRgb.b}`);
-      el.style.setProperty("--pic-cta-a", `${ctaA.r}, ${ctaA.g}, ${ctaA.b}`);
-      el.style.setProperty("--pic-cta-b", `${ctaB.r}, ${ctaB.g}, ${ctaB.b}`);
-      el.style.setProperty("--pic-cta-ink", ctaLum > 0.22 ? "#0d1b1e" : "#ffffff");
-      el.style.setProperty("--pic-ink", isLightSurface ? "#0b2224" : "#f4faf8");
+      el.style.setProperty("--pic-line-rgb", "23, 75, 53");
+      el.style.setProperty("--pic-cta-a", "23, 75, 53");
+      el.style.setProperty("--pic-cta-b", "15, 53, 37");
+      el.style.setProperty("--pic-cta-ink", "#ffffff");
+      el.style.setProperty("--pic-ink", "#29332D");
+      void accent;
     }
     function syncModalPalette(card) {
       if (!card) return;
@@ -2343,19 +2206,10 @@
         const img = card.querySelector("img");
         const src = card.getAttribute("data-img-src") || (img && (img.currentSrc || img.src)) || "";
         sampleImagePalette(src, img).then((pal) => {
-          const isLight = relativeLuminance(pal.dominant) > 0.35;
-          const lineSource = relativeLuminance(pal.accent) > relativeLuminance(pal.accent2) ? pal.accent2 : pal.accent;
-          const lineRgb = toLineRgb(lineSource, isLight);
-          card.style.setProperty("--card-bg-a", `rgba(${pal.dominant.r}, ${pal.dominant.g}, ${pal.dominant.b}, 0.28)`);
-          card.style.setProperty("--card-bg-b", `rgba(${pal.secondary.r}, ${pal.secondary.g}, ${pal.secondary.b}, 0.14)`);
-          card.style.setProperty("--card-accent", toHex(lineRgb));
-          card.style.setProperty("--card-ink", isLight ? "#06211c" : "#f4faf8");
-          card.style.setProperty("border", "none", "important");
-          card.style.setProperty("outline", "none", "important");
-          const footer = card.querySelector(".ssd-fallback-footer");
-          if (footer) {
-            footer.style.setProperty("border-top", "none", "important");
-          }
+          card.style.setProperty("--card-bg-a", `rgba(${pal.dominant.r}, ${pal.dominant.g}, ${pal.dominant.b}, 0.96)`);
+          card.style.setProperty("--card-bg-b", `rgba(${pal.secondary.r}, ${pal.secondary.g}, ${pal.secondary.b}, 0.92)`);
+          card.style.setProperty("--card-accent", "#174B35");
+          card.style.setProperty("--card-ink", "#29332D");
         });
       });
     }
