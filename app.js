@@ -59,6 +59,41 @@
       templateId: "res-email-draft"
     }
   };
+  const DEFAULT_PDF_DRAFTS = [
+    {
+      id: "res-scholarship-draft",
+      badge: "PDF Draft",
+      title: "Scholarship Application Draft",
+      subtitle: "Motivation Letter Model",
+      summary: "Model motivation letter PDF for postgraduate study in sustainable development policy.",
+      image: "./images/scholarship-application-draft.png",
+      objectPosition: "50% 22%",
+      pdfUrl: "./pdfs/scholarship-application-draft.pdf",
+      downloadName: "scholarship-application-draft.pdf"
+    },
+    {
+      id: "res-proposal-draft",
+      badge: "PDF Draft",
+      title: "Short Research Proposal & Personal Statement",
+      subtitle: "WASH Concept & Statement",
+      summary: "Illustrative WASH research concept note and personal statement PDF.",
+      image: "./images/research-proposal-personal-statement.jpg",
+      objectPosition: "50% 42%",
+      pdfUrl: "./pdfs/research-proposal-personal-statement.pdf",
+      downloadName: "research-proposal-personal-statement.pdf"
+    },
+    {
+      id: "res-cv-draft",
+      badge: "PDF Draft",
+      title: "Drafted Academic CV",
+      subtitle: "CV Layout & Structure",
+      summary: "Formatted academic CV PDF ready to view in a new tab or download.",
+      image: "./images/drafted-academic-cv.png",
+      objectPosition: "50% 35%",
+      pdfUrl: "./pdfs/drafted-academic-cv.pdf",
+      downloadName: "drafted-academic-cv.pdf"
+    }
+  ];
   let selectedCategory = "ALL";
   let selectedEventFilter = "ALL";
   let activeOpportunity = null;
@@ -69,7 +104,6 @@
   let s3dTimer = null;
   let dockSyncFn = null;
   let dockClearFn = null;
-
   function ensurePrimaryWaterCanvas() {
     const canvases = Array.from(document.querySelectorAll("#ssdWaterCanvas"));
     let canvas = canvases[0] || null;
@@ -84,7 +118,6 @@
     }
     return canvas;
   }
-
   window.ssdTriggerWaterRipple = function (clientX, clientY, strength = 1) {
     const canvas = ensurePrimaryWaterCanvas();
     if (typeof canvas.__ssdRipple === "function") {
@@ -99,7 +132,6 @@
     document.body.appendChild(dot);
     setTimeout(() => dot.remove(), 700);
   };
-
   function syncPanelClasses(panelId, isOpen) {
     const panel = document.getElementById(panelId);
     if (!panel) return;
@@ -108,7 +140,6 @@
     panel.classList.toggle("is-closed", !isOpen);
     panel.style.setProperty("display", isOpen ? "block" : "none", "important");
   }
-
   function toggleMobileNav() {
     const menu = document.getElementById("navLinksMenu");
     const btn = document.getElementById("mobileMenuBtn");
@@ -369,12 +400,154 @@
           inset 0 1px 0 rgba(255, 255, 255, 0.85),
           0 24px 60px rgba(8, 35, 28, 0.08);
       }
-      #resourceGrid.vapor-glass-grid {
+      #resourceGrid.draft-showcase-grid {
         position: relative;
         z-index: 1;
         display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 20px;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 22px;
+        width: 100%;
+      }
+      @media (max-width: 960px) {
+        #resourceGrid.draft-showcase-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+      .draft-hero-card {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        min-height: 320px;
+        border-radius: 22px;
+        overflow: hidden;
+        cursor: pointer;
+        border: 1px solid rgba(255, 255, 255, 0.36);
+        box-shadow: 0 18px 40px rgba(6, 78, 59, 0.16), 0 4px 14px rgba(15, 23, 42, 0.12);
+        transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+        background: #0b2e26;
+        text-align: left;
+      }
+      .draft-hero-card:hover {
+        transform: translateY(-6px);
+        border-color: rgba(125, 211, 252, 0.85);
+        box-shadow: 0 26px 52px rgba(6, 78, 59, 0.26), 0 0 0 2px rgba(14, 165, 233, 0.22);
+      }
+      .draft-hero-media {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+      }
+      .draft-hero-media img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.42s ease;
+        filter: saturate(1.12) contrast(1.04);
+      }
+      .draft-hero-card:hover .draft-hero-media img {
+        transform: scale(1.05);
+      }
+      .draft-hero-scrim {
+        position: absolute;
+        inset: 0;
+        background:
+          linear-gradient(180deg, rgba(6, 26, 22, 0.2) 0%, rgba(6, 26, 22, 0.48) 46%, rgba(4, 18, 24, 0.92) 100%),
+          linear-gradient(135deg, rgba(6, 78, 59, 0.28) 0%, rgba(14, 165, 233, 0.18) 55%, rgba(217, 119, 6, 0.22) 100%);
+      }
+      .draft-hero-top {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 16px 18px 0;
+      }
+      .draft-hero-badge {
+        display: inline-flex;
+        align-items: center;
+        padding: 6px 12px;
+        border-radius: 999px;
+        font-size: 0.72rem;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #ffffff;
+        background: rgba(15, 23, 42, 0.56);
+        border: 1px solid rgba(255, 255, 255, 0.28);
+        backdrop-filter: blur(10px);
+      }
+      .draft-hero-open-pill {
+        display: inline-flex;
+        align-items: center;
+        padding: 6px 11px;
+        border-radius: 999px;
+        font-size: 0.72rem;
+        font-weight: 700;
+        color: #e0f2fe;
+        background: rgba(2, 132, 199, 0.36);
+        border: 1px solid rgba(125, 211, 252, 0.45);
+        backdrop-filter: blur(10px);
+      }
+      .draft-hero-footer {
+        position: relative;
+        z-index: 2;
+        padding: 20px 18px 18px;
+        background: linear-gradient(180deg, rgba(4, 18, 24, 0) 0%, rgba(4, 18, 24, 0.74) 28%, rgba(4, 18, 24, 0.95) 100%);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border-top: 1px solid rgba(255, 255, 255, 0.16);
+      }
+      .draft-hero-subtitle {
+        margin: 0 0 4px;
+        font-size: 0.75rem;
+        font-weight: 700;
+        font-style: italic;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: #bae6fd;
+      }
+      .draft-hero-title {
+        margin: 0 0 6px;
+        font-size: 1.06rem;
+        font-weight: 900;
+        line-height: 1.25;
+        letter-spacing: 0.02em;
+        text-transform: uppercase;
+        color: #ffffff;
+      }
+      .draft-hero-summary {
+        margin: 0 0 14px;
+        font-size: 0.84rem;
+        line-height: 1.48;
+        color: rgba(241, 245, 249, 0.92);
+      }
+      .draft-hero-actions {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+      }
+      .draft-hero-btn {
+        flex: 1 1 auto;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 9px 14px;
+        border-radius: 12px;
+        font-size: 0.83rem;
+        font-weight: 800;
+        text-decoration: none;
+        border: 1px solid rgba(255, 255, 255, 0.34);
+        cursor: pointer;
+      }
+      .draft-hero-btn--primary {
+        color: #042f2e;
+        background: linear-gradient(135deg, #a7f3d0 0%, #7dd3fc 55%, #fde68a 100%);
+      }
+      .draft-hero-btn--download {
+        color: #ffffff;
+        background: rgba(255, 255, 255, 0.14);
       }
       #eventsGrid.vapor-events-grid {
         position: relative;
@@ -388,7 +561,6 @@
         justify-content: center;
       }
       @media (max-width: 820px) {
-        #resourceGrid.vapor-glass-grid,
         #eventsGrid.vapor-events-grid,
         #eventsGrid.vapor-events-grid.single-result {
           grid-template-columns: 1fr;
@@ -397,95 +569,6 @@
           padding: 14px;
           border-radius: 22px;
         }
-      }
-      .vapor-pane {
-        --mx: 50%;
-        --my: 50%;
-        position: relative;
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-        gap: 18px;
-        padding: 24px;
-        border-radius: 24px;
-        cursor: pointer;
-        overflow: hidden;
-        color: #0b241d;
-        background:
-          radial-gradient(420px circle at var(--mx) var(--my), rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.12) 48%, transparent 72%),
-          linear-gradient(160deg, rgba(255, 255, 255, 0.62), rgba(235, 250, 245, 0.34));
-        backdrop-filter: blur(26px) saturate(175%);
-        -webkit-backdrop-filter: blur(26px) saturate(175%);
-        border: 1px solid rgba(255, 255, 255, 0.78);
-        box-shadow: 0 18px 44px rgba(11, 46, 36, 0.12);
-        transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
-      }
-      .vapor-pane:hover {
-        transform: translateY(-6px) scale(1.008);
-      }
-      .vapor-head {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 12px;
-        flex-wrap: wrap;
-      }
-      .vapor-chip {
-        display: inline-flex;
-        align-items: center;
-        gap: 7px;
-        padding: 5px 12px;
-        border-radius: 999px;
-        font-size: 0.7rem;
-        font-weight: 700;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-        color: #064e3b;
-        background: rgba(255, 255, 255, 0.65);
-        border: 1px solid rgba(16, 185, 129, 0.35);
-      }
-      .vapor-meta {
-        font-size: 0.75rem;
-        font-weight: 600;
-        color: rgba(11, 36, 29, 0.68);
-        font-variant-numeric: tabular-nums;
-      }
-      .vapor-title {
-        margin: 14px 0 6px;
-        font-size: 1.14rem;
-        font-weight: 800;
-        letter-spacing: -0.015em;
-        line-height: 1.25;
-        color: #072920;
-      }
-      .vapor-desc {
-        margin: 0;
-        font-size: 0.89rem;
-        line-height: 1.55;
-        color: rgba(7, 41, 32, 0.78);
-      }
-      .vapor-excerpt {
-        padding: 13px 15px;
-        border-radius: 16px;
-        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-        font-size: 0.76rem;
-        line-height: 1.5;
-        color: #0c3b2e;
-        background: rgba(255, 255, 255, 0.48);
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-      }
-      .vapor-open-btn {
-        width: 100%;
-        padding: 10px 16px;
-        border-radius: 999px;
-        border: none;
-        background: linear-gradient(135deg, rgba(6, 95, 70, 0.88), rgba(15, 118, 110, 0.82));
-        color: #f0fdf9;
-        font-size: 0.84rem;
-        font-weight: 700;
-        cursor: pointer;
       }
       .vapor-photo-event {
         --mx: 50%;
@@ -608,7 +691,6 @@
     `;
     document.head.appendChild(style);
   }
-
   function escapeHtml(value) {
     return String(value ?? "")
       .replace(/&/g, "&amp;")
@@ -616,6 +698,44 @@
       .replace(/>/g, "&gt;")
       .replace(/"/g, "&quot;")
       .replace(/'/g, "&#39;");
+  }
+  function cleanDraftTitle(title, fallback) {
+    const raw = String(title || fallback || "Draft");
+    return raw.replace(/^\s*1\.\s*/, "").replace(/\s*\(CV1\s*→\s*CV3\)\s*$/i, "").trim();
+  }
+  function syncDraftsHeadingCount(count) {
+    const headings = document.querySelectorAll("h1, h2, h3, h4, .section-title, label");
+    headings.forEach((el) => {
+      if (/Sample Drafts\s*&\s*Templates\s*\(\d+\)/i.test(el.textContent || "")) {
+        el.textContent = el.textContent.replace(/\(\d+\)/, `(${count})`);
+      }
+    });
+  }
+  function openPdfDirectly(pdfUrl) {
+    if (!pdfUrl) return;
+    const opened = window.open(pdfUrl, "_blank", "noopener,noreferrer");
+    if (!opened) {
+      window.location.href = pdfUrl;
+    }
+  }
+  function getDraftItems() {
+    const source = Array.isArray(window.RESOURCE_ITEMS) && window.RESOURCE_ITEMS.length
+      ? window.RESOURCE_ITEMS.slice(0, 3)
+      : DEFAULT_PDF_DRAFTS;
+    return source.map((item, idx) => {
+      const fallback = DEFAULT_PDF_DRAFTS[idx] || DEFAULT_PDF_DRAFTS[0];
+      return {
+        id: item.id || fallback.id,
+        badge: "PDF Draft",
+        title: cleanDraftTitle(item.title, fallback.title),
+        subtitle: item.subtitle || fallback.subtitle,
+        summary: item.summary || fallback.summary,
+        image: item.image || fallback.image,
+        objectPosition: item.objectPosition || fallback.objectPosition,
+        pdfUrl: item.pdfUrl || fallback.pdfUrl,
+        downloadName: item.downloadName || fallback.downloadName
+      };
+    });
   }
   function getCardSummary(item) {
     const raw = String(item?.shortDescription || item?.summary || item?.description || "").trim();
@@ -778,7 +898,6 @@
     let currentX = 0, currentY = 0, currentW = 0, currentH = 0;
     let targetX = 0, targetY = 0, targetW = 0, targetH = 0;
     let rafId = null, initialized = false;
-
     function measureTile(tile) {
       const d = dock.getBoundingClientRect();
       const t = tile.getBoundingClientRect();
@@ -829,7 +948,6 @@
     }
     dockSyncFn = (tile, animate = true) => syncToTile(tile, animate);
     dockClearFn = clearLens;
-
     tiles.forEach((tile) => {
       tile.addEventListener("pointerenter", () => syncToTile(tile, true));
       tile.addEventListener("focus", () => syncToTile(tile, true));
@@ -849,7 +967,6 @@
       else clearLens();
     });
   }
-
   function renderGrid(items) {
     const grid = document.getElementById("oppGrid");
     const heading = document.getElementById("gridHeading");
@@ -905,7 +1022,6 @@
       `;
     }).join("");
   }
-
   function revealCategory(cat, el) {
     selectedCategory = cat || "ALL";
     const search = document.getElementById("searchInput");
@@ -1102,7 +1218,7 @@
     const guidesGrid = document.getElementById("guidesGrid");
     const draftsGrid = document.getElementById("resourceGrid");
     const guides = Array.isArray(window.GUIDE_ITEMS) ? window.GUIDE_ITEMS : [];
-    const drafts = Array.isArray(window.RESOURCE_ITEMS) ? window.RESOURCE_ITEMS : [];
+    const drafts = getDraftItems();
     if (guidesGrid && guides.length) {
       guidesGrid.innerHTML = guides.map((g, i) => {
         const id = escapeHtml(g.id || `guide-${i}`);
@@ -1110,20 +1226,54 @@
         return `<button type="button" class="guide-glass-tile" onclick="openResourceModal('${id}')"><img src="${escapeHtml(g.image || FALLBACK_IMAGE)}" alt="${title}" loading="lazy" /><span class="guide-glass-scrim"><span class="guide-glass-title">${title}</span></span></button>`;
       }).join("");
     }
-    if (draftsGrid && drafts.length) {
-      draftsGrid.className = "vapor-glass-grid";
-      draftsGrid.innerHTML = drafts.map((d, i) => {
-        const id = escapeHtml(d.id || `draft-${i}`);
-        const words = String(d.content || "").trim().split(/\s+/).filter(Boolean).length;
-        return `<article class="vapor-pane" onclick="openResourceModal('${id}')"><div><div class="vapor-head"><span class="vapor-chip">${escapeHtml(d.badge || "Sample Draft")}</span><span class="vapor-meta">${words} words</span></div><h4 class="vapor-title">${escapeHtml(d.title || `Draft ${i + 1}`)}</h4><p class="vapor-desc">${escapeHtml(d.summary || "")}</p></div><div class="vapor-excerpt">${escapeHtml(String(d.content || "").split("\n")[0] || "")}</div><div class="vapor-actions"><button type="button" class="vapor-open-btn" onclick="event.stopPropagation(); openResourceModal('${id}')">Open</button></div></article>`;
+    if (draftsGrid) {
+      draftsGrid.className = "draft-showcase-grid";
+      draftsGrid.innerHTML = drafts.map((d) => {
+        const id = escapeHtml(d.id);
+        const title = escapeHtml(d.title);
+        const pdfUrl = escapeHtml(d.pdfUrl);
+        const dlName = escapeHtml(d.downloadName);
+        const img = escapeHtml(d.image);
+        const pos = escapeHtml(d.objectPosition || "center center");
+        return `
+          <article class="draft-hero-card" role="link" tabindex="0" data-pdf-url="${pdfUrl}" onclick="openResourceModal('${id}')">
+            <div class="draft-hero-media">
+              <img src="${img}" alt="${title}" style="object-position:${pos};" loading="lazy" onerror="this.onerror=null;this.src='${FALLBACK_IMAGE}';" />
+              <div class="draft-hero-scrim"></div>
+            </div>
+            <div class="draft-hero-top">
+              <span class="draft-hero-badge">${escapeHtml(d.badge)}</span>
+              <span class="draft-hero-open-pill">PDF ↗</span>
+            </div>
+            <div class="draft-hero-footer">
+              <p class="draft-hero-subtitle">${escapeHtml(d.subtitle)}</p>
+              <h3 class="draft-hero-title">${title}</h3>
+              <p class="draft-hero-summary">${escapeHtml(d.summary)}</p>
+              <div class="draft-hero-actions">
+                <a class="draft-hero-btn draft-hero-btn--primary" href="${pdfUrl}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation();">Open PDF</a>
+                <a class="draft-hero-btn draft-hero-btn--download" href="${pdfUrl}" download="${dlName}" onclick="event.stopPropagation();">Download</a>
+              </div>
+            </div>
+          </article>
+        `;
       }).join("");
+      syncDraftsHeadingCount(drafts.length);
     }
   }
   function openResourceModal(id) {
     const guides = Array.isArray(window.GUIDE_ITEMS) ? window.GUIDE_ITEMS : [];
-    const drafts = Array.isArray(window.RESOURCE_ITEMS) ? window.RESOURCE_ITEMS : [];
-    const entry = guides.find((g) => g.id === id) || drafts.find((r) => r.id === id);
+    const drafts = getDraftItems();
+    const draft = drafts.find((r) => r.id === id);
+    if (draft && draft.pdfUrl) {
+      openPdfDirectly(draft.pdfUrl);
+      return;
+    }
+    const entry = guides.find((g) => g.id === id);
     if (!entry) return;
+    if (entry.pdfUrl) {
+      openPdfDirectly(entry.pdfUrl);
+      return;
+    }
     const modal = document.getElementById("resourceModal");
     document.getElementById("rBadge").textContent = entry.badge || "Resource";
     document.getElementById("rTitle").textContent = entry.tileTitle || entry.title;
@@ -1137,7 +1287,8 @@
       contentEl.textContent = entry.content || "";
     }
     activeResourceText = entry.content || "";
-    document.getElementById("copyResourceBtn").textContent = "Copy Text";
+    const copyBtn = document.getElementById("copyResourceBtn");
+    if (copyBtn) copyBtn.textContent = "Copy Text";
     syncModalWithMonarch("resourceModal");
     modal?.classList.add("open");
     modal?.style.setProperty("display", "flex", "important");
@@ -1245,7 +1396,6 @@
     initEventsSlider();
     initBackToTopButton();
   });
-
   Object.assign(window, {
     toggleMobileNav, closeMobileNav, focusMobileSearch,
     revealCategory, hideOpportunities, collapseAllSections,
