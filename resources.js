@@ -1,5 +1,6 @@
 (function () {
   "use strict";
+
   const DOCUMENT_HYPHEN_MAP = [
     ["3,5,line", "3-5-line"],
     ["achievement,focused", "achievement-focused"],
@@ -41,6 +42,7 @@
     ["water,point", "water-point"],
     ["water,quality", "water-quality"]
   ];
+
   function restoreDocumentHyphens(text) {
     let out = String(text || "");
     for (const [commaForm, hyphenForm] of DOCUMENT_HYPHEN_MAP) {
@@ -52,6 +54,15 @@
     }
     return out;
   }
+
+  function escapeHtml(text) {
+    return String(text || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
   function resolveGradTokens(raw, asHtml) {
     const text = restoreDocumentHyphens(raw);
     return text
@@ -80,13 +91,7 @@
         return '<em class="grad-italic">' + escapeHtml(clean) + "</em>";
       });
   }
-  function escapeHtml(text) {
-    return String(text || "")
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
-  }
+
   function formatEntryHtml(line) {
     const raw = restoreDocumentHyphens(line);
     const parts = [];
@@ -118,13 +123,14 @@
     }
     return parts.join("");
   }
+
   function stripGuideTokens(text) {
     return resolveGradTokens(text, false);
   }
+
   window.formatGuideEntryHtml = formatEntryHtml;
   window.stripGuideTokens = stripGuideTokens;
 
-  // Guides preserved as-is
   const GUIDE_ITEMS = [
     {
       id: "guide-understanding-scholarships",
@@ -466,139 +472,30 @@
     }
   ];
 
-  // Drafts updated verbatim from attached doc (CV text excluded from visual view; CV1->CV3 images shown)
   const RESOURCE_ITEMS = [
     {
       id: "res-scholarship-draft",
-      badge: "Sample Draft",
+      badge: "PDF Draft",
       title: "1. Scholarship Application Draft",
-      summary: "Model: A scholarship motivation letter for postgraduate study in sustainable development policy. Approximate target: 500–650 words if the provider permits.",
-      blocks: [
-        {
-          heading: "{{GRAD:Model & Complete illustrative letter}}",
-          paragraphs: [
-            "{{GRAD:Model}}: A scholarship motivation letter for postgraduate study in sustainable development policy. The programme and selection committee are hypothetical. Approximate target: 500–650 words if the provider permits.",
-            "{{GRAD:Complete illustrative letter}}",
-            "Dear Members of the Scholarship Selection Committee,",
-            "I am writing to apply for the Community Resilience Postgraduate Award to support my proposed master’s studies in Sustainable Development Policy at the fictional Institute for Sustainable Communities. My academic preparation in sustainable development has encouraged me to examine how environmental policies can be translated into practical improvements in communities. I am particularly interested in how local institutions can strengthen climate adaptation and equitable access to essential services. The scholarship would allow me to deepen the research and policy-analysis skills needed to pursue this direction.",
-            "During my undergraduate studies at the University of Environment and Sustainable Development in Ghana, I became increasingly interested in the relationship between environmental risks, household livelihoods and public decision-making. In a course project examining household responses to seasonal water shortages, my team developed a short questionnaire, discussed ethical data collection and organised responses into descriptive summaries. My specific responsibility was to review the questionnaire for clarity and prepare a brief explanation of patterns in the responses. This experience taught me that a technically sound intervention may still fail if community priorities and institutional responsibilities are not understood.",
-            "My academic development has also been shaped by group assignments and community-oriented learning. In a class exercise, I worked with colleagues to compare alternative approaches to improving local waste collection. We considered affordability, participation, implementation responsibilities and potential environmental benefits. The exercise strengthened my ability to examine a sustainability challenge from more than one perspective and to communicate findings clearly to different audiences. It also made me aware of the limits of my current training, particularly in policy evaluation and applied research design.",
-            "I am drawn to the proposed Master’s programme because its curriculum combines policy analysis, research methods and sustainability governance. Training in programme evaluation would help me assess whether interventions achieve their intended outcomes and who benefits from them. I would also value opportunities to work with peers from different disciplinary backgrounds, because climate adaptation and sustainable development require cooperation across economics, environmental science and public administration. I am especially interested in developing the methodological discipline to evaluate programmes responsibly.",
-            "After postgraduate study, my goal is to contribute to evidence-informed sustainability programmes in Ghana, with particular attention to local adaptation planning and essential services. In the near term, I hope to support research and monitoring activities that help organisations understand community needs and assess project results. Over time, I would like to collaborate with public institutions, researchers and communities on practical policies that are both environmentally responsible and socially inclusive. I understand that meaningful impact depends on sustained work, partnerships and careful evaluation rather than a single qualification.",
-            "The scholarship would reduce the financial barriers to advanced study and allow me to devote appropriate time to academic work and research training. I would bring curiosity, experience of collaborative student projects and a commitment to accurate, ethical communication. Thank you for considering my application. I would welcome the opportunity to contribute to the programme and to develop the skills needed for responsible sustainability practice.",
-            "Yours faithfully,Joe Bempong {{ITAL:(fictional applicant)}}"
-          ]
-        },
-        {
-          heading: "{{GRAD:HOW TO ADAPT & Why the structure works}}",
-          paragraphs: [
-            "{{GRAD:HOW TO ADAPT}}: Replace the fictional award and university with the exact official names. Substitute the invented projects with your real dissertation, fieldwork, leadership or coursework. Show your own role and evidence, then connect the provider’s verified curriculum to a realistic goal. Do not copy the applicant’s claims.",
-            "{{GRAD:Why the structure works}}"
-          ],
-          bullets: [
-            "Opening: exact award, proposed degree, focused academic purpose.",
-            "Preparation: specific coursework or research evidence with an individual contribution.",
-            "Development: a second example showing skills and awareness of limitations.",
-            "Fit: verified courses, research methods or institutional strengths.",
-            "Future direction: credible near-term and long-term contributions.",
-            "Close: funding rationale, personal value and professional thanks."
-          ]
-        }
-      ],
-      content: [
-        "1. Scholarship Application Draft",
-        "Model: A scholarship motivation letter for postgraduate study in sustainable development policy. The programme and selection committee are hypothetical. Approximate target: 500–650 words if the provider permits.",
-        "Complete illustrative letter",
-        "Dear Members of the Scholarship Selection Committee,",
-        "I am writing to apply for the Community Resilience Postgraduate Award to support my proposed master’s studies in Sustainable Development Policy at the fictional Institute for Sustainable Communities. My academic preparation in sustainable development has encouraged me to examine how environmental policies can be translated into practical improvements in communities. I am particularly interested in how local institutions can strengthen climate adaptation and equitable access to essential services. The scholarship would allow me to deepen the research and policy-analysis skills needed to pursue this direction.",
-        "During my undergraduate studies at the University of Environment and Sustainable Development in Ghana, I became increasingly interested in the relationship between environmental risks, household livelihoods and public decision-making. In a course project examining household responses to seasonal water shortages, my team developed a short questionnaire, discussed ethical data collection and organised responses into descriptive summaries. My specific responsibility was to review the questionnaire for clarity and prepare a brief explanation of patterns in the responses. This experience taught me that a technically sound intervention may still fail if community priorities and institutional responsibilities are not understood.",
-        "My academic development has also been shaped by group assignments and community-oriented learning. In a class exercise, I worked with colleagues to compare alternative approaches to improving local waste collection. We considered affordability, participation, implementation responsibilities and potential environmental benefits. The exercise strengthened my ability to examine a sustainability challenge from more than one perspective and to communicate findings clearly to different audiences. It also made me aware of the limits of my current training, particularly in policy evaluation and applied research design.",
-        "I am drawn to the proposed Master’s programme because its curriculum combines policy analysis, research methods and sustainability governance. Training in programme evaluation would help me assess whether interventions achieve their intended outcomes and who benefits from them. I would also value opportunities to work with peers from different disciplinary backgrounds, because climate adaptation and sustainable development require cooperation across economics, environmental science and public administration. I am especially interested in developing the methodological discipline to evaluate programmes responsibly.",
-        "After postgraduate study, my goal is to contribute to evidence-informed sustainability programmes in Ghana, with particular attention to local adaptation planning and essential services. In the near term, I hope to support research and monitoring activities that help organisations understand community needs and assess project results. Over time, I would like to collaborate with public institutions, researchers and communities on practical policies that are both environmentally responsible and socially inclusive. I understand that meaningful impact depends on sustained work, partnerships and careful evaluation rather than a single qualification.",
-        "The scholarship would reduce the financial barriers to advanced study and allow me to devote appropriate time to academic work and research training. I would bring curiosity, experience of collaborative student projects and a commitment to accurate, ethical communication. Thank you for considering my application. I would welcome the opportunity to contribute to the programme and to develop the skills needed for responsible sustainability practice.",
-        "Yours faithfully,Joe Bempong (fictional applicant)",
-        "HOW TO ADAPT: Replace the fictional award and university with the exact official names. Substitute the invented projects with your real dissertation, fieldwork, leadership or coursework. Show your own role and evidence, then connect the provider’s verified curriculum to a realistic goal. Do not copy the applicant’s claims.",
-        "Why the structure works",
-        "Opening: exact award, proposed degree, focused academic purpose.",
-        "Preparation: specific coursework or research evidence with an individual contribution.",
-        "Development: a second example showing skills and awareness of limitations.",
-        "Fit: verified courses, research methods or institutional strengths.",
-        "Future direction: credible near-term and long-term contributions.",
-        "Close: funding rationale, personal value and professional thanks."
-      ].join("\n\n")
+      summary: "Model motivation letter PDF for postgraduate study in sustainable development policy.",
+      pdfUrl: "./pdfs/scholarship-application-draft.pdf",
+      downloadName: "scholarship-application-draft.pdf"
     },
     {
       id: "res-proposal-draft",
-      badge: "Sample Draft",
+      badge: "PDF Draft",
       title: "Short Research Proposal and Personal Statement",
-      summary: "These are two different application documents. A research concept note explains a feasible study; a personal statement explains the applicant’s preparation and motivation.",
-      blocks: [
-        {
-          heading: "{{GRAD:Overview}}",
-          paragraphs: [
-            "These are two different application documents. A research concept note explains a feasible study; a personal statement explains the applicant’s preparation and motivation. The following examples use a common WASH theme but must be tailored separately."
-          ]
-        },
-        {
-          heading: "{{GRAD:A. Illustrative short research concept note}}",
-          paragraphs: [
-            "{{GRAD:Working title}}: {{ITAL:Household water reliability and coping practices in a selected peri-urban community in Ghana}}",
-            "{{GRAD:Background and rationale}}. Reliable water access is central to health, livelihoods and sustainable community development. In communities where households experience intermittent supply, people may rely on stored water, purchased water or alternative sources. The costs and practical implications of these responses can differ across households. This proposed study would explore how households describe water reliability and the coping practices they adopt. The existence and scale of these challenges in the selected site would first need to be established through local records and a review of published literature.",
-            "{{GRAD:Problem statement}}. Although water access is often measured through the presence of an improved source, that indicator may not fully capture continuity of service or the time and expense associated with coping during interruptions. The precise local evidence gap must be established through a systematic review of existing studies and service information. This concept therefore proposes a bounded investigation of perceived reliability and household responses, rather than assuming that no previous research exists.",
-            "{{GRAD:Research aim and questions}}. The overall aim is to examine household experiences of water-service reliability and the strategies used when supply is interrupted. The study asks: How do participating households describe the frequency and duration of interruptions? What coping practices do they report? Which household characteristics and service experiences appear associated with particular coping practices? These questions are exploratory and do not assume causal relationships.",
-            "{{GRAD:Proposed methods}}. A cross-sectional mixed-method design would combine a structured household questionnaire with a small number of semi-structured interviews involving relevant community or service stakeholders. The sampling frame and sample size would be determined after assessing the study population, available resources and appropriate statistical or qualitative justification. The questionnaire would record perceived interruptions, alternative sources, storage practices and reported costs. Interviews would explore service responsibilities and practical barriers. Descriptive statistics and carefully justified association tests could summarise survey patterns; thematic analysis would be used for interview data. The two sources would be compared to identify converging or contrasting accounts.",
-            "{{GRAD:Ethics and limitations}}. Participation would be voluntary and based on informed consent. Personal identifiers would be minimised, files securely stored and any required institutional ethics approval obtained before data collection. Self-reported experiences may be affected by recall error, and a cross-sectional design cannot establish causation. Findings from one community would not automatically represent all of Ghana.",
-            "{{GRAD:Expected contribution and feasibility}}. The proposed output would be a descriptive account of household coping practices and practical questions for service planning, rather than a claim that the study will solve water insecurity. An indicative six-month schedule would allocate the first month to literature and site scoping, the second to permissions and instrument design, the third and fourth to fieldwork, the fifth to analysis and the sixth to writing and revision. A real proposal would add a costed budget, verified literature, supervisor feedback and the exact format required by the funder.",
-            "{{GRAD:HOW TO ADAPT}}: Before using this structure, define an actual location, cite authentic studies, justify sampling and analysis, obtain permissions and adapt the scope to the degree level. Never present the proposed methods as completed research or invent results."
-          ]
-        },
-        {
-          heading: "{{GRAD:B. Illustrative personal statement}}",
-          paragraphs: [
-            "My interest in water governance developed from a growing awareness that environmental services are shaped not only by infrastructure but also by institutions and household circumstances. As a fictional undergraduate student in a sustainability-related programme at UESD, I became interested in how communities respond when water services are unreliable and how those experiences are represented in planning decisions.",
-            "A classroom exercise on water access introduced me to the importance of asking precise questions before proposing solutions. In the exercise, my group considered the differences between access to a water source, continuity of supply and affordability. I contributed by organising discussion notes and identifying questions that a household survey could investigate. The experience helped me recognise that an apparently straightforward development indicator may conceal important differences in everyday experience.",
-            "I also learned that effective research requires humility. Early in my studies, I tended to assume that a strong environmental argument was enough to justify an intervention. Through research-methods teaching and feedback on written assignments, I began to appreciate the need for credible evidence, ethical engagement and an understanding of uncertainty. I now want to strengthen my ability to design studies, analyse data and communicate findings in ways that are useful to both researchers and practitioners.",
-            "Postgraduate training in water policy and applied research would help me move from broad concern to disciplined investigation. I hope to learn how to assess programmes, interpret evidence responsibly and work with communities and institutions. My longer-term goal is to contribute to water-service planning and evaluation in Ghana. I do not claim to have resolved these challenges; rather, I see advanced study as an opportunity to build the skills and partnerships necessary to make a meaningful contribution.",
-            "I would bring a willingness to learn, experience of collaborative academic work and a commitment to ethical research. I am motivated by the prospect of connecting rigorous study with practical questions that matter to communities.",
-            "{{GRAD:HOW TO ADAPT}}: A personal statement should tell a genuine intellectual and personal journey. Replace all fictional experiences and avoid copying the research concept note word for word. Follow the actual prompt, which may ask for different themes."
-          ]
-        }
-      ],
-      content: [
-        "Short Research Proposal and Personal Statement",
-        "These are two different application documents. A research concept note explains a feasible study; a personal statement explains the applicant’s preparation and motivation. The following examples use a common WASH theme but must be tailored separately.",
-        "A. Illustrative short research concept note",
-        "Working title: Household water reliability and coping practices in a selected peri-urban community in Ghana",
-        "Background and rationale. Reliable water access is central to health, livelihoods and sustainable community development. In communities where households experience intermittent supply, people may rely on stored water, purchased water or alternative sources. The costs and practical implications of these responses can differ across households. This proposed study would explore how households describe water reliability and the coping practices they adopt. The existence and scale of these challenges in the selected site would first need to be established through local records and a review of published literature.",
-        "Problem statement. Although water access is often measured through the presence of an improved source, that indicator may not fully capture continuity of service or the time and expense associated with coping during interruptions. The precise local evidence gap must be established through a systematic review of existing studies and service information. This concept therefore proposes a bounded investigation of perceived reliability and household responses, rather than assuming that no previous research exists.",
-        "Research aim and questions. The overall aim is to examine household experiences of water-service reliability and the strategies used when supply is interrupted. The study asks: How do participating households describe the frequency and duration of interruptions? What coping practices do they report? Which household characteristics and service experiences appear associated with particular coping practices? These questions are exploratory and do not assume causal relationships.",
-        "Proposed methods. A cross-sectional mixed-method design would combine a structured household questionnaire with a small number of semi-structured interviews involving relevant community or service stakeholders. The sampling frame and sample size would be determined after assessing the study population, available resources and appropriate statistical or qualitative justification. The questionnaire would record perceived interruptions, alternative sources, storage practices and reported costs. Interviews would explore service responsibilities and practical barriers. Descriptive statistics and carefully justified association tests could summarise survey patterns; thematic analysis would be used for interview data. The two sources would be compared to identify converging or contrasting accounts.",
-        "Ethics and limitations. Participation would be voluntary and based on informed consent. Personal identifiers would be minimised, files securely stored and any required institutional ethics approval obtained before data collection. Self-reported experiences may be affected by recall error, and a cross-sectional design cannot establish causation. Findings from one community would not automatically represent all of Ghana.",
-        "Expected contribution and feasibility. The proposed output would be a descriptive account of household coping practices and practical questions for service planning, rather than a claim that the study will solve water insecurity. An indicative six-month schedule would allocate the first month to literature and site scoping, the second to permissions and instrument design, the third and fourth to fieldwork, the fifth to analysis and the sixth to writing and revision. A real proposal would add a costed budget, verified literature, supervisor feedback and the exact format required by the funder.",
-        "HOW TO ADAPT: Before using this structure, define an actual location, cite authentic studies, justify sampling and analysis, obtain permissions and adapt the scope to the degree level. Never present the proposed methods as completed research or invent results.",
-        "B. Illustrative personal statement",
-        "My interest in water governance developed from a growing awareness that environmental services are shaped not only by infrastructure but also by institutions and household circumstances. As a fictional undergraduate student in a sustainability-related programme at UESD, I became interested in how communities respond when water services are unreliable and how those experiences are represented in planning decisions.",
-        "A classroom exercise on water access introduced me to the importance of asking precise questions before proposing solutions. In the exercise, my group considered the differences between access to a water source, continuity of supply and affordability. I contributed by organising discussion notes and identifying questions that a household survey could investigate. The experience helped me recognise that an apparently straightforward development indicator may conceal important differences in everyday experience.",
-        "I also learned that effective research requires humility. Early in my studies, I tended to assume that a strong environmental argument was enough to justify an intervention. Through research-methods teaching and feedback on written assignments, I began to appreciate the need for credible evidence, ethical engagement and an understanding of uncertainty. I now want to strengthen my ability to design studies, analyse data and communicate findings in ways that are useful to both researchers and practitioners.",
-        "Postgraduate training in water policy and applied research would help me move from broad concern to disciplined investigation. I hope to learn how to assess programmes, interpret evidence responsibly and work with communities and institutions. My longer-term goal is to contribute to water-service planning and evaluation in Ghana. I do not claim to have resolved these challenges; rather, I see advanced study as an opportunity to build the skills and partnerships necessary to make a meaningful contribution.",
-        "I would bring a willingness to learn, experience of collaborative academic work and a commitment to ethical research. I am motivated by the prospect of connecting rigorous study with practical questions that matter to communities.",
-        "HOW TO ADAPT: A personal statement should tell a genuine intellectual and personal journey. Replace all fictional experiences and avoid copying the research concept note word for word. Follow the actual prompt, which may ask for different themes."
-      ].join("\n\n")
+      summary: "Illustrative WASH research concept note and personal statement PDF.",
+      pdfUrl: "./pdfs/research-proposal-personal-statement.pdf",
+      downloadName: "research-proposal-personal-statement.pdf"
     },
     {
       id: "res-cv-draft",
-      badge: "CV Pages 1–3",
-      title: "Drafted Academic CV (CV1 → CV3)",
-      summary: "Exact visual CV pages arranged from CV1 to CV3 (cv1.png, cv2.png, cv3.png).",
-      cvImages: [
-        { src: "./images/cv1.png", label: "CV1", alt: "Drafted Academic CV Page 1 (CV1)" },
-        { src: "./images/cv2.png", label: "CV2", alt: "Drafted Academic CV Page 2 (CV2)" },
-        { src: "./images/cv3.png", label: "CV3", alt: "Drafted Academic CV Page 3 (CV3)" }
-      ],
-      content: [
-        "Drafted Academic CV (CV1 -> CV3)",
-        "Visual pages arranged in order: ./images/cv1.png, ./images/cv2.png, ./images/cv3.png"
-      ].join("\n")
+      badge: "PDF Draft",
+      title: "Drafted Academic CV",
+      summary: "Formatted academic CV PDF ready for preview, printing, or download.",
+      pdfUrl: "./pdfs/drafted-academic-cv.pdf",
+      downloadName: "drafted-academic-cv.pdf"
     }
   ];
 
@@ -660,41 +557,25 @@
       color: transparent;
       -webkit-text-fill-color: transparent;
     }
-    .cv-gallery {
+    .pdf-viewer-wrap {
       display: flex;
       flex-direction: column;
-      gap: 20px;
+      gap: 12px;
       width: 100%;
     }
-    .cv-page-frame {
-      border: 1px solid rgba(6, 78, 59, 0.18);
+    .pdf-viewer-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: flex-end;
+    }
+    .pdf-viewer-frame {
+      width: 100%;
+      min-height: 72vh;
+      border: 1px solid rgba(6, 78, 59, 0.2);
       border-radius: 14px;
-      overflow: hidden;
-      background: #ffffff;
-      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.07);
-    }
-    .cv-page-tag {
-      padding: 8px 14px;
-      font-size: 0.8rem;
-      font-weight: 900;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      background: linear-gradient(90deg, rgba(6,78,59,0.08), rgba(14,165,233,0.10), rgba(217,119,6,0.10));
-      border-bottom: 1px solid rgba(6, 78, 59, 0.12);
-    }
-    .cv-page-img {
-      display: block;
-      width: 100%;
-      height: auto;
-      min-height: 160px;
       background: #f8fafc;
-    }
-    .cv-img-fallback {
-      padding: 12px 14px;
-      font-size: 0.85rem;
-      color: #b91c1c;
-      background: #fef2f2;
-      border-top: 1px solid #fecaca;
     }
   `;
   document.head.appendChild(modalFormatStyle);
@@ -707,7 +588,26 @@
   const rTitle = document.getElementById("rTitle");
   const rSummary = document.getElementById("rSummary");
   const rContent = document.getElementById("rContent");
+  const rPdfWrap = document.getElementById("rPdfWrap");
+  const rPdfFrame = document.getElementById("rPdfFrame");
+  const rPdfOpenTab = document.getElementById("rPdfOpenTab");
+  const rPdfDownload = document.getElementById("rPdfDownload");
+  const copyModalBtn = document.getElementById("copyModalBtn");
+
   let activeCopyText = "";
+
+  function closeModal() {
+    if (rPdfFrame) {
+      rPdfFrame.removeAttribute("src");
+      rPdfFrame.src = "about:blank";
+    }
+    if (rPdfWrap) {
+      rPdfWrap.style.display = "none";
+    }
+    if (modal) {
+      modal.classList.remove("open");
+    }
+  }
 
   function sanitizeRenderedGradNodes(root) {
     if (!root) return;
@@ -726,61 +626,79 @@
     });
   }
 
-  function resolveImageCandidates(relPath) {
-    const clean = String(relPath || "").replace(/^\.\//, "");
-    const scriptEl = document.currentScript || document.querySelector('script[src*="updated_resources_2"]');
-    const candidates = [relPath, "./" + clean, "/" + clean];
-    if (scriptEl && scriptEl.src) {
-      try {
-        const base = new URL(".", scriptEl.src).href;
-        candidates.push(new URL(clean, base).href);
-      } catch (_) {}
-    }
-    return Array.from(new Set(candidates));
-  }
-
-  function renderCvGallery(cvImages) {
-    const gallery = document.createElement("div");
-    gallery.className = "cv-gallery";
-    (cvImages || []).forEach((page, idx) => {
-      const frame = document.createElement("div");
-      frame.className = "cv-page-frame";
-
-      const tag = document.createElement("div");
-      tag.className = "cv-page-tag";
-      tag.innerHTML = '<span class="grad-highlight">' + escapeHtml(page.label || "CV" + (idx + 1)) + "</span>";
-      frame.appendChild(tag);
-
-      const img = document.createElement("img");
-      img.className = "cv-page-img";
-      img.alt = page.alt || ("CV Page " + (idx + 1));
-
-      const candidates = resolveImageCandidates(page.src);
-      let attempt = 0;
-      img.onerror = () => {
-        attempt += 1;
-        if (attempt < candidates.length) {
-          img.src = candidates[attempt];
-        } else if (!frame.querySelector(".cv-img-fallback")) {
-          const note = document.createElement("div");
-          note.className = "cv-img-fallback";
-          note.textContent = "Image not found at " + page.src + " (check that cv1.png, cv2.png, cv3.png are uploaded to your images folder).";
-          frame.appendChild(note);
-        }
-      };
-      img.src = candidates[0];
-      frame.appendChild(img);
-
-      gallery.appendChild(frame);
-    });
-    return gallery;
-  }
-
   function openModal(item) {
+    if (!modal) return;
+
     rBadge.textContent = item.badge || "Resource";
     rTitle.textContent = item.title;
     rSummary.textContent = restoreDocumentHyphens(item.summary || "");
     rContent.innerHTML = "";
+    activeCopyText = "";
+
+    const hasPdf = Boolean(item.pdfUrl);
+
+    if (copyModalBtn) {
+      copyModalBtn.style.display = hasPdf ? "none" : "";
+    }
+
+    if (hasPdf) {
+      rContent.style.display = "none";
+
+      if (rPdfWrap && rPdfFrame) {
+        rPdfWrap.style.display = "";
+        rPdfFrame.src = item.pdfUrl;
+        if (rPdfOpenTab) {
+          rPdfOpenTab.href = item.pdfUrl;
+        }
+        if (rPdfDownload) {
+          rPdfDownload.href = item.pdfUrl;
+          rPdfDownload.setAttribute("download", item.downloadName || "document.pdf");
+        }
+      } else {
+        rContent.style.display = "";
+        const wrap = document.createElement("div");
+        wrap.className = "pdf-viewer-wrap";
+
+        const toolbar = document.createElement("div");
+        toolbar.className = "pdf-viewer-toolbar";
+
+        const openLink = document.createElement("a");
+        openLink.className = "btn btn-primary";
+        openLink.href = item.pdfUrl;
+        openLink.target = "_blank";
+        openLink.rel = "noopener noreferrer";
+        openLink.textContent = "Open PDF in New Tab";
+
+        const dlLink = document.createElement("a");
+        dlLink.className = "btn btn-ghost";
+        dlLink.href = item.pdfUrl;
+        dlLink.setAttribute("download", item.downloadName || "document.pdf");
+        dlLink.textContent = "Download PDF";
+
+        toolbar.appendChild(openLink);
+        toolbar.appendChild(dlLink);
+
+        const iframe = document.createElement("iframe");
+        iframe.className = "pdf-viewer-frame";
+        iframe.src = item.pdfUrl;
+        iframe.title = item.title;
+
+        wrap.appendChild(toolbar);
+        wrap.appendChild(iframe);
+        rContent.appendChild(wrap);
+      }
+
+      modal.classList.add("open");
+      return;
+    }
+
+    rContent.style.display = "";
+    if (rPdfWrap) {
+      rPdfWrap.style.display = "none";
+    }
+    if (rPdfFrame) {
+      rPdfFrame.src = "about:blank";
+    }
 
     if (Array.isArray(item.sections) && item.sections.length) {
       item.sections.forEach((sec) => {
@@ -809,34 +727,6 @@
         }
         rContent.appendChild(box);
       });
-    } else if (Array.isArray(item.cvImages) && item.cvImages.length) {
-      rContent.appendChild(renderCvGallery(item.cvImages));
-    } else if (Array.isArray(item.blocks) && item.blocks.length) {
-      item.blocks.forEach((blk) => {
-        const box = document.createElement("div");
-        box.className = "modal-sec";
-        const h = document.createElement("h4");
-        h.innerHTML = formatEntryHtml(blk.heading);
-        box.appendChild(h);
-        (blk.paragraphs || []).forEach((line) => {
-          const p = document.createElement("p");
-          p.className = "guide-entry";
-          p.innerHTML = formatEntryHtml(line);
-          box.appendChild(p);
-        });
-        if (Array.isArray(blk.bullets) && blk.bullets.length) {
-          const ul = document.createElement("ul");
-          ul.className = "guide-bullet-list";
-          blk.bullets.forEach((line) => {
-            const li = document.createElement("li");
-            li.className = "guide-bullet-item";
-            li.innerHTML = formatEntryHtml(line);
-            ul.appendChild(li);
-          });
-          box.appendChild(ul);
-        }
-        rContent.appendChild(box);
-      });
     } else {
       const pre = document.createElement("pre");
       pre.className = "draft-pre";
@@ -850,8 +740,9 @@
   }
 
   window.copyResourceText = function () {
+    if (!activeCopyText) return;
     navigator.clipboard?.writeText(activeCopyText);
-    const btn = document.getElementById("copyResourceBtn") || document.getElementById("copyModalBtn");
+    const btn = document.getElementById("copyResourceBtn") || copyModalBtn;
     if (btn) {
       const prev = btn.textContent;
       btn.textContent = "Copied";
@@ -911,7 +802,7 @@
         '<span class="pill" style="align-self:flex-start;">' + escapeHtml(item.badge) + "</span>" +
         '<h3 class="grad-highlight" style="font-size:1rem;">' + escapeHtml(item.title) + "</h3>" +
         '<p class="guide-summary">' + escapeHtml(restoreDocumentHyphens(item.summary)) + "</p>" +
-        '<button class="btn btn-ghost" type="button" style="margin-top:auto;">Open Template</button>';
+        '<button class="btn btn-ghost" type="button" style="margin-top:auto;">Open PDF</button>';
       card.querySelector("button").addEventListener("click", () => openModal(item));
       resourceGrid.appendChild(card);
     });
@@ -920,23 +811,26 @@
   if (searchInput) {
     searchInput.addEventListener("input", (e) => renderGuides(e.target.value));
   }
+
   const closeModalBtn = document.getElementById("closeModalBtn");
-  if (closeModalBtn && modal) {
-    closeModalBtn.addEventListener("click", () => modal.classList.remove("open"));
+  if (closeModalBtn) {
+    closeModalBtn.addEventListener("click", closeModal);
   }
   if (modal) {
     modal.addEventListener("click", (e) => {
-      if (e.target === modal) modal.classList.remove("open");
+      if (e.target === modal) closeModal();
     });
   }
-  const copyModalBtn = document.getElementById("copyModalBtn");
+
   if (copyModalBtn) {
     copyModalBtn.addEventListener("click", function () {
+      if (!activeCopyText) return;
       navigator.clipboard?.writeText(activeCopyText);
       this.textContent = "Copied";
       setTimeout(() => (this.textContent = "Copy"), 1400);
     });
   }
+
   if (rContent) {
     new MutationObserver(() => sanitizeRenderedGradNodes(rContent)).observe(rContent, {
       childList: true,
@@ -944,6 +838,7 @@
       characterData: true
     });
   }
+
   renderGuides();
   renderDrafts();
 })();
