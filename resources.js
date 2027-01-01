@@ -1,4 +1,278 @@
-(function () {
+<!DOCTYPE html>
+<html lang="en" style="color-scheme: light only;">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resource Center — SSD Opportunity Hub (UESD)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #07241a;
+      --muted: #29493d;
+      --uesd-forest: #064e3b;
+      --uesd-green: #0b6e43;
+      --uesd-leaf: #16a34a;
+      --uesd-mint: #dcfce7;
+      --uesd-gold: #d97706;
+      --uesd-gold-bright: #fbbf24;
+      --surface: #edf7f2;
+      --glass-bg: rgba(255, 255, 255, 0.72);
+      --glass-bg-strong: rgba(255, 255, 255, 0.88);
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --shadow-card: 0 14px 34px rgba(6, 78, 59, 0.10);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 12% 10%, rgba(22, 163, 74, 0.16), transparent 42%),
+        radial-gradient(circle at 88% 18%, rgba(251, 191, 36, 0.16), transparent 40%),
+        linear-gradient(180deg, #f4fbf7 0%, var(--surface) 100%);
+      min-height: 100vh;
+    }
+    .wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 36px 20px 72px;
+    }
+    .rc-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .rc-kicker {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--uesd-green);
+      margin-bottom: 6px;
+    }
+    h1, h2, h3 {
+      font-family: "Outfit", "Plus Jakarta Sans", sans-serif;
+      margin: 0;
+      color: var(--uesd-forest);
+    }
+    h1 { font-size: clamp(1.75rem, 3vw, 2.35rem); font-weight: 800; }
+    .rc-sub { color: var(--muted); font-size: 0.98rem; margin-top: 6px; max-width: 68ch; }
+    .rc-search {
+      width: min(360px, 100%);
+      padding: 11px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(11, 110, 67, 0.24);
+      background: var(--glass-bg-strong);
+      backdrop-filter: blur(12px);
+      font: inherit;
+      color: var(--ink);
+    }
+    .section-label {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin: 26px 0 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 10px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: var(--glass-bg-strong);
+      border: 1px solid rgba(11, 110, 67, 0.16);
+      color: var(--uesd-forest);
+    }
+    .guides-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 18px;
+    }
+    .guide-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(11, 110, 67, 0.16);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .guide-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 20px 44px rgba(6, 78, 59, 0.16);
+    }
+    .guide-banner {
+      padding: 16px 18px 14px;
+      background: linear-gradient(135deg, rgba(6, 78, 59, 0.95), rgba(11, 110, 67, 0.88));
+      color: #fff;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .guide-banner h3 { color: #fff; font-size: 1.08rem; font-weight: 700; }
+    .guide-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(251, 191, 36, 0.22);
+      color: var(--uesd-gold-bright);
+      white-space: nowrap;
+    }
+    .guide-body { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
+    .guide-summary { margin: 0; font-size: 0.92rem; color: var(--muted); line-height: 1.5; }
+    .guide-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+    .pill {
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: var(--uesd-mint);
+      color: var(--uesd-forest);
+    }
+    .guide-actions {
+      margin-top: auto;
+      display: flex;
+      gap: 10px;
+      padding-top: 8px;
+    }
+    .btn {
+      appearance: none;
+      border: 0;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font: 700 0.88rem/1 "Plus Jakarta Sans", sans-serif;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--uesd-forest), var(--uesd-leaf));
+      color: #fff;
+      flex: 1;
+    }
+    .btn-ghost {
+      background: rgba(6, 78, 59, 0.08);
+      color: var(--uesd-forest);
+    }
+    .drafts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    .draft-card {
+      background: var(--glass-bg-strong);
+      border: 1px solid rgba(11, 110, 67, 0.16);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(7, 36, 26, 0.56);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 999;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-panel {
+      width: min(860px, 100%);
+      max-height: 88vh;
+      overflow: auto;
+      background: #fff;
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.28);
+    }
+    .modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      border-bottom: 1px solid rgba(6, 78, 59, 0.12);
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+    }
+    .modal-sec { margin-bottom: 18px; }
+    .modal-sec h4 {
+      margin: 0 0 10px;
+      font-family: "Outfit", sans-serif;
+      color: var(--uesd-forest);
+      font-size: 1.04rem;
+      text-align: center;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--uesd-mint);
+      border-left: 4px solid var(--uesd-gold);
+    }
+    .modal-sec p {
+      margin: 0 0 10px;
+      font-size: 0.94rem;
+      line-height: 1.6;
+      color: var(--ink);
+    }
+    .modal-sec p:last-child { margin-bottom: 0; }
+    .draft-pre {
+      white-space: pre-wrap;
+      background: #f4fbf7;
+      border: 1px solid rgba(6, 78, 59, 0.16);
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 0.88rem;
+      line-height: 1.55;
+      color: var(--ink);
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap" id="resourceDisclosure">
+    <div class="rc-header">
+      <div>
+        <div class="rc-kicker">UESD School of Sustainable Development · Resource Center</div>
+        <h1>Application Guides &amp; Templates</h1>
+        <p class="rc-sub">All 9 guides formatted to match the exact structure, subtitles, and bold emphasis of the UESD/SSD Application and Opportunity Guide.</p>
+      </div>
+      <input id="guideSearch" class="rc-search" type="search" placeholder="Filter guides (e.g., CV, proposal, interview)..." aria-label="Filter guides" />
+    </div>
+
+    <h2 class="section-label">Application Guides (9)</h2>
+    <div id="guidesGrid" class="guides-grid"></div>
+
+    <h2 class="section-label">Sample Drafts &amp; Templates (4)</h2>
+    <div id="resourceGrid" class="drafts-grid"></div>
+  </main>
+
+  <div id="resourceModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="rTitle">
+    <div class="modal-panel">
+      <div class="modal-top">
+        <div>
+          <span id="rBadge" class="pill"></span>
+          <h3 id="rTitle" style="margin-top:6px;"></h3>
+          <p id="rSummary" class="guide-summary" style="margin-top:4px;"></p>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button id="copyModalBtn" class="btn btn-ghost" type="button">Copy</button>
+          <button id="closeModalBtn" class="btn btn-primary" type="button">Close</button>
+        </div>
+      </div>
+      <div id="rContent"></div>
+    </div>
+  </div>
+
+  <script>
+  (function () {
     "use strict";
 
     function escapeHtml(text) {
@@ -539,3 +813,6 @@
     renderGuides();
     renderDrafts();
   })();
+  </script>
+</body>
+</html>
