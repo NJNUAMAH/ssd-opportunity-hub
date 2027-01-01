@@ -476,7 +476,7 @@
     {
       id: "res-scholarship-draft",
       badge: "PDF Draft",
-      title: "1. Scholarship Application Draft",
+      title: "Scholarship Application Draft",
       subtitle: "Motivation Letter Model",
       summary: "Model motivation letter PDF for postgraduate study in sustainable development policy.",
       image: "./images/scholarship-application-draft.png",
@@ -720,26 +720,6 @@
       color: transparent;
       -webkit-text-fill-color: transparent;
     }
-    .pdf-viewer-wrap {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      width: 100%;
-    }
-    .pdf-viewer-toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-      justify-content: flex-end;
-    }
-    .pdf-viewer-frame {
-      width: 100%;
-      min-height: 72vh;
-      border: 1px solid rgba(6, 78, 59, 0.2);
-      border-radius: 14px;
-      background: #f8fafc;
-    }
   `;
   document.head.appendChild(modalFormatStyle);
 
@@ -753,11 +733,26 @@
   const rContent = document.getElementById("rContent");
   const rPdfWrap = document.getElementById("rPdfWrap");
   const rPdfFrame = document.getElementById("rPdfFrame");
-  const rPdfOpenTab = document.getElementById("rPdfOpenTab");
-  const rPdfDownload = document.getElementById("rPdfDownload");
   const copyModalBtn = document.getElementById("copyModalBtn");
 
   let activeCopyText = "";
+
+  function openPdfDirectly(pdfUrl) {
+    if (!pdfUrl) return;
+    const opened = window.open(pdfUrl, "_blank", "noopener,noreferrer");
+    if (!opened) {
+      window.location.href = pdfUrl;
+    }
+  }
+
+  function syncDraftsHeadingCount(count) {
+    const headings = document.querySelectorAll("h1, h2, h3, h4, .section-title, label");
+    headings.forEach((el) => {
+      if (/Sample Drafts\s*&\s*Templates\s*\(\d+\)/i.test(el.textContent || "")) {
+        el.textContent = el.textContent.replace(/\(\d+\)/, "(" + count + ")");
+      }
+    });
+  }
 
   function closeModal() {
     if (rPdfFrame) {
@@ -789,17 +784,9 @@
     });
   }
 
-  function openPdfDirectly(item) {
-    if (!item || !item.pdfUrl) return;
-    const opened = window.open(item.pdfUrl, "_blank", "noopener,noreferrer");
-    if (!opened) {
-      window.location.href = item.pdfUrl;
-    }
-  }
-
   function openModal(item) {
     if (item && item.pdfUrl) {
-      openPdfDirectly(item);
+      openPdfDirectly(item.pdfUrl);
       return;
     }
     if (!modal) return;
@@ -817,9 +804,6 @@
     rContent.style.display = "";
     if (rPdfWrap) {
       rPdfWrap.style.display = "none";
-    }
-    if (rPdfFrame) {
-      rPdfFrame.src = "about:blank";
     }
 
     if (Array.isArray(item.sections) && item.sections.length) {
@@ -924,6 +908,7 @@
       card.className = "draft-hero-card";
       card.setAttribute("role", "link");
       card.setAttribute("tabindex", "0");
+      card.setAttribute("data-pdf-url", item.pdfUrl);
       card.setAttribute("aria-label", item.title + " — Open PDF");
 
       const pos = item.objectPosition || "center center";
@@ -948,20 +933,39 @@
         "</div>" +
         "</div>";
 
-      card.addEventListener("click", (e) => {
-        if (e.target.closest("a")) return;
-        openPdfDirectly(item);
-      });
-
       card.addEventListener("keydown", (e) => {
         if (e.key === "Enter" || e.key === " ") {
           e.preventDefault();
-          openPdfDirectly(item);
+          openPdfDirectly(item.pdfUrl);
         }
       });
 
       resourceGrid.appendChild(card);
     });
+
+    syncDraftsHeadingCount(RESOURCE_ITEMS.length);
+  }
+
+  if (resourceGrid) {
+    resourceGrid.addEventListener(
+      "click",
+      (e) => {
+        const downloadLink = e.target.closest("a[download]");
+        if (downloadLink) return;
+
+        const card = e.target.closest("[data-pdf-url]");
+        if (!card) return;
+
+        const pdfUrl = card.getAttribute("data-pdf-url");
+        if (!pdfUrl) return;
+
+        e.preventDefault();
+        e.stopPropagation();
+        e.stopImmediatePropagation();
+        openPdfDirectly(pdfUrl);
+      },
+      true
+    );
   }
 
   if (searchInput) {
@@ -995,10 +999,12 @@
     });
   }
 
-  if (rPdfOpenTab && rPdfDownload && rPdfFrame) {
-    rPdfFrame.dataset.ready = "true";
-  }
-
   renderGuides();
   renderDrafts();
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", () => syncDraftsHeadingCount(RESOURCE_ITEMS.length));
+  } else {
+    syncDraftsHeadingCount(RESOURCE_ITEMS.length);
+  }
 })();
