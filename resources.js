@@ -1,6 +1,63 @@
 (function () {
   "use strict";
 
+  function resolveGradTokens(raw, asHtml) {
+    const text = String(raw || "");
+    return text.replace(/\{+\s*GRAD\s*:\s*([^}]+?)\s*\}+/gi, (_, label) => {
+      const clean = String(label)
+        .replace(/&amp;/g, "&")
+        .replace(/&lt;/g, "<")
+        .replace(/&gt;/g, ">")
+        .replace(/&quot;/g, '"')
+        .trim();
+      if (!asHtml) return clean;
+      return '<span class="grad-highlight">' + escapeHtml(clean) + "</span>";
+    });
+  }
+
+  function escapeHtml(text) {
+    return String(text || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function formatEntryHtml(line) {
+    const raw = String(line || "");
+    const parts = [];
+    let lastIndex = 0;
+    const tokenRegex = /\{+\s*GRAD\s*:\s*([^}]+?)\s*\}+/gi;
+    let match;
+
+    while ((match = tokenRegex.exec(raw)) !== null) {
+      if (match.index > lastIndex) {
+        parts.push(escapeHtml(raw.slice(lastIndex, match.index)));
+      }
+      const cleanLabel = String(match[1] || "")
+        .replace(/&amp;/g, "&")
+        .replace(/&lt;/g, "<")
+        .replace(/&gt;/g, ">")
+        .replace(/&quot;/g, '"')
+        .trim();
+      parts.push('<span class="grad-highlight">' + escapeHtml(cleanLabel) + "</span>");
+      lastIndex = tokenRegex.lastIndex;
+    }
+
+    if (lastIndex < raw.length) {
+      parts.push(escapeHtml(raw.slice(lastIndex)));
+    }
+
+    return parts.join("");
+  }
+
+  function stripGuideTokens(text) {
+    return resolveGradTokens(text, false);
+  }
+
+  window.formatGuideEntryHtml = formatEntryHtml;
+  window.stripGuideTokens = stripGuideTokens;
+
   const GUIDE_ITEMS = [
     {
       id: "guide-understanding-scholarships",
@@ -421,15 +478,22 @@
   window.GUIDE_ITEMS = GUIDE_ITEMS;
   window.RESOURCE_ITEMS = RESOURCE_ITEMS;
 
-  // Keep subtitle structure, center all subtitles, style non-subtitle bold text with multicolored gradient
   const modalFormatStyle = document.createElement("style");
   modalFormatStyle.textContent = `
     .modal-sec {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
       margin-bottom: 18px;
     }
     .modal-sec h4 {
       text-align: center;
       margin: 0 0 12px;
+    }
+    .modal-sec .guide-entry,
+    .modal-sec .guide-bullet-list {
+      width: 100%;
+      align-self: stretch;
     }
     .modal-sec .guide-entry {
       margin: 0 0 10px;
@@ -449,31 +513,16 @@
       line-height: 1.62;
     }
     .grad-highlight {
-      font-weight: 800;
+      display: inline-block;
+      font-weight: 900;
       background: linear-gradient(90deg, #064e3b 0%, #0ea5e9 38%, #d97706 72%, #e11d48 100%);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
+      -webkit-text-fill-color: transparent;
     }
   `;
   document.head.appendChild(modalFormatStyle);
-
-  function escapeHtml(text) {
-    return String(text || "")
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
-  }
-
-  function formatEntryHtml(line) {
-    const raw = String(line || "");
-    const escaped = escapeHtml(raw);
-    return escaped.replace(
-      /\{\{GRAD:([^}]+)\}\}/g,
-      '<span class="grad-highlight">$1</span>'
-    );
-  }
 
   const guidesGrid = document.getElementById("guidesGrid");
   const resourceGrid = document.getElementById("resourceGrid");
@@ -484,6 +533,23 @@
   const rSummary = document.getElementById("rSummary");
   const rContent = document.getElementById("rContent");
   let activeCopyText = "";
+
+  function sanitizeRenderedGradNodes(root) {
+    if (!root) return;
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    const textNodes = [];
+    let current;
+    while ((current = walker.nextNode())) {
+      if (/\{+\s*GRAD\s*:/i.test(current.nodeValue || "")) {
+        textNodes.push(current);
+      }
+    }
+    textNodes.forEach((node) => {
+      const wrapper = document.createElement("span");
+      wrapper.innerHTML = formatEntryHtml(node.nodeValue);
+      node.replaceWith.apply(node, Array.from(wrapper.childNodes));
+    });
+  }
 
   function openModal(item) {
     rBadge.textContent = item.badge || "Resource";
@@ -498,17 +564,7 @@
         h.textContent = sec.heading;
         box.appendChild(h);
 
-        if (sec.bulletOnly) {
-          const ul = document.createElement("ul");
-          ul.className = "guide-bullet-list";
-          (sec.items || []).forEach((line) => {
-            const li = document.createElement("li");
-            li.className = "guide-bullet-item";
-            li.innerHTML = formatEntryHtml(line);
-            ul.appendChild(li);
-          });
-          box.appendChild(ul);
-        } else if (sec.noBullets) {
+        if (sec.noBullets) {
           (sec.items || []).forEach((line) => {
             const p = document.createElement("p");
             p.className = "guide-entry";
@@ -531,15 +587,27 @@
     } else {
       const pre = document.createElement("pre");
       pre.className = "draft-pre";
-      pre.textContent = item.content || "";
+      pre.textContent = stripGuideTokens(item.content || "");
       rContent.appendChild(pre);
     }
-    activeCopyText = item.content || "";
+    sanitizeRenderedGradNodes(rContent);
+    activeCopyText = stripGuideTokens(item.content || "");
     modal.classList.add("open");
   }
 
+  window.copyResourceText = function () {
+    navigator.clipboard?.writeText(activeCopyText);
+    const btn = document.getElementById("copyResourceBtn") || document.getElementById("copyModalBtn");
+    if (btn) {
+      const prev = btn.textContent;
+      btn.textContent = "Copied";
+      setTimeout(() => (btn.textContent = prev || "Copy Text"), 1400);
+    }
+  };
+
   function renderGuides(filterText = "") {
-    const q = filterText.trim().toLowerCase();
+    if (!guidesGrid) return;
+    const q = String(filterText || "").trim().toLowerCase();
     const filtered = GUIDE_ITEMS.filter(
       (g) =>
         !q ||
@@ -553,26 +621,25 @@
       card.className = "guide-card";
       const pillsHtml = (g.sections || [])
         .slice(0, 4)
-        .map((s) => `<span class="pill">${escapeHtml(s.heading)}</span>`)
+        .map((s) => '<span class="pill">' + escapeHtml(s.heading) + "</span>")
         .join("");
-      card.innerHTML = `
-        <div class="guide-banner">
-          <h3>${escapeHtml(g.title)}</h3>
-          <span class="guide-badge">${escapeHtml(g.badge)}</span>
-        </div>
-        <div class="guide-body">
-          <p class="guide-summary">${escapeHtml(g.summary)}</p>
-          <div class="guide-pills">${pillsHtml}</div>
-          <div class="guide-actions">
-            <button class="btn btn-primary" type="button">Read Guide</button>
-            <button class="btn btn-ghost" type="button">Copy</button>
-          </div>
-        </div>
-      `;
+      card.innerHTML =
+        '<div class="guide-banner">' +
+        "<h3>" + escapeHtml(g.title) + "</h3>" +
+        '<span class="guide-badge">' + escapeHtml(g.badge) + "</span>" +
+        "</div>" +
+        '<div class="guide-body">' +
+        '<p class="guide-summary">' + escapeHtml(g.summary) + "</p>" +
+        '<div class="guide-pills">' + pillsHtml + "</div>" +
+        '<div class="guide-actions">' +
+        '<button class="btn btn-primary" type="button">Read Guide</button>' +
+        '<button class="btn btn-ghost" type="button">Copy</button>' +
+        "</div>" +
+        "</div>";
       const [readBtn, copyBtn] = card.querySelectorAll("button");
       readBtn.addEventListener("click", () => openModal(g));
       copyBtn.addEventListener("click", () => {
-        navigator.clipboard?.writeText(g.content || "");
+        navigator.clipboard?.writeText(stripGuideTokens(g.content || ""));
         copyBtn.textContent = "Copied";
         setTimeout(() => (copyBtn.textContent = "Copy"), 1400);
       });
@@ -581,31 +648,49 @@
   }
 
   function renderDrafts() {
+    if (!resourceGrid) return;
     resourceGrid.innerHTML = "";
     RESOURCE_ITEMS.forEach((item) => {
       const card = document.createElement("article");
       card.className = "draft-card";
-      card.innerHTML = `
-        <span class="pill" style="align-self:flex-start;">${escapeHtml(item.badge)}</span>
-        <h3 style="font-size:1rem;">${escapeHtml(item.title)}</h3>
-        <p class="guide-summary">${escapeHtml(item.summary)}</p>
-        <button class="btn btn-ghost" type="button" style="margin-top:auto;">Open Template</button>
-      `;
+      card.innerHTML =
+        '<span class="pill" style="align-self:flex-start;">' + escapeHtml(item.badge) + "</span>" +
+        '<h3 style="font-size:1rem;">' + escapeHtml(item.title) + "</h3>" +
+        '<p class="guide-summary">' + escapeHtml(item.summary) + "</p>" +
+        '<button class="btn btn-ghost" type="button" style="margin-top:auto;">Open Template</button>';
       card.querySelector("button").addEventListener("click", () => openModal(item));
       resourceGrid.appendChild(card);
     });
   }
 
-  searchInput.addEventListener("input", (e) => renderGuides(e.target.value));
-  document.getElementById("closeModalBtn").addEventListener("click", () => modal.classList.remove("open"));
-  modal.addEventListener("click", (e) => {
-    if (e.target === modal) modal.classList.remove("open");
-  });
-  document.getElementById("copyModalBtn").addEventListener("click", function () {
-    navigator.clipboard?.writeText(activeCopyText);
-    this.textContent = "Copied";
-    setTimeout(() => (this.textContent = "Copy"), 1400);
-  });
+  if (searchInput) {
+    searchInput.addEventListener("input", (e) => renderGuides(e.target.value));
+  }
+  const closeModalBtn = document.getElementById("closeModalBtn");
+  if (closeModalBtn && modal) {
+    closeModalBtn.addEventListener("click", () => modal.classList.remove("open"));
+  }
+  if (modal) {
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) modal.classList.remove("open");
+    });
+  }
+  const copyModalBtn = document.getElementById("copyModalBtn");
+  if (copyModalBtn) {
+    copyModalBtn.addEventListener("click", function () {
+      navigator.clipboard?.writeText(activeCopyText);
+      this.textContent = "Copied";
+      setTimeout(() => (this.textContent = "Copy"), 1400);
+    });
+  }
+
+  if (rContent) {
+    new MutationObserver(() => sanitizeRenderedGradNodes(rContent)).observe(rContent, {
+      childList: true,
+      subtree: true,
+      characterData: true
+    });
+  }
 
   renderGuides();
   renderDrafts();
