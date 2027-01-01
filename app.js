@@ -1,5 +1,26 @@
 (function () {
   "use strict";
+
+  (function guardDuplicatePdfWindowOpen() {
+    if (window.__ssdPdfOpenGuarded) return;
+    window.__ssdPdfOpenGuarded = true;
+    const origOpen = window.open.bind(window);
+    let lastUrl = "";
+    let lastTs = 0;
+    window.open = function (url, target, features) {
+      const href = String(url || "");
+      const now = Date.now();
+      if (/\.pdf(\?|#|$)/i.test(href) && href === lastUrl && now - lastTs < 1500) {
+        return null;
+      }
+      if (/\.pdf(\?|#|$)/i.test(href)) {
+        lastUrl = href;
+        lastTs = now;
+      }
+      return origOpen(url, target, features);
+    };
+  })();
+
   const FALLBACK_IMAGE = "./images/campus-uesd.jpeg";
   const SUBMIT_FORM_URL = "https://forms.gle/i3Zi9vHBMrDKo7V17";
   const HERO_BACKGROUND_BASES = [
@@ -108,6 +129,8 @@
   let dockSyncFn = null;
   let dockClearFn = null;
   let lastPdfOpenAt = 0;
+  let lastPdfOpenUrl = "";
+  let isPdfViewerBusy = false;
   let isRestoringState = false;
 
   function ensurePrimaryWaterCanvas() {
@@ -175,7 +198,6 @@
     } catch (_) {}
     const st = history.state || parsed;
     if (!st) return;
-
     isRestoringState = true;
     try {
       if (st.cat) selectedCategory = st.cat;
@@ -391,398 +413,121 @@
         align-items: stretch;
         padding-bottom: 84px;
       }
-      @media (max-width: 1024px) {
-        #oppGrid {
-          grid-template-columns: repeat(2, minmax(0, 1fr));
-        }
-      }
-      @media (max-width: 640px) {
-        #oppGrid {
-          grid-template-columns: 1fr;
-        }
-      }
-      #oppGrid .opp-card {
-        display: flex;
-        flex-direction: column;
-        height: 100%;
-      }
-      #oppGrid .opp-body {
-        display: flex;
-        flex-direction: column;
-        flex: 1 1 auto;
-      }
+      @media (max-width: 1024px) { #oppGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+      @media (max-width: 640px) { #oppGrid { grid-template-columns: 1fr; } }
+      #oppGrid .opp-card { display: flex; flex-direction: column; height: 100%; }
+      #oppGrid .opp-body { display: flex; flex-direction: column; flex: 1 1 auto; }
       #oppGrid .opp-body p {
-        display: -webkit-box;
-        -webkit-line-clamp: 4;
-        -webkit-box-orient: vertical;
-        overflow: hidden;
-        margin: 0;
-        line-height: 1.5;
+        display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical;
+        overflow: hidden; margin: 0; line-height: 1.5;
       }
       #oppGrid .opp-footer {
-        margin-top: auto;
-        padding-top: 12px;
-        display: flex;
-        align-items: flex-end;
-        justify-content: space-between;
-        gap: 12px;
+        margin-top: auto; padding-top: 12px; display: flex;
+        align-items: flex-end; justify-content: space-between; gap: 12px;
       }
-      #oppGrid .opp-meta-stack {
-        display: flex;
-        flex-direction: column;
-        gap: 4px;
-        min-width: 0;
-        flex: 1 1 auto;
+      #oppGrid .opp-meta-stack { display: flex; flex-direction: column; gap: 4px; min-width: 0; flex: 1 1 auto; }
+      #oppGrid .opp-meta-stack span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      #oppGrid .opp-footer .btn-details { flex-shrink: 0; white-space: nowrap; }
+      .category-dock .ssd-liquid-lens, .category-dock .liquid-dock-lens {
+        opacity: 0; transition: opacity 0.22s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
       }
-      #oppGrid .opp-meta-stack span {
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-      }
-      #oppGrid .opp-footer .btn-details {
-        flex-shrink: 0;
-        white-space: nowrap;
-      }
-      .category-dock .ssd-liquid-lens,
-      .category-dock .liquid-dock-lens {
-        opacity: 0;
-        transition: opacity 0.22s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-      }
-      .category-dock.lens-engaged .ssd-liquid-lens,
-      .category-dock.lens-engaged .liquid-dock-lens {
-        opacity: 1;
-      }
+      .category-dock.lens-engaged .ssd-liquid-lens, .category-dock.lens-engaged .liquid-dock-lens { opacity: 1; }
       .vapor-shelf-wrap {
-        position: relative;
-        padding: 22px;
-        border-radius: 28px;
-        overflow: hidden;
+        position: relative; padding: 22px; border-radius: 28px; overflow: hidden;
         background:
           radial-gradient(circle at 12% 18%, rgba(16, 185, 129, 0.22), transparent 44%),
           radial-gradient(circle at 86% 14%, rgba(56, 189, 248, 0.18), transparent 42%),
           radial-gradient(circle at 72% 88%, rgba(251, 191, 36, 0.18), transparent 46%),
           linear-gradient(145deg, rgba(244, 251, 248, 0.72), rgba(232, 244, 250, 0.58));
-        box-shadow:
-          inset 0 1px 0 rgba(255, 255, 255, 0.85),
-          0 24px 60px rgba(8, 35, 28, 0.08);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 24px 60px rgba(8, 35, 28, 0.08);
       }
       #resourceGrid.draft-showcase-grid {
-        position: relative;
-        z-index: 1;
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 22px;
-        width: 100%;
+        position: relative; z-index: 1; display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; width: 100%;
       }
-      @media (max-width: 960px) {
-        #resourceGrid.draft-showcase-grid {
-          grid-template-columns: 1fr;
-        }
-      }
+      @media (max-width: 960px) { #resourceGrid.draft-showcase-grid { grid-template-columns: 1fr; } }
       .draft-hero-card {
-        position: relative;
-        display: flex;
-        flex-direction: column;
-        justify-content: flex-end;
-        min-height: 360px;
-        border-radius: 22px;
-        overflow: hidden;
-        cursor: pointer;
-        border: none;
+        position: relative; display: flex; flex-direction: column; justify-content: flex-end;
+        min-height: 360px; border-radius: 22px; overflow: hidden; cursor: pointer; border: none;
         box-shadow: 0 18px 40px rgba(6, 78, 59, 0.16);
         transition: transform 0.28s ease, box-shadow 0.28s ease;
-        background: linear-gradient(160deg, #0f766e 0%, #0b2e26 100%);
-        text-align: left;
+        background: linear-gradient(160deg, #0f766e 0%, #0b2e26 100%); text-align: left;
       }
-      .draft-hero-card:hover {
-        transform: translateY(-6px);
-        box-shadow: 0 26px 52px rgba(6, 78, 59, 0.26);
-      }
-      .draft-hero-media {
-        position: absolute;
-        inset: 0;
-        overflow: hidden;
-        z-index: 0;
-      }
+      .draft-hero-card:hover { transform: translateY(-6px); box-shadow: 0 26px 52px rgba(6, 78, 59, 0.26); }
+      .draft-hero-media { position: absolute; inset: 0; overflow: hidden; z-index: 0; }
       .draft-hero-media img {
-        display: block;
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        transition: transform 0.42s ease;
-        filter: saturate(1.15) contrast(1.05);
+        display: block; width: 100%; height: 100%; object-fit: cover;
+        transition: transform 0.42s ease; filter: saturate(1.15) contrast(1.05);
       }
-      .draft-hero-card:hover .draft-hero-media img {
-        transform: scale(1.04);
-      }
+      .draft-hero-card:hover .draft-hero-media img { transform: scale(1.04); }
       .draft-hero-scrim {
-        position: absolute;
-        inset: 0;
-        z-index: 1;
-        background:
-          linear-gradient(180deg, rgba(4, 18, 24, 0.02) 0%, rgba(4, 18, 24, 0.12) 55%, rgba(4, 24, 32, 0.58) 100%);
+        position: absolute; inset: 0; z-index: 1;
+        background: linear-gradient(180deg, rgba(4, 18, 24, 0.02) 0%, rgba(4, 18, 24, 0.12) 55%, rgba(4, 24, 32, 0.58) 100%);
       }
       .draft-hero-footer {
-        position: relative;
-        z-index: 2;
-        padding: 18px 18px 18px;
+        position: relative; z-index: 2; padding: 18px;
         background: linear-gradient(180deg, rgba(6, 44, 52, 0.44) 0%, rgba(4, 24, 32, 0.72) 100%);
-        backdrop-filter: blur(18px) saturate(165%);
-        -webkit-backdrop-filter: blur(18px) saturate(165%);
-        border: none;
-        box-shadow: none;
-        outline: none;
+        backdrop-filter: blur(18px) saturate(165%); -webkit-backdrop-filter: blur(18px) saturate(165%);
       }
       .draft-hero-subtitle {
-        margin: 0 0 4px;
-        font-size: 0.74rem;
-        font-weight: 700;
-        font-style: italic;
-        letter-spacing: 0.06em;
-        text-transform: uppercase;
-        color: #bae6fd;
-        text-shadow: 0 1px 10px rgba(0, 0, 0, 0.55);
+        margin: 0 0 4px; font-size: 0.74rem; font-weight: 700; font-style: italic;
+        letter-spacing: 0.06em; text-transform: uppercase; color: #bae6fd;
       }
       .draft-hero-title {
-        margin: 0 0 6px;
-        font-size: 1.04rem;
-        font-weight: 900;
-        line-height: 1.25;
-        letter-spacing: 0.02em;
-        text-transform: uppercase;
-        color: #ffffff;
-        text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
+        margin: 0 0 6px; font-size: 1.04rem; font-weight: 900; line-height: 1.25;
+        letter-spacing: 0.02em; text-transform: uppercase; color: #ffffff;
       }
-      .draft-hero-summary {
-        margin: 0 0 14px;
-        font-size: 0.83rem;
-        line-height: 1.48;
-        color: rgba(248, 250, 252, 0.96);
-        text-shadow: 0 1px 10px rgba(0, 0, 0, 0.55);
-      }
-      .draft-hero-actions {
-        display: grid;
-        grid-template-columns: 1.25fr 1fr;
-        gap: 10px;
-        align-items: center;
-      }
+      .draft-hero-summary { margin: 0 0 14px; font-size: 0.83rem; line-height: 1.48; color: rgba(248, 250, 252, 0.96); }
+      .draft-hero-actions { display: grid; grid-template-columns: 1.25fr 1fr; gap: 10px; align-items: center; }
       .draft-hero-btn {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        padding: 10px 14px;
-        border-radius: 12px;
-        font-size: 0.83rem;
-        font-weight: 800;
-        text-decoration: none;
-        border: none;
-        cursor: pointer;
-        transition: transform 0.16s ease;
+        display: inline-flex; align-items: center; justify-content: center; padding: 10px 14px;
+        border-radius: 12px; font-size: 0.83rem; font-weight: 800; text-decoration: none; border: none; cursor: pointer;
       }
-      .draft-hero-btn:hover {
-        transform: translateY(-1px);
-      }
-      .draft-hero-btn--primary {
-        color: #042f2e;
-        background: linear-gradient(135deg, #a7f3d0 0%, #7dd3fc 55%, #fde68a 100%);
-      }
-      .draft-hero-btn--download {
-        color: #ffffff;
-        background: rgba(255, 255, 255, 0.18);
-        backdrop-filter: blur(8px);
-      }
+      .draft-hero-btn--primary { color: #042f2e; background: linear-gradient(135deg, #a7f3d0 0%, #7dd3fc 55%, #fde68a 100%); }
+      .draft-hero-btn--download { color: #ffffff; background: rgba(255, 255, 255, 0.18); backdrop-filter: blur(8px); }
       .pdf-viewer-overlay {
-        position: fixed;
-        inset: 0;
-        z-index: 99999;
-        display: none;
-        flex-direction: column;
-        background: rgba(4, 15, 20, 0.94);
-        backdrop-filter: blur(14px);
+        position: fixed; inset: 0; z-index: 99999; display: none; flex-direction: column;
+        background: rgba(4, 15, 20, 0.94); backdrop-filter: blur(14px);
       }
-      .pdf-viewer-overlay.open {
-        display: flex;
-      }
+      .pdf-viewer-overlay.open { display: flex; }
       .pdf-viewer-bar {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 12px;
-        padding: 12px 18px;
-        background: rgba(6, 36, 32, 0.96);
-        border-bottom: 1px solid rgba(255, 255, 255, 0.16);
-        color: #ffffff;
+        display: flex; align-items: center; justify-content: space-between; gap: 12px;
+        padding: 12px 18px; background: rgba(6, 36, 32, 0.96);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.16); color: #ffffff;
       }
-      .pdf-viewer-title {
-        font-size: 0.95rem;
-        font-weight: 800;
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-      }
-      .pdf-viewer-actions {
-        display: flex;
-        gap: 8px;
-        flex-shrink: 0;
-      }
+      .pdf-viewer-title { font-size: 0.95rem; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .pdf-viewer-actions { display: flex; gap: 8px; flex-shrink: 0; }
       .pdf-viewer-btn {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        padding: 8px 14px;
-        border-radius: 10px;
-        font-size: 0.83rem;
-        font-weight: 800;
-        text-decoration: none;
-        cursor: pointer;
-        border: none;
-        background: rgba(255, 255, 255, 0.16);
-        color: #ffffff;
+        display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 10px;
+        font-size: 0.83rem; font-weight: 800; text-decoration: none; cursor: pointer; border: none;
+        background: rgba(255, 255, 255, 0.16); color: #ffffff;
       }
-      .pdf-viewer-btn--back {
-        background: linear-gradient(135deg, #a7f3d0 0%, #7dd3fc 100%);
-        color: #042f2e;
-      }
-      .pdf-viewer-frame {
-        flex: 1 1 auto;
-        width: 100%;
-        height: 100%;
-        border: none;
-        background: #0f172a;
-      }
-      #eventsGrid.vapor-events-grid {
-        position: relative;
-        z-index: 1;
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 22px;
-      }
-      #eventsGrid.vapor-events-grid.single-result {
-        grid-template-columns: minmax(0, 520px);
-        justify-content: center;
-      }
+      .pdf-viewer-btn--back { background: linear-gradient(135deg, #a7f3d0 0%, #7dd3fc 100%); color: #042f2e; }
+      .pdf-viewer-frame { flex: 1 1 auto; width: 100%; height: 100%; border: none; background: #0f172a; }
+      #eventsGrid.vapor-events-grid { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+      #eventsGrid.vapor-events-grid.single-result { grid-template-columns: minmax(0, 520px); justify-content: center; }
       @media (max-width: 820px) {
-        #eventsGrid.vapor-events-grid,
-        #eventsGrid.vapor-events-grid.single-result {
-          grid-template-columns: 1fr;
-        }
-        .vapor-shelf-wrap {
-          padding: 14px;
-          border-radius: 22px;
-        }
+        #eventsGrid.vapor-events-grid, #eventsGrid.vapor-events-grid.single-result { grid-template-columns: 1fr; }
+        .vapor-shelf-wrap { padding: 14px; border-radius: 22px; }
       }
       .vapor-photo-event {
-        --mx: 50%;
-        --my: 50%;
-        position: relative;
-        height: 465px;
-        border-radius: 26px;
-        overflow: hidden;
-        cursor: pointer;
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-        padding: 16px;
-        color: #ffffff;
+        position: relative; height: 465px; border-radius: 26px; overflow: hidden; cursor: pointer;
+        display: flex; flex-direction: column; justify-content: space-between; padding: 16px; color: #ffffff;
         background: linear-gradient(145deg, rgba(244, 251, 248, 0.85), rgba(232, 244, 250, 0.72));
         box-shadow: 0 16px 38px rgba(8, 35, 28, 0.12);
       }
-      .vapor-photo-bg {
-        position: absolute;
-        inset: 0;
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        object-position: top center;
-        z-index: 0;
-      }
-      .vapor-photo-scrim {
-        position: absolute;
-        inset: 0;
-        z-index: 1;
-        pointer-events: none;
-        background: linear-gradient(180deg, rgba(6, 46, 36, 0.14) 0%, rgba(4, 24, 17, 0.78) 100%);
-      }
-      .vapor-photo-top,
-      .vapor-photo-glass-dock {
-        position: relative;
-        z-index: 2;
-      }
-      .vapor-photo-top {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 8px;
-        flex-wrap: wrap;
-      }
-      .vapor-photo-pill,
-      .vapor-photo-status {
-        padding: 5px 11px;
-        border-radius: 999px;
-        font-size: 0.68rem;
-        font-weight: 800;
-        color: #ffffff;
-        background: rgba(6, 78, 59, 0.72);
-      }
-      .vapor-photo-glass-dock {
-        margin-top: auto;
-        padding: 14px 16px;
-        border-radius: 20px;
-        background: rgba(6, 78, 59, 0.72);
-        backdrop-filter: blur(16px);
-        display: flex;
-        flex-direction: column;
-        gap: 9px;
-      }
-      .vapor-photo-title {
-        font-family: "Outfit", sans-serif;
-        font-size: 1.04rem;
-        font-weight: 800;
-        line-height: 1.22;
-        color: #ffffff;
-      }
-      .vapor-photo-desc {
-        font-size: 0.79rem;
-        line-height: 1.42;
-        color: rgba(255, 255, 255, 0.96);
-        display: -webkit-box;
-        -webkit-line-clamp: 2;
-        -webkit-box-orient: vertical;
-        overflow: hidden;
-      }
-      .vapor-photo-meta {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 6px 14px;
-        font-size: 0.73rem;
-        color: #ecfdf5;
-      }
-      .vapor-photo-btn {
-        width: 100%;
-        padding: 9px 14px;
-        border-radius: 999px;
-        border: none;
-        background: linear-gradient(135deg, #16a34a, #064e3b);
-        color: #ffffff;
-        font-size: 0.8rem;
-        font-weight: 800;
-        cursor: pointer;
-      }
-      .event-pill-btn {
-        padding: 7px 14px;
-        border-radius: 999px;
-        border: 1px solid rgba(6, 78, 59, 0.2);
-        background: rgba(255, 255, 255, 0.78);
-        color: #064e3b;
-        font-size: 0.8rem;
-        font-weight: 700;
-        cursor: pointer;
-      }
-      .event-pill-btn.active,
-      .event-pill-btn:hover {
-        background: #065f46;
-        color: #ffffff;
-      }
+      .vapor-photo-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top center; z-index: 0; }
+      .vapor-photo-scrim { position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(180deg, rgba(6, 46, 36, 0.14) 0%, rgba(4, 24, 17, 0.78) 100%); }
+      .vapor-photo-top, .vapor-photo-glass-dock { position: relative; z-index: 2; }
+      .vapor-photo-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+      .vapor-photo-pill, .vapor-photo-status { padding: 5px 11px; border-radius: 999px; font-size: 0.68rem; font-weight: 800; color: #ffffff; background: rgba(6, 78, 59, 0.72); }
+      .vapor-photo-glass-dock { margin-top: auto; padding: 14px 16px; border-radius: 20px; background: rgba(6, 78, 59, 0.72); backdrop-filter: blur(16px); display: flex; flex-direction: column; gap: 9px; }
+      .vapor-photo-title { font-family: "Outfit", sans-serif; font-size: 1.04rem; font-weight: 800; line-height: 1.22; color: #ffffff; }
+      .vapor-photo-desc { font-size: 0.79rem; line-height: 1.42; color: rgba(255, 255, 255, 0.96); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+      .vapor-photo-meta { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 0.73rem; color: #ecfdf5; }
+      .vapor-photo-btn { width: 100%; padding: 9px 14px; border-radius: 999px; border: none; background: linear-gradient(135deg, #16a34a, #064e3b); color: #ffffff; font-size: 0.8rem; font-weight: 800; cursor: pointer; }
+      .event-pill-btn { padding: 7px 14px; border-radius: 999px; border: 1px solid rgba(6, 78, 59, 0.2); background: rgba(255, 255, 255, 0.78); color: #064e3b; font-size: 0.8rem; font-weight: 700; cursor: pointer; }
+      .event-pill-btn.active, .event-pill-btn:hover { background: #065f46; color: #ffffff; }
       #mNotes .notes-section + .notes-section { margin-top: 14px; }
       #mNotes .notes-subtitle { margin: 0 0 6px; font-size: 0.9rem; font-weight: 800; color: #064e3b; }
       #mNotes p, #mNotes ul, #mNotes ol.notes-steps { margin: 0; line-height: 1.55; }
@@ -857,11 +602,13 @@
   function openPdfInViewer(pdfUrl, title, downloadName) {
     if (!pdfUrl) return;
     const now = Date.now();
-    if (now - lastPdfOpenAt < 800) return;
+    if (isPdfViewerBusy || (pdfUrl === lastPdfOpenUrl && now - lastPdfOpenAt < 1500)) {
+      return;
+    }
+    isPdfViewerBusy = true;
     lastPdfOpenAt = now;
-
+    lastPdfOpenUrl = pdfUrl;
     saveHubState({ pdf: pdfUrl });
-
     const overlay = ensurePdfViewerModal();
     const frame = document.getElementById("pdfViewerFrame");
     const titleEl = document.getElementById("pdfViewerTitle");
@@ -869,6 +616,7 @@
     if (titleEl) titleEl.textContent = title || "PDF Preview";
     if (dlLink) {
       dlLink.href = pdfUrl;
+      dlLink.removeAttribute("target");
       dlLink.setAttribute("download", downloadName || "document.pdf");
     }
     if (frame) {
@@ -876,6 +624,9 @@
     }
     overlay.classList.add("open");
     document.body.style.overflow = "hidden";
+    setTimeout(() => {
+      isPdfViewerBusy = false;
+    }, 350);
   }
 
   function closePdfViewerModal() {
@@ -884,6 +635,7 @@
     if (overlay) overlay.classList.remove("open");
     if (frame) frame.src = "about:blank";
     document.body.style.overflow = "";
+    isPdfViewerBusy = false;
     saveHubState({ pdf: null });
   }
 
@@ -1455,6 +1207,19 @@
         e.stopPropagation();
         return;
       }
+      const rawAnchor = e.target.closest("a[href]");
+      if (rawAnchor && /\.pdf(\?|#|$)/i.test(rawAnchor.getAttribute("href") || "")) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        e.stopPropagation();
+        const card = rawAnchor.closest("[data-pdf-url]");
+        openPdfInViewer(
+          rawAnchor.getAttribute("href"),
+          card?.getAttribute("data-pdf-title") || "PDF Preview",
+          card?.getAttribute("data-pdf-dl") || "document.pdf"
+        );
+        return;
+      }
       const previewBtn = e.target.closest("[data-pdf-preview]");
       const card = e.target.closest("[data-pdf-url]");
       const target = previewBtn || card;
@@ -1654,11 +1419,9 @@
     closePdfViewerModal();
     restoreHubState();
   });
-
   window.addEventListener("pagehide", () => {
     saveHubState();
   });
-
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape") {
       closePdfViewerModal();
@@ -1666,7 +1429,6 @@
       closeSubmitOpportunityModal(); closeEventModal(); closeMobileNav();
     }
   });
-
   document.addEventListener("DOMContentLoaded", () => {
     injectHubDynamicStyles();
     upgradeNavbarSubmitCta();
