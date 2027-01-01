@@ -13,8 +13,8 @@
     ALL: {
       badge: "All Verified Calls",
       title: "All SSD Opportunities Directory",
-      subtitle: "Combined scholarships, innovation challenges, and funded conferences & workshops curated for UESD.",
-      tracks: "Interdisciplinary Sustainable Development, Environmental Management, Climate Policy, Water & Agribusiness.",
+      subtitle: "Combined scholarships, innovation challenges, and funded conferences & workshops open to students across disciplines.",
+      tracks: "Environmental Studies, Informatics & Data, Engineering, Public Policy, Health, Economics & Agribusiness.",
       checklist: [
         "Verify nationality, degree-level, and deadline cutoffs on the official portal.",
         "Align CV, transcript, and statement with the specific host mandate.",
@@ -26,7 +26,7 @@
       badge: "Scholarships",
       title: "Scholarships & Fellowships Spotlight",
       subtitle: "Fully and partially funded Master's, PhD, and research mobility opportunities.",
-      tracks: "Environmental Governance, Climate Adaptation, Water Resources, Energy Transitions, Agribusiness.",
+      tracks: "Interdisciplinary Research, Climate & Environment, Computing, Governance, Sciences & Development.",
       checklist: [
         "Prepare official or certified transcripts and degree certificates.",
         "Draft a tailored Statement of Purpose or Research Concept Note.",
@@ -37,10 +37,10 @@
     Competitions: {
       badge: "Challenges",
       title: "Competitions & Innovation Challenges",
-      subtitle: "Hackathons, policy sprints, climate ventures, and sustainability grants.",
-      tracks: "Circular Economy, Clean Tech, Youth Entrepreneurship, Agri-Food Resilience.",
+      subtitle: "Hackathons, policy sprints, ventures, and grants open to diverse student teams.",
+      tracks: "Applied Innovation, Civic Tech, Clean Energy, Social Enterprise, Agri-Food Systems.",
       checklist: [
-        "Define a measurable local problem grounded in field evidence.",
+        "Define a measurable real-world problem grounded in evidence.",
         "Validate team roles, pitch deck limits, and prototype criteria.",
         "Check IP/ownership rules and submission time zones."
       ],
@@ -50,10 +50,10 @@
       badge: "Forums",
       title: "Conferences, Summits & Workshops",
       subtitle: "International research forums, summer schools, and funded training clinics.",
-      tracks: "Applied Sustainability Research, Policy Dialogue, Youth Leadership, Technical Workshops.",
+      tracks: "Academic Panels, Policy Dialogues, Leadership Labs, Technical & Methods Workshops.",
       checklist: [
         "Confirm abstract/paper guidelines and travel grant eligibility.",
-        "Prepare a concise 2-minute summary of your UESD work.",
+        "Prepare a concise 2-minute summary of your academic work.",
         "Budget visa, insurance, and accommodation contingencies early."
       ],
       templateId: "res-email-draft"
@@ -64,8 +64,8 @@
       id: "res-scholarship-draft",
       badge: "PDF Draft",
       title: "Scholarship Application Draft",
-      subtitle: "Motivation Letter Model",
-      summary: "Model motivation letter PDF for postgraduate study in sustainable development policy.",
+      subtitle: "Motivation Letter Structure",
+      summary: "Adaptable motivation letter guide for any degree program, fellowship, or grant call.",
       image: "./images/scholarship-application-draft.png",
       objectPosition: "50% 22%",
       pdfUrl: "./pdfs/scholarship-application-draft.pdf",
@@ -75,10 +75,10 @@
       id: "res-proposal-draft",
       badge: "PDF Draft",
       title: "Short Research Proposal & Personal Statement",
-      subtitle: "WASH Concept & Statement",
-      summary: "Illustrative WASH research concept note and personal statement PDF.",
+      subtitle: "Concept Note & Statement",
+      summary: "Example structure showing how to frame a research question, methods, and goals across fields.",
       image: "./images/research-proposal-personal-statement.jpg",
-      objectPosition: "50% 42%",
+      objectPosition: "50% 35%",
       pdfUrl: "./pdfs/research-proposal-personal-statement.pdf",
       downloadName: "research-proposal-personal-statement.pdf"
     },
@@ -86,8 +86,8 @@
       id: "res-cv-draft",
       badge: "PDF Draft",
       title: "Drafted Academic CV",
-      subtitle: "CV Layout & Structure",
-      summary: "Formatted academic CV PDF ready to view in a new tab or download.",
+      subtitle: "CV Layout & Sections",
+      summary: "Clean academic CV layout highlighting education, projects, publications, and leadership for any major.",
       image: "./images/drafted-academic-cv.png",
       objectPosition: "50% 35%",
       pdfUrl: "./pdfs/drafted-academic-cv.pdf",
@@ -104,6 +104,7 @@
   let s3dTimer = null;
   let dockSyncFn = null;
   let dockClearFn = null;
+
   function ensurePrimaryWaterCanvas() {
     const canvases = Array.from(document.querySelectorAll("#ssdWaterCanvas"));
     let canvas = canvases[0] || null;
@@ -118,6 +119,7 @@
     }
     return canvas;
   }
+
   window.ssdTriggerWaterRipple = function (clientX, clientY, strength = 1) {
     const canvas = ensurePrimaryWaterCanvas();
     if (typeof canvas.__ssdRipple === "function") {
@@ -132,6 +134,7 @@
     document.body.appendChild(dot);
     setTimeout(() => dot.remove(), 700);
   };
+
   function syncPanelClasses(panelId, isOpen) {
     const panel = document.getElementById(panelId);
     if (!panel) return;
@@ -140,6 +143,7 @@
     panel.classList.toggle("is-closed", !isOpen);
     panel.style.setProperty("display", isOpen ? "block" : "none", "important");
   }
+
   function toggleMobileNav() {
     const menu = document.getElementById("navLinksMenu");
     const btn = document.getElementById("mobileMenuBtn");
@@ -148,12 +152,14 @@
     menu.classList.toggle("open", isOpen);
     if (btn) btn.setAttribute("aria-expanded", String(isOpen));
   }
+
   function closeMobileNav() {
     const menu = document.getElementById("navLinksMenu");
     const btn = document.getElementById("mobileMenuBtn");
     if (menu) menu.classList.remove("mobile-open", "open", "active", "is-open");
     if (btn) btn.setAttribute("aria-expanded", "false");
   }
+
   function focusMobileSearch() {
     closeMobileNav();
     const input = document.getElementById("searchInput");
@@ -161,6 +167,7 @@
     input.scrollIntoView({ behavior: "smooth", block: "center" });
     setTimeout(() => input.focus(), 250);
   }
+
   function getOpenDisclosurePanels() {
     const ids = [
       "opportunitiesDisclosure",
@@ -172,6 +179,7 @@
       .map((id) => document.getElementById(id))
       .filter((el) => el && (el.classList.contains("revealed") || el.classList.contains("is-open")));
   }
+
   function findHideButtonForPanel(panel) {
     if (!panel) return null;
     const selectors = [
@@ -191,6 +199,7 @@
     if (id === "eventsDisclosure") return document.getElementById("eventsToggleBtn");
     return null;
   }
+
   function getActiveHideTarget() {
     const openPanels = getOpenDisclosurePanels();
     if (!openPanels.length) return null;
@@ -215,6 +224,7 @@
     const button = findHideButtonForPanel(bestPanel);
     return { panel: bestPanel, button };
   }
+
   function scrollToActiveHideButton() {
     const target = getActiveHideTarget();
     if (!target) return;
@@ -228,6 +238,7 @@
       }, 260);
     }
   }
+
   function initBackToTopButton() {
     if (document.getElementById("backToTopBtn")) return;
     const btn = document.createElement("button");
@@ -266,6 +277,7 @@
     document.addEventListener("click", () => setTimeout(updateVisibility, 60));
     updateVisibility();
   }
+
   function initEventsSlider() {
     const box = document.getElementById("uesd3dSlider");
     if (!box) return;
@@ -311,6 +323,7 @@
     renderSlide(s3dIndex);
     scheduleNext();
   }
+
   function injectHubDynamicStyles() {
     const oldStyle = document.getElementById("draftsGlassStyles");
     if (oldStyle) oldStyle.remove();
@@ -418,14 +431,14 @@
         display: flex;
         flex-direction: column;
         justify-content: space-between;
-        min-height: 320px;
+        min-height: 340px;
         border-radius: 22px;
         overflow: hidden;
         cursor: pointer;
         border: 1px solid rgba(255, 255, 255, 0.36);
         box-shadow: 0 18px 40px rgba(6, 78, 59, 0.16), 0 4px 14px rgba(15, 23, 42, 0.12);
         transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
-        background: #0b2e26;
+        background: linear-gradient(160deg, #0f766e 0%, #0b2e26 100%);
         text-align: left;
       }
       .draft-hero-card:hover {
@@ -437,8 +450,10 @@
         position: absolute;
         inset: 0;
         overflow: hidden;
+        z-index: 0;
       }
       .draft-hero-media img {
+        display: block;
         width: 100%;
         height: 100%;
         object-fit: cover;
@@ -451,9 +466,9 @@
       .draft-hero-scrim {
         position: absolute;
         inset: 0;
+        z-index: 1;
         background:
-          linear-gradient(180deg, rgba(6, 26, 22, 0.2) 0%, rgba(6, 26, 22, 0.48) 46%, rgba(4, 18, 24, 0.92) 100%),
-          linear-gradient(135deg, rgba(6, 78, 59, 0.28) 0%, rgba(14, 165, 233, 0.18) 55%, rgba(217, 119, 6, 0.22) 100%);
+          linear-gradient(180deg, rgba(6, 26, 22, 0.14) 0%, rgba(6, 26, 22, 0.38) 48%, rgba(4, 18, 24, 0.92) 100%);
       }
       .draft-hero-top {
         position: relative;
@@ -474,7 +489,7 @@
         letter-spacing: 0.08em;
         text-transform: uppercase;
         color: #ffffff;
-        background: rgba(15, 23, 42, 0.56);
+        background: rgba(15, 23, 42, 0.62);
         border: 1px solid rgba(255, 255, 255, 0.28);
         backdrop-filter: blur(10px);
       }
@@ -486,22 +501,22 @@
         font-size: 0.72rem;
         font-weight: 700;
         color: #e0f2fe;
-        background: rgba(2, 132, 199, 0.36);
+        background: rgba(2, 132, 199, 0.45);
         border: 1px solid rgba(125, 211, 252, 0.45);
         backdrop-filter: blur(10px);
       }
       .draft-hero-footer {
         position: relative;
         z-index: 2;
-        padding: 20px 18px 18px;
-        background: linear-gradient(180deg, rgba(4, 18, 24, 0) 0%, rgba(4, 18, 24, 0.74) 28%, rgba(4, 18, 24, 0.95) 100%);
+        padding: 18px 18px 18px;
+        background: linear-gradient(180deg, rgba(4, 18, 24, 0.72) 0%, rgba(4, 18, 24, 0.96) 100%);
         backdrop-filter: blur(10px);
         -webkit-backdrop-filter: blur(10px);
         border-top: 1px solid rgba(255, 255, 255, 0.16);
       }
       .draft-hero-subtitle {
         margin: 0 0 4px;
-        font-size: 0.75rem;
+        font-size: 0.74rem;
         font-weight: 700;
         font-style: italic;
         letter-spacing: 0.06em;
@@ -510,7 +525,7 @@
       }
       .draft-hero-title {
         margin: 0 0 6px;
-        font-size: 1.06rem;
+        font-size: 1.04rem;
         font-weight: 900;
         line-height: 1.25;
         letter-spacing: 0.02em;
@@ -519,13 +534,14 @@
       }
       .draft-hero-summary {
         margin: 0 0 14px;
-        font-size: 0.84rem;
+        font-size: 0.83rem;
         line-height: 1.48;
         color: rgba(241, 245, 249, 0.92);
       }
       .draft-hero-actions {
         display: flex;
-        gap: 10px;
+        flex-wrap: wrap;
+        gap: 8px;
         align-items: center;
       }
       .draft-hero-btn {
@@ -533,9 +549,9 @@
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        padding: 9px 14px;
+        padding: 9px 12px;
         border-radius: 12px;
-        font-size: 0.83rem;
+        font-size: 0.81rem;
         font-weight: 800;
         text-decoration: none;
         border: 1px solid rgba(255, 255, 255, 0.34);
@@ -545,9 +561,73 @@
         color: #042f2e;
         background: linear-gradient(135deg, #a7f3d0 0%, #7dd3fc 55%, #fde68a 100%);
       }
+      .draft-hero-btn--secondary {
+        color: #e0f2fe;
+        background: rgba(2, 132, 199, 0.28);
+      }
       .draft-hero-btn--download {
         color: #ffffff;
         background: rgba(255, 255, 255, 0.14);
+      }
+      .pdf-viewer-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        display: none;
+        flex-direction: column;
+        background: rgba(4, 15, 20, 0.92);
+        backdrop-filter: blur(14px);
+      }
+      .pdf-viewer-overlay.open {
+        display: flex;
+      }
+      .pdf-viewer-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 12px 18px;
+        background: rgba(6, 36, 32, 0.95);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+        color: #ffffff;
+      }
+      .pdf-viewer-title {
+        font-size: 0.95rem;
+        font-weight: 800;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .pdf-viewer-actions {
+        display: flex;
+        gap: 8px;
+        flex-shrink: 0;
+      }
+      .pdf-viewer-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 8px 13px;
+        border-radius: 10px;
+        font-size: 0.82rem;
+        font-weight: 700;
+        text-decoration: none;
+        cursor: pointer;
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        background: rgba(255, 255, 255, 0.12);
+        color: #ffffff;
+      }
+      .pdf-viewer-btn--back {
+        background: linear-gradient(135deg, #a7f3d0 0%, #7dd3fc 100%);
+        color: #042f2e;
+        border-color: transparent;
+      }
+      .pdf-viewer-frame {
+        flex: 1 1 auto;
+        width: 100%;
+        height: 100%;
+        border: none;
+        background: #0f172a;
       }
       #eventsGrid.vapor-events-grid {
         position: relative;
@@ -691,6 +771,7 @@
     `;
     document.head.appendChild(style);
   }
+
   function escapeHtml(value) {
     return String(value ?? "")
       .replace(/&/g, "&amp;")
@@ -699,10 +780,21 @@
       .replace(/"/g, "&quot;")
       .replace(/'/g, "&#39;");
   }
+
   function cleanDraftTitle(title, fallback) {
     const raw = String(title || fallback || "Draft");
     return raw.replace(/^\s*1\.\s*/, "").replace(/\s*\(CV1\s*→\s*CV3\)\s*$/i, "").trim();
   }
+
+  function makeInclusiveSummary(summary, fallback) {
+    const text = String(summary || fallback || "");
+    return text
+      .replace(/postgraduate study in sustainable development policy\.?/i, "any degree program, fellowship, or grant call.")
+      .replace(/Illustrative WASH research concept note and personal statement PDF\.?/i, "Example structure showing how to frame a research question, methods, and goals across fields.")
+      .replace(/WASH\s+concept\s*&\s*statement/i, "Concept Note & Statement")
+      .trim();
+  }
+
   function syncDraftsHeadingCount(count) {
     const headings = document.querySelectorAll("h1, h2, h3, h4, .section-title, label");
     headings.forEach((el) => {
@@ -711,13 +803,71 @@
       }
     });
   }
-  function openPdfDirectly(pdfUrl) {
-    if (!pdfUrl) return;
-    const opened = window.open(pdfUrl, "_blank", "noopener,noreferrer");
-    if (!opened) {
-      window.location.href = pdfUrl;
-    }
+
+  function ensurePdfViewerModal() {
+    let overlay = document.getElementById("ssdPdfViewerModal");
+    if (overlay) return overlay;
+    overlay = document.createElement("div");
+    overlay.id = "ssdPdfViewerModal";
+    overlay.className = "pdf-viewer-overlay";
+    overlay.setAttribute("role", "dialog");
+    overlay.setAttribute("aria-modal", "true");
+    overlay.innerHTML = `
+      <div class="pdf-viewer-bar">
+        <button type="button" class="pdf-viewer-btn pdf-viewer-btn--back" id="pdfBackBtn">← Back to Hub</button>
+        <div class="pdf-viewer-title" id="pdfViewerTitle">PDF Preview</div>
+        <div class="pdf-viewer-actions">
+          <a class="pdf-viewer-btn" id="pdfNewTabLink" href="#" target="_blank" rel="noopener noreferrer">Open Tab ↗</a>
+          <a class="pdf-viewer-btn" id="pdfDownloadLink" href="#" download>Download</a>
+        </div>
+      </div>
+      <iframe class="pdf-viewer-frame" id="pdfViewerFrame" title="PDF Document Viewer"></iframe>
+    `;
+    overlay.querySelector("#pdfBackBtn").addEventListener("click", closePdfViewerModal);
+    document.body.appendChild(overlay);
+    return overlay;
   }
+
+  function openPdfInViewer(pdfUrl, title, downloadName) {
+    if (!pdfUrl) return;
+    const overlay = ensurePdfViewerModal();
+    const frame = document.getElementById("pdfViewerFrame");
+    const titleEl = document.getElementById("pdfViewerTitle");
+    const tabLink = document.getElementById("pdfNewTabLink");
+    const dlLink = document.getElementById("pdfDownloadLink");
+    if (titleEl) titleEl.textContent = title || "PDF Preview";
+    if (tabLink) tabLink.href = pdfUrl;
+    if (dlLink) {
+      dlLink.href = pdfUrl;
+      dlLink.setAttribute("download", downloadName || "document.pdf");
+    }
+    if (frame) frame.src = pdfUrl;
+    overlay.classList.add("open");
+  }
+
+  function closePdfViewerModal() {
+    const overlay = document.getElementById("ssdPdfViewerModal");
+    const frame = document.getElementById("pdfViewerFrame");
+    if (overlay) overlay.classList.remove("open");
+    if (frame) frame.src = "";
+  }
+
+  window.handleDraftImageError = function (img) {
+    const rawSrc = img.getAttribute("src") || "";
+    const base = rawSrc.replace(/\.(png|jpe?g|webp)$/i, "");
+    const tried = (img.dataset.triedExt || "").split(",").filter(Boolean);
+    const candidates = [".png", ".jpg", ".jpeg", ".webp"].map((ext) => `${base}${ext}`);
+    const next = candidates.find((c) => c !== rawSrc && !tried.includes(c));
+    if (next && base.includes("/images/")) {
+      tried.push(rawSrc);
+      img.dataset.triedExt = tried.join(",");
+      img.src = next;
+      return;
+    }
+    img.onerror = null;
+    img.src = FALLBACK_IMAGE;
+  };
+
   function getDraftItems() {
     const source = Array.isArray(window.RESOURCE_ITEMS) && window.RESOURCE_ITEMS.length
       ? window.RESOURCE_ITEMS.slice(0, 3)
@@ -728,8 +878,8 @@
         id: item.id || fallback.id,
         badge: "PDF Draft",
         title: cleanDraftTitle(item.title, fallback.title),
-        subtitle: item.subtitle || fallback.subtitle,
-        summary: item.summary || fallback.summary,
+        subtitle: makeInclusiveSummary(item.subtitle, fallback.subtitle),
+        summary: makeInclusiveSummary(item.summary, fallback.summary),
         image: item.image || fallback.image,
         objectPosition: item.objectPosition || fallback.objectPosition,
         pdfUrl: item.pdfUrl || fallback.pdfUrl,
@@ -737,18 +887,21 @@
       };
     });
   }
+
   function getCardSummary(item) {
     const raw = String(item?.shortDescription || item?.summary || item?.description || "").trim();
-    if (!raw) return "Verified opportunity curated for UESD SSD students.";
+    if (!raw) return "Verified opportunity open to students across disciplines.";
     const sentences = raw.match(/[^.!?]+[.!?]+(?=\s|$)/g) || [raw];
     const concise = sentences.slice(0, 2).join(" ").trim();
     return concise.length > 220 ? concise.slice(0, 217).trimEnd() + "..." : concise;
   }
+
   function getCompactLocation(item) {
     const raw = String(item?.country || item?.region || item?.location || "Global").trim();
     const cleaned = raw.replace(/\s*\([^)]*\)\s*/g, " ").replace(/\s{2,}/g, " ").trim();
     return cleaned || "Global";
   }
+
   function upgradeNavbarSubmitCta() {
     document.querySelectorAll("header button, header a, nav button, nav a").forEach((el) => {
       const label = (el.textContent || "").trim();
@@ -761,6 +914,7 @@
       }
     });
   }
+
   function openSubmitOpportunityModal() {
     const modal = document.getElementById("submitOpportunityModal");
     if (!modal) {
@@ -771,12 +925,14 @@
     modal.classList.add("open");
     modal.style.setProperty("display", "flex", "important");
   }
+
   function closeSubmitOpportunityModal() {
     const modal = document.getElementById("submitOpportunityModal");
     if (!modal) return;
     modal.classList.remove("open", "monarch-side-by-side");
     modal.style.setProperty("display", "none", "important");
   }
+
   function copySubmitFormLink() {
     const btn = document.getElementById("copySubmitFormBtn");
     if (!navigator.clipboard?.writeText) return;
@@ -786,6 +942,7 @@
       setTimeout(() => { btn.textContent = "Copy Link"; }, 1600);
     });
   }
+
   function extractArrayCandidate(val) {
     if (Array.isArray(val) && val.length > 0) return val;
     if (val && typeof val === "object") {
@@ -795,6 +952,7 @@
     }
     return [];
   }
+
   function pickArray(candidates) {
     for (const name of candidates) {
       const arr = extractArrayCandidate(window[name]);
@@ -802,6 +960,7 @@
     }
     return [];
   }
+
   function normalizeCategory(item, fallbackCategory) {
     const raw = String(
       item?.category || item?.type || item?.tab || item?.section || item?.group || fallbackCategory || ""
@@ -812,6 +971,7 @@
     }
     return "Scholarship";
   }
+
   function getAllOpportunities() {
     const scholarships = pickArray(["SCHOLARSHIP_ITEMS", "SCHOLARSHIPS_DATA", "SCHOLARSHIPS"]);
     const competitions = pickArray(["COMPETITION_ITEMS", "COMPETITIONS_DATA", "COMPETITIONS"]);
@@ -838,11 +998,13 @@
       return true;
     });
   }
+
   function getItemId(item, idx) {
     const cat = item._cat || normalizeCategory(item);
     const rawId = item.id || item.slug || `${cat}-${idx}`;
     return `${cat}__${String(rawId)}__${idx}`;
   }
+
   function getFilteredOpportunities(ignoreSearch = false) {
     const query = ignoreSearch
       ? ""
@@ -859,6 +1021,7 @@
       return haystack.includes(query);
     });
   }
+
   function clearDockSelection() {
     const dock = document.querySelector(".category-dock");
     document.querySelectorAll(".category-dock .cat-tile").forEach((tile) => {
@@ -867,6 +1030,7 @@
     if (dock) dock.classList.remove("lens-engaged", "is-scrubbing");
     if (typeof dockClearFn === "function") dockClearFn();
   }
+
   function setActiveDockTile(cat, explicitEl, engage = true) {
     const dock = document.querySelector(".category-dock");
     document.querySelectorAll(".category-dock .cat-tile").forEach((tile) => {
@@ -881,6 +1045,7 @@
       if (dock && typeof dockSyncFn === "function") dockSyncFn(targetTile, engage);
     }
   }
+
   function initLiquidCategoryDock() {
     const dock = document.querySelector(".category-dock");
     if (!dock) return;
@@ -967,6 +1132,7 @@
       else clearLens();
     });
   }
+
   function renderGrid(items) {
     const grid = document.getElementById("oppGrid");
     const heading = document.getElementById("gridHeading");
@@ -1022,6 +1188,7 @@
       `;
     }).join("");
   }
+
   function revealCategory(cat, el) {
     selectedCategory = cat || "ALL";
     const search = document.getElementById("searchInput");
@@ -1031,9 +1198,11 @@
     renderGrid(getFilteredOpportunities(true));
     document.getElementById("opportunitiesDisclosure")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
   }
+
   function hideOpportunities() {
     syncPanelClasses("opportunitiesDisclosure", false);
   }
+
   function collapseAllSections() {
     selectedCategory = "ALL";
     clearDockSelection();
@@ -1044,10 +1213,12 @@
     );
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
+
   function handleSearchInput() {
     syncPanelClasses("opportunitiesDisclosure", true);
     renderGrid();
   }
+
   function toggleDisclosure(id, forceState, el) {
     const panel = document.getElementById(id);
     if (!panel) return;
@@ -1064,12 +1235,14 @@
     }
     if (shouldOpen) panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
   }
+
   function syncModalWithMonarch(modalId) {
     const modal = document.getElementById(modalId);
     const panel = document.getElementById("chatPanel");
     if (!modal) return;
     modal.classList.toggle("monarch-side-by-side", Boolean(panel?.classList.contains("open")));
   }
+
   function sanitizeExternalUrl(raw) {
     const str = String(raw || "").trim().replace(/[.,;]+$/, "");
     if (!str) return "";
@@ -1078,6 +1251,7 @@
     if (/^www\./i.test(str)) return `https://${str}`;
     return "";
   }
+
   function resolveOpportunityUrl(item) {
     for (const v of [item?.officialLink, item?.official_url, item?.url, item?.link, item?.website, item?.applyUrl]) {
       const clean = sanitizeExternalUrl(v);
@@ -1085,11 +1259,13 @@
     }
     return "";
   }
+
   function formatStructuredNotesHtml(rawText) {
     const text = String(rawText || "").replace(/\r\n?/g, "\n").trim();
     if (!text) return "<p>Review official call requirements before submitting.</p>";
     return text.split(/\n{2,}/).map((block) => `<p>${escapeHtml(block)}</p>`).join("");
   }
+
   function openOpportunityModal(id) {
     const all = getAllOpportunities();
     const found = all.find((item, idx) => getItemId(item, idx) === String(id));
@@ -1125,6 +1301,7 @@
     modal?.classList.add("open");
     modal?.style.setProperty("display", "flex", "important");
   }
+
   function closeModal() {
     const modal = document.getElementById("detailModal");
     if (modal) {
@@ -1133,6 +1310,7 @@
     }
     activeOpportunity = null;
   }
+
   function openCategoryBriefing(cat) {
     const key = CATEGORY_META[cat] ? cat : "ALL";
     const meta = CATEGORY_META[key];
@@ -1146,16 +1324,19 @@
     modal.classList.add("open");
     modal.style.setProperty("display", "flex", "important");
   }
+
   function closeCategoryBriefing() {
     const modal = document.getElementById("categoryBriefingModal");
     if (!modal) return;
     modal.classList.remove("open");
     modal.style.setProperty("display", "none", "important");
   }
+
   function filterEvents(filterKey) {
     selectedEventFilter = filterKey || "ALL";
     renderEventsSection();
   }
+
   function renderEventsSection() {
     injectHubDynamicStyles();
     const grid = document.getElementById("eventsGrid");
@@ -1191,6 +1372,7 @@
       `;
     }).join("");
   }
+
   function openEventModal(id) {
     const events = Array.isArray(window.EVENTS_DATA) ? window.EVENTS_DATA : [];
     const ev = events.find((item, i) => String(item.id || `event-${i}`) === String(id));
@@ -1207,12 +1389,14 @@
     modal?.classList.add("open");
     modal?.style.setProperty("display", "flex", "important");
   }
+
   function closeEventModal() {
     const modal = document.getElementById("eventModal");
     if (!modal) return;
     modal.classList.remove("open", "monarch-side-by-side");
     modal.style.setProperty("display", "none", "important");
   }
+
   function renderResourceCenter() {
     injectHubDynamicStyles();
     const guidesGrid = document.getElementById("guidesGrid");
@@ -1223,7 +1407,7 @@
       guidesGrid.innerHTML = guides.map((g, i) => {
         const id = escapeHtml(g.id || `guide-${i}`);
         const title = escapeHtml(g.tileTitle || g.title || `Guide ${i + 1}`);
-        return `<button type="button" class="guide-glass-tile" onclick="openResourceModal('${id}')"><img src="${escapeHtml(g.image || FALLBACK_IMAGE)}" alt="${title}" loading="lazy" /><span class="guide-glass-scrim"><span class="guide-glass-title">${title}</span></span></button>`;
+        return `<button type="button" class="guide-glass-tile" onclick="openResourceModal('${id}')"><img src="${escapeHtml(g.image || FALLBACK_IMAGE)}" alt="${title}" loading="lazy" onerror="handleDraftImageError(this)" /><span class="guide-glass-scrim"><span class="guide-glass-title">${title}</span></span></button>`;
       }).join("");
     }
     if (draftsGrid) {
@@ -1236,21 +1420,22 @@
         const img = escapeHtml(d.image);
         const pos = escapeHtml(d.objectPosition || "center center");
         return `
-          <article class="draft-hero-card" role="link" tabindex="0" data-pdf-url="${pdfUrl}" onclick="openResourceModal('${id}')">
+          <article class="draft-hero-card" role="button" tabindex="0" data-pdf-url="${pdfUrl}" onclick="openResourceModal('${id}')">
             <div class="draft-hero-media">
-              <img src="${img}" alt="${title}" style="object-position:${pos};" loading="lazy" onerror="this.onerror=null;this.src='${FALLBACK_IMAGE}';" />
+              <img src="${img}" alt="${title}" style="object-position:${pos};" loading="lazy" onerror="handleDraftImageError(this)" />
               <div class="draft-hero-scrim"></div>
             </div>
             <div class="draft-hero-top">
               <span class="draft-hero-badge">${escapeHtml(d.badge)}</span>
-              <span class="draft-hero-open-pill">PDF ↗</span>
+              <span class="draft-hero-open-pill">Preview ↗</span>
             </div>
             <div class="draft-hero-footer">
               <p class="draft-hero-subtitle">${escapeHtml(d.subtitle)}</p>
               <h3 class="draft-hero-title">${title}</h3>
               <p class="draft-hero-summary">${escapeHtml(d.summary)}</p>
               <div class="draft-hero-actions">
-                <a class="draft-hero-btn draft-hero-btn--primary" href="${pdfUrl}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation();">Open PDF</a>
+                <button type="button" class="draft-hero-btn draft-hero-btn--primary" onclick="event.stopPropagation(); openPdfInViewer('${pdfUrl}', '${title}', '${dlName}');">Preview PDF</button>
+                <a class="draft-hero-btn draft-hero-btn--secondary" href="${pdfUrl}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation();">New Tab</a>
                 <a class="draft-hero-btn draft-hero-btn--download" href="${pdfUrl}" download="${dlName}" onclick="event.stopPropagation();">Download</a>
               </div>
             </div>
@@ -1260,18 +1445,19 @@
       syncDraftsHeadingCount(drafts.length);
     }
   }
+
   function openResourceModal(id) {
     const guides = Array.isArray(window.GUIDE_ITEMS) ? window.GUIDE_ITEMS : [];
     const drafts = getDraftItems();
     const draft = drafts.find((r) => r.id === id);
     if (draft && draft.pdfUrl) {
-      openPdfDirectly(draft.pdfUrl);
+      openPdfInViewer(draft.pdfUrl, draft.title, draft.downloadName);
       return;
     }
     const entry = guides.find((g) => g.id === id);
     if (!entry) return;
     if (entry.pdfUrl) {
-      openPdfDirectly(entry.pdfUrl);
+      openPdfInViewer(entry.pdfUrl, entry.tileTitle || entry.title, entry.downloadName);
       return;
     }
     const modal = document.getElementById("resourceModal");
@@ -1293,12 +1479,15 @@
     modal?.classList.add("open");
     modal?.style.setProperty("display", "flex", "important");
   }
+
   function closeResourceModal() {
     const modal = document.getElementById("resourceModal");
-    if (!modal) return;
-    modal.classList.remove("open", "monarch-side-by-side");
-    modal.style.setProperty("display", "none", "important");
+    if (modal) {
+      modal.classList.remove("open", "monarch-side-by-side");
+      modal.style.setProperty("display", "none", "important");
+    }
   }
+
   function copyResourceText() {
     const text = activeResourceText || document.getElementById("rContent")?.innerText || "";
     const btn = document.getElementById("copyResourceBtn");
@@ -1306,6 +1495,7 @@
       navigator.clipboard.writeText(text).then(() => { if (btn) btn.textContent = "Copied ✓"; });
     }
   }
+
   function probeImageUrl(url) {
     return new Promise((resolve) => {
       const img = new Image();
@@ -1314,6 +1504,7 @@
       img.src = url;
     });
   }
+
   async function startHeroRotation() {
     const heroBg = document.getElementById("heroBg");
     if (!heroBg) return;
@@ -1334,6 +1525,7 @@
       }, 9000);
     }
   }
+
   function initWaterRippleCanvas() {
     if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
     const canvas = ensurePrimaryWaterCanvas();
@@ -1356,7 +1548,9 @@
     resize();
     window.addEventListener("resize", resize, { passive: true });
     document.addEventListener("pointerdown", (e) => {
-      if (!e.target.closest("#chatPanel, .modal-backdrop.open")) addRipple(e.clientX, e.clientY, 1.05);
+      if (!e.target.closest("#chatPanel, .modal-backdrop.open, #ssdPdfViewerModal.open")) {
+        addRipple(e.clientX, e.clientY, 1.05);
+      }
     }, { passive: true });
     function draw() {
       ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
@@ -1375,12 +1569,15 @@
     }
     requestAnimationFrame(draw);
   }
+
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape") {
+      closePdfViewerModal();
       closeModal(); closeResourceModal(); closeCategoryBriefing();
       closeSubmitOpportunityModal(); closeEventModal(); closeMobileNav();
     }
   });
+
   document.addEventListener("DOMContentLoaded", () => {
     injectHubDynamicStyles();
     upgradeNavbarSubmitCta();
@@ -1396,6 +1593,7 @@
     initEventsSlider();
     initBackToTopButton();
   });
+
   Object.assign(window, {
     toggleMobileNav, closeMobileNav, focusMobileSearch,
     revealCategory, hideOpportunities, collapseAllSections,
@@ -1403,6 +1601,7 @@
     openCategoryBriefing, closeCategoryBriefing,
     openOpportunityModal, openDetailModal: openOpportunityModal, closeModal,
     renderResourceCenter, openResourceModal, closeResourceModal, copyResourceText,
+    openPdfInViewer, closePdfViewerModal,
     openSubmitOpportunityModal, closeSubmitOpportunityModal, copySubmitFormLink,
     renderEventsSection, filterEvents, openEventModal, closeEventModal,
     scrollToTopInstant: scrollToActiveHideButton, scrollToActiveHideButton
