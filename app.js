@@ -67,7 +67,7 @@
       subtitle: "Motivation Letter Structure",
       summary: "Adaptable motivation letter guide for any degree program, fellowship, or grant call.",
       image: "./images/scholarship-application-draft.png",
-      objectPosition: "50% 22%",
+      objectPosition: "50% 20%",
       pdfUrl: "./pdfs/scholarship-application-draft.pdf",
       downloadName: "scholarship-application-draft.pdf"
     },
@@ -78,7 +78,7 @@
       subtitle: "Concept Note & Statement",
       summary: "Example structure showing how to frame a research question, methods, and goals across fields.",
       image: "./images/research-proposal-personal-statement.jpg",
-      objectPosition: "50% 35%",
+      objectPosition: "50% 45%",
       pdfUrl: "./pdfs/research-proposal-personal-statement.pdf",
       downloadName: "research-proposal-personal-statement.pdf"
     },
@@ -431,11 +431,11 @@
         display: flex;
         flex-direction: column;
         justify-content: space-between;
-        min-height: 340px;
+        min-height: 360px;
         border-radius: 22px;
         overflow: hidden;
         cursor: pointer;
-        border: 1px solid rgba(255, 255, 255, 0.36);
+        border: 1px solid rgba(255, 255, 255, 0.38);
         box-shadow: 0 18px 40px rgba(6, 78, 59, 0.16), 0 4px 14px rgba(15, 23, 42, 0.12);
         transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
         background: linear-gradient(160deg, #0f766e 0%, #0b2e26 100%);
@@ -458,17 +458,17 @@
         height: 100%;
         object-fit: cover;
         transition: transform 0.42s ease;
-        filter: saturate(1.12) contrast(1.04);
+        filter: saturate(1.15) contrast(1.05);
       }
       .draft-hero-card:hover .draft-hero-media img {
-        transform: scale(1.05);
+        transform: scale(1.04);
       }
       .draft-hero-scrim {
         position: absolute;
         inset: 0;
         z-index: 1;
         background:
-          linear-gradient(180deg, rgba(6, 26, 22, 0.14) 0%, rgba(6, 26, 22, 0.38) 48%, rgba(4, 18, 24, 0.92) 100%);
+          linear-gradient(180deg, rgba(4, 18, 24, 0.06) 0%, rgba(4, 18, 24, 0.22) 48%, rgba(4, 18, 24, 0.92) 100%);
       }
       .draft-hero-top {
         position: relative;
@@ -489,7 +489,7 @@
         letter-spacing: 0.08em;
         text-transform: uppercase;
         color: #ffffff;
-        background: rgba(15, 23, 42, 0.62);
+        background: rgba(15, 23, 42, 0.65);
         border: 1px solid rgba(255, 255, 255, 0.28);
         backdrop-filter: blur(10px);
       }
@@ -501,15 +501,15 @@
         font-size: 0.72rem;
         font-weight: 700;
         color: #e0f2fe;
-        background: rgba(2, 132, 199, 0.45);
+        background: rgba(2, 132, 199, 0.5);
         border: 1px solid rgba(125, 211, 252, 0.45);
         backdrop-filter: blur(10px);
       }
       .draft-hero-footer {
         position: relative;
         z-index: 2;
-        padding: 18px 18px 18px;
-        background: linear-gradient(180deg, rgba(4, 18, 24, 0.72) 0%, rgba(4, 18, 24, 0.96) 100%);
+        padding: 16px 18px 18px;
+        background: linear-gradient(180deg, rgba(4, 18, 24, 0.76) 0%, rgba(4, 18, 24, 0.96) 100%);
         backdrop-filter: blur(10px);
         -webkit-backdrop-filter: blur(10px);
         border-top: 1px solid rgba(255, 255, 255, 0.16);
@@ -536,7 +536,7 @@
         margin: 0 0 14px;
         font-size: 0.83rem;
         line-height: 1.48;
-        color: rgba(241, 245, 249, 0.92);
+        color: rgba(241, 245, 249, 0.94);
       }
       .draft-hero-actions {
         display: flex;
@@ -563,7 +563,7 @@
       }
       .draft-hero-btn--secondary {
         color: #e0f2fe;
-        background: rgba(2, 132, 199, 0.28);
+        background: rgba(2, 132, 199, 0.3);
       }
       .draft-hero-btn--download {
         color: #ffffff;
@@ -572,10 +572,10 @@
       .pdf-viewer-overlay {
         position: fixed;
         inset: 0;
-        z-index: 9999;
+        z-index: 99999;
         display: none;
         flex-direction: column;
-        background: rgba(4, 15, 20, 0.92);
+        background: rgba(4, 15, 20, 0.94);
         backdrop-filter: blur(14px);
       }
       .pdf-viewer-overlay.open {
@@ -587,7 +587,7 @@
         justify-content: space-between;
         gap: 12px;
         padding: 12px 18px;
-        background: rgba(6, 36, 32, 0.95);
+        background: rgba(6, 36, 32, 0.96);
         border-bottom: 1px solid rgba(255, 255, 255, 0.16);
         color: #ffffff;
       }
@@ -796,10 +796,12 @@
   }
 
   function syncDraftsHeadingCount(count) {
-    const headings = document.querySelectorAll("h1, h2, h3, h4, .section-title, label");
-    headings.forEach((el) => {
-      if (/Sample Drafts\s*&\s*Templates\s*\(\d+\)/i.test(el.textContent || "")) {
-        el.textContent = el.textContent.replace(/\(\d+\)/, `(${count})`);
+    const allEls = document.querySelectorAll("h1, h2, h3, h4, h5, h6, .section-title, label, div, span, p");
+    allEls.forEach((el) => {
+      if (el.children.length > 0) return;
+      const txt = (el.textContent || "").trim();
+      if (/^Sample Drafts\s*&\s*Templates\s*\(\d+\)$/i.test(txt)) {
+        el.textContent = txt.replace(/\(\d+\)/, `(${count})`);
       }
     });
   }
@@ -817,7 +819,7 @@
         <button type="button" class="pdf-viewer-btn pdf-viewer-btn--back" id="pdfBackBtn">← Back to Hub</button>
         <div class="pdf-viewer-title" id="pdfViewerTitle">PDF Preview</div>
         <div class="pdf-viewer-actions">
-          <a class="pdf-viewer-btn" id="pdfNewTabLink" href="#" target="_blank" rel="noopener noreferrer">Open Tab ↗</a>
+          <a class="pdf-viewer-btn" id="pdfNewTabLink" href="#" target="_blank" rel="noopener noreferrer">New Tab ↗</a>
           <a class="pdf-viewer-btn" id="pdfDownloadLink" href="#" download>Download</a>
         </div>
       </div>
