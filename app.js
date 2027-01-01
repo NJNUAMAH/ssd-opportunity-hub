@@ -91,6 +91,12 @@
       downloadName: "drafted-academic-cv.pdf"
     }
   ];
+  const PANEL_IDS = [
+    "opportunitiesDisclosure",
+    "eventsDisclosure",
+    "resourceDisclosure",
+    "aboutDisclosure"
+  ];
   let selectedCategory = "ALL";
   let selectedEventFilter = "ALL";
   let activeOpportunity = null;
@@ -102,6 +108,7 @@
   let dockSyncFn = null;
   let dockClearFn = null;
   let lastPdfOpenAt = 0;
+  let isRestoringState = false;
 
   function ensurePrimaryWaterCanvas() {
     const canvases = Array.from(document.querySelectorAll("#ssdWaterCanvas"));
@@ -142,6 +149,60 @@
     panel.style.setProperty("display", isOpen ? "block" : "none", "important");
   }
 
+  function saveHubState(extra = {}) {
+    if (isRestoringState) return;
+    const openPanels = PANEL_IDS.filter((id) => {
+      const el = document.getElementById(id);
+      return el && (el.classList.contains("revealed") || el.classList.contains("is-open"));
+    });
+    const state = {
+      cat: selectedCategory,
+      panels: openPanels,
+      scrollY: Math.round(window.scrollY || 0),
+      ...extra
+    };
+    try {
+      const compactHash = `#hub=${encodeURIComponent(JSON.stringify({ c: state.cat, p: state.panels }))}`;
+      history.replaceState(state, "", compactHash);
+    } catch (_) {}
+  }
+
+  function restoreHubState() {
+    let parsed = null;
+    try {
+      const match = (location.hash || "").match(/^#hub=(.+)$/);
+      if (match) parsed = JSON.parse(decodeURIComponent(match[1]));
+    } catch (_) {}
+    const st = history.state || parsed;
+    if (!st) return;
+
+    isRestoringState = true;
+    try {
+      if (st.cat) selectedCategory = st.cat;
+      const panels = Array.isArray(st.panels || st.p) ? (st.panels || st.p) : [];
+      PANEL_IDS.forEach((id) => syncPanelClasses(id, panels.includes(id)));
+      if (panels.includes("opportunitiesDisclosure")) {
+        setActiveDockTile(selectedCategory, null, true);
+        renderGrid(getFilteredOpportunities(true));
+      }
+      if (panels.includes("resourceDisclosure")) {
+        renderResourceCenter();
+        setActiveDockTile("Resource Center", null, true);
+      }
+      if (panels.includes("eventsDisclosure")) {
+        renderEventsSection();
+        initEventsSlider();
+      }
+      if (typeof st.scrollY === "number" && st.scrollY > 0) {
+        requestAnimationFrame(() => {
+          window.scrollTo({ top: st.scrollY, behavior: "instant" });
+        });
+      }
+    } finally {
+      isRestoringState = false;
+    }
+  }
+
   function toggleMobileNav() {
     const menu = document.getElementById("navLinksMenu");
     const btn = document.getElementById("mobileMenuBtn");
@@ -167,13 +228,7 @@
   }
 
   function getOpenDisclosurePanels() {
-    const ids = [
-      "opportunitiesDisclosure",
-      "eventsDisclosure",
-      "resourceDisclosure",
-      "aboutDisclosure"
-    ];
-    return ids
+    return PANEL_IDS
       .map((id) => document.getElementById(id))
       .filter((el) => el && (el.classList.contains("revealed") || el.classList.contains("is-open")));
   }
@@ -802,8 +857,10 @@
   function openPdfInViewer(pdfUrl, title, downloadName) {
     if (!pdfUrl) return;
     const now = Date.now();
-    if (now - lastPdfOpenAt < 350) return;
+    if (now - lastPdfOpenAt < 800) return;
     lastPdfOpenAt = now;
+
+    saveHubState({ pdf: pdfUrl });
 
     const overlay = ensurePdfViewerModal();
     const frame = document.getElementById("pdfViewerFrame");
@@ -827,6 +884,7 @@
     if (overlay) overlay.classList.remove("open");
     if (frame) frame.src = "about:blank";
     document.body.style.overflow = "";
+    saveHubState({ pdf: null });
   }
 
   window.handleDraftImageError = function (img) {
@@ -1172,11 +1230,13 @@
     setActiveDockTile(selectedCategory, el, true);
     syncPanelClasses("opportunitiesDisclosure", true);
     renderGrid(getFilteredOpportunities(true));
+    saveHubState();
     document.getElementById("opportunitiesDisclosure")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
   }
 
   function hideOpportunities() {
     syncPanelClasses("opportunitiesDisclosure", false);
+    saveHubState();
   }
 
   function collapseAllSections() {
@@ -1184,9 +1244,8 @@
     clearDockSelection();
     const search = document.getElementById("searchInput");
     if (search) search.value = "";
-    ["opportunitiesDisclosure", "eventsDisclosure", "resourceDisclosure", "aboutDisclosure"].forEach((id) =>
-      syncPanelClasses(id, false)
-    );
+    PANEL_IDS.forEach((id) => syncPanelClasses(id, false));
+    saveHubState({ scrollY: 0 });
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
@@ -1209,6 +1268,7 @@
       renderEventsSection();
       initEventsSlider();
     }
+    saveHubState();
     if (shouldOpen) panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
   }
 
@@ -1373,12 +1433,24 @@
     modal.style.setProperty("display", "none", "important");
   }
 
+  function sanitizeDraftNodes(draftsGrid) {
+    draftsGrid.querySelectorAll("a").forEach((a) => {
+      a.removeAttribute("target");
+      a.removeAttribute("onclick");
+      a.rel = "noopener";
+    });
+    draftsGrid.querySelectorAll("button, article").forEach((el) => {
+      el.removeAttribute("onclick");
+    });
+  }
+
   function bindDraftsDelegation(draftsGrid) {
     if (!draftsGrid || draftsGrid.dataset.draftBound === "1") return;
     draftsGrid.dataset.draftBound = "1";
     draftsGrid.addEventListener("click", (e) => {
       const dlLink = e.target.closest("a[download]");
       if (dlLink) {
+        dlLink.removeAttribute("target");
         e.stopImmediatePropagation();
         e.stopPropagation();
         return;
@@ -1448,6 +1520,7 @@
           </article>
         `;
       }).join("");
+      sanitizeDraftNodes(draftsGrid);
       bindDraftsDelegation(draftsGrid);
       syncDraftsHeadingCount(drafts.length);
     }
@@ -1577,6 +1650,15 @@
     requestAnimationFrame(draw);
   }
 
+  window.addEventListener("popstate", () => {
+    closePdfViewerModal();
+    restoreHubState();
+  });
+
+  window.addEventListener("pagehide", () => {
+    saveHubState();
+  });
+
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape") {
       closePdfViewerModal();
@@ -1599,6 +1681,7 @@
     renderEventsSection();
     initEventsSlider();
     initBackToTopButton();
+    restoreHubState();
   });
 
   Object.assign(window, {
