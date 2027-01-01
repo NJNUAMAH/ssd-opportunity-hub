@@ -497,7 +497,6 @@
       position: relative; z-index: 1; flex: 1 0 auto; background: transparent !important; border: none !important; box-shadow: none !important;
       color: #0b2b25 !important; font-size: 1.12rem; line-height: 1.68;
     }
-
     /* Tier 1: Main Modal Titles */
     .modal-backdrop .modal-card .modal-inner h3,
     .modal-backdrop .modal-card #mTitle,
@@ -513,14 +512,14 @@
       color: #031411 !important;
       text-shadow: 0 1px 0 rgba(255, 255, 255, 0.78) !important;
     }
-
-    /* Tier 2: Distinct Multi-Gradient Subtitle Pills (Deadline = Red only; no teal-purple portal match) */
+    /* Tier 2: Distinct Multi-Gradient Subtitle Pills (Centered in .modal-sec) */
     .modal-backdrop .modal-card .ssd-detail-meta strong,
     .modal-backdrop .modal-card .ssd-detail-row > strong,
     .modal-backdrop .modal-card .ssd-detail-block-title,
     .modal-backdrop .modal-card .modal-inner h4 {
       display: inline-flex !important;
       align-items: center;
+      justify-content: center;
       width: fit-content !important;
       max-width: 100%;
       padding: 6px 15px !important;
@@ -540,50 +539,54 @@
       text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25) !important;
       margin-bottom: 4px;
     }
-
-    /* 1. Host Country / Region — Warm Sunset Amber-Tangerine */
+    #resourceModal .modal-sec {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+    #resourceModal .modal-sec > ul,
+    #resourceModal .modal-sec > p {
+      width: 100%;
+      align-self: stretch;
+    }
+    /* 1. Host Country / Region */
     .modal-backdrop .modal-card .ssd-detail-meta > div:nth-child(1) strong,
     .modal-backdrop .modal-card [data-field="country"] strong {
       background: linear-gradient(105deg, #9a3412 0%, #ea580c 52%, #fbbf24 100%) !important;
       box-shadow: 0 6px 16px rgba(234, 88, 12, 0.28) !important;
     }
-
-    /* 2. Deadline — ONLY subtitle allowed to use Red (Crimson -> Rose -> Coral) */
+    /* 2. Deadline */
     .modal-backdrop .modal-card .ssd-detail-meta > div:nth-child(2) strong,
     .modal-backdrop .modal-card [data-field="deadline"] strong {
       background: linear-gradient(105deg, #7f1d1d 0%, #dc2626 55%, #fb7185 100%) !important;
       box-shadow: 0 6px 16px rgba(220, 38, 38, 0.32) !important;
     }
-
-    /* 3. Funding, Prizes & Benefits — Royal Cobalt -> Electric Blue -> Cyan */
+    /* 3. Funding, Prizes & Benefits */
     .modal-backdrop .modal-card .ssd-detail-meta > div:nth-child(3) strong,
     .modal-backdrop .modal-card .ssd-detail-row:nth-of-type(1) > strong {
       background: linear-gradient(105deg, #1e3a8a 0%, #2563eb 55%, #22d3ee 100%) !important;
       box-shadow: 0 6px 16px rgba(37, 99, 235, 0.28) !important;
     }
-
-    /* 4. Requirements / Eligibility — Olive -> Lime-Chartreuse -> Gold */
+    /* 4. Requirements / Eligibility */
     .modal-backdrop .modal-card .ssd-detail-note-group:nth-of-type(1) .ssd-detail-block-title,
     .modal-backdrop .modal-card .ssd-detail-row:nth-of-type(2) > strong {
       background: linear-gradient(105deg, #365314 0%, #65a30d 55%, #eab308 100%) !important;
       box-shadow: 0 6px 16px rgba(101, 163, 13, 0.28) !important;
     }
-
-    /* 5. How to Apply / Steps — Berry Magenta -> Fuchsia -> Peach */
+    /* 5. How to Apply / Steps */
     .modal-backdrop .modal-card .ssd-detail-note-group:nth-of-type(2) .ssd-detail-block-title,
     .modal-backdrop .modal-card .ssd-detail-row:nth-of-type(3) > strong {
       background: linear-gradient(105deg, #831843 0%, #db2777 55%, #fdba74 100%) !important;
       box-shadow: 0 6px 16px rgba(219, 39, 119, 0.28) !important;
     }
-
-    /* 6. For More Information — Copper Bronze -> Ochre -> Champagne Gold */
+    /* 6. For More Information */
     .modal-backdrop .modal-card .ssd-detail-note-group:nth-of-type(3) .ssd-detail-block-title,
     .modal-backdrop .modal-card .ssd-detail-row:nth-of-type(4) > strong {
       background: linear-gradient(105deg, #78350f 0%, #b45309 52%, #fde047 100%) !important;
       box-shadow: 0 6px 16px rgba(180, 83, 9, 0.26) !important;
     }
-
-    /* Tier 3: Bold Normal Body Text (Same size as subtitles: 1.12rem, bold) */
+    /* Tier 3: Bold Normal Body Text */
     .modal-backdrop .modal-card .modal-inner p,
     .modal-backdrop .modal-card #mDesc,
     .modal-backdrop .modal-card #evSummary,
@@ -604,6 +607,18 @@
       letter-spacing: -0.005em !important;
       color: #0b2b25 !important;
       text-shadow: 0 1px 0 rgba(255, 255, 255, 0.48);
+    }
+    /* High-specificity multicolored gradient highlight for non-subtitle bolded labels */
+    .modal-backdrop .modal-card .modal-inner .grad-highlight,
+    #rContent .grad-highlight {
+      display: inline-block;
+      font-weight: 900 !important;
+      background: linear-gradient(90deg, #064e3b 0%, #0ea5e9 38%, #d97706 72%, #e11d48 100%) !important;
+      -webkit-background-clip: text !important;
+      background-clip: text !important;
+      color: transparent !important;
+      -webkit-text-fill-color: transparent !important;
+      text-shadow: none !important;
     }
     .modal-backdrop .modal-card .ssd-detail-meta,
     .modal-backdrop .modal-card .ssd-detail-row,
@@ -1003,7 +1018,7 @@
         </div>
         <h3 id="rTitle"></h3>
         <p id="rSummary"></p>
-        <div id="rContent" class="draft-pre"></div>
+        <div id="rContent" class="resource-body"></div>
         <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:14px;">
           <button type="button" id="copyResourceBtn" class="btn-details" onclick="copyResourceText()">Copy Text</button>
           <button type="button" class="btn-outline-uesd" onclick="closeResourceModal()">Close</button>
@@ -1051,14 +1066,12 @@
   <script src="./scholarships.js?v=8"></script>
   <script src="./competitions.js?v=10"></script>
   <script src="./conferences.js?v=9"></script>
-  <script src="./resources.js?v=9"></script>
+  <script src="./resources.js?v=10"></script>
   <script src="./events.js?v=5"></script>
   <script src="./hero-slideshow.js?v=2"></script>
   <script src="./search-popup.js?v=13"></script>
   <script src="./app.js?v=40"></script>
   <script src="./monarch.js?v=24"></script>
-
-  <!-- Unified Dock Bar, 3-Column Fallback, Scroll-to-Top & Details Modal Controller -->
   <script>
   (function () {
     "use strict";
@@ -1066,7 +1079,6 @@
     let lockOppOpen = false;
     let lockResourceOpen = false;
     let lastDetailTriggerTs = 0;
-
     function getDataPools() {
       const s = typeof SCHOLARSHIP_ITEMS !== "undefined" && Array.isArray(SCHOLARSHIP_ITEMS)
         ? SCHOLARSHIP_ITEMS
@@ -1085,7 +1097,6 @@
         { items: f, label: "Conferences and Workshops" }
       ];
     }
-
     function resolveItemImage(item) {
       if (!item || typeof item !== "object") return "./images/campus-uesd.jpeg";
       for (const c of [item.image, item.img, item.photo, item.cover, item.banner, item.thumbnail]) {
@@ -1093,7 +1104,6 @@
       }
       return "./images/campus-uesd.jpeg";
     }
-
     function escapeHtml(str) {
       return String(str || "")
         .replace(/&/g, "&amp;")
@@ -1101,7 +1111,6 @@
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;");
     }
-
     function stripUrls(str) {
       return String(str || "")
         .replace(/https?:\/\/\S+/gi, "")
@@ -1109,7 +1118,6 @@
         .replace(/\s{2,}/g, " ")
         .trim();
     }
-
     function isSafeHttpUrl(raw) {
       const val = String(raw || "").trim();
       if (!val || val === "#") return false;
@@ -1120,7 +1128,6 @@
         return false;
       }
     }
-
     function setOfficialLinkState(linkEl, rawUrl) {
       if (!linkEl) return;
       if (isSafeHttpUrl(rawUrl)) {
@@ -1135,27 +1142,22 @@
         linkEl.style.opacity = "0.5";
       }
     }
-
     function summarizeCardCopy(item) {
       const raw = String(item.shortDescription || item.summary || item.description || "").trim();
       if (!raw) return "";
       const firstSentence = raw.split(/(?<=[.!?])\s+/)[0] || raw;
       return firstSentence.length > 190 ? firstSentence.slice(0, 187).trimEnd() + "..." : firstSentence;
     }
-
     function splitBulletItems(raw) {
       return String(raw || "").replace(/\r\n?/g, "\n").split(/\n+/).map((s) => s.replace(/^\s*[-•*]\s*/, "").trim()).filter(Boolean);
     }
-
     function splitNumberedSteps(raw) {
       return String(raw || "").replace(/\r\n?/g, "\n").split(/\n+/).map((line) => line.replace(/^\d+\.\s*/, "").trim()).filter(Boolean);
     }
-
     function formatFieldList(val) {
       if (Array.isArray(val)) return val.filter(Boolean).join("\n");
       return val ? String(val).trim() : "";
     }
-
     function parseStructuredNotes(notesText) {
       const text = String(notesText || "").replace(/\r\n?/g, "\n").trim();
       if (!text) return null;
@@ -1193,7 +1195,6 @@
       sections.forMoreInfo = buckets.forMoreInfo.join("\n").trim();
       return (sections.requirements || sections.budget || sections.howToApply || sections.forMoreInfo) ? sections : null;
     }
-
     function renderStructuredNotesHtml(item, category) {
       const rawNotes = formatFieldList(item.notes || item.tips || item.eligibility || item.requirements);
       const parsed = parseStructuredNotes(rawNotes);
@@ -1228,7 +1229,6 @@
       blocks.push(`<div class="ssd-detail-note-group"><span class="ssd-detail-block-title">For More Information</span><div>${escapeHtml(infoText)}</div></div>`);
       return blocks.join("");
     }
-
     function hideStrayDockIndicators() {
       const dock = document.querySelector(".category-dock");
       if (!dock) return;
@@ -1246,7 +1246,6 @@
         el.style.setProperty("pointer-events", "none", "important");
       });
     }
-
     function clearDockActiveState() {
       document.querySelectorAll(".category-dock .cat-tile").forEach((tile) => {
         tile.classList.remove("active", "is-active", "selected", "current");
@@ -1267,7 +1266,6 @@
       });
       hideStrayDockIndicators();
     }
-
     function sweepDockClear() {
       clearDockActiveState();
       requestAnimationFrame(clearDockActiveState);
@@ -1275,23 +1273,19 @@
       setTimeout(clearDockActiveState, 160);
       setTimeout(clearDockActiveState, 320);
     }
-
     function isPanelVisible(panel) {
       if (!panel || panel.classList.contains("is-closed")) return false;
       const style = getComputedStyle(panel);
       return style.display !== "none" && style.visibility !== "hidden" && Number(style.opacity || 1) > 0;
     }
-
     function hasAnyOpenDisclosurePanel() {
       return ["opportunitiesDisclosure", "eventsDisclosure", "resourceDisclosure", "aboutDisclosure"].some((id) => isPanelVisible(document.getElementById(id)));
     }
-
     function scrollToTopIfNoPanelsOpen() {
       requestAnimationFrame(() => {
         if (!hasAnyOpenDisclosurePanel()) window.scrollTo({ top: 0, behavior: "smooth" });
       });
     }
-
     function applyPanelOpenState(panel, isOpen) {
       if (!panel) return;
       if (isOpen) {
@@ -1307,31 +1301,26 @@
         panel.style.setProperty("display", "none", "important");
       }
     }
-
     function openOpportunitiesPanel() {
       lockOppOpen = true;
       applyPanelOpenState(document.getElementById("opportunitiesDisclosure"), true);
     }
-
     function closeOpportunitiesPanel() {
       lockOppOpen = false;
       applyPanelOpenState(document.getElementById("opportunitiesDisclosure"), false);
       sweepDockClear();
       scrollToTopIfNoPanelsOpen();
     }
-
     function openResourcePanel() {
       lockResourceOpen = true;
       applyPanelOpenState(document.getElementById("resourceDisclosure"), true);
     }
-
     function closeResourcePanel() {
       lockResourceOpen = false;
       applyPanelOpenState(document.getElementById("resourceDisclosure"), false);
       sweepDockClear();
       scrollToTopIfNoPanelsOpen();
     }
-
     function getItemsForCategory(cat) {
       const pools = getDataPools();
       if (cat === "Scholarship") return pools[0].items;
@@ -1339,7 +1328,6 @@
       if (cat === "Conferences and Workshops") return pools[2].items;
       return pools[0].items.concat(pools[1].items, pools[2].items);
     }
-
     function isEmptyStateGrid(grid) {
       if (!grid || grid.children.length === 0) return true;
       const visibleChildren = Array.from(grid.children).filter((el) => getComputedStyle(el).display !== "none");
@@ -1347,11 +1335,9 @@
       const text = (grid.textContent || "").toLowerCase();
       return text.includes("no matching calls found") || text.includes("verify your data scripts") || text.includes("no opportunities matched");
     }
-
     function normalizeTitleKey(str) {
       return String(str || "").replace(/…|\.{3,}/g, " ").replace(/\b(opportunity|scholarship|competition|conference|workshop|ssd)\b/gi, " ").replace(/[^a-z0-9]+/gi, " ").trim().toLowerCase().replace(/\s+/g, " ");
     }
-
     function findOpportunityByKey(keyOrTitle) {
       if (keyOrTitle === null || keyOrTitle === undefined || keyOrTitle === "") return null;
       const pools = getDataPools();
@@ -1392,7 +1378,6 @@
       }
       return null;
     }
-
     function extractRowKey(rowEl) {
       if (!rowEl) return "";
       const directAttr = rowEl.getAttribute("data-opp-title") || rowEl.getAttribute("data-opp-id") || rowEl.getAttribute("data-id") || rowEl.getAttribute("data-slug") || rowEl.getAttribute("data-title");
@@ -1406,12 +1391,10 @@
       clone.querySelectorAll(".deadline, [class*='deadline'], [class*='date'], .badge, [class*='badge'], button, svg").forEach((n) => n.remove());
       return (clone.textContent || "").replace(/\s+/g, " ").trim();
     }
-
     function clearModalInlineLocks(modal) {
       if (!modal) return;
       ["display", "opacity", "visibility", "pointer-events", "z-index"].forEach((p) => modal.style.removeProperty(p));
     }
-
     function closeBriefingModalSoft() {
       const cbModal = document.getElementById("categoryBriefingModal");
       if (!cbModal) return;
@@ -1419,14 +1402,12 @@
       clearModalInlineLocks(cbModal);
       cbModal.style.setProperty("display", "none", "important");
     }
-
     function closeSearchPopupsSoft() {
       document.querySelectorAll(".search-results-dropdown, .search-popup, .hero-search-results, #searchPopup, #searchResults, #searchDropdown, [id*='searchPopup'], [id*='searchResults'], [class*='search-dropdown'], [class*='search-popup']").forEach((p) => {
         p.classList.remove("open", "active", "show", "visible");
         p.style.setProperty("display", "none", "important");
       });
     }
-
     function buildStructuredNotes(item, category) {
       if (category === "Scholarship" || category === "Competitions") {
         const rows = [];
@@ -1457,7 +1438,6 @@
       }
       return `<div class="ssd-detail-sections">${rows.join("")}</div>`;
     }
-
     function forceShowModal(modal) {
       if (!modal) return;
       clearModalInlineLocks(modal);
@@ -1471,7 +1451,6 @@
       const card = modal.querySelector(".modal-card");
       if (card) { card.scrollTop = 0; card.style.setProperty("opacity", "1", "important"); card.style.setProperty("visibility", "visible", "important"); }
     }
-
     function tagDetailMetaRows(modal) {
       if (!modal) return;
       const fields = ["country", "deadline", "notes"];
@@ -1479,7 +1458,6 @@
         row.dataset.field = fields[i] || `meta-${i}`;
       });
     }
-
     function populateAndShowDetailModal(entry) {
       const modal = document.getElementById("detailModal");
       if (!modal || !entry || !entry.item) return false;
@@ -1519,7 +1497,6 @@
       if (typeof window.__ssdSyncModalPalette === "function") window.__ssdSyncModalPalette(modal.querySelector(".modal-card"));
       return true;
     }
-
     function populateBriefingFallback(cat) {
       const cbModal = document.getElementById("categoryBriefingModal");
       if (!cbModal) return;
@@ -1538,7 +1515,6 @@
         }).join("");
       }
     }
-
     function forceCloseDetailModal() {
       const modal = document.getElementById("detailModal");
       if (!modal) return;
@@ -1547,7 +1523,6 @@
       modal.style.setProperty("display", "none", "important");
       if (document.activeElement instanceof HTMLElement && modal.contains(document.activeElement)) document.activeElement.blur();
     }
-
     const origCloseModal = window.closeModal;
     window.closeModal = function () { if (typeof origCloseModal === "function") try { origCloseModal.apply(this, arguments); } catch (_) {} forceCloseDetailModal(); };
     const origCloseCategoryBriefing = window.closeCategoryBriefing;
@@ -1602,7 +1577,6 @@
         if (typeof window.__ssdSyncModalPalette === "function") window.__ssdSyncModalPalette(modal.querySelector(".modal-card"));
       }
     };
-
     function renderFallbackGrid(cat) {
       const grid = document.getElementById("oppGrid");
       const heading = document.getElementById("gridHeading");
@@ -1626,7 +1600,6 @@
       }).join("");
       if (typeof window.__ssdSyncCardPalettes === "function") window.__ssdSyncCardPalettes(grid);
     }
-
     function activateDockTile(tile) {
       const cat = tile && tile.getAttribute("data-cat");
       if (!cat) return;
@@ -1642,13 +1615,11 @@
       if (typeof origRevealCategory === "function") try { origRevealCategory(cat, tile); } catch (_) {}
       setTimeout(() => { openOpportunitiesPanel(); renderFallbackGrid(activeCategory); document.getElementById("opportunitiesDisclosure")?.scrollIntoView({ behavior: "smooth", block: "nearest" }); }, 70);
     }
-
     document.addEventListener("keydown", function (e) {
       const roleBtn = e.target && e.target.closest ? e.target.closest(".nav-links a[role='button']") : null;
       if (roleBtn && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); roleBtn.click(); return; }
       if (e.key === "Escape") { forceCloseDetailModal(); closeBriefingModalSoft(); closeSearchPopupsSoft(); }
     });
-
     document.addEventListener("click", function (e) {
       const detailModal = document.getElementById("detailModal");
       if (detailModal && detailModal.classList.contains("open")) {
@@ -1668,7 +1639,6 @@
       const directTile = e.target?.closest?.(".category-dock .cat-tile[data-cat]");
       if (directTile) activateDockTile(directTile);
     }, true);
-
     document.addEventListener("click", function (e) {
       const searchPopup = e.target?.closest?.(".search-results-dropdown, .search-popup, .hero-search-results, #searchPopup, #searchResults, #searchDropdown, [id*='searchPopup'], [id*='searchResults'], [class*='search-dropdown'], [class*='search-popup']");
       if (searchPopup) {
@@ -1706,7 +1676,6 @@
         if (found) populateAndShowDetailModal(found);
       }, 30);
     }, false);
-
     document.addEventListener("DOMContentLoaded", function () {
       const dock = document.querySelector(".category-dock");
       if (dock) {
@@ -1729,19 +1698,15 @@
     });
   })();
   </script>
-
-  <!-- Single Cursor-Tracking Bubble: Disappears Immediately When Leaving .category-dock -->
   <script>
   (function () {
     "use strict";
     function initLiquidDockLens() {
       const dock = document.querySelector(".category-dock");
       if (!dock) return;
-
       dock.querySelectorAll(".liquid-dock-lens, .ssd-liquid-lens").forEach((el, idx) => {
         if (idx > 0 || el.classList.contains("liquid-dock-lens")) el.remove();
       });
-
       let lens = dock.querySelector(".ssd-liquid-lens");
       if (!lens) {
         lens = document.createElement("div");
@@ -1749,11 +1714,9 @@
         lens.setAttribute("aria-hidden", "true");
         dock.prepend(lens);
       }
-
       let targetX = 0, targetW = 128, currentX = 0, currentW = 128, velocityX = 0;
       let isHovering = false;
       let rafId = null;
-
       function hideImmediately() {
         isHovering = false;
         velocityX = 0;
@@ -1765,14 +1728,12 @@
         lens.style.transition = "none";
         lens.style.opacity = "0";
       }
-
       function getTileMetrics(tile) {
         const dockRect = dock.getBoundingClientRect();
         const r = tile.getBoundingClientRect();
         const pad = 4;
         return { x: r.left - dockRect.left - pad, w: r.width + pad * 2 };
       }
-
       function step() {
         if (!isHovering) {
           hideImmediately();
@@ -1790,7 +1751,6 @@
         lens.style.transform = `translate3d(${currentX}px, 0, 0) scale(${stretch.toFixed(3)}, ${squashY.toFixed(3)})`;
         rafId = requestAnimationFrame(step);
       }
-
       dock.addEventListener("pointermove", function (e) {
         const tile = e.target && e.target.closest ? e.target.closest(".cat-tile") : null;
         if (!tile) {
@@ -1820,7 +1780,6 @@
         `;
         if (!rafId) rafId = requestAnimationFrame(step);
       });
-
       dock.addEventListener("pointerleave", hideImmediately);
       dock.addEventListener("mouseleave", hideImmediately);
       dock.addEventListener("pointercancel", hideImmediately);
@@ -1829,7 +1788,6 @@
         if (document.hidden) hideImmediately();
       });
     }
-
     if (document.readyState === "loading") {
       document.addEventListener("DOMContentLoaded", initLiquidDockLens);
     } else {
@@ -1837,8 +1795,6 @@
     }
   })();
   </script>
-
-  <!-- Exact Per-Picture Color Extraction -->
   <script>
   (function () {
     "use strict";
