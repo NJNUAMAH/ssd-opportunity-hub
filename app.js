@@ -10,7 +10,7 @@
     window.open = function (url, target, features) {
       const href = String(url || "");
       const now = Date.now();
-      if (/\.pdf(\?|#|$)/i.test(href) && href === lastUrl && now - lastTs < 1500) {
+      if (/\.pdf(\?|#|$)/i.test(href) && href === lastUrl && now - lastTs < 1800) {
         return null;
       }
       if (/\.pdf(\?|#|$)/i.test(href)) {
@@ -30,6 +30,7 @@
     "ssd-scholar-guide"
   ];
   const HERO_EXTENSIONS = [".jpg", ".jpeg", ".png", ".webp"];
+
   const CATEGORY_META = {
     ALL: {
       badge: "All Verified Calls",
@@ -80,6 +81,7 @@
       templateId: "res-email-draft"
     }
   };
+
   const DEFAULT_PDF_DRAFTS = [
     {
       id: "res-scholarship-draft",
@@ -112,12 +114,14 @@
       downloadName: "drafted-academic-cv.pdf"
     }
   ];
+
   const PANEL_IDS = [
     "opportunitiesDisclosure",
     "eventsDisclosure",
     "resourceDisclosure",
     "aboutDisclosure"
   ];
+
   let selectedCategory = "ALL";
   let selectedEventFilter = "ALL";
   let activeOpportunity = null;
@@ -128,10 +132,22 @@
   let s3dTimer = null;
   let dockSyncFn = null;
   let dockClearFn = null;
+
   let lastPdfOpenAt = 0;
   let lastPdfOpenUrl = "";
-  let isPdfViewerBusy = false;
+  let pdfOpenLockTimer = null;
+  let isPdfViewerOpen = false;
   let isRestoringState = false;
+
+  function normalizePdfUrl(rawUrl) {
+    const str = String(rawUrl || "").trim();
+    if (!str) return "";
+    try {
+      return new URL(str, window.location.href).href;
+    } catch (_) {
+      return str;
+    }
+  }
 
   function ensurePrimaryWaterCanvas() {
     const canvases = Array.from(document.querySelectorAll("#ssdWaterCanvas"));
@@ -330,6 +346,7 @@
     `;
     btn.addEventListener("click", scrollToActiveHideButton);
     document.body.appendChild(btn);
+
     const updateVisibility = () => {
       const target = getActiveHideTarget();
       const shouldShow = Boolean(target && window.scrollY > 260);
@@ -601,13 +618,22 @@
 
   function openPdfInViewer(pdfUrl, title, downloadName) {
     if (!pdfUrl) return;
+    const normalizedUrl = normalizePdfUrl(pdfUrl);
     const now = Date.now();
-    if (isPdfViewerBusy || (pdfUrl === lastPdfOpenUrl && now - lastPdfOpenAt < 1500)) {
+    if (isPdfViewerOpen && normalizedUrl === lastPdfOpenUrl && now - lastPdfOpenAt < 2500) {
       return;
     }
-    isPdfViewerBusy = true;
+    if (!isPdfViewerOpen && normalizedUrl === lastPdfOpenUrl && now - lastPdfOpenAt < 1800) {
+      return;
+    }
+
     lastPdfOpenAt = now;
-    lastPdfOpenUrl = pdfUrl;
+    lastPdfOpenUrl = normalizedUrl;
+    if (pdfOpenLockTimer) clearTimeout(pdfOpenLockTimer);
+    pdfOpenLockTimer = setTimeout(() => {
+      lastPdfOpenUrl = "";
+    }, 1800);
+
     saveHubState({ pdf: pdfUrl });
     const overlay = ensurePdfViewerModal();
     const frame = document.getElementById("pdfViewerFrame");
@@ -620,22 +646,28 @@
       dlLink.setAttribute("download", downloadName || "document.pdf");
     }
     if (frame) {
-      frame.src = `${pdfUrl}#view=FitH`;
+      const targetSrc = `${pdfUrl}#view=FitH`;
+      if (frame.getAttribute("data-loaded-src") !== targetSrc) {
+        frame.setAttribute("data-loaded-src", targetSrc);
+        frame.src = targetSrc;
+      }
     }
     overlay.classList.add("open");
+    isPdfViewerOpen = true;
     document.body.style.overflow = "hidden";
-    setTimeout(() => {
-      isPdfViewerBusy = false;
-    }, 350);
   }
 
   function closePdfViewerModal() {
     const overlay = document.getElementById("ssdPdfViewerModal");
     const frame = document.getElementById("pdfViewerFrame");
     if (overlay) overlay.classList.remove("open");
-    if (frame) frame.src = "about:blank";
+    if (frame) {
+      frame.removeAttribute("data-loaded-src");
+      frame.src = "about:blank";
+    }
     document.body.style.overflow = "";
-    isPdfViewerBusy = false;
+    isPdfViewerOpen = false;
+    lastPdfOpenUrl = "";
     saveHubState({ pdf: null });
   }
 
@@ -1199,6 +1231,16 @@
   function bindDraftsDelegation(draftsGrid) {
     if (!draftsGrid || draftsGrid.dataset.draftBound === "1") return;
     draftsGrid.dataset.draftBound = "1";
+
+    draftsGrid.addEventListener("auxclick", (e) => {
+      const link = e.target.closest("a[href]");
+      if (link && /\.pdf(\?|#|$)/i.test(link.getAttribute("href") || "")) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        e.stopPropagation();
+      }
+    }, true);
+
     draftsGrid.addEventListener("click", (e) => {
       const dlLink = e.target.closest("a[download]");
       if (dlLink) {
@@ -1207,6 +1249,7 @@
         e.stopPropagation();
         return;
       }
+
       const rawAnchor = e.target.closest("a[href]");
       if (rawAnchor && /\.pdf(\?|#|$)/i.test(rawAnchor.getAttribute("href") || "")) {
         e.preventDefault();
@@ -1220,6 +1263,7 @@
         );
         return;
       }
+
       const previewBtn = e.target.closest("[data-pdf-preview]");
       const card = e.target.closest("[data-pdf-url]");
       const target = previewBtn || card;
@@ -1232,6 +1276,7 @@
       const dlName = target.getAttribute("data-pdf-dl") || card?.getAttribute("data-pdf-dl") || "document.pdf";
       openPdfInViewer(pdfUrl, title, dlName);
     }, true);
+
     draftsGrid.addEventListener("keydown", (e) => {
       if (e.key !== "Enter" && e.key !== " ") return;
       const card = e.target.closest("[data-pdf-url]");
@@ -1419,9 +1464,11 @@
     closePdfViewerModal();
     restoreHubState();
   });
+
   window.addEventListener("pagehide", () => {
     saveHubState();
   });
+
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape") {
       closePdfViewerModal();
@@ -1429,6 +1476,7 @@
       closeSubmitOpportunityModal(); closeEventModal(); closeMobileNav();
     }
   });
+
   document.addEventListener("DOMContentLoaded", () => {
     injectHubDynamicStyles();
     upgradeNavbarSubmitCta();
