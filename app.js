@@ -435,7 +435,7 @@
         border-radius: 22px;
         overflow: hidden;
         cursor: pointer;
-        border: 1px solid rgba(255, 255, 255, 0.38);
+        border: 1px solid rgba(255, 255, 255, 0.44);
         box-shadow: 0 18px 40px rgba(6, 78, 59, 0.16), 0 4px 14px rgba(15, 23, 42, 0.12);
         transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
         background: linear-gradient(160deg, #0f766e 0%, #0b2e26 100%);
@@ -443,8 +443,8 @@
       }
       .draft-hero-card:hover {
         transform: translateY(-6px);
-        border-color: rgba(125, 211, 252, 0.85);
-        box-shadow: 0 26px 52px rgba(6, 78, 59, 0.26), 0 0 0 2px rgba(14, 165, 233, 0.22);
+        border-color: rgba(167, 243, 208, 0.92);
+        box-shadow: 0 26px 52px rgba(6, 78, 59, 0.26), 0 0 0 2px rgba(125, 211, 252, 0.26);
       }
       .draft-hero-media {
         position: absolute;
@@ -468,7 +468,7 @@
         inset: 0;
         z-index: 1;
         background:
-          linear-gradient(180deg, rgba(4, 18, 24, 0.06) 0%, rgba(4, 18, 24, 0.22) 48%, rgba(4, 18, 24, 0.92) 100%);
+          linear-gradient(180deg, rgba(4, 18, 24, 0.04) 0%, rgba(4, 18, 24, 0.16) 52%, rgba(4, 24, 32, 0.65) 100%);
       }
       .draft-hero-top {
         position: relative;
@@ -489,9 +489,9 @@
         letter-spacing: 0.08em;
         text-transform: uppercase;
         color: #ffffff;
-        background: rgba(15, 23, 42, 0.65);
-        border: 1px solid rgba(255, 255, 255, 0.28);
-        backdrop-filter: blur(10px);
+        background: rgba(6, 44, 52, 0.58);
+        border: 1px solid rgba(255, 255, 255, 0.34);
+        backdrop-filter: blur(12px);
       }
       .draft-hero-open-pill {
         display: inline-flex;
@@ -501,18 +501,21 @@
         font-size: 0.72rem;
         font-weight: 700;
         color: #e0f2fe;
-        background: rgba(2, 132, 199, 0.5);
-        border: 1px solid rgba(125, 211, 252, 0.45);
-        backdrop-filter: blur(10px);
+        background: rgba(2, 132, 199, 0.42);
+        border: 1px solid rgba(186, 230, 253, 0.52);
+        backdrop-filter: blur(12px);
       }
       .draft-hero-footer {
         position: relative;
         z-index: 2;
         padding: 16px 18px 18px;
-        background: linear-gradient(180deg, rgba(4, 18, 24, 0.76) 0%, rgba(4, 18, 24, 0.96) 100%);
-        backdrop-filter: blur(10px);
-        -webkit-backdrop-filter: blur(10px);
-        border-top: 1px solid rgba(255, 255, 255, 0.16);
+        background:
+          linear-gradient(180deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0.04) 30%),
+          linear-gradient(180deg, rgba(6, 44, 52, 0.52) 0%, rgba(4, 24, 32, 0.76) 100%);
+        backdrop-filter: blur(18px) saturate(165%);
+        -webkit-backdrop-filter: blur(18px) saturate(165%);
+        border-top: 1px solid rgba(255, 255, 255, 0.38);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.42);
       }
       .draft-hero-subtitle {
         margin: 0 0 4px;
@@ -522,6 +525,7 @@
         letter-spacing: 0.06em;
         text-transform: uppercase;
         color: #bae6fd;
+        text-shadow: 0 1px 10px rgba(0, 0, 0, 0.55);
       }
       .draft-hero-title {
         margin: 0 0 6px;
@@ -531,43 +535,45 @@
         letter-spacing: 0.02em;
         text-transform: uppercase;
         color: #ffffff;
+        text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
       }
       .draft-hero-summary {
         margin: 0 0 14px;
         font-size: 0.83rem;
         line-height: 1.48;
-        color: rgba(241, 245, 249, 0.94);
+        color: rgba(248, 250, 252, 0.96);
+        text-shadow: 0 1px 10px rgba(0, 0, 0, 0.55);
       }
       .draft-hero-actions {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px;
+        display: grid;
+        grid-template-columns: 1.25fr 1fr;
+        gap: 10px;
         align-items: center;
       }
       .draft-hero-btn {
-        flex: 1 1 auto;
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        padding: 9px 12px;
+        padding: 10px 14px;
         border-radius: 12px;
-        font-size: 0.81rem;
+        font-size: 0.83rem;
         font-weight: 800;
         text-decoration: none;
-        border: 1px solid rgba(255, 255, 255, 0.34);
+        border: 1px solid rgba(255, 255, 255, 0.36);
         cursor: pointer;
+        transition: transform 0.16s ease;
+      }
+      .draft-hero-btn:hover {
+        transform: translateY(-1px);
       }
       .draft-hero-btn--primary {
         color: #042f2e;
         background: linear-gradient(135deg, #a7f3d0 0%, #7dd3fc 55%, #fde68a 100%);
       }
-      .draft-hero-btn--secondary {
-        color: #e0f2fe;
-        background: rgba(2, 132, 199, 0.3);
-      }
       .draft-hero-btn--download {
         color: #ffffff;
-        background: rgba(255, 255, 255, 0.14);
+        background: rgba(255, 255, 255, 0.16);
+        backdrop-filter: blur(8px);
       }
       .pdf-viewer-overlay {
         position: fixed;
@@ -607,14 +613,14 @@
         display: inline-flex;
         align-items: center;
         gap: 6px;
-        padding: 8px 13px;
+        padding: 8px 14px;
         border-radius: 10px;
-        font-size: 0.82rem;
-        font-weight: 700;
+        font-size: 0.83rem;
+        font-weight: 800;
         text-decoration: none;
         cursor: pointer;
         border: 1px solid rgba(255, 255, 255, 0.25);
-        background: rgba(255, 255, 255, 0.12);
+        background: rgba(255, 255, 255, 0.14);
         color: #ffffff;
       }
       .pdf-viewer-btn--back {
@@ -819,7 +825,6 @@
         <button type="button" class="pdf-viewer-btn pdf-viewer-btn--back" id="pdfBackBtn">← Back to Hub</button>
         <div class="pdf-viewer-title" id="pdfViewerTitle">PDF Preview</div>
         <div class="pdf-viewer-actions">
-          <a class="pdf-viewer-btn" id="pdfNewTabLink" href="#" target="_blank" rel="noopener noreferrer">New Tab ↗</a>
           <a class="pdf-viewer-btn" id="pdfDownloadLink" href="#" download>Download</a>
         </div>
       </div>
@@ -835,23 +840,28 @@
     const overlay = ensurePdfViewerModal();
     const frame = document.getElementById("pdfViewerFrame");
     const titleEl = document.getElementById("pdfViewerTitle");
-    const tabLink = document.getElementById("pdfNewTabLink");
     const dlLink = document.getElementById("pdfDownloadLink");
     if (titleEl) titleEl.textContent = title || "PDF Preview";
-    if (tabLink) tabLink.href = pdfUrl;
     if (dlLink) {
       dlLink.href = pdfUrl;
       dlLink.setAttribute("download", downloadName || "document.pdf");
     }
-    if (frame) frame.src = pdfUrl;
+    if (frame) {
+      frame.src = "about:blank";
+      requestAnimationFrame(() => {
+        frame.src = `${pdfUrl}#view=FitH`;
+      });
+    }
     overlay.classList.add("open");
+    document.body.style.overflow = "hidden";
   }
 
   function closePdfViewerModal() {
     const overlay = document.getElementById("ssdPdfViewerModal");
     const frame = document.getElementById("pdfViewerFrame");
     if (overlay) overlay.classList.remove("open");
-    if (frame) frame.src = "";
+    if (frame) frame.src = "about:blank";
+    document.body.style.overflow = "";
   }
 
   window.handleDraftImageError = function (img) {
@@ -1399,6 +1409,39 @@
     modal.style.setProperty("display", "none", "important");
   }
 
+  function bindDraftsDelegation(draftsGrid) {
+    if (!draftsGrid || draftsGrid.dataset.draftBound === "1") return;
+    draftsGrid.dataset.draftBound = "1";
+    draftsGrid.addEventListener("click", (e) => {
+      const dlLink = e.target.closest("a[download]");
+      if (dlLink) {
+        e.stopPropagation();
+        return;
+      }
+      const previewBtn = e.target.closest("[data-pdf-preview]");
+      const card = e.target.closest("[data-pdf-url]");
+      const target = previewBtn || card;
+      if (!target) return;
+      e.preventDefault();
+      e.stopPropagation();
+      const pdfUrl = target.getAttribute("data-pdf-preview") || target.getAttribute("data-pdf-url");
+      const title = target.getAttribute("data-pdf-title") || card?.getAttribute("data-pdf-title") || "PDF Preview";
+      const dlName = target.getAttribute("data-pdf-dl") || card?.getAttribute("data-pdf-dl") || "document.pdf";
+      openPdfInViewer(pdfUrl, title, dlName);
+    });
+    draftsGrid.addEventListener("keydown", (e) => {
+      if (e.key !== "Enter" && e.key !== " ") return;
+      const card = e.target.closest("[data-pdf-url]");
+      if (!card) return;
+      e.preventDefault();
+      openPdfInViewer(
+        card.getAttribute("data-pdf-url"),
+        card.getAttribute("data-pdf-title") || "PDF Preview",
+        card.getAttribute("data-pdf-dl") || "document.pdf"
+      );
+    });
+  }
+
   function renderResourceCenter() {
     injectHubDynamicStyles();
     const guidesGrid = document.getElementById("guidesGrid");
@@ -1422,7 +1465,7 @@
         const img = escapeHtml(d.image);
         const pos = escapeHtml(d.objectPosition || "center center");
         return `
-          <article class="draft-hero-card" role="button" tabindex="0" data-pdf-url="${pdfUrl}" onclick="openResourceModal('${id}')">
+          <article class="draft-hero-card" role="button" tabindex="0" data-pdf-url="${pdfUrl}" data-pdf-title="${title}" data-pdf-dl="${dlName}">
             <div class="draft-hero-media">
               <img src="${img}" alt="${title}" style="object-position:${pos};" loading="lazy" onerror="handleDraftImageError(this)" />
               <div class="draft-hero-scrim"></div>
@@ -1436,14 +1479,14 @@
               <h3 class="draft-hero-title">${title}</h3>
               <p class="draft-hero-summary">${escapeHtml(d.summary)}</p>
               <div class="draft-hero-actions">
-                <button type="button" class="draft-hero-btn draft-hero-btn--primary" onclick="event.stopPropagation(); openPdfInViewer('${pdfUrl}', '${title}', '${dlName}');">Preview PDF</button>
-                <a class="draft-hero-btn draft-hero-btn--secondary" href="${pdfUrl}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation();">New Tab</a>
-                <a class="draft-hero-btn draft-hero-btn--download" href="${pdfUrl}" download="${dlName}" onclick="event.stopPropagation();">Download</a>
+                <button type="button" class="draft-hero-btn draft-hero-btn--primary" data-pdf-preview="${pdfUrl}" data-pdf-title="${title}" data-pdf-dl="${dlName}">Preview PDF</button>
+                <a class="draft-hero-btn draft-hero-btn--download" href="${pdfUrl}" download="${dlName}">Download</a>
               </div>
             </div>
           </article>
         `;
       }).join("");
+      bindDraftsDelegation(draftsGrid);
       syncDraftsHeadingCount(drafts.length);
     }
   }
