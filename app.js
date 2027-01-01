@@ -10,7 +10,7 @@
     window.open = function (url, target, features) {
       const href = String(url || "");
       const now = Date.now();
-      if (/\.pdf(\?|#|$)/i.test(href) && href === lastUrl && now - lastTs < 1800) {
+      if (/\.pdf(\?|#|$)/i.test(href) && href === lastUrl && now - lastTs < 2000) {
         return null;
       }
       if (/\.pdf(\?|#|$)/i.test(href)) {
@@ -137,6 +137,8 @@
   let lastPdfOpenUrl = "";
   let pdfOpenLockTimer = null;
   let isPdfViewerOpen = false;
+  let lastDownloadAt = 0;
+  let lastDownloadUrl = "";
   let isRestoringState = false;
 
   function normalizePdfUrl(rawUrl) {
@@ -146,6 +148,44 @@
       return new URL(str, window.location.href).href;
     } catch (_) {
       return str;
+    }
+  }
+
+  function isPdfHref(rawUrl) {
+    return /\.pdf(\?|#|$)/i.test(String(rawUrl || "").trim());
+  }
+
+  async function triggerSinglePdfDownload(pdfUrl, downloadName) {
+    if (!pdfUrl) return;
+    const normalized = normalizePdfUrl(pdfUrl);
+    const now = Date.now();
+    if (normalized === lastDownloadUrl && now - lastDownloadAt < 2000) return;
+    lastDownloadUrl = normalized;
+    lastDownloadAt = now;
+
+    const filename = (downloadName || normalized.split("/").pop() || "document.pdf").split("?")[0];
+    try {
+      const res = await fetch(normalized, { credentials: "same-origin" });
+      if (!res.ok) throw new Error("Fetch failed");
+      const blob = await res.blob();
+      const blobUrl = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = blobUrl;
+      a.download = filename;
+      a.style.display = "none";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(blobUrl), 4000);
+    } catch (_) {
+      const a = document.createElement("a");
+      a.href = normalized;
+      a.download = filename;
+      a.rel = "noopener";
+      a.style.display = "none";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
     }
   }
 
@@ -602,7 +642,7 @@
         <button type="button" class="pdf-viewer-btn pdf-viewer-btn--back" id="pdfBackBtn">← Back to Hub</button>
         <div class="pdf-viewer-title" id="pdfViewerTitle">PDF Preview</div>
         <div class="pdf-viewer-actions">
-          <a class="pdf-viewer-btn" id="pdfDownloadLink" href="#" download>Download</a>
+          <button type="button" class="pdf-viewer-btn" id="pdfDownloadBtn">Download</button>
         </div>
       </div>
       <iframe class="pdf-viewer-frame" id="pdfViewerFrame" title="PDF Document Viewer"></iframe>
@@ -611,6 +651,13 @@
       e.preventDefault();
       e.stopImmediatePropagation();
       closePdfViewerModal();
+    });
+    overlay.querySelector("#pdfDownloadBtn").addEventListener("click", (e) => {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      const url = overlay.dataset.pdfUrl || "";
+      const dl = overlay.dataset.pdfDl || "document.pdf";
+      triggerSinglePdfDownload(url, dl);
     });
     document.body.appendChild(overlay);
     return overlay;
@@ -623,7 +670,7 @@
     if (isPdfViewerOpen && normalizedUrl === lastPdfOpenUrl && now - lastPdfOpenAt < 2500) {
       return;
     }
-    if (!isPdfViewerOpen && normalizedUrl === lastPdfOpenUrl && now - lastPdfOpenAt < 1800) {
+    if (!isPdfViewerOpen && normalizedUrl === lastPdfOpenUrl && now - lastPdfOpenAt < 2000) {
       return;
     }
 
@@ -632,19 +679,16 @@
     if (pdfOpenLockTimer) clearTimeout(pdfOpenLockTimer);
     pdfOpenLockTimer = setTimeout(() => {
       lastPdfOpenUrl = "";
-    }, 1800);
+    }, 2000);
 
     saveHubState({ pdf: pdfUrl });
     const overlay = ensurePdfViewerModal();
+    overlay.dataset.pdfUrl = normalizedUrl;
+    overlay.dataset.pdfDl = downloadName || "document.pdf";
+
     const frame = document.getElementById("pdfViewerFrame");
     const titleEl = document.getElementById("pdfViewerTitle");
-    const dlLink = document.getElementById("pdfDownloadLink");
     if (titleEl) titleEl.textContent = title || "PDF Preview";
-    if (dlLink) {
-      dlLink.href = pdfUrl;
-      dlLink.removeAttribute("target");
-      dlLink.setAttribute("download", downloadName || "document.pdf");
-    }
     if (frame) {
       const targetSrc = `${pdfUrl}#view=FitH`;
       if (frame.getAttribute("data-loaded-src") !== targetSrc) {
@@ -1228,44 +1272,55 @@
     });
   }
 
-  function bindDraftsDelegation(draftsGrid) {
-    if (!draftsGrid || draftsGrid.dataset.draftBound === "1") return;
-    draftsGrid.dataset.draftBound = "1";
+  function installGlobalPdfGuards() {
+    if (window.__ssdGlobalPdfGuardsInstalled) return;
+    window.__ssdGlobalPdfGuardsInstalled = true;
 
-    draftsGrid.addEventListener("auxclick", (e) => {
-      const link = e.target.closest("a[href]");
-      if (link && /\.pdf(\?|#|$)/i.test(link.getAttribute("href") || "")) {
+    const blockMiddleClickPdf = (e) => {
+      if (e.button !== 1) return;
+      const anchor = e.target?.closest?.("a[href]");
+      const card = e.target?.closest?.("#resourceGrid [data-pdf-url]");
+      if ((anchor && isPdfHref(anchor.getAttribute("href"))) || card) {
         e.preventDefault();
         e.stopImmediatePropagation();
-        e.stopPropagation();
       }
-    }, true);
+    };
+    document.addEventListener("pointerdown", blockMiddleClickPdf, true);
+    document.addEventListener("auxclick", blockMiddleClickPdf, true);
 
-    draftsGrid.addEventListener("click", (e) => {
-      const dlLink = e.target.closest("a[download]");
-      if (dlLink) {
-        dlLink.removeAttribute("target");
-        e.stopImmediatePropagation();
-        e.stopPropagation();
-        return;
-      }
+    document.addEventListener("click", (e) => {
+      const grid = e.target?.closest?.("#resourceGrid");
+      if (!grid) return;
 
-      const rawAnchor = e.target.closest("a[href]");
-      if (rawAnchor && /\.pdf(\?|#|$)/i.test(rawAnchor.getAttribute("href") || "")) {
-        e.preventDefault();
-        e.stopImmediatePropagation();
-        e.stopPropagation();
-        const card = rawAnchor.closest("[data-pdf-url]");
-        openPdfInViewer(
-          rawAnchor.getAttribute("href"),
-          card?.getAttribute("data-pdf-title") || "PDF Preview",
-          card?.getAttribute("data-pdf-dl") || "document.pdf"
-        );
-        return;
-      }
-
-      const previewBtn = e.target.closest("[data-pdf-preview]");
+      const dlTarget = e.target.closest("[data-pdf-download], a[download]");
+      const anchor = e.target.closest("a[href]");
       const card = e.target.closest("[data-pdf-url]");
+      const previewBtn = e.target.closest("[data-pdf-preview]");
+
+      if (anchor && isPdfHref(anchor.getAttribute("href"))) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        e.stopPropagation();
+        const url = anchor.getAttribute("href");
+        const dlName = anchor.getAttribute("download") || card?.getAttribute("data-pdf-dl") || "document.pdf";
+        if (anchor.hasAttribute("download")) {
+          triggerSinglePdfDownload(url, dlName);
+        } else {
+          openPdfInViewer(url, card?.getAttribute("data-pdf-title") || "PDF Preview", dlName);
+        }
+        return;
+      }
+
+      if (dlTarget) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        e.stopPropagation();
+        const url = dlTarget.getAttribute("data-pdf-download") || card?.getAttribute("data-pdf-url") || "";
+        const dlName = dlTarget.getAttribute("data-pdf-dl") || card?.getAttribute("data-pdf-dl") || "document.pdf";
+        triggerSinglePdfDownload(url, dlName);
+        return;
+      }
+
       const target = previewBtn || card;
       if (!target) return;
       e.preventDefault();
@@ -1276,6 +1331,12 @@
       const dlName = target.getAttribute("data-pdf-dl") || card?.getAttribute("data-pdf-dl") || "document.pdf";
       openPdfInViewer(pdfUrl, title, dlName);
     }, true);
+  }
+
+  function bindDraftsDelegation(draftsGrid) {
+    installGlobalPdfGuards();
+    if (!draftsGrid || draftsGrid.dataset.draftBound === "1") return;
+    draftsGrid.dataset.draftBound = "1";
 
     draftsGrid.addEventListener("keydown", (e) => {
       if (e.key !== "Enter" && e.key !== " ") return;
@@ -1324,7 +1385,7 @@
               <p class="draft-hero-summary">${escapeHtml(d.summary)}</p>
               <div class="draft-hero-actions">
                 <button type="button" class="draft-hero-btn draft-hero-btn--primary" data-pdf-preview="${pdfUrl}" data-pdf-title="${title}" data-pdf-dl="${dlName}">Preview PDF</button>
-                <a class="draft-hero-btn draft-hero-btn--download" href="${pdfUrl}" download="${dlName}">Download</a>
+                <button type="button" class="draft-hero-btn draft-hero-btn--download" data-pdf-download="${pdfUrl}" data-pdf-dl="${dlName}">Download</button>
               </div>
             </div>
           </article>
@@ -1478,6 +1539,7 @@
   });
 
   document.addEventListener("DOMContentLoaded", () => {
+    installGlobalPdfGuards();
     injectHubDynamicStyles();
     upgradeNavbarSubmitCta();
     startHeroRotation();
