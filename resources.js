@@ -477,15 +477,21 @@
       id: "res-scholarship-draft",
       badge: "PDF Draft",
       title: "1. Scholarship Application Draft",
+      subtitle: "Motivation Letter Model",
       summary: "Model motivation letter PDF for postgraduate study in sustainable development policy.",
+      image: "./images/scholarship-application-draft.png",
+      objectPosition: "50% 22%",
       pdfUrl: "./pdfs/scholarship-application-draft.pdf",
       downloadName: "scholarship-application-draft.pdf"
     },
     {
       id: "res-proposal-draft",
       badge: "PDF Draft",
-      title: "Short Research Proposal and Personal Statement",
+      title: "Short Research Proposal & Personal Statement",
+      subtitle: "WASH Concept & Statement",
       summary: "Illustrative WASH research concept note and personal statement PDF.",
+      image: "./images/research-proposal-personal-statement.jpg",
+      objectPosition: "50% 42%",
       pdfUrl: "./pdfs/research-proposal-personal-statement.pdf",
       downloadName: "research-proposal-personal-statement.pdf"
     },
@@ -493,7 +499,10 @@
       id: "res-cv-draft",
       badge: "PDF Draft",
       title: "Drafted Academic CV",
-      summary: "Formatted academic CV PDF ready for preview, printing, or download.",
+      subtitle: "CV Layout & Structure",
+      summary: "Formatted academic CV PDF ready to view in a new tab or download.",
+      image: "./images/drafted-academic-cv.png",
+      objectPosition: "50% 35%",
       pdfUrl: "./pdfs/drafted-academic-cv.pdf",
       downloadName: "drafted-academic-cv.pdf"
     }
@@ -504,6 +513,160 @@
 
   const modalFormatStyle = document.createElement("style");
   modalFormatStyle.textContent = `
+    #resourceGrid.draft-showcase-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 22px;
+      width: 100%;
+    }
+    .draft-hero-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 310px;
+      border-radius: 22px;
+      overflow: hidden;
+      cursor: pointer;
+      border: 1px solid rgba(255, 255, 255, 0.36);
+      box-shadow: 0 18px 40px rgba(6, 78, 59, 0.16), 0 4px 14px rgba(15, 23, 42, 0.12);
+      transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+      background: #0b2e26;
+      text-align: left;
+    }
+    .draft-hero-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(125, 211, 252, 0.85);
+      box-shadow: 0 26px 52px rgba(6, 78, 59, 0.26), 0 0 0 2px rgba(14, 165, 233, 0.22);
+    }
+    .draft-hero-media {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    .draft-hero-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.42s ease;
+      filter: saturate(1.12) contrast(1.04);
+    }
+    .draft-hero-card:hover .draft-hero-media img {
+      transform: scale(1.05);
+    }
+    .draft-hero-scrim {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(6, 26, 22, 0.22) 0%, rgba(6, 26, 22, 0.48) 46%, rgba(4, 18, 24, 0.92) 100%),
+        linear-gradient(135deg, rgba(6, 78, 59, 0.28) 0%, rgba(14, 165, 233, 0.18) 55%, rgba(217, 119, 6, 0.22) 100%);
+      backdrop-filter: blur(1.5px);
+    }
+    .draft-hero-top {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 16px 18px 0;
+    }
+    .draft-hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #ffffff;
+      background: rgba(15, 23, 42, 0.52);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      backdrop-filter: blur(10px);
+    }
+    .draft-hero-open-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #e0f2fe;
+      background: rgba(2, 132, 199, 0.36);
+      border: 1px solid rgba(125, 211, 252, 0.45);
+      backdrop-filter: blur(10px);
+    }
+    .draft-hero-footer {
+      position: relative;
+      z-index: 2;
+      padding: 20px 18px 18px;
+      background: linear-gradient(180deg, rgba(4, 18, 24, 0) 0%, rgba(4, 18, 24, 0.72) 28%, rgba(4, 18, 24, 0.94) 100%);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+    }
+    .draft-hero-subtitle {
+      margin: 0 0 4px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      font-style: italic;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background: linear-gradient(90deg, #bae6fd 0%, #fde68a 52%, #fbcfe8 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      -webkit-text-fill-color: transparent;
+    }
+    .draft-hero-title {
+      margin: 0 0 6px;
+      font-size: 1.08rem;
+      font-weight: 900;
+      line-height: 1.25;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: #ffffff;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+    }
+    .draft-hero-summary {
+      margin: 0 0 14px;
+      font-size: 0.84rem;
+      line-height: 1.48;
+      color: rgba(241, 245, 249, 0.9);
+    }
+    .draft-hero-actions {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+    .draft-hero-btn {
+      flex: 1 1 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 9px 14px;
+      border-radius: 12px;
+      font-size: 0.83rem;
+      font-weight: 800;
+      text-decoration: none;
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      cursor: pointer;
+      transition: transform 0.18s ease, background 0.18s ease;
+    }
+    .draft-hero-btn--primary {
+      color: #042f2e;
+      background: linear-gradient(135deg, #a7f3d0 0%, #7dd3fc 55%, #fde68a 100%);
+    }
+    .draft-hero-btn--download {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(8px);
+    }
+    .draft-hero-btn:hover {
+      transform: translateY(-1px);
+    }
     .modal-sec {
       display: flex;
       flex-direction: column;
@@ -626,7 +789,19 @@
     });
   }
 
+  function openPdfDirectly(item) {
+    if (!item || !item.pdfUrl) return;
+    const opened = window.open(item.pdfUrl, "_blank", "noopener,noreferrer");
+    if (!opened) {
+      window.location.href = item.pdfUrl;
+    }
+  }
+
   function openModal(item) {
+    if (item && item.pdfUrl) {
+      openPdfDirectly(item);
+      return;
+    }
     if (!modal) return;
 
     rBadge.textContent = item.badge || "Resource";
@@ -635,61 +810,8 @@
     rContent.innerHTML = "";
     activeCopyText = "";
 
-    const hasPdf = Boolean(item.pdfUrl);
-
     if (copyModalBtn) {
-      copyModalBtn.style.display = hasPdf ? "none" : "";
-    }
-
-    if (hasPdf) {
-      rContent.style.display = "none";
-
-      if (rPdfWrap && rPdfFrame) {
-        rPdfWrap.style.display = "";
-        rPdfFrame.src = item.pdfUrl;
-        if (rPdfOpenTab) {
-          rPdfOpenTab.href = item.pdfUrl;
-        }
-        if (rPdfDownload) {
-          rPdfDownload.href = item.pdfUrl;
-          rPdfDownload.setAttribute("download", item.downloadName || "document.pdf");
-        }
-      } else {
-        rContent.style.display = "";
-        const wrap = document.createElement("div");
-        wrap.className = "pdf-viewer-wrap";
-
-        const toolbar = document.createElement("div");
-        toolbar.className = "pdf-viewer-toolbar";
-
-        const openLink = document.createElement("a");
-        openLink.className = "btn btn-primary";
-        openLink.href = item.pdfUrl;
-        openLink.target = "_blank";
-        openLink.rel = "noopener noreferrer";
-        openLink.textContent = "Open PDF in New Tab";
-
-        const dlLink = document.createElement("a");
-        dlLink.className = "btn btn-ghost";
-        dlLink.href = item.pdfUrl;
-        dlLink.setAttribute("download", item.downloadName || "document.pdf");
-        dlLink.textContent = "Download PDF";
-
-        toolbar.appendChild(openLink);
-        toolbar.appendChild(dlLink);
-
-        const iframe = document.createElement("iframe");
-        iframe.className = "pdf-viewer-frame";
-        iframe.src = item.pdfUrl;
-        iframe.title = item.title;
-
-        wrap.appendChild(toolbar);
-        wrap.appendChild(iframe);
-        rContent.appendChild(wrap);
-      }
-
-      modal.classList.add("open");
-      return;
+      copyModalBtn.style.display = "";
     }
 
     rContent.style.display = "";
@@ -794,16 +916,50 @@
 
   function renderDrafts() {
     if (!resourceGrid) return;
+    resourceGrid.classList.add("draft-showcase-grid");
     resourceGrid.innerHTML = "";
+
     RESOURCE_ITEMS.forEach((item) => {
       const card = document.createElement("article");
-      card.className = "draft-card";
+      card.className = "draft-hero-card";
+      card.setAttribute("role", "link");
+      card.setAttribute("tabindex", "0");
+      card.setAttribute("aria-label", item.title + " — Open PDF");
+
+      const pos = item.objectPosition || "center center";
+      const dlName = item.downloadName || "document.pdf";
+
       card.innerHTML =
-        '<span class="pill" style="align-self:flex-start;">' + escapeHtml(item.badge) + "</span>" +
-        '<h3 class="grad-highlight" style="font-size:1rem;">' + escapeHtml(item.title) + "</h3>" +
-        '<p class="guide-summary">' + escapeHtml(restoreDocumentHyphens(item.summary)) + "</p>" +
-        '<button class="btn btn-ghost" type="button" style="margin-top:auto;">Open PDF</button>';
-      card.querySelector("button").addEventListener("click", () => openModal(item));
+        '<div class="draft-hero-media">' +
+        '<img src="' + escapeHtml(item.image) + '" alt="' + escapeHtml(item.title) + '" style="object-position:' + escapeHtml(pos) + ';" loading="lazy" />' +
+        '<div class="draft-hero-scrim"></div>' +
+        "</div>" +
+        '<div class="draft-hero-top">' +
+        '<span class="draft-hero-badge">' + escapeHtml(item.badge) + "</span>" +
+        '<span class="draft-hero-open-pill">PDF ↗</span>' +
+        "</div>" +
+        '<div class="draft-hero-footer">' +
+        '<p class="draft-hero-subtitle">' + escapeHtml(item.subtitle || "Sample Draft") + "</p>" +
+        '<h3 class="draft-hero-title">' + escapeHtml(item.title) + "</h3>" +
+        '<p class="draft-hero-summary">' + escapeHtml(restoreDocumentHyphens(item.summary)) + "</p>" +
+        '<div class="draft-hero-actions">' +
+        '<a class="draft-hero-btn draft-hero-btn--primary" href="' + escapeHtml(item.pdfUrl) + '" target="_blank" rel="noopener noreferrer">Open PDF</a>' +
+        '<a class="draft-hero-btn draft-hero-btn--download" href="' + escapeHtml(item.pdfUrl) + '" download="' + escapeHtml(dlName) + '">Download</a>' +
+        "</div>" +
+        "</div>";
+
+      card.addEventListener("click", (e) => {
+        if (e.target.closest("a")) return;
+        openPdfDirectly(item);
+      });
+
+      card.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          openPdfDirectly(item);
+        }
+      });
+
       resourceGrid.appendChild(card);
     });
   }
@@ -837,6 +993,10 @@
       subtree: true,
       characterData: true
     });
+  }
+
+  if (rPdfOpenTab && rPdfDownload && rPdfFrame) {
+    rPdfFrame.dataset.ready = "true";
   }
 
   renderGuides();
