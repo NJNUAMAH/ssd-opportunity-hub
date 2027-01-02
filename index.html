@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./style.css?v=47" />
+  <link rel="stylesheet" href="./style.css?v=48" />
   <style>
     :root {
       color-scheme: light only !important;
@@ -466,6 +466,16 @@
       color: #ffffff !important;
       font-weight: 600 !important;
     }
+    /* Multicolor bold "Monarch" on welcome banner */
+    #opportunitiesSection .welcome-glass-banner .welcome-glass-copy strong,
+    #opportunitiesSection .welcome-glass-banner .welcome-glass-copy b {
+      background: var(--text-grad-subtitle) !important;
+      -webkit-background-clip: text !important;
+      background-clip: text !important;
+      color: transparent !important;
+      -webkit-text-fill-color: transparent !important;
+      font-weight: 800 !important;
+    }
     /* Multicolor gradient for bolded text in About SSD Opportunity Hub */
     #aboutDisclosure .crafted-left h2 span,
     #aboutDisclosure .crafted-left p strong,
@@ -492,6 +502,31 @@
       -webkit-text-fill-color: transparent !important;
       font-weight: 800 !important;
       letter-spacing: 0.01em;
+    }
+    /* Borderless multicolor subtitle labels inside opportunity cards */
+    #oppGrid .opp-card .opp-badge,
+    #oppGrid .opp-card .opp-tag,
+    #oppGrid .opp-card .res-badge,
+    #oppGrid .opp-card [class*="badge"],
+    #oppGrid .ssd-fallback-card .opp-badge,
+    #oppGrid .ssd-fallback-card .res-badge {
+      background: transparent !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      box-shadow: none !important;
+      border-radius: 0 !important;
+      padding: 0 !important;
+      background-image: var(--text-grad-subtitle) !important;
+      -webkit-background-clip: text !important;
+      background-clip: text !important;
+      color: transparent !important;
+      -webkit-text-fill-color: transparent !important;
+      font-weight: 800 !important;
+    }
+    #oppGrid .opp-card .opp-badge-prefix,
+    #oppGrid .opp-card .ssd-prefix,
+    #oppGrid .ssd-fallback-card .opp-badge-prefix {
+      display: none !important;
     }
     .compact-hub-card:hover,
     .opp-card:hover,
@@ -631,17 +666,32 @@
       backdrop-filter: var(--water-refract) !important;
       -webkit-backdrop-filter: var(--water-refract) !important;
       border-radius: 28px;
-      padding: 22px;
+      padding: 0 0 22px 0 !important;
       display: flex;
       flex-direction: column;
       gap: 10px;
       box-shadow: var(--water-shadow) !important;
       transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 240ms ease !important;
     }
+    #oppGrid .opp-card > img,
+    #oppGrid .ssd-fallback-card > img,
+    #oppGrid .opp-card .opp-media img {
+      width: 100% !important;
+      height: 210px !important;
+      object-fit: cover !important;
+      display: block !important;
+      border-radius: 0 !important;
+      margin: 0 !important;
+    }
+    #oppGrid .opp-card > *:not(img),
+    #oppGrid .ssd-fallback-card > *:not(img) {
+      padding-left: 22px;
+      padding-right: 22px;
+    }
     .ssd-fallback-card h4,
     #oppGrid .opp-card h3,
     #oppGrid .opp-card h4 {
-      margin: 0;
+      margin: 6px 0 0;
       font-family: 'Outfit', sans-serif;
       font-size: 1.15rem;
       font-weight: 800;
@@ -950,7 +1000,7 @@
       <div class="disclosure-toolbar">
         <div>
           <strong id="gridHeading" style="font-family:'Outfit',sans-serif; font-size:1.1rem; color:#ffffff;">Verified Opportunities</strong>
-          <span id="resultsSummary" class="resource-subtitle-gradient" style="display:block; font-size:0.86rem; font-weight:800;">Click Details on any card for deadlines, eligibility, and official portal links</span>
+          <span id="resultsSummary" class="resource-subtitle-gradient" style="display:block; font-size:0.86rem; font-weight:800;">click “Details” for more information and a direct link to the official application portal.</span>
         </div>
         <button type="button" class="hide-panel-btn" onclick="hideOpportunities()">Hide Opportunities ✕</button>
       </div>
@@ -1270,6 +1320,29 @@
     let lockOppOpen = false;
     let lockResourceOpen = false;
     let lastDetailTriggerTs = 0;
+    const RESULTS_SUMMARY_TAIL = "click “Details” for more information and a direct link to the official application portal.";
+    function cleanFundingLabel(raw) {
+      return String(raw || "")
+        .replace(/^\s*SSD\s*[|•·:\-–—]?\s*/i, "")
+        .trim();
+    }
+    function normalizeSummaryText(text) {
+      const val = String(text || "").trim();
+      if (!val) return RESULTS_SUMMARY_TAIL;
+      if (/click\s+[“"]?Details[”"]?\s+for/i.test(val)) {
+        return val.replace(/click\s+[“"]?Details[”"]?\s+for.*$/i, RESULTS_SUMMARY_TAIL);
+      }
+      return val;
+    }
+    function stripCardSsdBadges(grid) {
+      if (!grid) return;
+      grid.querySelectorAll(".opp-card, .ssd-fallback-card").forEach((card) => {
+        card.querySelectorAll(".opp-badge, .opp-tag, .res-badge, [class*='badge']").forEach((el) => {
+          const cleaned = cleanFundingLabel(el.textContent);
+          if (cleaned) el.textContent = cleaned;
+        });
+      });
+    }
     function getDataPools() {
       const s = typeof SCHOLARSHIP_ITEMS !== "undefined" && Array.isArray(SCHOLARSHIP_ITEMS)
         ? SCHOLARSHIP_ITEMS
@@ -1591,7 +1664,7 @@
     function buildStructuredNotes(item, category) {
       if (category === "Scholarship" || category === "Competitions") {
         const rows = [];
-        const fundingInfo = formatFieldList(item.funding || item.badge || item.award || item.benefits);
+        const fundingInfo = cleanFundingLabel(formatFieldList(item.funding || item.badge || item.award || item.benefits));
         const notesHtml = renderStructuredNotesHtml(item, category);
         if (fundingInfo) rows.push(`<div class="ssd-detail-row"><strong>Funding, Prizes &amp; Benefits</strong><span>${escapeHtml(fundingInfo)}</span></div>`);
         if (notesHtml) rows.push(`<div class="ssd-detail-row">${notesHtml}</div>`);
@@ -1600,7 +1673,7 @@
       const rows = [];
       const organizer = formatFieldList(item.organizer || item.host || item.provider || item.institution);
       const formatInfo = formatFieldList(item.format || item.mode || item.location || item.venue);
-      const fundingInfo = formatFieldList(item.funding || item.prize || item.prizes || item.award || item.benefits || item.coverage);
+      const fundingInfo = cleanFundingLabel(formatFieldList(item.funding || item.prize || item.prizes || item.award || item.benefits || item.coverage));
       const tracksInfo = formatFieldList(item.tracks || item.themes || item.topics || item.focusAreas || item.eligibleDegrees);
       const eligibilityInfo = formatFieldList(item.eligibility || item.requirements || item.whoCanApply || item.criteria);
       const notesInfo = formatFieldList(item.notes || item.tips || item.deadlineNotes || item.applicationNotes);
@@ -1653,7 +1726,10 @@
       const linkEl = document.getElementById("mOfficialLink");
       if (titleEl) titleEl.textContent = item.title || item.name || "Opportunity Details";
       if (descEl) descEl.textContent = item.description || item.summary || item.overview || item.shortDescription || "";
-      if (schoolEl) schoolEl.textContent = item.funding || item.badge || item.award || entry.category || "SSD";
+      if (schoolEl) {
+        const cleanedBadge = cleanFundingLabel(item.funding || item.badge || item.award || entry.category || "Verified Call");
+        schoolEl.textContent = cleanedBadge || "Verified Call";
+      }
       if (countryEl) countryEl.textContent = item.country || item.region || item.location || "Global";
       if (deadlineEl) deadlineEl.textContent = item.deadline || item.dates || "Check official portal";
       if (notesEl) notesEl.innerHTML = buildStructuredNotes(item, entry.category);
@@ -1736,7 +1812,14 @@
       activeCategory = cat || "ALL";
       openOpportunitiesPanel();
       if (typeof origRevealCategory === "function") try { origRevealCategory.apply(this, arguments); } catch (_) {}
-      setTimeout(() => { openOpportunitiesPanel(); renderFallbackGrid(activeCategory); document.getElementById("opportunitiesDisclosure")?.scrollIntoView({ behavior: "smooth", block: "nearest" }); }, 60);
+      setTimeout(() => {
+        openOpportunitiesPanel();
+        renderFallbackGrid(activeCategory);
+        const summary = document.getElementById("resultsSummary");
+        if (summary) summary.textContent = normalizeSummaryText(summary.textContent);
+        stripCardSsdBadges(document.getElementById("oppGrid"));
+        document.getElementById("opportunitiesDisclosure")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }, 60);
     };
     const origOpenDetail = window.openDetailModal;
     window.openDetailModal = function (arg) {
@@ -1747,6 +1830,8 @@
       const modal = document.getElementById("detailModal");
       if (modal && document.getElementById("mTitle")?.textContent?.trim()) {
         tagDetailMetaRows(modal);
+        const schoolEl = document.getElementById("mSchool");
+        if (schoolEl) schoolEl.textContent = cleanFundingLabel(schoolEl.textContent) || "Verified Call";
         const linkEl = document.getElementById("mOfficialLink");
         if (linkEl && !isSafeHttpUrl(linkEl.getAttribute("href"))) setOfficialLinkState(linkEl, "");
         closeBriefingModalSoft(); closeSearchPopupsSoft(); forceShowModal(modal);
@@ -1756,22 +1841,27 @@
       const grid = document.getElementById("oppGrid");
       const heading = document.getElementById("gridHeading");
       const summary = document.getElementById("resultsSummary");
-      if (!grid || !isEmptyStateGrid(grid)) return;
+      if (!grid) return;
+      if (!isEmptyStateGrid(grid)) {
+        stripCardSsdBadges(grid);
+        return;
+      }
       const items = getItemsForCategory(cat);
       if (heading) heading.textContent = cat === "ALL" ? "All Verified Opportunities" : cat;
       if (!items.length) {
         grid.innerHTML = `<div class="ssd-fallback-card" style="grid-column:1/-1;"><h4>Unable to load opportunities</h4><p>No items found in data scripts.</p></div>`;
         return;
       }
-      if (summary) summary.textContent = `Showing ${items.length} verified items`;
+      if (summary) summary.textContent = `Showing ${items.length} verified calls, ${RESULTS_SUMMARY_TAIL}`;
       grid.innerHTML = items.map((item) => {
         const title = item.title || item.name || "Opportunity";
         const desc = summarizeCardCopy(item);
         const country = item.country || item.region || "Global";
         const deadline = item.deadline || "Check official portal";
+        const funding = cleanFundingLabel(item.funding || item.badge || item.award || "");
         const imgSrc = resolveItemImage(item);
         const safeTitle = String(title).replace(/"/g, "&quot;");
-        return `<article class="ssd-fallback-card" data-opp-title="${safeTitle}" data-img-src="${escapeHtml(imgSrc)}"><h4>${escapeHtml(title)}</h4><p class="ssd-fallback-desc">${escapeHtml(desc)}</p><div class="ssd-fallback-footer"><div class="ssd-fallback-meta-lines"><span class="ssd-fallback-meta-line" title="${escapeHtml(country)}">📍 ${escapeHtml(country)}</span><span class="ssd-fallback-meta-line" title="${escapeHtml(deadline)}">⏳ ${escapeHtml(deadline)}</span></div><button type="button" class="btn-details" data-opp-title="${safeTitle}">Details</button></div></article>`;
+        return `<article class="ssd-fallback-card" data-opp-title="${safeTitle}" data-img-src="${escapeHtml(imgSrc)}"><img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(title)}" loading="lazy" onerror="this.onerror=null;this.src='./images/campus-uesd.jpeg';" />${funding ? `<span class="opp-badge">${escapeHtml(funding)}</span>` : ""}<h4>${escapeHtml(title)}</h4><p class="ssd-fallback-desc">${escapeHtml(desc)}</p><div class="ssd-fallback-footer"><div class="ssd-fallback-meta-lines"><span class="ssd-fallback-meta-line" title="${escapeHtml(country)}">📍 ${escapeHtml(country)}</span><span class="ssd-fallback-meta-line" title="${escapeHtml(deadline)}">⏳ ${escapeHtml(deadline)}</span></div><button type="button" class="btn-details" data-opp-title="${safeTitle}">Details</button></div></article>`;
       }).join("");
     }
     function activateDockTile(tile) {
@@ -1787,7 +1877,14 @@
       activeCategory = cat;
       openOpportunitiesPanel();
       if (typeof origRevealCategory === "function") try { origRevealCategory(cat, tile); } catch (_) {}
-      setTimeout(() => { openOpportunitiesPanel(); renderFallbackGrid(activeCategory); document.getElementById("opportunitiesDisclosure")?.scrollIntoView({ behavior: "smooth", block: "nearest" }); }, 70);
+      setTimeout(() => {
+        openOpportunitiesPanel();
+        renderFallbackGrid(activeCategory);
+        const summary = document.getElementById("resultsSummary");
+        if (summary) summary.textContent = normalizeSummaryText(summary.textContent);
+        stripCardSsdBadges(document.getElementById("oppGrid"));
+        document.getElementById("opportunitiesDisclosure")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }, 70);
     }
     function syncLocksFromDom() {
       const oppPanel = document.getElementById("opportunitiesDisclosure");
@@ -1863,6 +1960,10 @@
       }
       const oppPanel = document.getElementById("opportunitiesDisclosure");
       const resPanel = document.getElementById("resourceDisclosure");
+      const oppGrid = document.getElementById("oppGrid");
+      if (oppGrid) {
+        new MutationObserver(() => stripCardSsdBadges(oppGrid)).observe(oppGrid, { childList: true, subtree: true });
+      }
       if (oppPanel) {
         new MutationObserver(() => {
           if (lockOppOpen && getComputedStyle(oppPanel).display === "none") applyPanelOpenState(oppPanel, true);
