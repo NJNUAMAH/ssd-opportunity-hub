@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./style.css?v=46" />
+  <link rel="stylesheet" href="./style.css?v=47" />
   <style>
     :root {
       color-scheme: light only !important;
@@ -293,7 +293,6 @@
     }
     .category-dock .ssd-liquid-lens ~ .ssd-liquid-lens { display: none !important; }
     .category-dock.is-lens-active .ssd-liquid-lens { opacity: 1 !important; }
-
     /* Glassy Cards & Banners — uniform Read About the Hub aesthetic */
     #opportunitiesSection .welcome-glass-banner,
     #hubExtrasSection .compact-hub-card,
@@ -314,7 +313,6 @@
       overflow: hidden;
       transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 240ms ease !important;
     }
-
     /* Application Guides (9) & Sample Drafts & Templates (3) grids */
     #guidesGrid,
     #resourceGrid {
@@ -336,7 +334,6 @@
       transform: translateY(-4px) !important;
       box-shadow: var(--water-shadow-hover) !important;
     }
-
     /* Curved pill boxes for Resource Center section titles — matching "Read About the Hub" */
     #resourceDisclosure .guides-section-heading {
       position: relative;
@@ -361,8 +358,7 @@
       content: none !important;
       display: none !important;
     }
-
-    /* Application Guides (9): bottom frosted-scrim tile design (pic 2) at formal compact height (pic 3) */
+    /* Application Guides (9): bottom frosted-scrim tile design at formal compact height */
     #guidesGrid .guide-glass-tile {
       position: relative;
       display: flex !important;
@@ -409,7 +405,6 @@
       letter-spacing: 0.03em;
       text-transform: uppercase;
     }
-
     /* Sample Drafts & Templates (3): same 28px outer curve as guides, keep exact dimensions */
     #resourceGrid .resource-card {
       padding: 0 !important;
@@ -426,7 +421,6 @@
       background: transparent !important;
       box-shadow: none !important;
     }
-
     /* Clean toolbar without inner shape outlines */
     .disclosure-toolbar {
       background: transparent !important;
@@ -444,7 +438,6 @@
       color: #ffffff !important;
       border-radius: 24px !important;
     }
-
     /* Typography — pure white, slightly bolded body text */
     #opportunitiesSection .welcome-glass-banner h3,
     #hubExtrasSection .compact-hub-card h3,
@@ -473,7 +466,21 @@
       color: #ffffff !important;
       font-weight: 600 !important;
     }
-
+    /* Multicolor gradient for bolded text in About SSD Opportunity Hub */
+    #aboutDisclosure .crafted-left h2 span,
+    #aboutDisclosure .crafted-left p strong,
+    #aboutDisclosure .crafted-left p b,
+    #aboutDisclosure .mission-pillars strong,
+    #aboutDisclosure .mission-pillars b,
+    #aboutDisclosure .stat-card-mini strong,
+    #aboutDisclosure .stat-card-mini b {
+      background: var(--text-grad-subtitle) !important;
+      -webkit-background-clip: text !important;
+      background-clip: text !important;
+      color: transparent !important;
+      -webkit-text-fill-color: transparent !important;
+      font-weight: 800 !important;
+    }
     /* Gradient Subtitles & Section Headings at Resource Center */
     #resourceDisclosure .disclosure-toolbar span,
     #resourceDisclosure .resource-panel > p,
@@ -486,7 +493,6 @@
       font-weight: 800 !important;
       letter-spacing: 0.01em;
     }
-
     .compact-hub-card:hover,
     .opp-card:hover,
     .event-card:hover,
@@ -494,7 +500,6 @@
       transform: translateY(-4px) !important;
       box-shadow: var(--water-shadow-hover) !important;
     }
-
     /* High-contrast glass pills & buttons */
     .btn-details,
     .event-pill-btn.active,
@@ -937,7 +942,7 @@
         <h3>Welcome to SSD Opportunity Hub</h3>
         <p class="welcome-glass-lead">Your gateway to global opportunities.</p>
         <p class="welcome-glass-copy">
-          The School of Sustainable Development (SSD) Opportunity Hub connects students, graduates, and emerging changemakers to verified scholarships, fellowships, internships, competitions, and international conferences that strengthen research, career readiness, and real-world impact. You do not have to navigate this hub alone — let <strong>Monarch</strong>, your local AI guide, point the way, narrow your search, and surface the right call at every step.
+          The School of Sustainable Development (SSD) Opportunity Hub connects students, graduates, and emerging changemakers to verified scholarships, fellowships, internships, competitions, and international conferences that strengthen research, career readiness, and real-world impact. You do not have to navigate this hub alone, let <strong>Monarch</strong>, your local AI guide, point the way, narrow your search, and surface the right call at every step.
         </p>
       </div>
     </div>
@@ -1030,13 +1035,13 @@
             The SSD Opportunity Hub is a student-centered digital initiative developed under the leadership of <strong>Prof. Anthony Amoah</strong> and created by <strong>Nicholas Junior Nuamah</strong>, an alumnus of the <strong>School of Sustainable Development (SSD)</strong>, for the SSD and wider student and alumni community at the <strong>University of Environment and Sustainable Development (UESD)</strong>, Somanya, Ghana.
           </p>
           <p>
-            <strong>Our Mission:</strong> Many qualified students miss out on life-changing international programmes because opportunities are scattered across dozens of websites, discovered too close to deadlines, or lack practical guidance. We bridge that gap by curating verified, fully funded opportunities aligned with UESD's core programmes in sustainable development, environmental management, water resources, energy, agribusiness, and climate action.
+            <strong>Our Mission</strong>: Many qualified students miss out on life-changing international programmes because opportunities are scattered across dozens of websites, discovered too close to deadlines, or lack practical guidance. We bridge that gap by curating verified, fully funded opportunities aligned with UESD's core programmes in sustainable development, environmental management, water resources, energy, agribusiness, and climate action.
           </p>
           <div class="mission-pillars">
-            <div>• <strong>Scholarships &amp; Fellowships:</strong> Fully funded Master's, PhD, and research mobility programmes worldwide.</div>
-            <div>• <strong>Competitions &amp; Hackathons:</strong> Sustainability challenges, climate innovation bootcamps, and student grants.</div>
-            <div>• <strong>Conferences &amp; Workshops:</strong> International youth summits, summer schools, and funded research symposia.</div>
-            <div>• <strong>Speaker Series and Application Clinics:</strong> Live webinars, campus talks, and mentorship sessions featuring accomplished scholars, fellowship alumni, and global opportunity leaders who share practical strategies on winning scholarships and securing competitive international placements.</div>
+            <div>• <strong>Scholarships &amp; Fellowships</strong>: Fully funded Master's, PhD, and research mobility programmes worldwide.</div>
+            <div>• <strong>Competitions &amp; Hackathons</strong>: Sustainability challenges, climate innovation bootcamps, and student grants.</div>
+            <div>• <strong>Conferences &amp; Workshops</strong>: International youth summits, summer schools, and funded research symposia.</div>
+            <div>• <strong>Speaker Series and Application Clinics</strong>: Live webinars, campus talks, and mentorship sessions featuring accomplished scholars, fellowship alumni, and global opportunity leaders who share practical strategies on winning scholarships and securing competitive international placements.</div>
           </div>
           <div class="crafted-actions" style="display:flex; flex-wrap:wrap; gap:10px;">
             <a href="mailto:njnuamah@jm.uesd.edu.gh" class="btn-outline-uesd">Email: njnuamah@jm.uesd.edu.gh</a>
@@ -1051,7 +1056,7 @@
           </div>
           <div class="stat-card-mini">
             <strong>Share an Opportunity</strong>
-            <span>Want to share an opportunity? <a href="https://forms.gle/i3Zi9vHBMrDKo7V17" target="_blank" rel="noopener noreferrer">Request contributor access here</a> or reach us at <strong>njnuamah@jm.uesd.edu.gh</strong></span>
+            <span>You can find the direct email and contributor access buttons directly below under this section.</span>
           </div>
           <div class="stat-card-mini">
             <strong>The Monarch Assistant</strong>
