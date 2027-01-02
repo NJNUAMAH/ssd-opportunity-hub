@@ -21,7 +21,7 @@
   })();
   const FALLBACK_IMAGE = "./images/campus-uesd.jpeg";
   const SUBMIT_FORM_URL = "https://forms.gle/i3Zi9vHBMrDKo7V17";
-  const ALUMNI_STORY_EMAIL = "ssdopportunityhub@uesd.edu.gh";
+  const ALUMNI_STORY_EMAIL = "njnuamah@gmail.com";
   const HERO_BACKGROUND_BASES = [
     "ssd-grad-celebrate",
     "ssd-grad-garden",
@@ -1330,20 +1330,22 @@
     return { isAlumni };
   }
   function buildAlumniStoryMailto(ev) {
+    if (typeof ev?.link === "string" && /^mailto:/i.test(ev.link.trim())) {
+      return ev.link.trim();
+    }
     const title = ev?.title || "From UESD to Global Fellowships: Stories from SSD Seniors";
-    const subject = encodeURIComponent(`SSD Opportunity Hub — Alumni Story / Speaker Nomination (${title})`);
+    const subject = encodeURIComponent(`SSD Alumni Spotlight – Share My Story or Nominate a Speaker (${title})`);
     const body = encodeURIComponent(
       [
         "Hello SSD Opportunity Hub Team,",
         "",
-        "I would like to:",
-        "[ ] Share my own scholarship / fellowship / career experience",
-        "[ ] Suggest an alumni or guest speaker for students",
+        "I would like to share my fellowship/scholarship story or nominate someone to speak with students:",
         "",
-        "Name & UESD SSD Cohort/Year:",
-        "Current Role / Program / Institution:",
-        "Story Summary or Nominee Contact & Topic:",
-        ""
+        "- Type (Story / Speaker Nomination):",
+        "- Full Name:",
+        "- Graduation Year & Track:",
+        "- Award / Role / Institution:",
+        "- Summary & Contact Details:"
       ].join("\n")
     );
     return `mailto:${ALUMNI_STORY_EMAIL}?subject=${subject}&body=${body}`;
@@ -1428,45 +1430,53 @@
     const actionHost =
       modal?.querySelector("#evJoinLink, #evActionBtn, .ev-action-btn, [data-event-action]") ||
       document.getElementById("evJoinLink");
+    const modalActions = modal?.querySelector(".modal-actions, .modal-footer, .event-modal-actions");
+    const ctaCandidates = modal
+      ? Array.from(modal.querySelectorAll("a, button")).filter((el) =>
+          /join\s*\/\s*inquire|request\s*clinic/i.test((el.textContent || "").trim())
+        )
+      : [];
+    const primaryHost = actionHost || ctaCandidates[0] || null;
+    modal?.querySelector("#evCopyEmailBtn")?.remove();
 
-    if (actionHost) {
-      const parent = actionHost.parentElement;
-      if (!isAlumni) {
-        const disabledBtn = document.createElement("button");
-        disabledBtn.type = "button";
-        disabledBtn.id = "evJoinLink";
-        disabledBtn.className = "ev-coming-soon-btn";
-        disabledBtn.disabled = true;
-        disabledBtn.setAttribute("aria-disabled", "true");
-        disabledBtn.textContent = "Coming Soon";
-        actionHost.replaceWith(disabledBtn);
-      } else {
+    if (isAlumni) {
+      const mailHref = buildAlumniStoryMailto(ev);
+      const label = ev.linkLabel || "Share Story or Nominate a Speaker ✉";
+      if (primaryHost) {
         const mailLink = document.createElement("a");
         mailLink.id = "evJoinLink";
         mailLink.className = "ev-alumni-mail-btn";
-        mailLink.href = buildAlumniStoryMailto(ev);
-        mailLink.textContent = "Share Story or Suggest a Speaker ✉";
-        actionHost.replaceWith(mailLink);
+        mailLink.href = mailHref;
+        mailLink.textContent = label;
+        primaryHost.replaceWith(mailLink);
 
-        if (parent && !parent.querySelector("#evCopyEmailBtn")) {
-          const copyBtn = document.createElement("button");
-          copyBtn.type = "button";
-          copyBtn.id = "evCopyEmailBtn";
-          copyBtn.className = "ev-copy-email-btn";
-          copyBtn.textContent = "Copy Email";
-          copyBtn.onclick = () => {
-            navigator.clipboard?.writeText(ALUMNI_STORY_EMAIL).then(() => {
-              copyBtn.textContent = "Copied ✓";
-              setTimeout(() => { copyBtn.textContent = "Copy Email"; }, 1600);
-            });
-          };
-          mailLink.insertAdjacentElement("afterend", copyBtn);
-        }
+        const copyBtn = document.createElement("button");
+        copyBtn.type = "button";
+        copyBtn.id = "evCopyEmailBtn";
+        copyBtn.className = "ev-copy-email-btn";
+        copyBtn.textContent = "Copy Email";
+        copyBtn.onclick = () => {
+          navigator.clipboard?.writeText(ALUMNI_STORY_EMAIL).then(() => {
+            copyBtn.textContent = "Copied ✓";
+            setTimeout(() => { copyBtn.textContent = "Copy Email"; }, 1600);
+          });
+        };
+        mailLink.insertAdjacentElement("afterend", copyBtn);
+      } else if (modalActions) {
+        modalActions.insertAdjacentHTML(
+          "afterbegin",
+          `<a id="evJoinLink" class="ev-alumni-mail-btn" href="${escapeHtml(mailHref)}">${escapeHtml(label)}</a>`
+        );
       }
-    }
-
-    if (!isAlumni && modal) {
-      modal.querySelector("#evCopyEmailBtn")?.remove();
+    } else if (primaryHost) {
+      const disabledBtn = document.createElement("button");
+      disabledBtn.type = "button";
+      disabledBtn.id = "evJoinLink";
+      disabledBtn.className = "ev-coming-soon-btn";
+      disabledBtn.disabled = true;
+      disabledBtn.setAttribute("aria-disabled", "true");
+      disabledBtn.textContent = "Coming Soon";
+      primaryHost.replaceWith(disabledBtn);
     }
 
     syncModalWithMonarch("eventModal");
