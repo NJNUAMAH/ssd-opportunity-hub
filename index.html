@@ -306,7 +306,7 @@
       box-shadow: var(--water-shadow) !important;
       color: #ffffff !important;
       border-radius: 28px !important;
-      overflow: hidden;
+      overflow: hidden !important;
       transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 240ms ease !important;
     }
     #guidesGrid,
@@ -649,7 +649,7 @@
       .category-dock,
       .hero-search-bar { border-radius: 28px !important; }
     }
-    /* Cards: full-bleed edge-to-edge top media with zero green side gutters */
+    /* Cards: full-bleed edge-to-edge top media (matches pic 1 gutters) + pic 2 body design */
     .ssd-fallback-card,
     #oppGrid .opp-card {
       position: relative;
@@ -661,6 +661,7 @@
       padding: 0 0 22px 0 !important;
       display: flex;
       flex-direction: column;
+      align-items: stretch !important;
       gap: 10px;
       box-shadow: var(--water-shadow) !important;
       transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 240ms ease !important;
@@ -671,10 +672,11 @@
     #oppGrid .opp-card [class*="media"],
     #oppGrid .ssd-fallback-card .opp-media {
       position: relative !important;
+      align-self: stretch !important;
       width: 100% !important;
       max-width: 100% !important;
       min-width: 100% !important;
-      height: 215px !important;
+      height: 225px !important;
       margin: 0 !important;
       padding: 0 !important;
       left: 0 !important;
@@ -691,10 +693,12 @@
     #oppGrid .opp-card [class*="media"] img,
     #oppGrid .ssd-fallback-card .opp-media img {
       position: relative !important;
+      align-self: stretch !important;
       width: 100% !important;
       max-width: 100% !important;
       min-width: 100% !important;
       height: 100% !important;
+      min-height: 225px !important;
       object-fit: cover !important;
       object-position: center !important;
       display: block !important;
@@ -1361,16 +1365,18 @@
         card.style.setProperty("padding", "0 0 22px 0", "important");
         card.style.setProperty("overflow", "hidden", "important");
         card.style.setProperty("border-radius", "28px", "important");
+        card.style.setProperty("align-items", "stretch", "important");
         card.querySelectorAll(".opp-badge, .opp-tag, .opp-subtitle, .res-badge, [class*='badge'], [class*='subtitle'], [class*='funding']").forEach((el) => {
           const cleaned = cleanFundingLabel(el.textContent);
           if (cleaned) el.textContent = cleaned;
         });
         card.querySelectorAll(".opp-media, .opp-img-wrap, [class*='media'], [class*='img']").forEach((wrap) => {
           if (wrap.tagName === "IMG") return;
+          wrap.style.setProperty("align-self", "stretch", "important");
           wrap.style.setProperty("width", "100%", "important");
           wrap.style.setProperty("max-width", "100%", "important");
           wrap.style.setProperty("min-width", "100%", "important");
-          wrap.style.setProperty("height", "215px", "important");
+          wrap.style.setProperty("height", "225px", "important");
           wrap.style.setProperty("margin", "0", "important");
           wrap.style.setProperty("padding", "0", "important");
           wrap.style.setProperty("border-radius", "0", "important");
@@ -1378,10 +1384,11 @@
         });
         card.querySelectorAll("img").forEach((img) => {
           const inWrapper = Boolean(img.closest(".opp-media, .opp-img-wrap, [class*='media'], [class*='img']"));
+          img.style.setProperty("align-self", "stretch", "important");
           img.style.setProperty("width", "100%", "important");
           img.style.setProperty("max-width", "100%", "important");
           img.style.setProperty("min-width", "100%", "important");
-          img.style.setProperty("height", inWrapper ? "100%" : "215px", "important");
+          img.style.setProperty("height", inWrapper ? "100%" : "225px", "important");
           img.style.setProperty("object-fit", "cover", "important");
           img.style.setProperty("object-position", "center", "important");
           img.style.setProperty("border-radius", "0", "important");
@@ -2009,7 +2016,9 @@
       const resPanel = document.getElementById("resourceDisclosure");
       const oppGrid = document.getElementById("oppGrid");
       if (oppGrid) {
+        normalizeCardDom(oppGrid);
         new MutationObserver(() => normalizeCardDom(oppGrid)).observe(oppGrid, { childList: true, subtree: true });
+        setInterval(() => normalizeCardDom(oppGrid), 600);
       }
       if (oppPanel) {
         new MutationObserver(() => {
