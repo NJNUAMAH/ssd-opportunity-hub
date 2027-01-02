@@ -15,43 +15,43 @@
     :root {
       color-scheme: light only !important;
       forced-color-adjust: none;
-      --water-bg-base: #0d261f;
-      --water-ink: #f4faf7;
-      --water-ink-soft: #cde2d9;
-      --water-accent: #9ff7e2;
+      --water-bg-base: #0b241c;
+      --water-ink: #f6fcf9;
+      --water-ink-soft: #d9efe6;
+      --water-accent: #b8fce9;
       --campus-bg-image: url("./images/campus-gardens.png?v=1");
 
-      /* Liquid glass tokens matching image_f35a57.png */
+      /* High-clarity liquid glass tokens (more translucent + legible contrast) */
       --glass-card:
-        radial-gradient(120% 95% at 15% 0%, rgba(255, 255, 255, 0.14) 0%, transparent 60%),
+        radial-gradient(125% 95% at 14% 0%, rgba(255, 255, 255, 0.22) 0%, rgba(184, 252, 233, 0.08) 42%, transparent 72%),
         linear-gradient(
           165deg,
-          rgba(16, 48, 37, 0.66) 0%,
-          rgba(11, 31, 25, 0.76) 100%
+          rgba(16, 54, 42, 0.44) 0%,
+          rgba(8, 27, 21, 0.58) 100%
         );
       --glass-card-modal:
-        radial-gradient(120% 90% at 18% 0%, rgba(255, 255, 255, 0.16) 0%, transparent 62%),
+        radial-gradient(125% 95% at 16% 0%, rgba(255, 255, 255, 0.24) 0%, rgba(184, 252, 233, 0.09) 45%, transparent 74%),
         linear-gradient(
           175deg,
-          rgba(18, 52, 41, 0.78) 0%,
-          rgba(9, 25, 20, 0.90) 100%
+          rgba(16, 54, 42, 0.68) 0%,
+          rgba(7, 22, 17, 0.84) 100%
         );
-      --glass-btn-primary: linear-gradient(
-        102deg,
-        #9ff7e2 0%,
-        #7ac6f8 52%,
-        #e8f29c 100%
-      );
-      --glass-btn-secondary: rgba(44, 64, 61, 0.74);
-      --glass-badge: rgba(255, 255, 255, 0.12);
-      --water-refract: blur(22px) saturate(155%) brightness(1.04);
-      --water-refract-modal: blur(26px) saturate(160%) brightness(1.04);
+      /* Primary gradient CTA with a subtle white/mint inner wash so dark text pops */
+      --glass-btn-primary:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0) 60%),
+        linear-gradient(102deg, #a8f9e4 0%, #86d2ff 52%, #eef5a8 100%);
+      --glass-btn-secondary: rgba(12, 34, 28, 0.62);
+      --glass-badge: rgba(9, 30, 24, 0.64);
+      --water-refract: blur(26px) saturate(165%) brightness(1.06);
+      --water-refract-modal: blur(30px) saturate(170%) brightness(1.05);
       --water-shadow:
-        0 20px 44px rgba(3, 14, 10, 0.34),
-        inset 0 1px 0 rgba(255, 255, 255, 0.18);
+        0 20px 44px rgba(3, 14, 10, 0.30),
+        inset 0 1px 0 rgba(255, 255, 255, 0.32),
+        inset 0 -1px 0 rgba(184, 252, 233, 0.14);
       --water-shadow-hover:
-        0 26px 56px rgba(3, 14, 10, 0.44),
-        inset 0 1px 0 rgba(255, 255, 255, 0.28);
+        0 28px 60px rgba(3, 14, 10, 0.40),
+        inset 0 1px 0 rgba(255, 255, 255, 0.44),
+        inset 0 -1px 0 rgba(184, 252, 233, 0.22);
     }
 
     html,
@@ -62,7 +62,7 @@
       height: 100%;
       margin: 0 !important;
       padding: 0 !important;
-      background: #0d261f !important;
+      background: #0b241c !important;
       color: var(--water-ink) !important;
       overflow-x: clip;
     }
@@ -82,7 +82,7 @@
       background-size: cover;
       background-position: center bottom;
       background-repeat: no-repeat;
-      filter: blur(18px) saturate(1.25) brightness(0.72);
+      filter: blur(16px) saturate(1.28) brightness(0.82);
       transform: scale(1.06);
       z-index: 0;
     }
@@ -93,9 +93,9 @@
       background:
         linear-gradient(
           180deg,
-          rgba(12, 34, 27, 0.34) 0%,
-          rgba(10, 29, 23, 0.46) 62%,
-          rgba(7, 21, 17, 0.86) 100%
+          rgba(12, 34, 27, 0.24) 0%,
+          rgba(10, 29, 23, 0.34) 62%,
+          rgba(7, 21, 17, 0.80) 100%
         );
       z-index: 1;
     }
@@ -174,8 +174,8 @@
     }
 
     .glass-orb {
-      opacity: 0.25 !important;
-      filter: blur(60px) saturate(135%) !important;
+      opacity: 0.28 !important;
+      filter: blur(60px) saturate(140%) !important;
       pointer-events: none !important;
       z-index: 1 !important;
     }
@@ -217,7 +217,7 @@
       border-radius: 0 !important;
       padding-left: 0 !important;
       padding-right: 0 !important;
-      color: #e2ea96 !important;
+      color: #eef5a8 !important;
       font-style: italic;
     }
     .hero-search-bar {
@@ -236,10 +236,11 @@
       color: #ffffff !important;
       font-weight: 600 !important;
     }
-    .hero-search-bar input::placeholder { color: rgba(235, 247, 242, 0.72) !important; }
+    .hero-search-bar input::placeholder { color: rgba(242, 252, 247, 0.78) !important; }
     .hero-search-btn {
       background: var(--glass-btn-primary) !important;
-      color: #07261f !important;
+      color: #041d17 !important;
+      -webkit-text-fill-color: #041d17 !important;
       font-weight: 800 !important;
       border-radius: 999px !important;
     }
@@ -253,14 +254,15 @@
       -webkit-backdrop-filter: var(--water-refract) !important;
       color: var(--water-ink) !important;
       box-shadow: var(--water-shadow) !important;
-      border-radius: 26px !important;
+      border-radius: 28px !important;
     }
     .category-dock .cat-label {
       color: #ffffff !important;
       font-weight: 800 !important;
+      text-shadow: 0 1px 8px rgba(3, 14, 10, 0.45);
     }
     .category-dock .cat-count {
-      color: #e2ea96 !important;
+      color: #eef5a8 !important;
       font-style: italic;
       font-weight: 700 !important;
     }
@@ -322,18 +324,18 @@
       outline: none !important;
       background: radial-gradient(
         120% 90% at 26% 14%,
-        rgba(159, 247, 226, 0.34) 0%,
-        rgba(122, 198, 248, 0.20) 55%,
-        rgba(232, 242, 156, 0.16) 100%
+        rgba(255, 255, 255, 0.36) 0%,
+        rgba(168, 249, 228, 0.24) 55%,
+        rgba(134, 210, 255, 0.16) 100%
       );
-      backdrop-filter: blur(8px) saturate(155%);
-      -webkit-backdrop-filter: blur(8px) saturate(155%);
-      box-shadow: 0 8px 20px rgba(3, 14, 10, 0.24);
+      backdrop-filter: blur(10px) saturate(165%);
+      -webkit-backdrop-filter: blur(10px) saturate(165%);
+      box-shadow: 0 8px 22px rgba(3, 14, 10, 0.26);
     }
     .category-dock .ssd-liquid-lens ~ .ssd-liquid-lens { display: none !important; }
     .category-dock.is-lens-active .ssd-liquid-lens { opacity: 1 !important; }
 
-    /* Cards & Banners matching image_f35a57.png */
+    /* Glassy Cards & Banners */
     #opportunitiesSection .welcome-glass-banner,
     #hubExtrasSection .compact-hub-card,
     #hubExtrasSection .resource-panel,
@@ -349,7 +351,7 @@
       -webkit-backdrop-filter: var(--water-refract) !important;
       box-shadow: var(--water-shadow) !important;
       color: var(--water-ink) !important;
-      border-radius: 24px !important;
+      border-radius: 28px !important;
       overflow: hidden;
       transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 240ms ease !important;
     }
@@ -363,10 +365,11 @@
       color: #ffffff !important;
       font-weight: 800 !important;
       letter-spacing: -0.01em;
+      text-shadow: 0 1px 10px rgba(3, 14, 10, 0.38);
     }
     #opportunitiesSection .welcome-glass-banner .welcome-glass-lead,
     .welcome-glass-tag {
-      color: #e2ea96 !important;
+      color: #eef5a8 !important;
       font-style: italic;
       font-weight: 700 !important;
     }
@@ -377,7 +380,7 @@
     .event-card p,
     .crafted-left p,
     .mission-pillars div {
-      color: rgba(236, 247, 242, 0.88) !important;
+      color: rgba(244, 252, 248, 0.92) !important;
       font-weight: 500 !important;
     }
 
@@ -399,10 +402,10 @@
       -webkit-backdrop-filter: var(--water-refract) !important;
       box-shadow: var(--water-shadow) !important;
       color: var(--water-ink) !important;
-      border-radius: 20px !important;
+      border-radius: 22px !important;
     }
 
-    /* Signature pill buttons from image_f35a57.png */
+    /* High-contrast glass pills & buttons */
     .btn-details,
     .event-pill-btn.active,
     .ssd-detail-portal-cta,
@@ -410,32 +413,36 @@
     #detailModal .modal-card a[href*="official"],
     #eventModal .modal-card #evActionLink {
       background: var(--glass-btn-primary) !important;
-      color: #07261f !important;
-      -webkit-text-fill-color: #07261f !important;
+      color: #041d17 !important;
+      -webkit-text-fill-color: #041d17 !important;
       font-weight: 800 !important;
       border-radius: 16px !important;
-      box-shadow: 0 10px 24px rgba(3, 14, 10, 0.30) !important;
+      box-shadow: 0 10px 24px rgba(3, 14, 10, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.65) !important;
     }
     .btn-outline-uesd,
     .hide-panel-btn,
     .event-pill-btn:not(.active) {
       background: var(--glass-btn-secondary) !important;
-      backdrop-filter: blur(12px) saturate(145%) !important;
-      -webkit-backdrop-filter: blur(12px) saturate(145%) !important;
+      backdrop-filter: blur(14px) saturate(155%) !important;
+      -webkit-backdrop-filter: blur(14px) saturate(155%) !important;
       color: #ffffff !important;
       -webkit-text-fill-color: #ffffff !important;
       font-weight: 700 !important;
       border-radius: 16px !important;
-      box-shadow: 0 8px 18px rgba(3, 14, 10, 0.24) !important;
+      box-shadow: 0 8px 18px rgba(3, 14, 10, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.20) !important;
     }
     .res-badge,
-    #mSchool {
+    #mSchool,
+    .welcome-glass-tag {
       background: var(--glass-badge) !important;
-      color: #e2ea96 !important;
+      backdrop-filter: blur(12px) saturate(150%) !important;
+      -webkit-backdrop-filter: blur(12px) saturate(150%) !important;
+      color: #eef5a8 !important;
+      -webkit-text-fill-color: #eef5a8 !important;
       font-style: italic;
       font-weight: 700 !important;
       border-radius: 999px !important;
-      box-shadow: none !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18) !important;
     }
 
     /* Footer */
@@ -491,8 +498,8 @@
     #chatPanel .chip-btn,
     #chatPanel .panel-input-form {
       background: var(--glass-btn-secondary) !important;
-      backdrop-filter: blur(10px) saturate(145%) !important;
-      -webkit-backdrop-filter: blur(10px) saturate(145%) !important;
+      backdrop-filter: blur(12px) saturate(155%) !important;
+      -webkit-backdrop-filter: blur(12px) saturate(155%) !important;
       color: var(--water-ink) !important;
       box-shadow: 0 6px 14px rgba(3, 14, 10, 0.24) !important;
     }
@@ -534,7 +541,7 @@
       background: var(--glass-card) !important;
       backdrop-filter: var(--water-refract) !important;
       -webkit-backdrop-filter: var(--water-refract) !important;
-      border-radius: 24px;
+      border-radius: 28px;
       padding: 22px;
       display: flex;
       flex-direction: column;
@@ -557,7 +564,7 @@
       margin: 0;
       font-size: 0.95rem;
       font-weight: 500;
-      color: rgba(236, 247, 242, 0.88) !important;
+      color: rgba(244, 252, 248, 0.90) !important;
       line-height: 1.56;
       display: -webkit-box;
       -webkit-line-clamp: 4;
@@ -579,7 +586,7 @@
       gap: 4px;
       font-size: 0.86rem;
       font-weight: 700;
-      color: #9ff7e2 !important;
+      color: #b8fce9 !important;
       min-width: 0;
     }
     .ssd-fallback-meta-line { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -600,9 +607,9 @@
       justify-content: center;
       padding: 18px;
       z-index: 12000 !important;
-      background: rgba(4, 15, 12, 0.56);
-      backdrop-filter: blur(8px) saturate(140%);
-      -webkit-backdrop-filter: blur(8px) saturate(140%);
+      background: rgba(4, 15, 12, 0.52);
+      backdrop-filter: blur(10px) saturate(145%);
+      -webkit-backdrop-filter: blur(10px) saturate(145%);
     }
     .modal-backdrop .modal-card {
       position: relative;
@@ -616,7 +623,7 @@
       overscroll-behavior: contain;
       -webkit-overflow-scrolling: touch;
       scrollbar-width: none;
-      border-radius: 28px !important;
+      border-radius: 30px !important;
       background: var(--glass-card-modal) !important;
       backdrop-filter: var(--water-refract-modal) !important;
       -webkit-backdrop-filter: var(--water-refract-modal) !important;
@@ -680,8 +687,8 @@
       font-weight: 800 !important;
       letter-spacing: 0.05em !important;
       text-transform: uppercase !important;
-      color: #07261f !important;
-      -webkit-text-fill-color: #07261f !important;
+      color: #041d17 !important;
+      -webkit-text-fill-color: #041d17 !important;
       background: var(--glass-btn-primary) !important;
       margin-bottom: 4px;
     }
@@ -696,7 +703,7 @@
       font-size: 1.04rem !important;
       font-weight: 500 !important;
       line-height: 1.66 !important;
-      color: rgba(236, 247, 242, 0.92) !important;
+      color: rgba(244, 252, 248, 0.94) !important;
     }
     .modal-backdrop .modal-card .ssd-detail-meta,
     .modal-backdrop .modal-card .ssd-detail-row,
@@ -714,7 +721,8 @@
     .modal-backdrop .modal-card .res-badge,
     .modal-backdrop .modal-card #mSchool {
       background: var(--glass-badge) !important;
-      color: #e2ea96 !important;
+      color: #eef5a8 !important;
+      -webkit-text-fill-color: #eef5a8 !important;
       font-size: 0.90rem !important;
       font-weight: 700 !important;
       padding: 6px 14px !important;
@@ -1046,7 +1054,7 @@
         </p>
         <div class="ssd-detail-row" style="margin-bottom:16px; word-break:break-all;">
           <strong>Contributor Form:</strong>
-          <a href="https://forms.gle/i3Zi9vHBMrDKo7V17" target="_blank" rel="noopener noreferrer" style="color:#9ff7e2; font-weight:700;">https://forms.gle/i3Zi9vHBMrDKo7V17</a>
+          <a href="https://forms.gle/i3Zi9vHBMrDKo7V17" target="_blank" rel="noopener noreferrer" style="color:#b8fce9; font-weight:700;">https://forms.gle/i3Zi9vHBMrDKo7V17</a>
         </div>
         <div style="display:flex; gap:10px;">
           <a href="https://forms.gle/i3Zi9vHBMrDKo7V17" target="_blank" rel="noopener noreferrer" class="ssd-detail-portal-cta" style="flex:1; text-align:center; padding:12px; border-radius:16px; text-decoration:none; font-weight:800;">Request Contributor Access ↗</a>
@@ -1594,7 +1602,7 @@
         listEl.innerHTML = getItemsForCategory(cat).slice(0, 5).map((it) => {
           const t = it.title || it.name || "Opportunity";
           const dl = it.deadline || "Check official portal";
-          return `<button type="button" data-opp-title="${escapeHtml(t)}" style="text-align:left; width:100%; background:var(--glass-btn-secondary); border:none; outline:none; border-radius:14px; padding:10px 14px; display:flex; justify-content:space-between; gap:10px;"><strong style="color:#fff; font-size:0.94rem;">${escapeHtml(t)}</strong><span style="color:#9ff7e2; font-size:0.86rem; white-space:nowrap;">${escapeHtml(dl)}</span></button>`;
+          return `<button type="button" data-opp-title="${escapeHtml(t)}" style="text-align:left; width:100%; background:var(--glass-btn-secondary); border:none; outline:none; border-radius:14px; padding:10px 14px; display:flex; justify-content:space-between; gap:10px;"><strong style="color:#fff; font-size:0.94rem;">${escapeHtml(t)}</strong><span style="color:#b8fce9; font-size:0.86rem; white-space:nowrap;">${escapeHtml(dl)}</span></button>`;
         }).join("");
       }
     }
@@ -1846,9 +1854,9 @@
         const ratio = Math.min(1, Math.max(0, (e.clientX - rect.left) / Math.max(1, rect.width)));
         const shift = (ratio - 0.5) * 20;
         lens.style.boxShadow = `
-          inset 0 -7px 14px rgba(159, 247, 226, 0.24),
-          inset ${(-6 + shift).toFixed(1)}px 0 12px rgba(122, 198, 248, 0.24),
-          inset ${(6 + shift).toFixed(1)}px 0 12px rgba(232, 242, 156, 0.20),
+          inset 0 -7px 14px rgba(168, 249, 228, 0.26),
+          inset ${(-6 + shift).toFixed(1)}px 0 12px rgba(134, 210, 255, 0.26),
+          inset ${(6 + shift).toFixed(1)}px 0 12px rgba(238, 245, 168, 0.22),
           0 8px 20px rgba(3, 14, 10, 0.24)
         `;
         if (!rafId) rafId = requestAnimationFrame(step);
