@@ -133,6 +133,8 @@
   let lastDownloadAt = 0;
   let lastDownloadUrl = "";
   let isRestoringState = false;
+  let hideChainTimer = null;
+
   function normalizePdfUrl(rawUrl) {
     const str = String(rawUrl || "").trim();
     if (!str) return "";
@@ -333,18 +335,50 @@
     const button = findHideButtonForPanel(bestPanel);
     return { panel: bestPanel, button };
   }
+  function blinkHideButton(btn) {
+    if (!btn) return;
+    btn.classList.remove("hide-btn-pulse");
+    void btn.offsetWidth;
+    btn.classList.add("hide-btn-pulse");
+    if (typeof btn.focus === "function") {
+      btn.focus({ preventScroll: true });
+    }
+    clearTimeout(btn.__ssdBlinkTimer);
+    btn.__ssdBlinkTimer = setTimeout(() => {
+      btn.classList.remove("hide-btn-pulse");
+    }, 1750);
+  }
   function scrollToActiveHideButton() {
     const target = getActiveHideTarget();
-    if (!target) return;
+    if (!target) {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
     const focusEl = target.button || target.panel;
     focusEl.scrollIntoView({ behavior: "smooth", block: "center" });
-    if (target.button && typeof target.button.focus === "function") {
-      setTimeout(() => {
-        target.button.focus({ preventScroll: true });
-        target.button.classList.add("hide-btn-pulse");
-        setTimeout(() => target.button.classList.remove("hide-btn-pulse"), 1100);
-      }, 260);
-    }
+    setTimeout(() => blinkHideButton(target.button), 260);
+  }
+  function advanceHideChain(delayMs = 160) {
+    if (hideChainTimer) clearTimeout(hideChainTimer);
+    hideChainTimer = setTimeout(() => {
+      const remaining = getOpenDisclosurePanels();
+      if (!remaining.length) {
+        selectedCategory = "ALL";
+        clearDockSelection();
+        saveHubState({ scrollY: 0 });
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        return;
+      }
+      const nextTarget = getActiveHideTarget() || {
+        panel: remaining[remaining.length - 1],
+        button: findHideButtonForPanel(remaining[remaining.length - 1])
+      };
+      const focusEl = nextTarget.button || nextTarget.panel;
+      if (focusEl) {
+        focusEl.scrollIntoView({ behavior: "smooth", block: "center" });
+        setTimeout(() => blinkHideButton(nextTarget.button), 240);
+      }
+    }, delayMs);
   }
   function initBackToTopButton() {
     if (document.getElementById("backToTopBtn")) return;
@@ -439,6 +473,28 @@
       document.head.appendChild(style);
     }
     style.textContent = `
+      @keyframes ssdHideBlink {
+        0%, 100% {
+          transform: scale(1);
+          box-shadow: 0 0 0 0 rgba(250, 204, 21, 0.95), 0 0 22px rgba(168, 249, 228, 0.75);
+          filter: brightness(1);
+        }
+        25%, 75% {
+          transform: scale(1.07);
+          box-shadow: 0 0 0 9px rgba(250, 204, 21, 0), 0 0 30px rgba(250, 204, 21, 0.95);
+          filter: brightness(1.28);
+        }
+        50% {
+          transform: scale(0.97);
+          box-shadow: 0 0 0 4px rgba(168, 249, 228, 0.85), 0 0 18px rgba(168, 249, 228, 0.7);
+          filter: brightness(1.1);
+        }
+      }
+      .hide-btn-pulse {
+        animation: ssdHideBlink 0.55s ease-in-out 3 !important;
+        outline: 2px solid #facc15 !important;
+        outline-offset: 3px !important;
+      }
       #oppGrid {
         display: grid;
         grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1081,6 +1137,7 @@
   function hideOpportunities() {
     syncPanelClasses("opportunitiesDisclosure", false);
     saveHubState();
+    advanceHideChain(160);
   }
   function collapseAllSections() {
     selectedCategory = "ALL";
@@ -1110,7 +1167,11 @@
       initEventsSlider();
     }
     saveHubState();
-    if (shouldOpen) panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    if (shouldOpen) {
+      panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    } else {
+      advanceHideChain(160);
+    }
   }
   function syncModalWithMonarch(modalId) {
     const modal = document.getElementById(modalId);
@@ -1517,6 +1578,16 @@
       closeModal(); closeResourceModal(); closeCategoryBriefing();
       closeSubmitOpportunityModal(); closeEventModal(); closeMobileNav();
     }
+  });
+  document.addEventListener("click", (event) => {
+    const hideBtn = event.target?.closest?.(".hide-panel-btn, [data-hide-panel]");
+    if (!hideBtn) return;
+    const panel = hideBtn.closest(".disclosure-panel");
+    if (!panel || !PANEL_IDS.includes(panel.id)) return;
+    setTimeout(() => {
+      const stillOpen = panel.classList.contains("revealed") || panel.classList.contains("is-open");
+      if (!stillOpen) advanceHideChain(80);
+    }, 60);
   });
   document.addEventListener("DOMContentLoaded", () => {
     installGlobalPdfGuards();
