@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./style.css?v=44" />
+  <link rel="stylesheet" href="./style.css?v=45" />
   <style>
     :root {
       color-scheme: light only !important;
@@ -315,7 +315,7 @@
       transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 240ms ease !important;
     }
 
-    /* Application Guides (9) & Sample Drafts & Templates (3) — match Read About the Hub card rhythm */
+    /* Application Guides (9) & Sample Drafts & Templates (3) grids */
     #guidesGrid,
     #resourceGrid {
       display: grid;
@@ -338,6 +338,95 @@
     .resource-card:hover {
       transform: translateY(-4px) !important;
       box-shadow: var(--water-shadow-hover) !important;
+    }
+
+    /* Curved glass pill boxes for Resource Center section titles */
+    #resourceDisclosure .guides-section-heading {
+      position: relative;
+      z-index: 1;
+      display: inline-flex !important;
+      align-items: center;
+      width: fit-content !important;
+      padding: 10px 22px !important;
+      margin: 24px 0 16px !important;
+      border-radius: 999px !important;
+      background: transparent !important;
+      font-family: 'Outfit', sans-serif !important;
+      font-size: 1.15rem !important;
+      font-weight: 800 !important;
+      background-image: var(--text-grad-subtitle) !important;
+      -webkit-background-clip: text !important;
+      background-clip: text !important;
+      color: transparent !important;
+      -webkit-text-fill-color: transparent !important;
+    }
+    #resourceDisclosure .guides-section-heading::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      border-radius: 999px;
+      background: var(--glass-card);
+      backdrop-filter: var(--water-refract);
+      -webkit-backdrop-filter: var(--water-refract);
+      box-shadow: var(--water-shadow);
+    }
+
+    /* Application Guides (9): match Sample Drafts height & drop titles to bottom */
+    #guidesGrid .guide-glass-tile {
+      position: relative;
+      display: flex !important;
+      flex-direction: column !important;
+      justify-content: flex-end !important;
+      min-height: 360px !important;
+      padding: 0 !important;
+      border-radius: 28px !important;
+      overflow: hidden !important;
+    }
+    #guidesGrid .guide-glass-tile img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+    }
+    #guidesGrid .guide-glass-tile > *:not(img),
+    #guidesGrid .guide-glass-tile .guide-overlay,
+    #guidesGrid .guide-glass-tile .guide-content {
+      position: relative;
+      z-index: 2;
+      margin-top: auto;
+      padding: 22px 24px;
+      background: linear-gradient(
+        180deg,
+        rgba(8, 27, 21, 0) 0%,
+        rgba(8, 27, 21, 0.78) 45%,
+        rgba(6, 20, 16, 0.94) 100%
+      );
+    }
+    #guidesGrid .guide-glass-tile h4,
+    #guidesGrid .guide-glass-tile .guide-title {
+      margin: 0 !important;
+      color: #ffffff !important;
+      font-weight: 800 !important;
+    }
+
+    /* Sample Drafts & Templates (3): same 28px outer curve as guides, keep exact dimensions */
+    #resourceGrid .resource-card {
+      padding: 0 !important;
+      border-radius: 28px !important;
+      overflow: hidden !important;
+      background: var(--glass-card) !important;
+      box-shadow: var(--water-shadow) !important;
+    }
+    #resourceGrid .resource-card > img,
+    #resourceGrid .resource-card .res-thumb,
+    #resourceGrid .resource-card .res-body,
+    #resourceGrid .resource-card .res-footer {
+      border-radius: 0 !important;
+      background: transparent !important;
+      box-shadow: none !important;
     }
 
     /* Clean toolbar without inner shape outlines */
@@ -390,7 +479,6 @@
     }
 
     /* Gradient Subtitles & Section Headings at Resource Center */
-    #resourceDisclosure .guides-section-heading,
     #resourceDisclosure .disclosure-toolbar span,
     #resourceDisclosure .resource-panel > p,
     .resource-subtitle-gradient {
@@ -401,11 +489,6 @@
       -webkit-text-fill-color: transparent !important;
       font-weight: 800 !important;
       letter-spacing: 0.01em;
-    }
-    #resourceDisclosure .guides-section-heading {
-      font-family: 'Outfit', sans-serif !important;
-      font-size: 1.25rem !important;
-      margin: 22px 0 12px !important;
     }
 
     .compact-hub-card:hover,
@@ -703,10 +786,9 @@
       line-height: 1.66 !important;
       color: #ffffff !important;
     }
-    /* Fix multi-colored inline section labels inside modals (e.g. Research Title:, Background and Introduction:) */
     .modal-backdrop .modal-card .modal-inner li > strong,
     .modal-backdrop .modal-card .modal-inner li > b,
-    .modal-backdrop .modal-card .modal-inner li > span[style*="color"],
+    .modal-backdrop .modal-card .modal-inner li > span,
     .modal-backdrop .modal-card .modal-inner p > strong,
     .modal-backdrop .modal-card .modal-inner p > b {
       background: var(--text-grad-subtitle) !important;
