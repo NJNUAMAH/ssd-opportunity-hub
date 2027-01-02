@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./style.css?v=42" />
+  <link rel="stylesheet" href="./style.css?v=43" />
   <style>
     :root {
       color-scheme: light only !important;
@@ -22,7 +22,6 @@
       --water-gold-deep: #facc15;
       --water-gold-rich: #eab308;
       --campus-bg-image: url("./images/campus-gardens.png?v=1");
-
       /* High-clarity liquid glass tokens */
       --glass-card:
         radial-gradient(125% 95% at 14% 0%, rgba(255, 255, 255, 0.22) 0%, rgba(184, 252, 233, 0.08) 42%, transparent 72%),
@@ -54,7 +53,6 @@
         inset 0 1px 0 rgba(255, 255, 255, 0.44),
         inset 0 -1px 0 rgba(184, 252, 233, 0.22);
     }
-
     html,
     body {
       color-scheme: light only !important;
@@ -68,51 +66,11 @@
       overflow-x: clip;
       font-style: normal;
     }
-
-    /* Remove italics globally across UI elements */
+    /* Remove italics and borders/outlines globally */
     *,
     *::before,
     *::after {
       font-style: normal !important;
-    }
-
-    /* Remove every shape outline, border, and ring across the page */
-    *,
-    *::before,
-    *::after,
-    .navbar,
-    .navbar .nav-links button,
-    .navbar .nav-links a,
-    .hero-eyebrow,
-    .hero-search-bar,
-    .hero-search-btn,
-    .category-dock,
-    .category-dock .cat-tile,
-    .hide-panel-btn,
-    .event-pill-btn,
-    #chatPanel,
-    #chatPanel .chip-btn,
-    #chatPanel .panel-input-form,
-    .yellow-bubble-btn,
-    .modal-backdrop .modal-card,
-    .modal-backdrop .modal-card .res-badge,
-    .modal-backdrop .modal-card #mSchool,
-    .modal-backdrop .modal-card .ssd-detail-portal-cta,
-    #opportunitiesSection .welcome-glass-banner,
-    #hubExtrasSection .compact-hub-card,
-    #hubExtrasSection .resource-panel,
-    #hubExtrasSection .crafted-split,
-    #oppGrid .opp-card,
-    #oppGrid .ssd-fallback-card,
-    .guide-glass-tile,
-    .resource-card,
-    .event-card,
-    .disclosure-toolbar,
-    .ethics-box,
-    .stat-card-mini,
-    .res-badge,
-    .btn-details,
-    .btn-outline-uesd {
       border: none !important;
       border-width: 0 !important;
       border-color: transparent !important;
@@ -121,7 +79,6 @@
       outline-color: transparent !important;
       --tw-ring-shadow: 0 0 #0000 !important;
     }
-
     .campus-lower-backdrop {
       position: fixed;
       inset: 0;
@@ -154,7 +111,6 @@
         );
       z-index: 1;
     }
-
     header.hero {
       position: relative;
       z-index: 3;
@@ -173,7 +129,6 @@
     header.hero .hero-treeline path {
       fill: rgba(12, 34, 27, 0.85);
     }
-
     .category-dock-wrap,
     section.section-wrap,
     footer.liquid-forest-footer {
@@ -188,8 +143,8 @@
       z-index: 9999 !important;
       isolation: isolate !important;
       pointer-events: auto !important;
+      border-radius: 999px;
     }
-
     .glass-orb {
       opacity: 0.28 !important;
       filter: blur(60px) saturate(140%) !important;
@@ -203,7 +158,6 @@
       pointer-events: none !important;
     }
     .forest-rim-glint { display: none !important; }
-
     .navbar {
       position: relative !important;
       z-index: 10800 !important;
@@ -226,7 +180,6 @@
       box-shadow: none !important;
       backdrop-filter: none !important;
     }
-
     .hero-eyebrow {
       background: transparent !important;
       backdrop-filter: none !important;
@@ -259,8 +212,7 @@
       font-weight: 800 !important;
       border-radius: 999px !important;
     }
-
-    /* Category Dock */
+    /* Category Dock — pill-curved to match the search bar */
     .category-dock {
       position: relative !important;
       overflow: hidden !important;
@@ -269,7 +221,8 @@
       -webkit-backdrop-filter: var(--water-refract) !important;
       color: var(--water-ink) !important;
       box-shadow: var(--water-shadow) !important;
-      border-radius: 28px !important;
+      border-radius: 999px !important;
+      padding: 8px 14px !important;
     }
     .category-dock .cat-label {
       color: #ffffff !important;
@@ -344,7 +297,6 @@
     }
     .category-dock .ssd-liquid-lens ~ .ssd-liquid-lens { display: none !important; }
     .category-dock.is-lens-active .ssd-liquid-lens { opacity: 1 !important; }
-
     /* Glassy Cards & Banners */
     #opportunitiesSection .welcome-glass-banner,
     #hubExtrasSection .compact-hub-card,
@@ -365,7 +317,6 @@
       overflow: hidden;
       transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 240ms ease !important;
     }
-
     #opportunitiesSection .welcome-glass-banner h3,
     #hubExtrasSection .compact-hub-card h3,
     .guide-glass-tile h4,
@@ -392,7 +343,6 @@
       color: rgba(244, 252, 248, 0.92) !important;
       font-weight: 500 !important;
     }
-
     .compact-hub-card:hover,
     .opp-card:hover,
     .guide-glass-tile:hover,
@@ -402,7 +352,6 @@
       transform: translateY(-4px) !important;
       box-shadow: var(--water-shadow-hover) !important;
     }
-
     .disclosure-toolbar,
     .ethics-box,
     .stat-card-mini {
@@ -413,7 +362,6 @@
       color: var(--water-ink) !important;
       border-radius: 22px !important;
     }
-
     /* High-contrast glass pills & buttons */
     .btn-details,
     .event-pill-btn.active,
@@ -426,7 +374,7 @@
       -webkit-text-fill-color: #041d17 !important;
       font-weight: 800 !important;
       border-radius: 16px !important;
-      box-shadow: 0 10px 24px rgba(3, 14, 10, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.65) !important;
+      box-shadow: 0 10px 24px rgba(3, 14, 10, 0.30) !important;
     }
     .btn-outline-uesd,
     .hide-panel-btn,
@@ -438,7 +386,7 @@
       -webkit-text-fill-color: #ffffff !important;
       font-weight: 700 !important;
       border-radius: 16px !important;
-      box-shadow: 0 8px 18px rgba(3, 14, 10, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.20) !important;
+      box-shadow: 0 8px 18px rgba(3, 14, 10, 0.26) !important;
     }
     .res-badge,
     #mSchool,
@@ -450,9 +398,8 @@
       -webkit-text-fill-color: var(--water-gold-deep) !important;
       font-weight: 800 !important;
       border-radius: 999px !important;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18) !important;
+      box-shadow: none !important;
     }
-
     /* Footer */
     .liquid-forest-footer {
       margin-bottom: 0 !important;
@@ -472,7 +419,6 @@
     .footer-forest-stage::after {
       box-shadow: none !important;
     }
-
     /* Search Dropdown & Monarch Chat */
     .search-results-dropdown,
     .search-popup,
@@ -508,7 +454,6 @@
       color: var(--water-ink) !important;
       box-shadow: 0 6px 14px rgba(3, 14, 10, 0.24) !important;
     }
-
     .modal-backdrop.open {
       display: flex !important;
       opacity: 1 !important;
@@ -527,7 +472,6 @@
       visibility: visible !important;
     }
     .disclosure-panel.is-closed { display: none !important; }
-
     #oppGrid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -535,8 +479,12 @@
       min-height: 48px;
     }
     @media (max-width: 1024px) { #oppGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    @media (max-width: 640px) { #oppGrid { grid-template-columns: 1fr; } }
-
+    @media (max-width: 640px) {
+      #oppGrid { grid-template-columns: 1fr; }
+      .category-dock-wrap,
+      .category-dock,
+      .hero-search-bar { border-radius: 28px !important; }
+    }
     .ssd-fallback-card,
     #oppGrid .opp-card {
       position: relative;
@@ -592,13 +540,11 @@
       min-width: 0;
     }
     .ssd-fallback-meta-line { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-
     .ssd-detail-sections { display: grid; gap: 14px; margin-top: 6px; }
     .ssd-detail-list, .ssd-detail-steps { margin: 6px 0 0 22px; padding: 0; display: grid; gap: 6px; }
     .ssd-detail-list { list-style: disc; }
     .ssd-detail-steps { list-style: decimal; }
     #cbDeadlineList > *, #cbDeadlineList button, #cbDeadlineList a, #cbDeadlineList [role="button"] { cursor: pointer; }
-
     #detailModal.open,
     #resourceModal.open,
     #submitOpportunityModal.open,
@@ -760,7 +706,6 @@
   <div class="glass-orb orb-green" aria-hidden="true"></div>
   <div class="glass-orb orb-gold" aria-hidden="true"></div>
   <div class="glass-orb orb-mint" aria-hidden="true"></div>
-
   <header class="hero">
     <div class="hero-bg" id="heroBg"></div>
     <div class="hero-gradient"></div>
@@ -808,7 +753,6 @@
       <path d="M0,90 L0,58 L35,34 L62,58 L95,22 L128,60 L170,38 L210,64 L265,26 L310,62 L370,42 L420,66 L485,20 L540,62 L610,40 L670,65 L740,28 L800,60 L875,35 L940,64 L1015,24 L1080,62 L1150,38 L1220,65 L1295,28 L1360,60 L1410,38 L1440,58 L1440,90 Z"></path>
     </svg>
   </header>
-
   <div class="category-dock-wrap">
     <div class="category-dock" role="navigation" aria-label="Opportunity categories">
       <button type="button" class="cat-tile" data-cat="ALL" onclick="revealCategory('ALL', this)">
@@ -838,7 +782,6 @@
       </button>
     </div>
   </div>
-
   <section class="section-wrap" id="opportunitiesSection">
     <div class="welcome-glass-banner" id="welcomeGlassBanner">
       <div class="welcome-glass-media" aria-hidden="true">
@@ -864,7 +807,6 @@
       <div class="opp-grid" id="oppGrid"></div>
     </div>
   </section>
-
   <section class="section-wrap" id="hubExtrasSection">
     <div class="compact-hub-row">
       <div class="compact-hub-card">
@@ -888,7 +830,6 @@
         </div>
       </div>
     </div>
-
     <div class="disclosure-panel" id="eventsDisclosure" style="margin-top:24px;">
       <div class="resource-panel">
         <div class="disclosure-toolbar" style="margin-bottom:14px;">
@@ -906,7 +847,6 @@
         <div id="eventsGrid"></div>
       </div>
     </div>
-
     <div class="disclosure-panel" id="resourceDisclosure" style="margin-top:24px;">
       <div class="resource-panel">
         <div class="disclosure-toolbar" style="margin-bottom:14px;">
@@ -934,7 +874,6 @@
         </div>
       </div>
     </div>
-
     <div class="disclosure-panel" id="aboutDisclosure" style="margin-top:24px;">
       <div class="crafted-split">
         <div class="crafted-left">
@@ -977,7 +916,6 @@
       </div>
     </div>
   </section>
-
   <footer class="liquid-forest-footer">
     <svg width="0" height="0" style="position:absolute;" aria-hidden="true">
       <defs>
@@ -1008,7 +946,6 @@
       <div class="footer-bottom-copyright">© 2027 SSD Opportunity Hub</div>
     </div>
   </footer>
-
   <!-- Modals -->
   <div class="modal-backdrop" id="eventModal" onclick="closeEventModal()">
     <div class="modal-card" style="max-width:680px;" onclick="event.stopPropagation()">
@@ -1036,7 +973,6 @@
       </div>
     </div>
   </div>
-
   <div class="modal-backdrop" id="submitOpportunityModal" onclick="closeSubmitOpportunityModal()">
     <div class="modal-card" style="max-width:520px;" onclick="event.stopPropagation()">
       <div class="modal-inner">
@@ -1059,7 +995,6 @@
       </div>
     </div>
   </div>
-
   <div class="modal-backdrop" id="categoryBriefingModal" onclick="closeCategoryBriefing()">
     <div class="modal-card" style="max-width:740px;" onclick="event.stopPropagation()">
       <div class="modal-inner">
@@ -1091,7 +1026,6 @@
       </div>
     </div>
   </div>
-
   <div class="modal-backdrop" id="detailModal" onclick="closeModal()">
     <div class="modal-card" onclick="event.stopPropagation()">
       <img id="mImg" src="./images/campus-uesd.jpeg" alt="Opportunity preview" onerror="this.onerror=null;this.src='./images/campus-uesd.jpeg';" />
@@ -1113,7 +1047,6 @@
       </div>
     </div>
   </div>
-
   <div class="modal-backdrop" id="resourceModal" onclick="closeResourceModal()">
     <div class="modal-card" onclick="event.stopPropagation()">
       <div class="modal-inner">
@@ -1131,7 +1064,6 @@
       </div>
     </div>
   </div>
-
   <!-- Floating Monarch Chat -->
   <div class="floating-chat-wrap">
     <div class="chat-panel" id="chatPanel">
@@ -1170,7 +1102,6 @@
       </svg>
     </button>
   </div>
-
   <!-- Data & Application Scripts -->
   <script src="./scholarships.js?v=11"></script>
   <script src="./competitions.js?v=13"></script>
@@ -1181,7 +1112,6 @@
   <script src="./search-popup.js?v=16"></script>
   <script src="./app.js?v=44"></script>
   <script src="./monarch.js?v=27"></script>
-
   <!-- Hub Controller, Detail Modal Parser & Disclosure State -->
   <script>
   (function () {
@@ -1190,7 +1120,6 @@
     let lockOppOpen = false;
     let lockResourceOpen = false;
     let lastDetailTriggerTs = 0;
-
     function getDataPools() {
       const s = typeof SCHOLARSHIP_ITEMS !== "undefined" && Array.isArray(SCHOLARSHIP_ITEMS)
         ? SCHOLARSHIP_ITEMS
@@ -1788,7 +1717,6 @@
     });
   })();
   </script>
-
   <!-- Liquid Dock Lens -->
   <script>
   (function () {
