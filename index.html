@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./style.css?v=41" />
+  <link rel="stylesheet" href="./style.css?v=42" />
   <style>
     :root {
       color-scheme: light only !important;
@@ -19,46 +19,91 @@
       --water-ink: #06211c;
       --water-ink-soft: rgba(6, 33, 28, 0.84);
       --water-accent: #056651;
+      --campus-bg-image: url("./images/campus-gardens.png?v=1");
       --water-film: linear-gradient(
         155deg,
-        rgba(255, 255, 255, 0.62) 0%,
-        rgba(255, 255, 255, 0.30) 56%,
-        rgba(222, 243, 239, 0.38) 100%
+        rgba(255, 255, 255, 0.66) 0%,
+        rgba(255, 255, 255, 0.36) 56%,
+        rgba(222, 243, 239, 0.42) 100%
       );
       --water-film-elevated: linear-gradient(
         155deg,
-        rgba(255, 255, 255, 0.72) 0%,
-        rgba(246, 253, 251, 0.44) 55%,
-        rgba(218, 244, 240, 0.50) 100%
+        rgba(255, 255, 255, 0.78) 0%,
+        rgba(246, 253, 251, 0.54) 55%,
+        rgba(218, 244, 240, 0.58) 100%
       );
       --water-droplet-pill: linear-gradient(
         180deg,
-        rgba(255, 255, 255, 0.78) 0%,
-        rgba(240, 251, 249, 0.42) 65%,
-        rgba(212, 244, 240, 0.52) 100%
+        rgba(255, 255, 255, 0.82) 0%,
+        rgba(240, 251, 249, 0.52) 65%,
+        rgba(212, 244, 240, 0.58) 100%
       );
-      --water-refract: blur(16px) saturate(140%) contrast(1.03) brightness(1.02);
-      --water-refract-modal: blur(18px) saturate(150%) contrast(1.04) brightness(1.02);
+      --water-refract: blur(16px) saturate(135%) contrast(1.03) brightness(1.02);
+      --water-refract-modal: blur(18px) saturate(145%) contrast(1.04) brightness(1.02);
       --water-shadow:
-        0 10px 28px rgba(6, 33, 28, 0.06),
-        inset 0 1px 0 rgba(255, 255, 255, 0.72);
+        0 12px 32px rgba(4, 28, 24, 0.10),
+        inset 0 1px 0 rgba(255, 255, 255, 0.78);
       --water-shadow-hover:
-        0 16px 38px rgba(6, 33, 28, 0.11),
-        inset 0 1px 0 rgba(255, 255, 255, 0.88);
+        0 18px 42px rgba(4, 28, 24, 0.16),
+        inset 0 1px 0 rgba(255, 255, 255, 0.90);
     }
 
     html,
     body {
       color-scheme: light only !important;
       forced-color-adjust: none;
-      background:
-        radial-gradient(680px 440px at 14% 12%, rgba(45, 212, 191, 0.18) 0%, transparent 68%),
-        radial-gradient(760px 500px at 88% 18%, rgba(56, 189, 248, 0.15) 0%, transparent 70%),
-        radial-gradient(720px 500px at 50% 56%, rgba(167, 243, 208, 0.20) 0%, transparent 72%),
-        radial-gradient(680px 460px at 82% 84%, rgba(153, 246, 228, 0.18) 0%, transparent 70%),
-        var(--water-bg-base) !important;
-      background-attachment: fixed !important;
+      position: relative;
+      background: var(--water-bg-base) !important;
       color: var(--water-ink) !important;
+      overflow-x: clip;
+    }
+
+    /* Blurred campus garden backdrop starting at the dock/banner boundary to the end of the page */
+    .campus-lower-backdrop {
+      position: absolute;
+      top: 560px;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .campus-lower-backdrop::before {
+      content: "";
+      position: fixed;
+      inset: -28px;
+      background-image: var(--campus-bg-image);
+      background-size: cover;
+      background-position: center bottom;
+      background-repeat: no-repeat;
+      filter: blur(14px) saturate(1.12) brightness(0.96);
+      transform: scale(1.06);
+      z-index: 0;
+    }
+    .campus-lower-backdrop::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(
+          180deg,
+          var(--water-bg-base) 0%,
+          rgba(231, 242, 239, 0.72) 7%,
+          rgba(231, 242, 239, 0.24) 22%,
+          rgba(231, 242, 239, 0.18) 78%,
+          rgba(6, 36, 27, 0.55) 100%
+        );
+      z-index: 1;
+    }
+
+    /* Keep top hero untouched; layer lower sections above the blurred campus backdrop */
+    header.hero,
+    .category-dock-wrap,
+    section.section-wrap,
+    footer.liquid-forest-footer {
+      position: relative;
+      z-index: 2;
     }
 
     .navbar,
@@ -84,9 +129,10 @@
     }
 
     .glass-orb {
-      opacity: 0.55 !important;
-      filter: blur(46px) saturate(135%) !important;
+      opacity: 0.35 !important;
+      filter: blur(52px) saturate(125%) !important;
       pointer-events: none !important;
+      z-index: 1 !important;
     }
     .hero-bg,
     .hero-gradient,
@@ -182,7 +228,7 @@
       background: var(--water-film-elevated) !important;
       backdrop-filter: var(--water-refract) !important;
       -webkit-backdrop-filter: var(--water-refract) !important;
-      border: 1px solid rgba(255, 255, 255, 0.65) !important;
+      border: 1px solid rgba(255, 255, 255, 0.68) !important;
       color: var(--water-ink) !important;
       box-shadow: var(--water-shadow) !important;
     }
@@ -248,7 +294,7 @@
       transition: none !important;
       transform: translate3d(0, 0, 0);
       will-change: transform, width, opacity;
-      border: 1px solid rgba(255, 255, 255, 0.7) !important;
+      border: 1px solid rgba(255, 255, 255, 0.72) !important;
       outline: none !important;
       background: radial-gradient(
         120% 90% at 26% 14%,
@@ -265,7 +311,7 @@
     .category-dock .ssd-liquid-lens ~ .ssd-liquid-lens { display: none !important; }
     .category-dock.is-lens-active .ssd-liquid-lens { opacity: 1 !important; }
 
-    /* Frosted glass panels & cards (overrides style.css cleanly) */
+    /* Frosted glass panels & cards over the blurred campus garden */
     #opportunitiesSection .welcome-glass-banner,
     #hubExtrasSection .compact-hub-card,
     #hubExtrasSection .resource-panel,
@@ -279,7 +325,7 @@
       background: var(--water-film) !important;
       backdrop-filter: var(--water-refract) !important;
       -webkit-backdrop-filter: var(--water-refract) !important;
-      border: 1px solid rgba(255, 255, 255, 0.58) !important;
+      border: 1px solid rgba(255, 255, 255, 0.65) !important;
       box-shadow: var(--water-shadow) !important;
       color: var(--water-ink) !important;
       transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 240ms ease, background 240ms ease !important;
@@ -321,13 +367,13 @@
     .stat-card-mini {
       background: linear-gradient(
         150deg,
-        rgba(255, 255, 255, 0.62) 0%,
-        rgba(240, 252, 249, 0.34) 100%
+        rgba(255, 255, 255, 0.68) 0%,
+        rgba(240, 252, 249, 0.42) 100%
       ) !important;
       backdrop-filter: var(--water-refract) !important;
       -webkit-backdrop-filter: var(--water-refract) !important;
-      border: 1px solid rgba(255, 255, 255, 0.55) !important;
-      box-shadow: 0 8px 20px rgba(4, 36, 32, 0.05) !important;
+      border: 1px solid rgba(255, 255, 255, 0.60) !important;
+      box-shadow: 0 8px 20px rgba(4, 36, 32, 0.06) !important;
     }
     .btn-outline-uesd,
     .hide-panel-btn,
@@ -335,21 +381,27 @@
       background: var(--water-droplet-pill) !important;
       backdrop-filter: blur(10px) saturate(150%) !important;
       -webkit-backdrop-filter: blur(10px) saturate(150%) !important;
-      border: 1px solid rgba(255, 255, 255, 0.68) !important;
+      border: 1px solid rgba(255, 255, 255, 0.72) !important;
       box-shadow:
         inset 0 1px 0 rgba(255, 255, 255, 0.8),
-        0 6px 16px rgba(4, 36, 32, 0.07) !important;
+        0 6px 16px rgba(4, 36, 32, 0.08) !important;
       color: var(--water-ink) !important;
     }
     .btn-details,
     .event-pill-btn.active {
-      box-shadow: 0 10px 22px rgba(5, 102, 81, 0.22) !important;
+      box-shadow: 0 10px 22px rgba(5, 102, 81, 0.24) !important;
     }
 
-    /* Smooth footer seam (removes harsh lime/green bar) */
+    /* Smooth footer seam (removes harsh lime/green bar and lets blurred garden fade into forest footer) */
     .liquid-forest-footer {
       border-top: none !important;
-      box-shadow: inset 0 36px 44px -26px rgba(231, 242, 239, 0.92) !important;
+      background: linear-gradient(
+        180deg,
+        rgba(231, 242, 239, 0) 0%,
+        rgba(6, 42, 32, 0.55) 28%,
+        rgba(4, 28, 22, 0.90) 100%
+      ) !important;
+      box-shadow: none !important;
     }
     .liquid-forest-footer::before,
     .liquid-forest-footer::after,
@@ -372,8 +424,8 @@
       z-index: 12700 !important;
       background: linear-gradient(
         155deg,
-        rgba(255, 255, 255, 0.78) 0%,
-        rgba(240, 252, 249, 0.58) 100%
+        rgba(255, 255, 255, 0.82) 0%,
+        rgba(240, 252, 249, 0.64) 100%
       ) !important;
       backdrop-filter: var(--water-refract-modal) !important;
       -webkit-backdrop-filter: var(--water-refract-modal) !important;
@@ -387,9 +439,9 @@
     #chatPanel {
       background: linear-gradient(
         160deg,
-        rgba(255, 255, 255, 0.76) 0%,
-        rgba(242, 252, 250, 0.56) 52%,
-        rgba(218, 244, 240, 0.64) 100%
+        rgba(255, 255, 255, 0.80) 0%,
+        rgba(242, 252, 250, 0.62) 52%,
+        rgba(218, 244, 240, 0.68) 100%
       ) !important;
       backdrop-filter: var(--water-refract-modal) !important;
       -webkit-backdrop-filter: var(--water-refract-modal) !important;
@@ -399,7 +451,7 @@
     }
     #chatPanel .chip-btn,
     #chatPanel .panel-input-form {
-      background: rgba(255, 255, 255, 0.68) !important;
+      background: rgba(255, 255, 255, 0.72) !important;
       backdrop-filter: blur(10px) saturate(150%) !important;
       -webkit-backdrop-filter: blur(10px) saturate(150%) !important;
       box-shadow: 0 4px 12px rgba(4, 32, 28, 0.06) !important;
@@ -435,8 +487,8 @@
     @media (max-width: 640px) { #oppGrid { grid-template-columns: 1fr; } }
 
     .ssd-fallback-card {
-      --card-bg-a: rgba(255, 255, 255, 0.64);
-      --card-bg-b: rgba(232, 248, 245, 0.36);
+      --card-bg-a: rgba(255, 255, 255, 0.68);
+      --card-bg-b: rgba(232, 248, 245, 0.42);
       --card-ink: #06211c;
       --card-accent: #056651;
       position: relative;
@@ -773,6 +825,7 @@
   </script>
 </head>
 <body>
+  <div class="campus-lower-backdrop" id="campusLowerBackdrop" aria-hidden="true"></div>
   <div class="glass-orb orb-green" aria-hidden="true"></div>
   <div class="glass-orb orb-gold" aria-hidden="true"></div>
   <div class="glass-orb orb-mint" aria-hidden="true"></div>
@@ -1191,15 +1244,41 @@
   </div>
 
   <!-- Data & Application Scripts -->
-  <script src="./scholarships.js?v=10"></script>
-  <script src="./competitions.js?v=12"></script>
-  <script src="./conferences.js?v=11"></script>
-  <script src="./resources.js?v=12"></script>
-  <script src="./events.js?v=7"></script>
-  <script src="./hero-slideshow.js?v=4"></script>
-  <script src="./search-popup.js?v=15"></script>
-  <script src="./app.js?v=43"></script>
-  <script src="./monarch.js?v=26"></script>
+  <script src="./scholarships.js?v=11"></script>
+  <script src="./competitions.js?v=13"></script>
+  <script src="./conferences.js?v=12"></script>
+  <script src="./resources.js?v=13"></script>
+  <script src="./events.js?v=8"></script>
+  <script src="./hero-slideshow.js?v=5"></script>
+  <script src="./search-popup.js?v=16"></script>
+  <script src="./app.js?v=44"></script>
+  <script src="./monarch.js?v=27"></script>
+
+  <!-- Align blurred campus backdrop top edge to the category dock bottom -->
+  <script>
+  (function () {
+    "use strict";
+    function alignCampusBackdrop() {
+      const backdrop = document.getElementById("campusLowerBackdrop");
+      const anchor = document.querySelector(".category-dock-wrap") || document.querySelector("#opportunitiesSection");
+      if (!backdrop || !anchor) return;
+      const rect = anchor.getBoundingClientRect();
+      const topOffset = Math.max(0, Math.round(rect.bottom + window.scrollY - 24));
+      backdrop.style.top = topOffset + "px";
+    }
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", alignCampusBackdrop);
+    } else {
+      alignCampusBackdrop();
+    }
+    window.addEventListener("load", alignCampusBackdrop);
+    window.addEventListener("resize", alignCampusBackdrop, { passive: true });
+    if (window.ResizeObserver) {
+      const ro = new ResizeObserver(alignCampusBackdrop);
+      ro.observe(document.body);
+    }
+  })();
+  </script>
 
   <!-- Hub Controller, Detail Modal Parser & Disclosure State -->
   <script>
@@ -2058,11 +2137,11 @@
         sampleImagePalette(src, img).then((pal) => {
           const isLight = relativeLuminance(pal.dominant) > 0.35;
           const lineRgb = toLineRgb(relativeLuminance(pal.accent) > relativeLuminance(pal.accent2) ? pal.accent2 : pal.accent, isLight);
-          card.style.setProperty("--card-bg-a", `rgba(${pal.dominant.r}, ${pal.dominant.g}, ${pal.dominant.b}, 0.58)`);
-          card.style.setProperty("--card-bg-b", `rgba(${pal.secondary.r}, ${pal.secondary.g}, ${pal.secondary.b}, 0.34)`);
+          card.style.setProperty("--card-bg-a", `rgba(${pal.dominant.r}, ${pal.dominant.g}, ${pal.dominant.b}, 0.62)`);
+          card.style.setProperty("--card-bg-b", `rgba(${pal.secondary.r}, ${pal.secondary.g}, ${pal.secondary.b}, 0.38)`);
           card.style.setProperty("--card-accent", toHex(lineRgb));
           card.style.setProperty("--card-ink", isLight ? "#06211c" : "#f4faf8");
-          card.style.setProperty("border", "1px solid rgba(255, 255, 255, 0.58)", "important");
+          card.style.setProperty("border", "1px solid rgba(255, 255, 255, 0.62)", "important");
           card.style.setProperty("outline", "none", "important");
           const footer = card.querySelector(".ssd-fallback-footer");
           if (footer) footer.style.setProperty("border-top", "none", "important");
