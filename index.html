@@ -18,10 +18,12 @@
       --water-bg-base: #0b241c;
       --water-ink: #f6fcf9;
       --water-ink-soft: #d9efe6;
-      --water-accent: #b8fce9;
+      --water-accent: #facc15;
+      --water-gold-deep: #facc15;
+      --water-gold-rich: #eab308;
       --campus-bg-image: url("./images/campus-gardens.png?v=1");
 
-      /* High-clarity liquid glass tokens (more translucent + legible contrast) */
+      /* High-clarity liquid glass tokens */
       --glass-card:
         radial-gradient(125% 95% at 14% 0%, rgba(255, 255, 255, 0.22) 0%, rgba(184, 252, 233, 0.08) 42%, transparent 72%),
         linear-gradient(
@@ -36,12 +38,11 @@
           rgba(16, 54, 42, 0.68) 0%,
           rgba(7, 22, 17, 0.84) 100%
         );
-      /* Primary gradient CTA with a subtle white/mint inner wash so dark text pops */
       --glass-btn-primary:
         linear-gradient(180deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0) 60%),
-        linear-gradient(102deg, #a8f9e4 0%, #86d2ff 52%, #eef5a8 100%);
+        linear-gradient(102deg, #a8f9e4 0%, #86d2ff 52%, #facc15 100%);
       --glass-btn-secondary: rgba(12, 34, 28, 0.62);
-      --glass-badge: rgba(9, 30, 24, 0.64);
+      --glass-badge: rgba(9, 30, 24, 0.68);
       --water-refract: blur(26px) saturate(165%) brightness(1.06);
       --water-refract-modal: blur(30px) saturate(170%) brightness(1.05);
       --water-shadow:
@@ -65,6 +66,60 @@
       background: #0b241c !important;
       color: var(--water-ink) !important;
       overflow-x: clip;
+      font-style: normal;
+    }
+
+    /* Remove italics globally across UI elements */
+    *,
+    *::before,
+    *::after {
+      font-style: normal !important;
+    }
+
+    /* Remove every shape outline, border, and ring across the page */
+    *,
+    *::before,
+    *::after,
+    .navbar,
+    .navbar .nav-links button,
+    .navbar .nav-links a,
+    .hero-eyebrow,
+    .hero-search-bar,
+    .hero-search-btn,
+    .category-dock,
+    .category-dock .cat-tile,
+    .hide-panel-btn,
+    .event-pill-btn,
+    #chatPanel,
+    #chatPanel .chip-btn,
+    #chatPanel .panel-input-form,
+    .yellow-bubble-btn,
+    .modal-backdrop .modal-card,
+    .modal-backdrop .modal-card .res-badge,
+    .modal-backdrop .modal-card #mSchool,
+    .modal-backdrop .modal-card .ssd-detail-portal-cta,
+    #opportunitiesSection .welcome-glass-banner,
+    #hubExtrasSection .compact-hub-card,
+    #hubExtrasSection .resource-panel,
+    #hubExtrasSection .crafted-split,
+    #oppGrid .opp-card,
+    #oppGrid .ssd-fallback-card,
+    .guide-glass-tile,
+    .resource-card,
+    .event-card,
+    .disclosure-toolbar,
+    .ethics-box,
+    .stat-card-mini,
+    .res-badge,
+    .btn-details,
+    .btn-outline-uesd {
+      border: none !important;
+      border-width: 0 !important;
+      border-color: transparent !important;
+      outline: none !important;
+      outline-width: 0 !important;
+      outline-color: transparent !important;
+      --tw-ring-shadow: 0 0 #0000 !important;
     }
 
     .campus-lower-backdrop {
@@ -135,44 +190,6 @@
       pointer-events: auto !important;
     }
 
-    /* Strip ALL borders / outlines */
-    .navbar,
-    .navbar .nav-links button,
-    .navbar .nav-links a,
-    .hero-eyebrow,
-    .hero-search-bar,
-    .hero-search-btn,
-    .category-dock,
-    .category-dock .cat-tile,
-    .hide-panel-btn,
-    .event-pill-btn,
-    #chatPanel,
-    #chatPanel .chip-btn,
-    #chatPanel .panel-input-form,
-    .yellow-bubble-btn,
-    .modal-backdrop .modal-card,
-    .modal-backdrop .modal-card .res-badge,
-    .modal-backdrop .modal-card #mSchool,
-    .modal-backdrop .modal-card .ssd-detail-portal-cta,
-    #opportunitiesSection .welcome-glass-banner,
-    #hubExtrasSection .compact-hub-card,
-    #hubExtrasSection .resource-panel,
-    #hubExtrasSection .crafted-split,
-    #oppGrid .opp-card,
-    #oppGrid .ssd-fallback-card,
-    .guide-glass-tile,
-    .resource-card,
-    .event-card,
-    .disclosure-toolbar,
-    .ethics-box,
-    .stat-card-mini,
-    .res-badge,
-    .btn-details,
-    .btn-outline-uesd {
-      border: none !important;
-      outline: none !important;
-    }
-
     .glass-orb {
       opacity: 0.28 !important;
       filter: blur(60px) saturate(140%) !important;
@@ -217,8 +234,8 @@
       border-radius: 0 !important;
       padding-left: 0 !important;
       padding-right: 0 !important;
-      color: #eef5a8 !important;
-      font-style: italic;
+      color: var(--water-gold-deep) !important;
+      font-weight: 800 !important;
     }
     .hero-search-bar {
       background: var(--glass-card) !important;
@@ -229,8 +246,6 @@
     }
     .hero-search-bar input {
       background: transparent !important;
-      border: none !important;
-      outline: none !important;
       box-shadow: none !important;
       border-radius: 999px;
       color: #ffffff !important;
@@ -262,8 +277,7 @@
       text-shadow: 0 1px 8px rgba(3, 14, 10, 0.45);
     }
     .category-dock .cat-count {
-      color: #eef5a8 !important;
-      font-style: italic;
+      color: var(--water-gold-deep) !important;
       font-weight: 700 !important;
     }
     .category-dock .cat-tile,
@@ -286,8 +300,6 @@
     .category-dock .cat-tile.ssd-cleared:focus-visible {
       background: transparent !important;
       box-shadow: none !important;
-      border: none !important;
-      outline: none !important;
       transform: none !important;
     }
     .category-dock .cat-tile::before,
@@ -320,13 +332,11 @@
       transition: none !important;
       transform: translate3d(0, 0, 0);
       will-change: transform, width, opacity;
-      border: none !important;
-      outline: none !important;
       background: radial-gradient(
         120% 90% at 26% 14%,
         rgba(255, 255, 255, 0.36) 0%,
         rgba(168, 249, 228, 0.24) 55%,
-        rgba(134, 210, 255, 0.16) 100%
+        rgba(250, 204, 21, 0.18) 100%
       );
       backdrop-filter: blur(10px) saturate(165%);
       -webkit-backdrop-filter: blur(10px) saturate(165%);
@@ -369,9 +379,8 @@
     }
     #opportunitiesSection .welcome-glass-banner .welcome-glass-lead,
     .welcome-glass-tag {
-      color: #eef5a8 !important;
-      font-style: italic;
-      font-weight: 700 !important;
+      color: var(--water-gold-deep) !important;
+      font-weight: 800 !important;
     }
     #opportunitiesSection .welcome-glass-banner .welcome-glass-copy,
     #hubExtrasSection .compact-hub-card p,
@@ -437,17 +446,15 @@
       background: var(--glass-badge) !important;
       backdrop-filter: blur(12px) saturate(150%) !important;
       -webkit-backdrop-filter: blur(12px) saturate(150%) !important;
-      color: #eef5a8 !important;
-      -webkit-text-fill-color: #eef5a8 !important;
-      font-style: italic;
-      font-weight: 700 !important;
+      color: var(--water-gold-deep) !important;
+      -webkit-text-fill-color: var(--water-gold-deep) !important;
+      font-weight: 800 !important;
       border-radius: 999px !important;
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18) !important;
     }
 
     /* Footer */
     .liquid-forest-footer {
-      border: none !important;
       margin-bottom: 0 !important;
       min-height: 260px;
       padding-bottom: 36px !important;
@@ -463,7 +470,6 @@
     .liquid-forest-footer::after,
     .footer-forest-stage::before,
     .footer-forest-stage::after {
-      border: none !important;
       box-shadow: none !important;
     }
 
@@ -482,7 +488,6 @@
       background: var(--glass-card-modal) !important;
       backdrop-filter: var(--water-refract-modal) !important;
       -webkit-backdrop-filter: var(--water-refract-modal) !important;
-      outline: none !important;
       box-shadow: var(--water-shadow-hover) !important;
       color: var(--water-ink) !important;
     }
@@ -536,8 +541,6 @@
     #oppGrid .opp-card {
       position: relative;
       overflow: hidden;
-      border: none !important;
-      outline: none !important;
       background: var(--glass-card) !important;
       backdrop-filter: var(--water-refract) !important;
       -webkit-backdrop-filter: var(--water-refract) !important;
@@ -574,7 +577,6 @@
     .ssd-fallback-footer {
       margin-top: auto;
       padding-top: 12px;
-      border-top: none !important;
       display: flex;
       align-items: flex-end;
       justify-content: space-between;
@@ -586,7 +588,7 @@
       gap: 4px;
       font-size: 0.86rem;
       font-weight: 700;
-      color: #b8fce9 !important;
+      color: var(--water-gold-deep) !important;
       min-width: 0;
     }
     .ssd-fallback-meta-line { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -641,8 +643,6 @@
       min-height: 205px;
       max-height: 275px;
       object-fit: cover;
-      border: none !important;
-      outline: none !important;
       -webkit-mask-image: linear-gradient(to bottom, #000 62%, rgba(0, 0, 0, 0.25) 88%, rgba(0, 0, 0, 0) 100%);
       mask-image: linear-gradient(to bottom, #000 62%, rgba(0, 0, 0, 0.25) 88%, rgba(0, 0, 0, 0) 100%);
     }
@@ -651,7 +651,6 @@
       z-index: 1;
       flex: 1 0 auto;
       background: transparent !important;
-      border: none !important;
       box-shadow: none !important;
       color: var(--water-ink) !important;
       font-size: 1.08rem;
@@ -681,7 +680,6 @@
       max-width: 100%;
       padding: 6px 15px !important;
       border-radius: 999px !important;
-      border: none !important;
       font-family: 'Outfit', sans-serif !important;
       font-size: 0.84rem !important;
       font-weight: 800 !important;
@@ -713,18 +711,16 @@
       flex-direction: column;
       gap: 6px;
       background: transparent !important;
-      border: none !important;
-      outline: none !important;
       box-shadow: none !important;
       padding: 6px 0 !important;
     }
     .modal-backdrop .modal-card .res-badge,
     .modal-backdrop .modal-card #mSchool {
       background: var(--glass-badge) !important;
-      color: #eef5a8 !important;
-      -webkit-text-fill-color: #eef5a8 !important;
+      color: var(--water-gold-deep) !important;
+      -webkit-text-fill-color: var(--water-gold-deep) !important;
       font-size: 0.90rem !important;
-      font-weight: 700 !important;
+      font-weight: 800 !important;
       padding: 6px 14px !important;
       box-shadow: none !important;
     }
@@ -1020,7 +1016,7 @@
       <div class="modal-inner">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px;">
           <span id="evType" class="res-badge">Event</span>
-          <button type="button" onclick="closeEventModal()" style="border:none; outline:none; background:var(--glass-btn-secondary); width:32px; height:32px; border-radius:50%; cursor:pointer; font-weight:800; color:#fff;">✕</button>
+          <button type="button" onclick="closeEventModal()" style="background:var(--glass-btn-secondary); width:32px; height:32px; border-radius:50%; cursor:pointer; font-weight:800; color:#fff;">✕</button>
         </div>
         <h3 id="evTitle"></h3>
         <p id="evSummary"></p>
@@ -1046,7 +1042,7 @@
       <div class="modal-inner">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px;">
           <span class="res-badge draft">SSD Contributor Portal</span>
-          <button type="button" onclick="closeSubmitOpportunityModal()" style="border:none; outline:none; background:var(--glass-btn-secondary); width:32px; height:32px; border-radius:50%; cursor:pointer; font-weight:800; color:#fff;">✕</button>
+          <button type="button" onclick="closeSubmitOpportunityModal()" style="background:var(--glass-btn-secondary); width:32px; height:32px; border-radius:50%; cursor:pointer; font-weight:800; color:#fff;">✕</button>
         </div>
         <h3>Submit an Opportunity</h3>
         <p style="margin-bottom:16px;">
@@ -1054,7 +1050,7 @@
         </p>
         <div class="ssd-detail-row" style="margin-bottom:16px; word-break:break-all;">
           <strong>Contributor Form:</strong>
-          <a href="https://forms.gle/i3Zi9vHBMrDKo7V17" target="_blank" rel="noopener noreferrer" style="color:#b8fce9; font-weight:700;">https://forms.gle/i3Zi9vHBMrDKo7V17</a>
+          <a href="https://forms.gle/i3Zi9vHBMrDKo7V17" target="_blank" rel="noopener noreferrer" style="color:var(--water-gold-deep); font-weight:700;">https://forms.gle/i3Zi9vHBMrDKo7V17</a>
         </div>
         <div style="display:flex; gap:10px;">
           <a href="https://forms.gle/i3Zi9vHBMrDKo7V17" target="_blank" rel="noopener noreferrer" class="ssd-detail-portal-cta" style="flex:1; text-align:center; padding:12px; border-radius:16px; text-decoration:none; font-weight:800;">Request Contributor Access ↗</a>
@@ -1069,7 +1065,7 @@
       <div class="modal-inner">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px;">
           <span id="cbBadge" class="res-badge">SSD Category Spotlight</span>
-          <button type="button" onclick="closeCategoryBriefing()" style="border:none; outline:none; background:var(--glass-btn-secondary); width:32px; height:32px; border-radius:50%; cursor:pointer; font-weight:800; color:#fff;">✕</button>
+          <button type="button" onclick="closeCategoryBriefing()" style="background:var(--glass-btn-secondary); width:32px; height:32px; border-radius:50%; cursor:pointer; font-weight:800; color:#fff;">✕</button>
         </div>
         <h3 id="cbTitle"></h3>
         <p id="cbSubtitle"></p>
@@ -1102,7 +1098,7 @@
       <div class="modal-inner">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
           <span id="mSchool">SSD</span>
-          <button type="button" id="closeDetailModalBtn" onclick="closeModal()" style="border:none; outline:none; background:var(--glass-btn-secondary); width:34px; height:34px; border-radius:50%; cursor:pointer; font-weight:800; color:#fff;">✕</button>
+          <button type="button" id="closeDetailModalBtn" onclick="closeModal()" style="background:var(--glass-btn-secondary); width:34px; height:34px; border-radius:50%; cursor:pointer; font-weight:800; color:#fff;">✕</button>
         </div>
         <h3 id="mTitle"></h3>
         <p id="mDesc"></p>
@@ -1123,7 +1119,7 @@
       <div class="modal-inner">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
           <span id="rBadge" class="res-badge">Guide</span>
-          <button type="button" onclick="closeResourceModal()" style="border:none; outline:none; background:var(--glass-btn-secondary); width:32px; height:32px; border-radius:50%; cursor:pointer; font-weight:800; color:#fff;">✕</button>
+          <button type="button" onclick="closeResourceModal()" style="background:var(--glass-btn-secondary); width:32px; height:32px; border-radius:50%; cursor:pointer; font-weight:800; color:#fff;">✕</button>
         </div>
         <h3 id="rTitle"></h3>
         <p id="rSummary"></p>
@@ -1602,7 +1598,7 @@
         listEl.innerHTML = getItemsForCategory(cat).slice(0, 5).map((it) => {
           const t = it.title || it.name || "Opportunity";
           const dl = it.deadline || "Check official portal";
-          return `<button type="button" data-opp-title="${escapeHtml(t)}" style="text-align:left; width:100%; background:var(--glass-btn-secondary); border:none; outline:none; border-radius:14px; padding:10px 14px; display:flex; justify-content:space-between; gap:10px;"><strong style="color:#fff; font-size:0.94rem;">${escapeHtml(t)}</strong><span style="color:#b8fce9; font-size:0.86rem; white-space:nowrap;">${escapeHtml(dl)}</span></button>`;
+          return `<button type="button" data-opp-title="${escapeHtml(t)}" style="text-align:left; width:100%; background:var(--glass-btn-secondary); border-radius:14px; padding:10px 14px; display:flex; justify-content:space-between; gap:10px;"><strong style="color:#fff; font-size:0.94rem;">${escapeHtml(t)}</strong><span style="color:var(--water-gold-deep); font-size:0.86rem; white-space:nowrap;">${escapeHtml(dl)}</span></button>`;
         }).join("");
       }
     }
@@ -1856,7 +1852,7 @@
         lens.style.boxShadow = `
           inset 0 -7px 14px rgba(168, 249, 228, 0.26),
           inset ${(-6 + shift).toFixed(1)}px 0 12px rgba(134, 210, 255, 0.26),
-          inset ${(6 + shift).toFixed(1)}px 0 12px rgba(238, 245, 168, 0.22),
+          inset ${(6 + shift).toFixed(1)}px 0 12px rgba(250, 204, 21, 0.24),
           0 8px 20px rgba(3, 14, 10, 0.24)
         `;
         if (!rafId) rafId = requestAnimationFrame(step);
