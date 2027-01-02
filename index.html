@@ -456,7 +456,6 @@
       color: #ffffff !important;
       font-weight: 600 !important;
     }
-    /* Multicolor bold "Monarch" on welcome banner */
     #opportunitiesSection .welcome-glass-banner .welcome-glass-copy strong,
     #opportunitiesSection .welcome-glass-banner .welcome-glass-copy b {
       background: var(--text-grad-subtitle) !important;
@@ -491,7 +490,6 @@
       font-weight: 800 !important;
       letter-spacing: 0.01em;
     }
-    /* Borderless multicolor subtitle labels across opportunity cards */
     #oppGrid .opp-card .opp-badge,
     #oppGrid .opp-card .opp-tag,
     #oppGrid .opp-card .opp-subtitle,
@@ -649,7 +647,7 @@
       .category-dock,
       .hero-search-bar { border-radius: 28px !important; }
     }
-    /* Cards: full-bleed edge-to-edge top media (matches pic 1 gutters) + pic 2 body design */
+    /* Edge-to-edge full-bleed top image across all 3 opportunity categories, keeping exact card height & body below */
     .ssd-fallback-card,
     #oppGrid .opp-card {
       position: relative;
@@ -677,13 +675,13 @@
       max-width: 100% !important;
       min-width: 100% !important;
       height: 225px !important;
+      flex: 0 0 225px !important;
       margin: 0 !important;
       padding: 0 !important;
       left: 0 !important;
       right: 0 !important;
       overflow: hidden !important;
       border-radius: 0 !important;
-      flex-shrink: 0;
     }
     #oppGrid .opp-card > img,
     #oppGrid .ssd-fallback-card > img,
@@ -697,8 +695,9 @@
       width: 100% !important;
       max-width: 100% !important;
       min-width: 100% !important;
-      height: 100% !important;
+      height: 225px !important;
       min-height: 225px !important;
+      flex: 0 0 225px !important;
       object-fit: cover !important;
       object-position: center !important;
       display: block !important;
@@ -1377,18 +1376,20 @@
           wrap.style.setProperty("max-width", "100%", "important");
           wrap.style.setProperty("min-width", "100%", "important");
           wrap.style.setProperty("height", "225px", "important");
+          wrap.style.setProperty("flex", "0 0 225px", "important");
           wrap.style.setProperty("margin", "0", "important");
           wrap.style.setProperty("padding", "0", "important");
           wrap.style.setProperty("border-radius", "0", "important");
           wrap.style.setProperty("overflow", "hidden", "important");
         });
         card.querySelectorAll("img").forEach((img) => {
-          const inWrapper = Boolean(img.closest(".opp-media, .opp-img-wrap, [class*='media'], [class*='img']"));
           img.style.setProperty("align-self", "stretch", "important");
           img.style.setProperty("width", "100%", "important");
           img.style.setProperty("max-width", "100%", "important");
           img.style.setProperty("min-width", "100%", "important");
-          img.style.setProperty("height", inWrapper ? "100%" : "225px", "important");
+          img.style.setProperty("height", "225px", "important");
+          img.style.setProperty("min-height", "225px", "important");
+          img.style.setProperty("flex", "0 0 225px", "important");
           img.style.setProperty("object-fit", "cover", "important");
           img.style.setProperty("object-position", "center", "important");
           img.style.setProperty("border-radius", "0", "important");
