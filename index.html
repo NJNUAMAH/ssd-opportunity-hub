@@ -28,9 +28,9 @@
       );
       --water-film-elevated: linear-gradient(
         155deg,
-        rgba(255, 255, 255, 0.78) 0%,
-        rgba(246, 253, 251, 0.54) 55%,
-        rgba(218, 244, 240, 0.58) 100%
+        rgba(255, 255, 255, 0.82) 0%,
+        rgba(246, 253, 251, 0.62) 55%,
+        rgba(218, 244, 240, 0.66) 100%
       );
       --water-droplet-pill: linear-gradient(
         180deg,
@@ -53,31 +53,30 @@
       color-scheme: light only !important;
       forced-color-adjust: none;
       position: relative;
-      background: var(--water-bg-base) !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      background: #041e14 !important;
       color: var(--water-ink) !important;
       overflow-x: clip;
     }
 
-    /* Blurred campus garden backdrop starting at the dock/banner boundary to the end of the page */
+    /* Static blurred campus garden backdrop — locked brightness, zero scroll shift */
     .campus-lower-backdrop {
-      position: absolute;
-      top: 560px;
-      left: 0;
-      right: 0;
-      bottom: 0;
+      position: fixed;
+      inset: 0;
       z-index: 0;
       pointer-events: none;
       overflow: hidden;
     }
     .campus-lower-backdrop::before {
       content: "";
-      position: fixed;
+      position: absolute;
       inset: -28px;
       background-image: var(--campus-bg-image);
       background-size: cover;
       background-position: center bottom;
       background-repeat: no-repeat;
-      filter: blur(14px) saturate(1.12) brightness(0.96);
+      filter: blur(14px) saturate(1.12) brightness(0.95);
       transform: scale(1.06);
       z-index: 0;
     }
@@ -88,22 +87,44 @@
       background:
         linear-gradient(
           180deg,
-          var(--water-bg-base) 0%,
-          rgba(231, 242, 239, 0.72) 7%,
-          rgba(231, 242, 239, 0.24) 22%,
-          rgba(231, 242, 239, 0.18) 78%,
-          rgba(6, 36, 27, 0.55) 100%
+          rgba(231, 242, 239, 0.22) 0%,
+          rgba(231, 242, 239, 0.18) 58%,
+          rgba(6, 42, 26, 0.78) 84%,
+          rgba(3, 25, 17, 0.96) 100%
         );
       z-index: 1;
     }
 
-    /* Keep top hero untouched; layer lower sections above the blurred campus backdrop */
-    header.hero,
+    /* Keep top hero flush with viewport edge and cover dock/treeline seam */
+    header.hero {
+      position: relative;
+      z-index: 3;
+      margin-top: 0 !important;
+      top: 0 !important;
+      background-color: #0b2b20;
+    }
+    .hero-treeline {
+      display: block;
+      margin-bottom: -1px;
+    }
+
     .category-dock-wrap,
     section.section-wrap,
     footer.liquid-forest-footer {
       position: relative;
       z-index: 2;
+    }
+
+    /* Bridge the treeline-to-dock transition with a clean mint-to-garden wash */
+    .category-dock-wrap {
+      margin-top: 0 !important;
+      padding-top: 14px;
+      background: linear-gradient(
+        180deg,
+        #e7f2ef 0%,
+        rgba(231, 242, 239, 0.65) 55%,
+        rgba(231, 242, 239, 0) 100%
+      );
     }
 
     .navbar,
@@ -129,8 +150,8 @@
     }
 
     .glass-orb {
-      opacity: 0.35 !important;
-      filter: blur(52px) saturate(125%) !important;
+      opacity: 0.25 !important;
+      filter: blur(56px) saturate(120%) !important;
       pointer-events: none !important;
       z-index: 1 !important;
     }
@@ -228,7 +249,7 @@
       background: var(--water-film-elevated) !important;
       backdrop-filter: var(--water-refract) !important;
       -webkit-backdrop-filter: var(--water-refract) !important;
-      border: 1px solid rgba(255, 255, 255, 0.68) !important;
+      border: 1px solid rgba(255, 255, 255, 0.72) !important;
       color: var(--water-ink) !important;
       box-shadow: var(--water-shadow) !important;
     }
@@ -311,7 +332,7 @@
     .category-dock .ssd-liquid-lens ~ .ssd-liquid-lens { display: none !important; }
     .category-dock.is-lens-active .ssd-liquid-lens { opacity: 1 !important; }
 
-    /* Frosted glass panels & cards over the blurred campus garden */
+    /* Frosted glass panels & cards over the static blurred campus garden */
     #opportunitiesSection .welcome-glass-banner,
     #hubExtrasSection .compact-hub-card,
     #hubExtrasSection .resource-panel,
@@ -392,14 +413,17 @@
       box-shadow: 0 10px 22px rgba(5, 102, 81, 0.24) !important;
     }
 
-    /* Smooth footer seam (removes harsh lime/green bar and lets blurred garden fade into forest footer) */
+    /* Pic 4 deep forest-green footer base with zero bottom gap */
     .liquid-forest-footer {
-      border-top: none !important;
+      border: none !important;
+      margin-bottom: 0 !important;
+      padding-bottom: 36px !important;
       background: linear-gradient(
         180deg,
-        rgba(231, 242, 239, 0) 0%,
-        rgba(6, 42, 32, 0.55) 28%,
-        rgba(4, 28, 22, 0.90) 100%
+        rgba(4, 38, 24, 0) 0%,
+        rgba(8, 66, 36, 0.72) 24%,
+        rgba(5, 48, 26, 0.94) 68%,
+        #031f14 100%
       ) !important;
       box-shadow: none !important;
     }
@@ -407,7 +431,7 @@
     .liquid-forest-footer::after,
     .footer-forest-stage::before,
     .footer-forest-stage::after {
-      border-top: none !important;
+      border: none !important;
       box-shadow: none !important;
     }
 
@@ -1253,32 +1277,6 @@
   <script src="./search-popup.js?v=16"></script>
   <script src="./app.js?v=44"></script>
   <script src="./monarch.js?v=27"></script>
-
-  <!-- Align blurred campus backdrop top edge to the category dock bottom -->
-  <script>
-  (function () {
-    "use strict";
-    function alignCampusBackdrop() {
-      const backdrop = document.getElementById("campusLowerBackdrop");
-      const anchor = document.querySelector(".category-dock-wrap") || document.querySelector("#opportunitiesSection");
-      if (!backdrop || !anchor) return;
-      const rect = anchor.getBoundingClientRect();
-      const topOffset = Math.max(0, Math.round(rect.bottom + window.scrollY - 24));
-      backdrop.style.top = topOffset + "px";
-    }
-    if (document.readyState === "loading") {
-      document.addEventListener("DOMContentLoaded", alignCampusBackdrop);
-    } else {
-      alignCampusBackdrop();
-    }
-    window.addEventListener("load", alignCampusBackdrop);
-    window.addEventListener("resize", alignCampusBackdrop, { passive: true });
-    if (window.ResizeObserver) {
-      const ro = new ResizeObserver(alignCampusBackdrop);
-      ro.observe(document.body);
-    }
-  })();
-  </script>
 
   <!-- Hub Controller, Detail Modal Parser & Disclosure State -->
   <script>
