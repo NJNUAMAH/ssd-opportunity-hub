@@ -1,6 +1,5 @@
 (function () {
   "use strict";
-
   (function guardDuplicatePdfWindowOpen() {
     if (window.__ssdPdfOpenGuarded) return;
     window.__ssdPdfOpenGuarded = true;
@@ -20,7 +19,6 @@
       return origOpen(url, target, features);
     };
   })();
-
   const FALLBACK_IMAGE = "./images/campus-uesd.jpeg";
   const SUBMIT_FORM_URL = "https://forms.gle/i3Zi9vHBMrDKo7V17";
   const HERO_BACKGROUND_BASES = [
@@ -30,7 +28,6 @@
     "ssd-scholar-guide"
   ];
   const HERO_EXTENSIONS = [".jpg", ".jpeg", ".png", ".webp"];
-
   const CATEGORY_META = {
     ALL: {
       badge: "All Verified Calls",
@@ -81,7 +78,6 @@
       templateId: "res-email-draft"
     }
   };
-
   const DEFAULT_PDF_DRAFTS = [
     {
       id: "res-scholarship-draft",
@@ -114,14 +110,12 @@
       downloadName: "drafted-academic-cv.pdf"
     }
   ];
-
   const PANEL_IDS = [
     "opportunitiesDisclosure",
     "eventsDisclosure",
     "resourceDisclosure",
     "aboutDisclosure"
   ];
-
   let selectedCategory = "ALL";
   let selectedEventFilter = "ALL";
   let activeOpportunity = null;
@@ -132,7 +126,6 @@
   let s3dTimer = null;
   let dockSyncFn = null;
   let dockClearFn = null;
-
   let lastPdfOpenAt = 0;
   let lastPdfOpenUrl = "";
   let pdfOpenLockTimer = null;
@@ -140,7 +133,6 @@
   let lastDownloadAt = 0;
   let lastDownloadUrl = "";
   let isRestoringState = false;
-
   function normalizePdfUrl(rawUrl) {
     const str = String(rawUrl || "").trim();
     if (!str) return "";
@@ -150,11 +142,9 @@
       return str;
     }
   }
-
   function isPdfHref(rawUrl) {
     return /\.pdf(\?|#|$)/i.test(String(rawUrl || "").trim());
   }
-
   async function triggerSinglePdfDownload(pdfUrl, downloadName) {
     if (!pdfUrl) return;
     const normalized = normalizePdfUrl(pdfUrl);
@@ -162,7 +152,6 @@
     if (normalized === lastDownloadUrl && now - lastDownloadAt < 2000) return;
     lastDownloadUrl = normalized;
     lastDownloadAt = now;
-
     const filename = (downloadName || normalized.split("/").pop() || "document.pdf").split("?")[0];
     try {
       const res = await fetch(normalized, { credentials: "same-origin" });
@@ -188,7 +177,6 @@
       a.remove();
     }
   }
-
   function ensurePrimaryWaterCanvas() {
     const canvases = Array.from(document.querySelectorAll("#ssdWaterCanvas"));
     let canvas = canvases[0] || null;
@@ -203,7 +191,6 @@
     }
     return canvas;
   }
-
   window.ssdTriggerWaterRipple = function (clientX, clientY, strength = 1) {
     const canvas = ensurePrimaryWaterCanvas();
     if (typeof canvas.__ssdRipple === "function") {
@@ -218,7 +205,6 @@
     document.body.appendChild(dot);
     setTimeout(() => dot.remove(), 700);
   };
-
   function syncPanelClasses(panelId, isOpen) {
     const panel = document.getElementById(panelId);
     if (!panel) return;
@@ -227,7 +213,6 @@
     panel.classList.toggle("is-closed", !isOpen);
     panel.style.setProperty("display", isOpen ? "block" : "none", "important");
   }
-
   function saveHubState(extra = {}) {
     if (isRestoringState) return;
     const openPanels = PANEL_IDS.filter((id) => {
@@ -245,7 +230,6 @@
       history.replaceState(state, "", compactHash);
     } catch (_) {}
   }
-
   function restoreHubState() {
     let parsed = null;
     try {
@@ -280,7 +264,6 @@
       isRestoringState = false;
     }
   }
-
   function toggleMobileNav() {
     const menu = document.getElementById("navLinksMenu");
     const btn = document.getElementById("mobileMenuBtn");
@@ -289,14 +272,12 @@
     menu.classList.toggle("open", isOpen);
     if (btn) btn.setAttribute("aria-expanded", String(isOpen));
   }
-
   function closeMobileNav() {
     const menu = document.getElementById("navLinksMenu");
     const btn = document.getElementById("mobileMenuBtn");
     if (menu) menu.classList.remove("mobile-open", "open", "active", "is-open");
     if (btn) btn.setAttribute("aria-expanded", "false");
   }
-
   function focusMobileSearch() {
     closeMobileNav();
     const input = document.getElementById("searchInput");
@@ -304,13 +285,11 @@
     input.scrollIntoView({ behavior: "smooth", block: "center" });
     setTimeout(() => input.focus(), 250);
   }
-
   function getOpenDisclosurePanels() {
     return PANEL_IDS
       .map((id) => document.getElementById(id))
       .filter((el) => el && (el.classList.contains("revealed") || el.classList.contains("is-open")));
   }
-
   function findHideButtonForPanel(panel) {
     if (!panel) return null;
     const selectors = [
@@ -330,7 +309,6 @@
     if (id === "eventsDisclosure") return document.getElementById("eventsToggleBtn");
     return null;
   }
-
   function getActiveHideTarget() {
     const openPanels = getOpenDisclosurePanels();
     if (!openPanels.length) return null;
@@ -355,7 +333,6 @@
     const button = findHideButtonForPanel(bestPanel);
     return { panel: bestPanel, button };
   }
-
   function scrollToActiveHideButton() {
     const target = getActiveHideTarget();
     if (!target) return;
@@ -369,7 +346,6 @@
       }, 260);
     }
   }
-
   function initBackToTopButton() {
     if (document.getElementById("backToTopBtn")) return;
     const btn = document.createElement("button");
@@ -386,7 +362,6 @@
     `;
     btn.addEventListener("click", scrollToActiveHideButton);
     document.body.appendChild(btn);
-
     const updateVisibility = () => {
       const target = getActiveHideTarget();
       const shouldShow = Boolean(target && window.scrollY > 260);
@@ -409,7 +384,6 @@
     document.addEventListener("click", () => setTimeout(updateVisibility, 60));
     updateVisibility();
   }
-
   function initEventsSlider() {
     const box = document.getElementById("uesd3dSlider");
     if (!box) return;
@@ -455,13 +429,15 @@
     renderSlide(s3dIndex);
     scheduleNext();
   }
-
   function injectHubDynamicStyles() {
     const oldStyle = document.getElementById("draftsGlassStyles");
     if (oldStyle) oldStyle.remove();
-    if (document.getElementById("vaporDraftsStyles")) return;
-    const style = document.createElement("style");
-    style.id = "vaporDraftsStyles";
+    let style = document.getElementById("vaporDraftsStyles");
+    if (!style) {
+      style = document.createElement("style");
+      style.id = "vaporDraftsStyles";
+      document.head.appendChild(style);
+    }
     style.textContent = `
       #oppGrid {
         display: grid;
@@ -472,8 +448,45 @@
       }
       @media (max-width: 1024px) { #oppGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
       @media (max-width: 640px) { #oppGrid { grid-template-columns: 1fr; } }
-      #oppGrid .opp-card { display: flex; flex-direction: column; height: 100%; }
-      #oppGrid .opp-body { display: flex; flex-direction: column; flex: 1 1 auto; }
+      #oppGrid .opp-card {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        padding: 0 !important;
+        margin: 0 !important;
+        overflow: hidden !important;
+        border-radius: 28px !important;
+      }
+      #oppGrid .opp-thumb {
+        position: relative !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 100% !important;
+        height: 225px !important;
+        flex: 0 0 225px !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        border-radius: 0 !important;
+        overflow: hidden !important;
+      }
+      #oppGrid .opp-thumb > img {
+        display: block !important;
+        width: 100% !important;
+        max-width: none !important;
+        min-width: 100% !important;
+        height: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        border-radius: 0 !important;
+        object-fit: cover !important;
+        object-position: center !important;
+      }
+      #oppGrid .opp-body {
+        display: flex;
+        flex-direction: column;
+        flex: 1 1 auto;
+        padding: 16px 22px 22px !important;
+      }
       #oppGrid .opp-body p {
         display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical;
         overflow: hidden; margin: 0; line-height: 1.5;
@@ -592,9 +605,7 @@
       #mNotes li + li { margin-top: 5px; }
       #mNotes a { color: #0f766e; font-weight: 600; word-break: break-word; }
     `;
-    document.head.appendChild(style);
   }
-
   function escapeHtml(value) {
     return String(value ?? "")
       .replace(/&/g, "&amp;")
@@ -603,12 +614,10 @@
       .replace(/"/g, "&quot;")
       .replace(/'/g, "&#39;");
   }
-
   function cleanDraftTitle(title, fallback) {
     const raw = String(title || fallback || "Draft");
     return raw.replace(/^\s*1\.\s*/, "").replace(/\s*\(CV1\s*→\s*CV3\)\s*$/i, "").trim();
   }
-
   function makeInclusiveSummary(summary, fallback) {
     const text = String(summary || fallback || "");
     return text
@@ -617,7 +626,6 @@
       .replace(/WASH\s+concept\s*&\s*statement/i, "Concept Note & Statement")
       .trim();
   }
-
   function syncDraftsHeadingCount(count) {
     const allEls = document.querySelectorAll("h1, h2, h3, h4, h5, h6, .section-title, label, div, span, p");
     allEls.forEach((el) => {
@@ -628,7 +636,6 @@
       }
     });
   }
-
   function ensurePdfViewerModal() {
     let overlay = document.getElementById("ssdPdfViewerModal");
     if (overlay) return overlay;
@@ -662,7 +669,6 @@
     document.body.appendChild(overlay);
     return overlay;
   }
-
   function openPdfInViewer(pdfUrl, title, downloadName) {
     if (!pdfUrl) return;
     const normalizedUrl = normalizePdfUrl(pdfUrl);
@@ -673,19 +679,16 @@
     if (!isPdfViewerOpen && normalizedUrl === lastPdfOpenUrl && now - lastPdfOpenAt < 2000) {
       return;
     }
-
     lastPdfOpenAt = now;
     lastPdfOpenUrl = normalizedUrl;
     if (pdfOpenLockTimer) clearTimeout(pdfOpenLockTimer);
     pdfOpenLockTimer = setTimeout(() => {
       lastPdfOpenUrl = "";
     }, 2000);
-
     saveHubState({ pdf: pdfUrl });
     const overlay = ensurePdfViewerModal();
     overlay.dataset.pdfUrl = normalizedUrl;
     overlay.dataset.pdfDl = downloadName || "document.pdf";
-
     const frame = document.getElementById("pdfViewerFrame");
     const titleEl = document.getElementById("pdfViewerTitle");
     if (titleEl) titleEl.textContent = title || "PDF Preview";
@@ -700,7 +703,6 @@
     isPdfViewerOpen = true;
     document.body.style.overflow = "hidden";
   }
-
   function closePdfViewerModal() {
     const overlay = document.getElementById("ssdPdfViewerModal");
     const frame = document.getElementById("pdfViewerFrame");
@@ -714,7 +716,6 @@
     lastPdfOpenUrl = "";
     saveHubState({ pdf: null });
   }
-
   window.handleDraftImageError = function (img) {
     const rawSrc = img.getAttribute("src") || "";
     const base = rawSrc.replace(/\.(png|jpe?g|webp)$/i, "");
@@ -730,7 +731,6 @@
     img.onerror = null;
     img.src = FALLBACK_IMAGE;
   };
-
   function getDraftItems() {
     const source = Array.isArray(window.RESOURCE_ITEMS) && window.RESOURCE_ITEMS.length
       ? window.RESOURCE_ITEMS.slice(0, 3)
@@ -749,7 +749,6 @@
       };
     });
   }
-
   function getCardSummary(item) {
     const raw = String(item?.shortDescription || item?.summary || item?.description || "").trim();
     if (!raw) return "Verified opportunity open to students across disciplines.";
@@ -757,13 +756,11 @@
     const concise = sentences.slice(0, 2).join(" ").trim();
     return concise.length > 220 ? concise.slice(0, 217).trimEnd() + "..." : concise;
   }
-
   function getCompactLocation(item) {
     const raw = String(item?.country || item?.region || item?.location || "Global").trim();
     const cleaned = raw.replace(/\s*\([^)]*\)\s*/g, " ").replace(/\s{2,}/g, " ").trim();
     return cleaned || "Global";
   }
-
   function upgradeNavbarSubmitCta() {
     document.querySelectorAll("header button, header a, nav button, nav a").forEach((el) => {
       const label = (el.textContent || "").trim();
@@ -776,7 +773,6 @@
       }
     });
   }
-
   function openSubmitOpportunityModal() {
     const modal = document.getElementById("submitOpportunityModal");
     if (!modal) {
@@ -787,14 +783,12 @@
     modal.classList.add("open");
     modal.style.setProperty("display", "flex", "important");
   }
-
   function closeSubmitOpportunityModal() {
     const modal = document.getElementById("submitOpportunityModal");
     if (!modal) return;
     modal.classList.remove("open", "monarch-side-by-side");
     modal.style.setProperty("display", "none", "important");
   }
-
   function copySubmitFormLink() {
     const btn = document.getElementById("copySubmitFormBtn");
     if (!navigator.clipboard?.writeText) return;
@@ -804,7 +798,6 @@
       setTimeout(() => { btn.textContent = "Copy Link"; }, 1600);
     });
   }
-
   function extractArrayCandidate(val) {
     if (Array.isArray(val) && val.length > 0) return val;
     if (val && typeof val === "object") {
@@ -814,7 +807,6 @@
     }
     return [];
   }
-
   function pickArray(candidates) {
     for (const name of candidates) {
       const arr = extractArrayCandidate(window[name]);
@@ -822,7 +814,6 @@
     }
     return [];
   }
-
   function normalizeCategory(item, fallbackCategory) {
     const raw = String(
       item?.category || item?.type || item?.tab || item?.section || item?.group || fallbackCategory || ""
@@ -833,7 +824,6 @@
     }
     return "Scholarship";
   }
-
   function getAllOpportunities() {
     const scholarships = pickArray(["SCHOLARSHIP_ITEMS", "SCHOLARSHIPS_DATA", "SCHOLARSHIPS"]);
     const competitions = pickArray(["COMPETITION_ITEMS", "COMPETITIONS_DATA", "COMPETITIONS"]);
@@ -860,13 +850,11 @@
       return true;
     });
   }
-
   function getItemId(item, idx) {
     const cat = item._cat || normalizeCategory(item);
     const rawId = item.id || item.slug || `${cat}-${idx}`;
     return `${cat}__${String(rawId)}__${idx}`;
   }
-
   function getFilteredOpportunities(ignoreSearch = false) {
     const query = ignoreSearch
       ? ""
@@ -883,7 +871,6 @@
       return haystack.includes(query);
     });
   }
-
   function clearDockSelection() {
     const dock = document.querySelector(".category-dock");
     document.querySelectorAll(".category-dock .cat-tile").forEach((tile) => {
@@ -892,7 +879,6 @@
     if (dock) dock.classList.remove("lens-engaged", "is-scrubbing");
     if (typeof dockClearFn === "function") dockClearFn();
   }
-
   function setActiveDockTile(cat, explicitEl, engage = true) {
     const dock = document.querySelector(".category-dock");
     document.querySelectorAll(".category-dock .cat-tile").forEach((tile) => {
@@ -907,7 +893,6 @@
       if (dock && typeof dockSyncFn === "function") dockSyncFn(targetTile, engage);
     }
   }
-
   function initLiquidCategoryDock() {
     const dock = document.querySelector(".category-dock");
     if (!dock) return;
@@ -994,8 +979,40 @@
       else clearLens();
     });
   }
-
+  function enforceFullBleedGridThumbs(grid) {
+    if (!grid) return;
+    grid.querySelectorAll(".opp-card").forEach((card) => {
+      card.style.setProperty("padding", "0", "important");
+      card.style.setProperty("overflow", "hidden", "important");
+      card.style.setProperty("border-radius", "28px", "important");
+      const thumb = card.querySelector(".opp-thumb");
+      if (thumb) {
+        thumb.style.setProperty("width", "100%", "important");
+        thumb.style.setProperty("max-width", "100%", "important");
+        thumb.style.setProperty("min-width", "100%", "important");
+        thumb.style.setProperty("height", "225px", "important");
+        thumb.style.setProperty("margin", "0", "important");
+        thumb.style.setProperty("padding", "0", "important");
+        thumb.style.setProperty("border-radius", "0", "important");
+        thumb.style.setProperty("overflow", "hidden", "important");
+      }
+      const img = card.querySelector(".opp-thumb > img");
+      if (img) {
+        img.style.setProperty("display", "block", "important");
+        img.style.setProperty("width", "100%", "important");
+        img.style.setProperty("max-width", "none", "important");
+        img.style.setProperty("min-width", "100%", "important");
+        img.style.setProperty("height", "100%", "important");
+        img.style.setProperty("margin", "0", "important");
+        img.style.setProperty("padding", "0", "important");
+        img.style.setProperty("border-radius", "0", "important");
+        img.style.setProperty("object-fit", "cover", "important");
+        img.style.setProperty("object-position", "center", "important");
+      }
+    });
+  }
   function renderGrid(items) {
+    injectHubDynamicStyles();
     const grid = document.getElementById("oppGrid");
     const heading = document.getElementById("gridHeading");
     const summary = document.getElementById("resultsSummary");
@@ -1049,8 +1066,8 @@
         </article>
       `;
     }).join("");
+    enforceFullBleedGridThumbs(grid);
   }
-
   function revealCategory(cat, el) {
     selectedCategory = cat || "ALL";
     const search = document.getElementById("searchInput");
@@ -1061,12 +1078,10 @@
     saveHubState();
     document.getElementById("opportunitiesDisclosure")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
   }
-
   function hideOpportunities() {
     syncPanelClasses("opportunitiesDisclosure", false);
     saveHubState();
   }
-
   function collapseAllSections() {
     selectedCategory = "ALL";
     clearDockSelection();
@@ -1076,12 +1091,10 @@
     saveHubState({ scrollY: 0 });
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
-
   function handleSearchInput() {
     syncPanelClasses("opportunitiesDisclosure", true);
     renderGrid();
   }
-
   function toggleDisclosure(id, forceState, el) {
     const panel = document.getElementById(id);
     if (!panel) return;
@@ -1099,14 +1112,12 @@
     saveHubState();
     if (shouldOpen) panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
   }
-
   function syncModalWithMonarch(modalId) {
     const modal = document.getElementById(modalId);
     const panel = document.getElementById("chatPanel");
     if (!modal) return;
     modal.classList.toggle("monarch-side-by-side", Boolean(panel?.classList.contains("open")));
   }
-
   function sanitizeExternalUrl(raw) {
     const str = String(raw || "").trim().replace(/[.,;]+$/, "");
     if (!str) return "";
@@ -1115,7 +1126,6 @@
     if (/^www\./i.test(str)) return `https://${str}`;
     return "";
   }
-
   function resolveOpportunityUrl(item) {
     for (const v of [item?.officialLink, item?.official_url, item?.url, item?.link, item?.website, item?.applyUrl]) {
       const clean = sanitizeExternalUrl(v);
@@ -1123,13 +1133,11 @@
     }
     return "";
   }
-
   function formatStructuredNotesHtml(rawText) {
     const text = String(rawText || "").replace(/\r\n?/g, "\n").trim();
     if (!text) return "<p>Review official call requirements before submitting.</p>";
     return text.split(/\n{2,}/).map((block) => `<p>${escapeHtml(block)}</p>`).join("");
   }
-
   function openOpportunityModal(id) {
     const all = getAllOpportunities();
     const found = all.find((item, idx) => getItemId(item, idx) === String(id));
@@ -1165,7 +1173,6 @@
     modal?.classList.add("open");
     modal?.style.setProperty("display", "flex", "important");
   }
-
   function closeModal() {
     const modal = document.getElementById("detailModal");
     if (modal) {
@@ -1174,7 +1181,6 @@
     }
     activeOpportunity = null;
   }
-
   function openCategoryBriefing(cat) {
     const key = CATEGORY_META[cat] ? cat : "ALL";
     const meta = CATEGORY_META[key];
@@ -1188,19 +1194,16 @@
     modal.classList.add("open");
     modal.style.setProperty("display", "flex", "important");
   }
-
   function closeCategoryBriefing() {
     const modal = document.getElementById("categoryBriefingModal");
     if (!modal) return;
     modal.classList.remove("open");
     modal.style.setProperty("display", "none", "important");
   }
-
   function filterEvents(filterKey) {
     selectedEventFilter = filterKey || "ALL";
     renderEventsSection();
   }
-
   function renderEventsSection() {
     injectHubDynamicStyles();
     const grid = document.getElementById("eventsGrid");
@@ -1236,7 +1239,6 @@
       `;
     }).join("");
   }
-
   function openEventModal(id) {
     const events = Array.isArray(window.EVENTS_DATA) ? window.EVENTS_DATA : [];
     const ev = events.find((item, i) => String(item.id || `event-${i}`) === String(id));
@@ -1253,14 +1255,12 @@
     modal?.classList.add("open");
     modal?.style.setProperty("display", "flex", "important");
   }
-
   function closeEventModal() {
     const modal = document.getElementById("eventModal");
     if (!modal) return;
     modal.classList.remove("open", "monarch-side-by-side");
     modal.style.setProperty("display", "none", "important");
   }
-
   function sanitizeDraftNodes(draftsGrid) {
     draftsGrid.querySelectorAll("a").forEach((a) => {
       a.removeAttribute("target");
@@ -1271,11 +1271,9 @@
       el.removeAttribute("onclick");
     });
   }
-
   function installGlobalPdfGuards() {
     if (window.__ssdGlobalPdfGuardsInstalled) return;
     window.__ssdGlobalPdfGuardsInstalled = true;
-
     const blockMiddleClickPdf = (e) => {
       if (e.button !== 1) return;
       const anchor = e.target?.closest?.("a[href]");
@@ -1287,16 +1285,13 @@
     };
     document.addEventListener("pointerdown", blockMiddleClickPdf, true);
     document.addEventListener("auxclick", blockMiddleClickPdf, true);
-
     document.addEventListener("click", (e) => {
       const grid = e.target?.closest?.("#resourceGrid");
       if (!grid) return;
-
       const dlTarget = e.target.closest("[data-pdf-download], a[download]");
       const anchor = e.target.closest("a[href]");
       const card = e.target.closest("[data-pdf-url]");
       const previewBtn = e.target.closest("[data-pdf-preview]");
-
       if (anchor && isPdfHref(anchor.getAttribute("href"))) {
         e.preventDefault();
         e.stopImmediatePropagation();
@@ -1310,7 +1305,6 @@
         }
         return;
       }
-
       if (dlTarget) {
         e.preventDefault();
         e.stopImmediatePropagation();
@@ -1320,7 +1314,6 @@
         triggerSinglePdfDownload(url, dlName);
         return;
       }
-
       const target = previewBtn || card;
       if (!target) return;
       e.preventDefault();
@@ -1332,12 +1325,10 @@
       openPdfInViewer(pdfUrl, title, dlName);
     }, true);
   }
-
   function bindDraftsDelegation(draftsGrid) {
     installGlobalPdfGuards();
     if (!draftsGrid || draftsGrid.dataset.draftBound === "1") return;
     draftsGrid.dataset.draftBound = "1";
-
     draftsGrid.addEventListener("keydown", (e) => {
       if (e.key !== "Enter" && e.key !== " ") return;
       const card = e.target.closest("[data-pdf-url]");
@@ -1351,7 +1342,6 @@
       );
     });
   }
-
   function renderResourceCenter() {
     injectHubDynamicStyles();
     const guidesGrid = document.getElementById("guidesGrid");
@@ -1396,7 +1386,6 @@
       syncDraftsHeadingCount(drafts.length);
     }
   }
-
   function openResourceModal(id) {
     const guides = Array.isArray(window.GUIDE_ITEMS) ? window.GUIDE_ITEMS : [];
     const drafts = getDraftItems();
@@ -1430,7 +1419,6 @@
     modal?.classList.add("open");
     modal?.style.setProperty("display", "flex", "important");
   }
-
   function closeResourceModal() {
     const modal = document.getElementById("resourceModal");
     if (modal) {
@@ -1438,7 +1426,6 @@
       modal.style.setProperty("display", "none", "important");
     }
   }
-
   function copyResourceText() {
     const text = activeResourceText || document.getElementById("rContent")?.innerText || "";
     const btn = document.getElementById("copyResourceBtn");
@@ -1446,7 +1433,6 @@
       navigator.clipboard.writeText(text).then(() => { if (btn) btn.textContent = "Copied ✓"; });
     }
   }
-
   function probeImageUrl(url) {
     return new Promise((resolve) => {
       const img = new Image();
@@ -1455,7 +1441,6 @@
       img.src = url;
     });
   }
-
   async function startHeroRotation() {
     const heroBg = document.getElementById("heroBg");
     if (!heroBg) return;
@@ -1476,7 +1461,6 @@
       }, 9000);
     }
   }
-
   function initWaterRippleCanvas() {
     if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
     const canvas = ensurePrimaryWaterCanvas();
@@ -1520,16 +1504,13 @@
     }
     requestAnimationFrame(draw);
   }
-
   window.addEventListener("popstate", () => {
     closePdfViewerModal();
     restoreHubState();
   });
-
   window.addEventListener("pagehide", () => {
     saveHubState();
   });
-
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape") {
       closePdfViewerModal();
@@ -1537,7 +1518,6 @@
       closeSubmitOpportunityModal(); closeEventModal(); closeMobileNav();
     }
   });
-
   document.addEventListener("DOMContentLoaded", () => {
     installGlobalPdfGuards();
     injectHubDynamicStyles();
@@ -1555,7 +1535,6 @@
     initBackToTopButton();
     restoreHubState();
   });
-
   Object.assign(window, {
     toggleMobileNav, closeMobileNav, focusMobileSearch,
     revealCategory, hideOpportunities, collapseAllSections,
