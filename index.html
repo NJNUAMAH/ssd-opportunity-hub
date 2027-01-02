@@ -6,11 +6,11 @@
   <meta name="color-scheme" content="light only" />
   <meta name="supported-color-schemes" content="light" />
   <title>SSD Opportunity Hub | School of Sustainable Development — UESD</title>
-  <link rel="icon" type="image/png" href="./images/logo.png?v=8" />
+  <link rel="icon" type="image/png" href="./images/logo.png?v=9" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./style.css?v=39" />
+  <link rel="stylesheet" href="./style.css?v=40" />
   <style>
     :root {
       color-scheme: light only !important;
@@ -37,15 +37,8 @@
         rgba(224, 250, 246, 0.12) 60%,
         rgba(165, 243, 252, 0.22) 100%
       );
-      --water-deep-tint: linear-gradient(
-        145deg,
-        rgba(8, 44, 38, 0.24) 0%,
-        rgba(6, 30, 28, 0.14) 100%
-      );
       --water-refract: blur(8px) saturate(165%) contrast(1.06) brightness(1.03);
       --water-refract-modal: blur(14px) saturate(175%) contrast(1.05) brightness(1.02);
-      --water-rim: none;
-      --water-rim-soft: none;
       --water-shadow:
         inset 0 -10px 22px rgba(6, 148, 136, 0.10),
         inset 6px 0 14px rgba(56, 189, 248, 0.14),
@@ -57,6 +50,7 @@
         inset -8px 0 18px rgba(251, 191, 36, 0.14),
         0 20px 44px rgba(4, 36, 32, 0.14);
     }
+
     html,
     body {
       color-scheme: light only !important;
@@ -71,6 +65,7 @@
       background-attachment: fixed !important;
       color: var(--water-ink) !important;
     }
+
     .navbar,
     .navbar .nav-links a,
     .hero-eyebrow,
@@ -105,6 +100,7 @@
       border: none !important;
       outline: none !important;
     }
+
     .glass-orb {
       opacity: 0.85 !important;
       filter: blur(34px) saturate(165%) !important;
@@ -113,12 +109,12 @@
     .hero-bg,
     .hero-gradient,
     .hero-treeline,
-    .welcome-glass-media {
+    .welcome-glass-media,
+    .forest-rim-glint {
       pointer-events: none !important;
     }
-    .forest-rim-glint {
-      display: none !important;
-    }
+    .forest-rim-glint { display: none !important; }
+
     .navbar {
       position: relative !important;
       z-index: 10800 !important;
@@ -142,6 +138,7 @@
       backdrop-filter: none !important;
       -webkit-backdrop-filter: none !important;
     }
+
     .hero-eyebrow {
       background: transparent !important;
       background-image: none !important;
@@ -176,6 +173,7 @@
     .hero-search-bar input::placeholder {
       color: rgba(255, 255, 255, 0.92) !important;
     }
+
     .category-dock-wrap {
       position: relative !important;
       z-index: 9999 !important;
@@ -271,8 +269,12 @@
       will-change: transform, width, opacity;
       border: none !important;
       outline: none !important;
-      background:
-        radial-gradient(120% 90% at 26% 14%, rgba(255, 255, 255, 0.56) 0%, rgba(255, 255, 255, 0.04) 48%, rgba(165, 243, 252, 0.16) 100%);
+      background: radial-gradient(
+        120% 90% at 26% 14%,
+        rgba(255, 255, 255, 0.56) 0%,
+        rgba(255, 255, 255, 0.04) 48%,
+        rgba(165, 243, 252, 0.16) 100%
+      );
       backdrop-filter: blur(4px) saturate(185%) contrast(1.08) brightness(1.04);
       -webkit-backdrop-filter: blur(4px) saturate(185%) contrast(1.08) brightness(1.04);
       box-shadow:
@@ -281,12 +283,9 @@
         inset -6px 0 12px rgba(45, 212, 191, 0.20),
         0 8px 20px rgba(4, 36, 32, 0.11);
     }
-    .category-dock .ssd-liquid-lens ~ .ssd-liquid-lens {
-      display: none !important;
-    }
-    .category-dock.is-lens-active .ssd-liquid-lens {
-      opacity: 1 !important;
-    }
+    .category-dock .ssd-liquid-lens ~ .ssd-liquid-lens { display: none !important; }
+    .category-dock.is-lens-active .ssd-liquid-lens { opacity: 1 !important; }
+
     .welcome-glass-banner,
     .compact-hub-card,
     .resource-panel,
@@ -303,10 +302,7 @@
       color: var(--water-ink) !important;
       transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 240ms ease, background 240ms ease !important;
     }
-    .welcome-glass-banner {
-      border-radius: 30px !important;
-      overflow: hidden;
-    }
+    .welcome-glass-banner { border-radius: 30px !important; overflow: hidden; }
     .welcome-glass-banner::after,
     .compact-hub-card::after,
     .opp-card::after,
@@ -327,10 +323,7 @@
     .welcome-glass-banner > *,
     .compact-hub-card > *,
     .opp-card > *,
-    .ssd-fallback-card > * {
-      position: relative;
-      z-index: 1;
-    }
+    .ssd-fallback-card > * { position: relative; z-index: 1; }
     .compact-hub-card:hover,
     .opp-card:hover,
     .guide-glass-tile:hover,
@@ -340,6 +333,7 @@
       transform: translateY(-4px) !important;
       box-shadow: var(--water-shadow-hover) !important;
     }
+
     .disclosure-toolbar,
     .ethics-box,
     .stat-card-mini {
@@ -367,6 +361,7 @@
     .event-pill-btn.active {
       box-shadow: 0 10px 22px rgba(5, 102, 81, 0.24) !important;
     }
+
     .search-results-dropdown,
     .search-popup,
     .hero-search-results,
@@ -389,10 +384,9 @@
       outline: none !important;
       box-shadow: var(--water-shadow-hover) !important;
     }
+
     .floating-chat-wrap,
-    #chatPanel {
-      z-index: 11000 !important;
-    }
+    #chatPanel { z-index: 11000 !important; }
     #chatPanel {
       background: linear-gradient(
         160deg,
@@ -414,8 +408,15 @@
       -webkit-backdrop-filter: blur(8px) saturate(170%) !important;
       box-shadow: 0 4px 12px rgba(4, 32, 28, 0.06) !important;
     }
-    .modal-backdrop.open { display: flex !important; opacity: 1 !important; visibility: visible !important; pointer-events: auto !important; }
+
+    .modal-backdrop.open {
+      display: flex !important;
+      opacity: 1 !important;
+      visibility: visible !important;
+      pointer-events: auto !important;
+    }
     #eventModal img { object-fit: cover; object-position: 50% 20%; }
+
     .disclosure-panel { display: none; }
     .disclosure-panel.is-open,
     .disclosure-panel.open,
@@ -427,6 +428,7 @@
       visibility: visible !important;
     }
     .disclosure-panel.is-closed { display: none !important; }
+
     #oppGrid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -435,6 +437,7 @@
     }
     @media (max-width: 1024px) { #oppGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     @media (max-width: 640px) { #oppGrid { grid-template-columns: 1fr; } }
+
     .ssd-fallback-card {
       --card-bg-a: rgba(255, 255, 255, 0.26);
       --card-bg-b: rgba(214, 248, 242, 0.12);
@@ -453,49 +456,123 @@
       box-shadow: var(--water-shadow) !important;
       transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 240ms ease !important;
     }
-    .ssd-fallback-card h4 { margin: 0; font-family: 'Outfit', sans-serif; font-size: 1.08rem; font-weight: 800; line-height: 1.3; color: var(--card-ink); }
-    .ssd-fallback-desc {
-      margin: 0; font-size: 0.92rem; color: var(--card-ink); opacity: 0.90; line-height: 1.55;
-      display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden;
+    .ssd-fallback-card h4 {
+      margin: 0;
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.08rem;
+      font-weight: 800;
+      line-height: 1.3;
+      color: var(--card-ink);
     }
-    .ssd-fallback-footer { margin-top: auto; padding-top: 12px; border-top: none !important; display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
-    .ssd-fallback-meta-lines { display: flex; flex-direction: column; gap: 4px; font-size: 0.84rem; font-weight: 600; color: var(--card-accent); min-width: 0; }
+    .ssd-fallback-desc {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--card-ink);
+      opacity: 0.90;
+      line-height: 1.55;
+      display: -webkit-box;
+      -webkit-line-clamp: 4;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .ssd-fallback-footer {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: none !important;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .ssd-fallback-meta-lines {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--card-accent);
+      min-width: 0;
+    }
     .ssd-fallback-meta-line { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
     .ssd-detail-sections { display: grid; gap: 14px; margin-top: 6px; }
     .ssd-detail-list, .ssd-detail-steps { margin: 6px 0 0 22px; padding: 0; display: grid; gap: 6px; }
     .ssd-detail-list { list-style: disc; }
     .ssd-detail-steps { list-style: decimal; }
     #cbDeadlineList > *, #cbDeadlineList button, #cbDeadlineList a, #cbDeadlineList [role="button"] { cursor: pointer; }
-    #detailModal.open, #resourceModal.open, #submitOpportunityModal.open, #eventModal.open, #categoryBriefingModal.open {
-      display: flex !important; align-items: center; justify-content: center; padding: 18px; z-index: 12000 !important;
-      background: rgba(6, 26, 24, 0.24); backdrop-filter: blur(8px) saturate(145%); -webkit-backdrop-filter: blur(8px) saturate(145%);
+
+    #detailModal.open,
+    #resourceModal.open,
+    #submitOpportunityModal.open,
+    #eventModal.open,
+    #categoryBriefingModal.open {
+      display: flex !important;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 12000 !important;
+      background: rgba(6, 26, 24, 0.24);
+      backdrop-filter: blur(8px) saturate(145%);
+      -webkit-backdrop-filter: blur(8px) saturate(145%);
     }
     .modal-backdrop .modal-card {
-      --pic-dominant: 222, 236, 233; --pic-secondary: 196, 218, 222; --pic-accent: #0b7a75; --pic-accent-2: #4b3a7a;
-      --pic-line-rgb: 11, 122, 117; --pic-line-alpha: 0.68; --pic-cta-a: 11, 122, 117; --pic-cta-b: 75, 58, 122;
-      --pic-cta-ink: #ffffff; --pic-ink: #0b2b25;
-      position: relative; isolation: isolate; display: flex; flex-direction: column; width: 100%; max-height: min(88vh, 840px);
-      overflow-y: auto !important; overflow-x: hidden; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; scrollbar-width: none;
+      --pic-dominant: 222, 236, 233;
+      --pic-secondary: 196, 218, 222;
+      --pic-accent: #0b7a75;
+      --pic-accent-2: #4b3a7a;
+      --pic-line-rgb: 11, 122, 117;
+      --pic-line-alpha: 0.68;
+      --pic-cta-a: 11, 122, 117;
+      --pic-cta-b: 75, 58, 122;
+      --pic-cta-ink: #ffffff;
+      --pic-ink: #0b2b25;
+      position: relative;
+      isolation: isolate;
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      max-height: min(88vh, 840px);
+      overflow-y: auto !important;
+      overflow-x: hidden;
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
       border-radius: 30px !important;
       background:
         radial-gradient(120% 70% at 14% 0%, rgba(255, 255, 255, 0.56) 0%, rgba(var(--pic-dominant), 0.42) 48%, transparent 74%),
         radial-gradient(110% 70% at 88% 12%, rgba(var(--pic-secondary), 0.44) 0%, transparent 68%),
         linear-gradient(165deg, rgba(255, 255, 255, 0.62) 0%, rgba(var(--pic-dominant), 0.56) 52%, rgba(var(--pic-secondary), 0.62) 100%) !important;
-      backdrop-filter: var(--water-refract-modal) !important; -webkit-backdrop-filter: var(--water-refract-modal) !important;
+      backdrop-filter: var(--water-refract-modal) !important;
+      -webkit-backdrop-filter: var(--water-refract-modal) !important;
       box-shadow: inset 0 -10px 22px rgba(var(--pic-line-rgb), 0.12), 0 28px 72px rgba(6, 22, 24, 0.24) !important;
       color: var(--pic-ink) !important;
     }
     .modal-backdrop .modal-card::-webkit-scrollbar { display: none; }
-    .modal-backdrop .modal-card::before, .modal-backdrop .modal-card::after { content: none !important; display: none !important; }
+    .modal-backdrop .modal-card::before,
+    .modal-backdrop .modal-card::after { content: none !important; display: none !important; }
     .modal-backdrop .modal-card > img {
-      position: relative; z-index: 1; width: 100%; flex: 0 0 auto; min-height: 205px; max-height: 275px; object-fit: cover;
-      border: none !important; outline: none !important;
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      flex: 0 0 auto;
+      min-height: 205px;
+      max-height: 275px;
+      object-fit: cover;
+      border: none !important;
+      outline: none !important;
       -webkit-mask-image: linear-gradient(to bottom, #000 64%, rgba(0, 0, 0, 0.22) 90%, rgba(0, 0, 0, 0) 100%);
       mask-image: linear-gradient(to bottom, #000 64%, rgba(0, 0, 0, 0.22) 90%, rgba(0, 0, 0, 0) 100%);
     }
     .modal-backdrop .modal-card .modal-inner {
-      position: relative; z-index: 1; flex: 1 0 auto; background: transparent !important; border: none !important; box-shadow: none !important;
-      color: #0b2b25 !important; font-size: 1.12rem; line-height: 1.68;
+      position: relative;
+      z-index: 1;
+      flex: 1 0 auto;
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+      color: #0b2b25 !important;
+      font-size: 1.12rem;
+      line-height: 1.68;
     }
     .modal-backdrop .modal-card .modal-inner h3,
     .modal-backdrop .modal-card #mTitle,
@@ -544,10 +621,7 @@
       margin-bottom: 18px;
     }
     #resourceModal .modal-sec > ul,
-    #resourceModal .modal-sec > p {
-      width: 100%;
-      align-self: stretch;
-    }
+    #resourceModal .modal-sec > p { width: 100%; align-self: stretch; }
     .modal-backdrop .modal-card .ssd-detail-meta > div:nth-child(1) strong,
     .modal-backdrop .modal-card [data-field="country"] strong {
       background: linear-gradient(105deg, #9a3412 0%, #ea580c 52%, #fbbf24 100%) !important;
@@ -614,32 +688,79 @@
     .modal-backdrop .modal-card .ssd-detail-row,
     .modal-backdrop .modal-card .ssd-detail-note-group,
     .modal-backdrop .modal-card .draft-pre {
-      display: flex; flex-direction: column; gap: 6px; background: transparent !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
-      border: none !important; outline: none !important; box-shadow: none !important; border-radius: 0 !important; padding: 6px 0 !important;
-      font-size: 1.12rem !important; font-weight: 700 !important; line-height: 1.65 !important; color: #0b2b25 !important;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: transparent !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      border: none !important;
+      outline: none !important;
+      box-shadow: none !important;
+      border-radius: 0 !important;
+      padding: 6px 0 !important;
+      font-size: 1.12rem !important;
+      font-weight: 700 !important;
+      line-height: 1.65 !important;
+      color: #0b2b25 !important;
     }
-    .modal-backdrop .modal-card .ssd-section-divider, .modal-backdrop .modal-card .ssd-detail-meta > div + div::before { display: none !important; }
-    .modal-backdrop .modal-card .ssd-detail-meta > div + div { border-top: none !important; padding-top: 12px !important; }
-    .modal-backdrop .modal-card .draft-pre { max-height: 44vh; overflow-y: auto; white-space: pre-wrap; border: none !important; padding: 14px 0 !important; }
-    .modal-backdrop .modal-card .res-badge, .modal-backdrop .modal-card #mSchool {
-      background: rgba(255, 255, 255, 0.72) !important; backdrop-filter: blur(6px) !important; -webkit-backdrop-filter: blur(6px) !important;
-      color: #6d28d9 !important; font-size: 0.92rem !important; font-weight: 900 !important; padding: 6px 14px !important; box-shadow: none !important;
+    .modal-backdrop .modal-card .ssd-section-divider,
+    .modal-backdrop .modal-card .ssd-detail-meta > div + div::before { display: none !important; }
+    .modal-backdrop .modal-card .ssd-detail-meta > div + div {
+      border-top: none !important;
+      padding-top: 12px !important;
+    }
+    .modal-backdrop .modal-card .draft-pre {
+      max-height: 44vh;
+      overflow-y: auto;
+      white-space: pre-wrap;
+      border: none !important;
+      padding: 14px 0 !important;
+    }
+    .modal-backdrop .modal-card .res-badge,
+    .modal-backdrop .modal-card #mSchool {
+      background: rgba(255, 255, 255, 0.72) !important;
+      backdrop-filter: blur(6px) !important;
+      -webkit-backdrop-filter: blur(6px) !important;
+      color: #6d28d9 !important;
+      font-size: 0.92rem !important;
+      font-weight: 900 !important;
+      padding: 6px 14px !important;
+      box-shadow: none !important;
     }
     .modal-backdrop .modal-card .btn-outline-uesd {
-      background: rgba(255, 255, 255, 0.56) !important; backdrop-filter: blur(8px) !important; -webkit-backdrop-filter: blur(8px) !important;
-      box-shadow: 0 4px 12px rgba(4, 32, 28, 0.08) !important; color: #0b2b25 !important; font-weight: 800;
+      background: rgba(255, 255, 255, 0.56) !important;
+      backdrop-filter: blur(8px) !important;
+      -webkit-backdrop-filter: blur(8px) !important;
+      box-shadow: 0 4px 12px rgba(4, 32, 28, 0.08) !important;
+      color: #0b2b25 !important;
+      font-weight: 800;
     }
-    .modal-backdrop .modal-card .ssd-detail-portal-cta, #detailModal .modal-card #mOfficialLink, #detailModal .modal-card a[href*="official"], #eventModal .modal-card #evActionLink {
+    .modal-backdrop .modal-card .ssd-detail-portal-cta,
+    #detailModal .modal-card #mOfficialLink,
+    #detailModal .modal-card a[href*="official"],
+    #eventModal .modal-card #evActionLink {
       background: linear-gradient(135deg, rgb(var(--pic-cta-a, var(--pic-dominant))) 0%, rgb(var(--pic-cta-b, var(--pic-secondary))) 100%) !important;
-      color: var(--pic-cta-ink, #ffffff) !important; box-shadow: 0 10px 24px rgba(var(--pic-cta-a, 18, 33, 36), 0.28) !important;
+      color: var(--pic-cta-ink, #ffffff) !important;
+      box-shadow: 0 10px 24px rgba(var(--pic-cta-a, 18, 33, 36), 0.28) !important;
       transition: background 240ms ease, color 240ms ease, box-shadow 240ms ease;
     }
     @media (min-width: 900px) {
-      #detailModal.open.monarch-side-by-side, #resourceModal.open.monarch-side-by-side, #submitOpportunityModal.open.monarch-side-by-side, #eventModal.open.monarch-side-by-side {
-        justify-content: flex-end; padding-right: 32px; padding-left: 430px;
+      #detailModal.open.monarch-side-by-side,
+      #resourceModal.open.monarch-side-by-side,
+      #submitOpportunityModal.open.monarch-side-by-side,
+      #eventModal.open.monarch-side-by-side {
+        justify-content: flex-end;
+        padding-right: 32px;
+        padding-left: 430px;
       }
-      #detailModal.open.monarch-side-by-side .modal-card, #resourceModal.open.monarch-side-by-side .modal-card, #submitOpportunityModal.open.monarch-side-by-side .modal-card, #eventModal.open.monarch-side-by-side .modal-card {
-        width: 100%; max-width: 720px; margin: 0;
+      #detailModal.open.monarch-side-by-side .modal-card,
+      #resourceModal.open.monarch-side-by-side .modal-card,
+      #submitOpportunityModal.open.monarch-side-by-side .modal-card,
+      #eventModal.open.monarch-side-by-side .modal-card {
+        width: 100%;
+        max-width: 720px;
+        margin: 0;
       }
     }
   </style>
@@ -659,10 +780,11 @@
   <div class="glass-orb orb-green" aria-hidden="true"></div>
   <div class="glass-orb orb-gold" aria-hidden="true"></div>
   <div class="glass-orb orb-mint" aria-hidden="true"></div>
+
   <header class="hero">
     <div class="hero-bg" id="heroBg"></div>
     <div class="hero-gradient"></div>
-    <nav class="navbar">
+    <nav class="navbar" aria-label="Primary navigation">
       <div class="nav-left-group">
         <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open navigation menu" aria-expanded="false" onclick="toggleMobileNav()">
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
@@ -671,9 +793,9 @@
             <line x1="3" y1="18" x2="21" y2="18"></line>
           </svg>
         </button>
-        <a href="#" class="brand" onclick="collapseAllSections(); closeMobileNav();">
+        <a href="#top" class="brand" onclick="collapseAllSections(); closeMobileNav();">
           <span class="brand-logo-wrap">
-            <img src="./images/logo.png?v=8" alt="SSD Opportunity Hub Crest" onerror="this.onerror=null;this.src='./images/campus-uesd.jpeg';" />
+            <img src="./images/logo.png?v=9" alt="SSD Opportunity Hub Crest" onerror="this.onerror=null;this.src='./images/campus-uesd.jpeg';" />
           </span>
           <span class="brand-text">SSD <span>Opportunity Hub</span></span>
         </a>
@@ -685,13 +807,14 @@
         </svg>
       </button>
       <div class="nav-links" id="navLinksMenu">
-        <a role="button" tabindex="0" onclick="collapseAllSections(); closeMobileNav();" class="active-link">Home</a>
-        <a role="button" tabindex="0" onclick="toggleDisclosure('eventsDisclosure', true); closeMobileNav();">Events</a>
-        <a role="button" tabindex="0" onclick="toggleDisclosure('aboutDisclosure', true); closeMobileNav();">About</a>
-        <a role="button" tabindex="0" onclick="openSubmitOpportunityModal(); closeMobileNav();" class="nav-cta">+ Submit an Opportunity</a>
+        <button type="button" onclick="collapseAllSections(); closeMobileNav();" class="active-link">Home</button>
+        <button type="button" onclick="toggleDisclosure('eventsDisclosure', true); closeMobileNav();">Events</button>
+        <button type="button" onclick="toggleDisclosure('aboutDisclosure', true); closeMobileNav();">About</button>
+        <button type="button" onclick="openSubmitOpportunityModal(); closeMobileNav();" class="nav-cta">+ Submit an Opportunity</button>
       </div>
     </nav>
-    <div class="hero-center">
+
+    <div class="hero-center" id="top">
       <div class="hero-eyebrow" id="heroEyebrow">School of Sustainable Development • UESD, Somanya, Ghana</div>
       <h1 class="hero-title" id="heroTitle">Leading the Way for a Sustainable Future</h1>
       <p class="hero-subtitle" id="heroSubtitle">
@@ -702,12 +825,14 @@
         <button type="button" class="hero-search-btn" onclick="openSearchPopup()">Search</button>
       </div>
     </div>
-    <svg class="hero-treeline" viewBox="0 0 1440 90" preserveAspectRatio="none">
+
+    <svg class="hero-treeline" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true">
       <path fill="#dff4f0" d="M0,90 L0,58 L35,34 L62,58 L95,22 L128,60 L170,38 L210,64 L265,26 L310,62 L370,42 L420,66 L485,20 L540,62 L610,40 L670,65 L740,28 L800,60 L875,35 L940,64 L1015,24 L1080,62 L1150,38 L1220,65 L1295,28 L1360,60 L1410,38 L1440,58 L1440,90 Z"></path>
     </svg>
   </header>
+
   <div class="category-dock-wrap">
-    <div class="category-dock">
+    <div class="category-dock" role="navigation" aria-label="Opportunity categories">
       <button type="button" class="cat-tile" data-cat="ALL" onclick="revealCategory('ALL', this)">
         <span class="cat-icon">🌍</span>
         <span class="cat-label">All SSD Calls</span>
@@ -735,6 +860,7 @@
       </button>
     </div>
   </div>
+
   <section class="section-wrap" id="opportunitiesSection">
     <div class="welcome-glass-banner" id="welcomeGlassBanner">
       <div class="welcome-glass-media" aria-hidden="true">
@@ -745,10 +871,11 @@
         <h3>Welcome to SSD Opportunity Hub</h3>
         <p class="welcome-glass-lead">Your gateway to global opportunities.</p>
         <p class="welcome-glass-copy">
-          The School of Sustainable Development (SSD) Opportunity Hub connects students, graduates, and emerging changemakers to verified scholarships, fellowships, internships, competitions, and international conferences that strengthen research, career readiness, and real-world impact. You do not have to navigate this hub alone, let <strong>Monarch</strong>, your local AI guide, point the way, narrow your search, and surface the right call at every step.
+          The School of Sustainable Development (SSD) Opportunity Hub connects students, graduates, and emerging changemakers to verified scholarships, fellowships, internships, competitions, and international conferences that strengthen research, career readiness, and real-world impact. You do not have to navigate this hub alone — let <strong>Monarch</strong>, your local AI guide, point the way, narrow your search, and surface the right call at every step.
         </p>
       </div>
     </div>
+
     <div class="disclosure-panel" id="opportunitiesDisclosure" style="margin-top:24px;">
       <div class="disclosure-toolbar">
         <div>
@@ -760,6 +887,7 @@
       <div class="opp-grid" id="oppGrid"></div>
     </div>
   </section>
+
   <section class="section-wrap" id="hubExtrasSection">
     <div class="compact-hub-row">
       <div class="compact-hub-card">
@@ -783,6 +911,7 @@
         </div>
       </div>
     </div>
+
     <div class="disclosure-panel" id="eventsDisclosure" style="margin-top:24px;">
       <div class="resource-panel">
         <div class="disclosure-toolbar" style="margin-bottom:14px;">
@@ -800,6 +929,7 @@
         <div id="eventsGrid"></div>
       </div>
     </div>
+
     <div class="disclosure-panel" id="resourceDisclosure" style="margin-top:24px;">
       <div class="resource-panel">
         <div class="disclosure-toolbar" style="margin-bottom:14px;">
@@ -827,6 +957,7 @@
         </div>
       </div>
     </div>
+
     <div class="disclosure-panel" id="aboutDisclosure" style="margin-top:24px;">
       <div class="crafted-split">
         <div class="crafted-left">
@@ -869,6 +1000,7 @@
       </div>
     </div>
   </section>
+
   <footer class="liquid-forest-footer">
     <svg width="0" height="0" style="position:absolute;" aria-hidden="true">
       <defs>
@@ -896,9 +1028,11 @@
           Location: Somanya, Eastern Region, Ghana | Email: <a href="mailto:njnuamah@jm.uesd.edu.gh">njnuamah@jm.uesd.edu.gh</a>
         </div>
       </div>
-      <div class="footer-bottom-copyright">© 2026 SSD Opportunity Hub</div>
+      <div class="footer-bottom-copyright">© 2027 SSD Opportunity Hub</div>
     </div>
   </footer>
+
+  <!-- Modals -->
   <div class="modal-backdrop" id="eventModal" onclick="closeEventModal()">
     <div class="modal-card" style="max-width:680px;" onclick="event.stopPropagation()">
       <img id="evImg" src="./images/prof-amoah.jpg?v=3" alt="Event preview" onerror="this.onerror=null;this.src='./images/campus-uesd.jpeg';" />
@@ -925,6 +1059,7 @@
       </div>
     </div>
   </div>
+
   <div class="modal-backdrop" id="submitOpportunityModal" onclick="closeSubmitOpportunityModal()">
     <div class="modal-card" style="max-width:520px;" onclick="event.stopPropagation()">
       <div class="modal-inner">
@@ -947,6 +1082,7 @@
       </div>
     </div>
   </div>
+
   <div class="modal-backdrop" id="categoryBriefingModal" onclick="closeCategoryBriefing()">
     <div class="modal-card" style="max-width:740px;" onclick="event.stopPropagation()">
       <div class="modal-inner">
@@ -978,6 +1114,7 @@
       </div>
     </div>
   </div>
+
   <div class="modal-backdrop" id="detailModal" onclick="closeModal()">
     <div class="modal-card" onclick="event.stopPropagation()">
       <img id="mImg" src="./images/campus-uesd.jpeg" alt="Opportunity preview" onerror="this.onerror=null;this.src='./images/campus-uesd.jpeg';" />
@@ -999,6 +1136,7 @@
       </div>
     </div>
   </div>
+
   <div class="modal-backdrop" id="resourceModal" onclick="closeResourceModal()">
     <div class="modal-card" onclick="event.stopPropagation()">
       <div class="modal-inner">
@@ -1016,6 +1154,8 @@
       </div>
     </div>
   </div>
+
+  <!-- Floating Monarch Chat -->
   <div class="floating-chat-wrap">
     <div class="chat-panel" id="chatPanel">
       <div class="panel-top">
@@ -1053,15 +1193,19 @@
       </svg>
     </button>
   </div>
-  <script src="./scholarships.js?v=8"></script>
-  <script src="./competitions.js?v=10"></script>
-  <script src="./conferences.js?v=9"></script>
-  <script src="./resources.js?v=10"></script>
-  <script src="./events.js?v=5"></script>
-  <script src="./hero-slideshow.js?v=2"></script>
-  <script src="./search-popup.js?v=13"></script>
-  <script src="./app.js?v=41"></script>
-  <script src="./monarch.js?v=24"></script>
+
+  <!-- Data & Application Scripts -->
+  <script src="./scholarships.js?v=9"></script>
+  <script src="./competitions.js?v=11"></script>
+  <script src="./conferences.js?v=10"></script>
+  <script src="./resources.js?v=11"></script>
+  <script src="./events.js?v=6"></script>
+  <script src="./hero-slideshow.js?v=3"></script>
+  <script src="./search-popup.js?v=14"></script>
+  <script src="./app.js?v=42"></script>
+  <script src="./monarch.js?v=25"></script>
+
+  <!-- Hub Controller, Detail Modal Parser & Disclosure State -->
   <script>
   (function () {
     "use strict";
@@ -1088,6 +1232,7 @@
         { items: f, label: "Conferences and Workshops" }
       ];
     }
+
     function resolveItemImage(item) {
       if (!item || typeof item !== "object") return "./images/campus-uesd.jpeg";
       for (const c of [item.image, item.img, item.photo, item.cover, item.banner, item.thumbnail]) {
@@ -1095,6 +1240,7 @@
       }
       return "./images/campus-uesd.jpeg";
     }
+
     function escapeHtml(str) {
       return String(str || "")
         .replace(/&/g, "&amp;")
@@ -1102,6 +1248,7 @@
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;");
     }
+
     function stripUrls(str) {
       return String(str || "")
         .replace(/https?:\/\/\S+/gi, "")
@@ -1109,6 +1256,7 @@
         .replace(/\s{2,}/g, " ")
         .trim();
     }
+
     function isSafeHttpUrl(raw) {
       const val = String(raw || "").trim();
       if (!val || val === "#") return false;
@@ -1119,6 +1267,7 @@
         return false;
       }
     }
+
     function setOfficialLinkState(linkEl, rawUrl) {
       if (!linkEl) return;
       if (isSafeHttpUrl(rawUrl)) {
@@ -1133,12 +1282,14 @@
         linkEl.style.opacity = "0.5";
       }
     }
+
     function summarizeCardCopy(item) {
       const raw = String(item.shortDescription || item.summary || item.description || "").trim();
       if (!raw) return "";
       const firstSentence = raw.split(/(?<=[.!?])\s+/)[0] || raw;
       return firstSentence.length > 190 ? firstSentence.slice(0, 187).trimEnd() + "..." : firstSentence;
     }
+
     function splitBulletItems(raw) {
       return String(raw || "").replace(/\r\n?/g, "\n").split(/\n+/).map((s) => s.replace(/^\s*[-•*]\s*/, "").trim()).filter(Boolean);
     }
@@ -1149,6 +1300,7 @@
       if (Array.isArray(val)) return val.filter(Boolean).join("\n");
       return val ? String(val).trim() : "";
     }
+
     function parseStructuredNotes(notesText) {
       const text = String(notesText || "").replace(/\r\n?/g, "\n").trim();
       if (!text) return null;
@@ -1186,6 +1338,7 @@
       sections.forMoreInfo = buckets.forMoreInfo.join("\n").trim();
       return (sections.requirements || sections.budget || sections.howToApply || sections.forMoreInfo) ? sections : null;
     }
+
     function renderStructuredNotesHtml(item, category) {
       const rawNotes = formatFieldList(item.notes || item.tips || item.eligibility || item.requirements);
       const parsed = parseStructuredNotes(rawNotes);
@@ -1220,13 +1373,11 @@
       blocks.push(`<div class="ssd-detail-note-group"><span class="ssd-detail-block-title">For More Information</span><div>${escapeHtml(infoText)}</div></div>`);
       return blocks.join("");
     }
+
     function hideStrayDockIndicators() {
       const dock = document.querySelector(".category-dock");
       if (!dock) return;
-      const lenses = dock.querySelectorAll(".ssd-liquid-lens");
-      lenses.forEach((el, idx) => {
-        if (idx > 0) el.remove();
-      });
+      dock.querySelectorAll(".ssd-liquid-lens").forEach((el, idx) => { if (idx > 0) el.remove(); });
       dock.querySelectorAll(".liquid-dock-lens").forEach((el) => el.remove());
       dock.querySelectorAll(":scope > *:not(.cat-tile):not(.ssd-liquid-lens)").forEach((el) => {
         el.classList.add("ssd-dock-indicator", "ssd-hidden");
@@ -1237,6 +1388,7 @@
         el.style.setProperty("pointer-events", "none", "important");
       });
     }
+
     function clearDockActiveState() {
       document.querySelectorAll(".category-dock .cat-tile").forEach((tile) => {
         tile.classList.remove("active", "is-active", "selected", "current");
@@ -1257,6 +1409,7 @@
       });
       hideStrayDockIndicators();
     }
+
     function sweepDockClear() {
       clearDockActiveState();
       requestAnimationFrame(clearDockActiveState);
@@ -1264,19 +1417,23 @@
       setTimeout(clearDockActiveState, 160);
       setTimeout(clearDockActiveState, 320);
     }
+
     function isPanelVisible(panel) {
       if (!panel || panel.classList.contains("is-closed")) return false;
       const style = getComputedStyle(panel);
       return style.display !== "none" && style.visibility !== "hidden" && Number(style.opacity || 1) > 0;
     }
+
     function hasAnyOpenDisclosurePanel() {
       return ["opportunitiesDisclosure", "eventsDisclosure", "resourceDisclosure", "aboutDisclosure"].some((id) => isPanelVisible(document.getElementById(id)));
     }
+
     function scrollToTopIfNoPanelsOpen() {
       requestAnimationFrame(() => {
         if (!hasAnyOpenDisclosurePanel()) window.scrollTo({ top: 0, behavior: "smooth" });
       });
     }
+
     function applyPanelOpenState(panel, isOpen) {
       if (!panel) return;
       if (isOpen) {
@@ -1292,26 +1449,12 @@
         panel.style.setProperty("display", "none", "important");
       }
     }
-    function openOpportunitiesPanel() {
-      lockOppOpen = true;
-      applyPanelOpenState(document.getElementById("opportunitiesDisclosure"), true);
-    }
-    function closeOpportunitiesPanel() {
-      lockOppOpen = false;
-      applyPanelOpenState(document.getElementById("opportunitiesDisclosure"), false);
-      sweepDockClear();
-      scrollToTopIfNoPanelsOpen();
-    }
-    function openResourcePanel() {
-      lockResourceOpen = true;
-      applyPanelOpenState(document.getElementById("resourceDisclosure"), true);
-    }
-    function closeResourcePanel() {
-      lockResourceOpen = false;
-      applyPanelOpenState(document.getElementById("resourceDisclosure"), false);
-      sweepDockClear();
-      scrollToTopIfNoPanelsOpen();
-    }
+
+    function openOpportunitiesPanel() { lockOppOpen = true; applyPanelOpenState(document.getElementById("opportunitiesDisclosure"), true); }
+    function closeOpportunitiesPanel() { lockOppOpen = false; applyPanelOpenState(document.getElementById("opportunitiesDisclosure"), false); sweepDockClear(); scrollToTopIfNoPanelsOpen(); }
+    function openResourcePanel() { lockResourceOpen = true; applyPanelOpenState(document.getElementById("resourceDisclosure"), true); }
+    function closeResourcePanel() { lockResourceOpen = false; applyPanelOpenState(document.getElementById("resourceDisclosure"), false); sweepDockClear(); scrollToTopIfNoPanelsOpen(); }
+
     function getItemsForCategory(cat) {
       const pools = getDataPools();
       if (cat === "Scholarship") return pools[0].items;
@@ -1319,6 +1462,7 @@
       if (cat === "Conferences and Workshops") return pools[2].items;
       return pools[0].items.concat(pools[1].items, pools[2].items);
     }
+
     function isEmptyStateGrid(grid) {
       if (!grid || grid.children.length === 0) return true;
       const visibleChildren = Array.from(grid.children).filter((el) => getComputedStyle(el).display !== "none");
@@ -1326,15 +1470,15 @@
       const text = (grid.textContent || "").toLowerCase();
       return text.includes("no matching calls found") || text.includes("verify your data scripts") || text.includes("no opportunities matched");
     }
+
     function normalizeTitleKey(str) {
       return String(str || "").replace(/…|\.{3,}/g, " ").replace(/\b(opportunity|scholarship|competition|conference|workshop|ssd)\b/gi, " ").replace(/[^a-z0-9]+/gi, " ").trim().toLowerCase().replace(/\s+/g, " ");
     }
+
     function findOpportunityByKey(keyOrTitle) {
       if (keyOrTitle === null || keyOrTitle === undefined || keyOrTitle === "") return null;
       const pools = getDataPools();
-      if (typeof keyOrTitle === "object") {
-        return (keyOrTitle.title || keyOrTitle.name) ? { item: keyOrTitle, category: keyOrTitle.category || "Opportunity" } : null;
-      }
+      if (typeof keyOrTitle === "object") return (keyOrTitle.title || keyOrTitle.name) ? { item: keyOrTitle, category: keyOrTitle.category || "Opportunity" } : null;
       const rawStr = String(keyOrTitle).trim();
       const exactNeedle = rawStr.toLowerCase().replace(/\s+/g, " ");
       const normNeedle = normalizeTitleKey(rawStr);
@@ -1369,6 +1513,7 @@
       }
       return null;
     }
+
     function extractRowKey(rowEl) {
       if (!rowEl) return "";
       const directAttr = rowEl.getAttribute("data-opp-title") || rowEl.getAttribute("data-opp-id") || rowEl.getAttribute("data-id") || rowEl.getAttribute("data-slug") || rowEl.getAttribute("data-title");
@@ -1382,10 +1527,12 @@
       clone.querySelectorAll(".deadline, [class*='deadline'], [class*='date'], .badge, [class*='badge'], button, svg").forEach((n) => n.remove());
       return (clone.textContent || "").replace(/\s+/g, " ").trim();
     }
+
     function clearModalInlineLocks(modal) {
       if (!modal) return;
       ["display", "opacity", "visibility", "pointer-events", "z-index"].forEach((p) => modal.style.removeProperty(p));
     }
+
     function closeBriefingModalSoft() {
       const cbModal = document.getElementById("categoryBriefingModal");
       if (!cbModal) return;
@@ -1393,12 +1540,14 @@
       clearModalInlineLocks(cbModal);
       cbModal.style.setProperty("display", "none", "important");
     }
+
     function closeSearchPopupsSoft() {
       document.querySelectorAll(".search-results-dropdown, .search-popup, .hero-search-results, #searchPopup, #searchResults, #searchDropdown, [id*='searchPopup'], [id*='searchResults'], [class*='search-dropdown'], [class*='search-popup']").forEach((p) => {
         p.classList.remove("open", "active", "show", "visible");
         p.style.setProperty("display", "none", "important");
       });
     }
+
     function buildStructuredNotes(item, category) {
       if (category === "Scholarship" || category === "Competitions") {
         const rows = [];
@@ -1429,6 +1578,7 @@
       }
       return `<div class="ssd-detail-sections">${rows.join("")}</div>`;
     }
+
     function forceShowModal(modal) {
       if (!modal) return;
       clearModalInlineLocks(modal);
@@ -1442,13 +1592,13 @@
       const card = modal.querySelector(".modal-card");
       if (card) { card.scrollTop = 0; card.style.setProperty("opacity", "1", "important"); card.style.setProperty("visibility", "visible", "important"); }
     }
+
     function tagDetailMetaRows(modal) {
       if (!modal) return;
       const fields = ["country", "deadline", "notes"];
-      modal.querySelectorAll(".modal-card .ssd-detail-meta > div").forEach((row, i) => {
-        row.dataset.field = fields[i] || `meta-${i}`;
-      });
+      modal.querySelectorAll(".modal-card .ssd-detail-meta > div").forEach((row, i) => { row.dataset.field = fields[i] || `meta-${i}`; });
     }
+
     function populateAndShowDetailModal(entry) {
       const modal = document.getElementById("detailModal");
       if (!modal || !entry || !entry.item) return false;
@@ -1488,6 +1638,7 @@
       if (typeof window.__ssdSyncModalPalette === "function") window.__ssdSyncModalPalette(modal.querySelector(".modal-card"));
       return true;
     }
+
     function populateBriefingFallback(cat) {
       const cbModal = document.getElementById("categoryBriefingModal");
       if (!cbModal) return;
@@ -1506,6 +1657,7 @@
         }).join("");
       }
     }
+
     function forceCloseDetailModal() {
       const modal = document.getElementById("detailModal");
       if (!modal) return;
@@ -1514,6 +1666,7 @@
       modal.style.setProperty("display", "none", "important");
       if (document.activeElement instanceof HTMLElement && modal.contains(document.activeElement)) document.activeElement.blur();
     }
+
     const origCloseModal = window.closeModal;
     window.closeModal = function () { if (typeof origCloseModal === "function") try { origCloseModal.apply(this, arguments); } catch (_) {} forceCloseDetailModal(); };
     const origCloseCategoryBriefing = window.closeCategoryBriefing;
@@ -1568,6 +1721,7 @@
         if (typeof window.__ssdSyncModalPalette === "function") window.__ssdSyncModalPalette(modal.querySelector(".modal-card"));
       }
     };
+
     function renderFallbackGrid(cat) {
       const grid = document.getElementById("oppGrid");
       const heading = document.getElementById("gridHeading");
@@ -1591,6 +1745,7 @@
       }).join("");
       if (typeof window.__ssdSyncCardPalettes === "function") window.__ssdSyncCardPalettes(grid);
     }
+
     function activateDockTile(tile) {
       const cat = tile && tile.getAttribute("data-cat");
       if (!cat) return;
@@ -1614,15 +1769,11 @@
       lockResourceOpen = Boolean(resPanel && (resPanel.classList.contains("revealed") || resPanel.classList.contains("is-open")));
     }
 
-    window.addEventListener("popstate", function () {
-      setTimeout(syncLocksFromDom, 20);
-    });
-
+    window.addEventListener("popstate", function () { setTimeout(syncLocksFromDom, 20); });
     document.addEventListener("keydown", function (e) {
-      const roleBtn = e.target && e.target.closest ? e.target.closest(".nav-links a[role='button']") : null;
-      if (roleBtn && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); roleBtn.click(); return; }
       if (e.key === "Escape") { forceCloseDetailModal(); closeBriefingModalSoft(); closeSearchPopupsSoft(); }
     });
+
     document.addEventListener("click", function (e) {
       const detailModal = document.getElementById("detailModal");
       if (detailModal && detailModal.classList.contains("open")) {
@@ -1642,6 +1793,7 @@
       const directTile = e.target?.closest?.(".category-dock .cat-tile[data-cat]");
       if (directTile) activateDockTile(directTile);
     }, true);
+
     document.addEventListener("click", function (e) {
       const searchPopup = e.target?.closest?.(".search-results-dropdown, .search-popup, .hero-search-results, #searchPopup, #searchResults, #searchDropdown, [id*='searchPopup'], [id*='searchResults'], [class*='search-dropdown'], [class*='search-popup']");
       if (searchPopup) {
@@ -1679,6 +1831,7 @@
         if (found) populateAndShowDetailModal(found);
       }, 30);
     }, false);
+
     document.addEventListener("DOMContentLoaded", function () {
       const dock = document.querySelector(".category-dock");
       if (dock) {
@@ -1701,6 +1854,8 @@
     });
   })();
   </script>
+
+  <!-- Liquid Dock Lens -->
   <script>
   (function () {
     "use strict";
@@ -1720,32 +1875,27 @@
       let targetX = 0, targetW = 128, currentX = 0, currentW = 128, velocityX = 0;
       let isHovering = false;
       let rafId = null;
+
       function hideImmediately() {
         isHovering = false;
         velocityX = 0;
-        if (rafId) {
-          cancelAnimationFrame(rafId);
-          rafId = null;
-        }
+        if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
         dock.classList.remove("is-lens-active", "is-scrubbing");
         lens.style.transition = "none";
         lens.style.opacity = "0";
       }
+
       function getTileMetrics(tile) {
         const dockRect = dock.getBoundingClientRect();
         const r = tile.getBoundingClientRect();
         const pad = 4;
         return { x: r.left - dockRect.left - pad, w: r.width + pad * 2 };
       }
+
       function step() {
-        if (!isHovering) {
-          hideImmediately();
-          return;
-        }
-        const stiffness = 0.22;
-        const damping = 0.72;
-        const force = (targetX - currentX) * stiffness;
-        velocityX = (velocityX + force) * damping;
+        if (!isHovering) { hideImmediately(); return; }
+        const force = (targetX - currentX) * 0.22;
+        velocityX = (velocityX + force) * 0.72;
         currentX += velocityX;
         currentW += (targetW - currentW) * 0.28;
         const stretch = Math.min(1.10, Math.max(0.98, 1 + Math.abs(velocityX) * 0.008));
@@ -1754,18 +1904,12 @@
         lens.style.transform = `translate3d(${currentX}px, 0, 0) scale(${stretch.toFixed(3)}, ${squashY.toFixed(3)})`;
         rafId = requestAnimationFrame(step);
       }
+
       dock.addEventListener("pointermove", function (e) {
         const tile = e.target && e.target.closest ? e.target.closest(".cat-tile") : null;
-        if (!tile) {
-          hideImmediately();
-          return;
-        }
+        if (!tile) { hideImmediately(); return; }
         const m = getTileMetrics(tile);
-        if (!isHovering) {
-          currentX = m.x;
-          currentW = m.w;
-          velocityX = 0;
-        }
+        if (!isHovering) { currentX = m.x; currentW = m.w; velocityX = 0; }
         targetX = m.x;
         targetW = m.w;
         isHovering = true;
@@ -1783,21 +1927,20 @@
         `;
         if (!rafId) rafId = requestAnimationFrame(step);
       });
+
       dock.addEventListener("pointerleave", hideImmediately);
       dock.addEventListener("mouseleave", hideImmediately);
       dock.addEventListener("pointercancel", hideImmediately);
       window.addEventListener("blur", hideImmediately);
-      document.addEventListener("visibilitychange", function () {
-        if (document.hidden) hideImmediately();
-      });
+      document.addEventListener("visibilitychange", function () { if (document.hidden) hideImmediately(); });
     }
-    if (document.readyState === "loading") {
-      document.addEventListener("DOMContentLoaded", initLiquidDockLens);
-    } else {
-      initLiquidDockLens();
-    }
+
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initLiquidDockLens);
+    else initLiquidDockLens();
   })();
   </script>
+
+  <!-- Image-Adaptive Palette Sync -->
   <script>
   (function () {
     "use strict";
@@ -1808,6 +1951,7 @@
       accent2: { r: 75, g: 58, b: 122 }
     };
     const paletteCache = new Map();
+
     function mixWithWhite(rgb, ratio) {
       return { r: Math.round(rgb.r * (1 - ratio) + 255 * ratio), g: Math.round(rgb.g * (1 - ratio) + 255 * ratio), b: Math.round(rgb.b * (1 - ratio) + 255 * ratio) };
     }
@@ -1830,6 +1974,7 @@
       const scale = peak > 175 ? 175 / peak : 0.72;
       return { r: Math.round(rgb.r * scale), g: Math.round(rgb.g * scale), b: Math.round(rgb.b * scale) };
     }
+
     function extractFromCanvas(sourceImg) {
       const canvas = document.createElement("canvas");
       const size = 28;
@@ -1860,6 +2005,7 @@
       const accent2 = candidates.find((c) => Math.hypot(c.r - accent.r, c.g - accent.g, c.b - accent.b) > 55) || secRaw;
       return { dominant: mixWithWhite(domRaw, 0.74), secondary: mixWithWhite(secRaw, 0.72), accent, accent2 };
     }
+
     function sampleImagePalette(src, existingImg) {
       const cleanSrc = String(src || "").trim();
       if (!cleanSrc) return Promise.resolve(DEFAULT_PALETTE);
@@ -1876,6 +2022,7 @@
         probe.src = cleanSrc;
       });
     }
+
     function applyPaletteToElement(el, pal) {
       if (!el || !pal) return;
       const { dominant, secondary, accent, accent2 } = pal;
@@ -1893,6 +2040,7 @@
       el.style.setProperty("--pic-cta-ink", ctaLum > 0.22 ? "#0d1b1e" : "#ffffff");
       el.style.setProperty("--pic-ink", isLightSurface ? "#0b2b25" : "#f4faf8");
     }
+
     function syncModalPalette(card) {
       if (!card) return;
       const img = card.querySelector(":scope > img");
@@ -1906,6 +2054,7 @@
         new MutationObserver(() => sampleImagePalette(img.currentSrc || img.src, img).then((pal) => applyPaletteToElement(card, pal))).observe(img, { attributes: true, attributeFilter: ["src"] });
       }
     }
+
     function syncCardPalettes(container) {
       (container || document).querySelectorAll(".ssd-fallback-card[data-img-src], .opp-card").forEach((card) => {
         const img = card.querySelector("img");
@@ -1924,8 +2073,10 @@
         });
       });
     }
+
     window.__ssdSyncModalPalette = syncModalPalette;
     window.__ssdSyncCardPalettes = syncCardPalettes;
+
     function init() {
       document.querySelectorAll(".modal-backdrop .modal-card").forEach(syncModalPalette);
       syncCardPalettes(document);
@@ -1936,6 +2087,7 @@
         }
       }).observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ["class"] });
     }
+
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
     else init();
   })();
