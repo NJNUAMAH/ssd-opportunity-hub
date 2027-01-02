@@ -21,6 +21,7 @@
   })();
   const FALLBACK_IMAGE = "./images/campus-uesd.jpeg";
   const SUBMIT_FORM_URL = "https://forms.gle/i3Zi9vHBMrDKo7V17";
+  const ALUMNI_STORY_EMAIL = "ssdopportunityhub@uesd.edu.gh";
   const HERO_BACKGROUND_BASES = [
     "ssd-grad-celebrate",
     "ssd-grad-garden",
@@ -652,8 +653,60 @@
       .vapor-photo-desc { font-size: 0.79rem; line-height: 1.42; color: rgba(255, 255, 255, 0.96); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
       .vapor-photo-meta { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 0.73rem; color: #ecfdf5; }
       .vapor-photo-btn { width: 100%; padding: 9px 14px; border-radius: 999px; border: none; background: linear-gradient(135deg, #16a34a, #064e3b); color: #ffffff; font-size: 0.8rem; font-weight: 800; cursor: pointer; }
-      .event-pill-btn { padding: 7px 14px; border-radius: 999px; border: 1px solid rgba(6, 78, 59, 0.2); background: rgba(255, 255, 255, 0.78); color: #064e3b; font-size: 0.8rem; font-weight: 700; cursor: pointer; }
-      .event-pill-btn.active, .event-pill-btn:hover { background: #065f46; color: #ffffff; }
+      .event-pill-btn {
+        padding: 7px 14px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.24);
+        background: rgba(6, 46, 36, 0.78);
+        color: #ecfdf5;
+        font-size: 0.8rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: background 0.18s ease, color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+      }
+      .event-pill-btn:hover {
+        background: rgba(16, 185, 129, 0.35);
+        color: #ffffff;
+      }
+      .event-pill-btn.active,
+      .event-pill-btn[aria-pressed="true"] {
+        background: linear-gradient(135deg, #facc15 0%, #a7f3d0 100%) !important;
+        color: #042f2e !important;
+        border-color: transparent !important;
+        box-shadow: 0 6px 18px rgba(250, 204, 21, 0.35);
+      }
+      .ev-coming-soon-btn {
+        flex: 1 1 auto;
+        padding: 13px 18px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        background: rgba(255, 255, 255, 0.16);
+        color: rgba(255, 255, 255, 0.85);
+        font-weight: 800;
+        cursor: not-allowed;
+        pointer-events: none;
+      }
+      .ev-alumni-mail-btn {
+        flex: 1 1 auto;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 13px 18px;
+        border-radius: 999px;
+        text-decoration: none;
+        font-weight: 800;
+        color: #042f2e;
+        background: linear-gradient(135deg, #a7f3d0 0%, #fde68a 100%);
+      }
+      .ev-copy-email-btn {
+        padding: 13px 16px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.24);
+        background: rgba(6, 46, 36, 0.75);
+        color: #ffffff;
+        font-weight: 700;
+        cursor: pointer;
+      }
       #mNotes .notes-section + .notes-section { margin-top: 14px; }
       #mNotes .notes-subtitle { margin: 0 0 6px; font-size: 0.9rem; font-weight: 800; color: #064e3b; }
       #mNotes p, #mNotes ul, #mNotes ol.notes-steps { margin: 0; line-height: 1.55; }
@@ -1261,20 +1314,78 @@
     modal.classList.remove("open");
     modal.style.setProperty("display", "none", "important");
   }
+  function normalizeEventFilterKey(raw) {
+    const s = String(raw || "").trim().toUpperCase();
+    if (s === "CLINICS" || /SPEAKER|CLINIC|WEBINAR/.test(s)) return "CLINICS";
+    if (s === "ALUMNI" || /ALUMNI|SENIOR|STOR/.test(s)) return "ALUMNI";
+    return "ALL";
+  }
   function filterEvents(filterKey) {
-    selectedEventFilter = filterKey || "ALL";
+    selectedEventFilter = normalizeEventFilterKey(filterKey);
     renderEventsSection();
+  }
+  function getEventModalMeta(ev) {
+    const hay = `${ev?.id || ""} ${ev?.filterGroup || ""} ${ev?.type || ""} ${ev?.title || ""}`.toLowerCase();
+    const isAlumni = hay.includes("alumni") || hay.includes("senior") || hay.includes("stor");
+    return { isAlumni };
+  }
+  function buildAlumniStoryMailto(ev) {
+    const title = ev?.title || "From UESD to Global Fellowships: Stories from SSD Seniors";
+    const subject = encodeURIComponent(`SSD Opportunity Hub — Alumni Story / Speaker Nomination (${title})`);
+    const body = encodeURIComponent(
+      [
+        "Hello SSD Opportunity Hub Team,",
+        "",
+        "I would like to:",
+        "[ ] Share my own scholarship / fellowship / career experience",
+        "[ ] Suggest an alumni or guest speaker for students",
+        "",
+        "Name & UESD SSD Cohort/Year:",
+        "Current Role / Program / Institution:",
+        "Story Summary or Nominee Contact & Topic:",
+        ""
+      ].join("\n")
+    );
+    return `mailto:${ALUMNI_STORY_EMAIL}?subject=${subject}&body=${body}`;
   }
   function renderEventsSection() {
     injectHubDynamicStyles();
     const grid = document.getElementById("eventsGrid");
     const rawEvents = Array.isArray(window.EVENTS_DATA) ? window.EVENTS_DATA : [];
+    const disclosure = document.getElementById("eventsDisclosure");
+    const filterBar =
+      document.getElementById("eventsFilterBar") ||
+      disclosure?.querySelector(".events-filter-bar, .event-filters") ||
+      disclosure;
+
+    if (filterBar) {
+      filterBar.querySelectorAll("[data-event-filter], .event-pill-btn").forEach((btn) => {
+        const rawKey =
+          btn.getAttribute("data-event-filter") ||
+          btn.dataset.filter ||
+          (btn.textContent || "").trim();
+        const key = normalizeEventFilterKey(rawKey);
+        const isActive = key === selectedEventFilter;
+        btn.classList.toggle("active", isActive);
+        btn.setAttribute("aria-pressed", String(isActive));
+      });
+    }
+
     if (!grid) return;
     const filtered = rawEvents.filter((ev) => {
       if (selectedEventFilter === "ALL") return true;
-      return ev.filterGroup === selectedEventFilter || String(ev.type || "").toLowerCase().includes(selectedEventFilter.toLowerCase());
+      const group = String(ev.filterGroup || "").toUpperCase();
+      const hay = `${group} ${ev.type || ""} ${ev.title || ""}`.toLowerCase();
+      if (selectedEventFilter === "CLINICS") {
+        return group === "CLINICS" || hay.includes("clinic") || hay.includes("webinar") || hay.includes("speaker");
+      }
+      if (selectedEventFilter === "ALUMNI") {
+        return group === "ALUMNI" || hay.includes("alumni") || hay.includes("senior") || hay.includes("stor");
+      }
+      return true;
     });
-    grid.className = "vapor-events-grid";
+
+    grid.className = filtered.length === 1 ? "vapor-events-grid single-result" : "vapor-events-grid";
     grid.innerHTML = filtered.map((ev, i) => {
       const id = escapeHtml(ev.id || `event-${i}`);
       const title = escapeHtml(ev.title || `Event ${i + 1}`);
@@ -1312,15 +1423,62 @@
     document.getElementById("evDate").textContent = ev.date || "TBA";
     document.getElementById("evLocation").textContent = ev.location || "UESD, Somanya";
     document.getElementById("evSpeaker").textContent = ev.speaker || "SSD Community";
+
+    const { isAlumni } = getEventModalMeta(ev);
+    const actionHost =
+      modal?.querySelector("#evJoinLink, #evActionBtn, .ev-action-btn, [data-event-action]") ||
+      document.getElementById("evJoinLink");
+
+    if (actionHost) {
+      const parent = actionHost.parentElement;
+      if (!isAlumni) {
+        const disabledBtn = document.createElement("button");
+        disabledBtn.type = "button";
+        disabledBtn.id = "evJoinLink";
+        disabledBtn.className = "ev-coming-soon-btn";
+        disabledBtn.disabled = true;
+        disabledBtn.setAttribute("aria-disabled", "true");
+        disabledBtn.textContent = "Coming Soon";
+        actionHost.replaceWith(disabledBtn);
+      } else {
+        const mailLink = document.createElement("a");
+        mailLink.id = "evJoinLink";
+        mailLink.className = "ev-alumni-mail-btn";
+        mailLink.href = buildAlumniStoryMailto(ev);
+        mailLink.textContent = "Share Story or Suggest a Speaker ✉";
+        actionHost.replaceWith(mailLink);
+
+        if (parent && !parent.querySelector("#evCopyEmailBtn")) {
+          const copyBtn = document.createElement("button");
+          copyBtn.type = "button";
+          copyBtn.id = "evCopyEmailBtn";
+          copyBtn.className = "ev-copy-email-btn";
+          copyBtn.textContent = "Copy Email";
+          copyBtn.onclick = () => {
+            navigator.clipboard?.writeText(ALUMNI_STORY_EMAIL).then(() => {
+              copyBtn.textContent = "Copied ✓";
+              setTimeout(() => { copyBtn.textContent = "Copy Email"; }, 1600);
+            });
+          };
+          mailLink.insertAdjacentElement("afterend", copyBtn);
+        }
+      }
+    }
+
+    if (!isAlumni && modal) {
+      modal.querySelector("#evCopyEmailBtn")?.remove();
+    }
+
     syncModalWithMonarch("eventModal");
     modal?.classList.add("open");
     modal?.style.setProperty("display", "flex", "important");
   }
   function closeEventModal() {
     const modal = document.getElementById("eventModal");
-    if (!modal) return;
-    modal.classList.remove("open", "monarch-side-by-side");
-    modal.style.setProperty("display", "none", "important");
+    if (modal) {
+      modal.classList.remove("open", "monarch-side-by-side");
+      modal.style.setProperty("display", "none", "important");
+    }
   }
   function sanitizeDraftNodes(draftsGrid) {
     draftsGrid.querySelectorAll("a").forEach((a) => {
