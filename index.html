@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./style.css?v=48" />
+  <link rel="stylesheet" href="./style.css?v=49" />
   <style>
     :root {
       color-scheme: light only !important;
@@ -22,7 +22,6 @@
       --water-gold-deep: #facc15;
       --water-gold-rich: #eab308;
       --campus-bg-image: url("./images/campus-gardens.png?v=1");
-      /* High-clarity liquid glass tokens */
       --glass-card:
         radial-gradient(125% 95% at 14% 0%, rgba(255, 255, 255, 0.22) 0%, rgba(184, 252, 233, 0.08) 42%, transparent 72%),
         linear-gradient(
@@ -62,7 +61,6 @@
       overflow-x: clip;
       font-style: normal;
     }
-    /* Remove italics, borders, outlines, and inner rim/shape shadows globally */
     *,
     *::before,
     *::after {
@@ -208,7 +206,6 @@
       font-weight: 800 !important;
       border-radius: 999px !important;
     }
-    /* Category Dock — pill-curved to match the search bar */
     .category-dock {
       position: relative !important;
       overflow: hidden !important;
@@ -293,7 +290,6 @@
     }
     .category-dock .ssd-liquid-lens ~ .ssd-liquid-lens { display: none !important; }
     .category-dock.is-lens-active .ssd-liquid-lens { opacity: 1 !important; }
-    /* Glassy Cards & Banners — uniform Read About the Hub aesthetic */
     #opportunitiesSection .welcome-glass-banner,
     #hubExtrasSection .compact-hub-card,
     #hubExtrasSection .resource-panel,
@@ -313,7 +309,6 @@
       overflow: hidden;
       transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 240ms ease !important;
     }
-    /* Application Guides (9) & Sample Drafts & Templates (3) grids */
     #guidesGrid,
     #resourceGrid {
       display: grid;
@@ -334,7 +329,6 @@
       transform: translateY(-4px) !important;
       box-shadow: var(--water-shadow-hover) !important;
     }
-    /* Curved pill boxes for Resource Center section titles — matching "Read About the Hub" */
     #resourceDisclosure .guides-section-heading {
       position: relative;
       z-index: 1;
@@ -358,7 +352,6 @@
       content: none !important;
       display: none !important;
     }
-    /* Application Guides (9): bottom frosted-scrim tile design at formal compact height */
     #guidesGrid .guide-glass-tile {
       position: relative;
       display: flex !important;
@@ -405,7 +398,6 @@
       letter-spacing: 0.03em;
       text-transform: uppercase;
     }
-    /* Sample Drafts & Templates (3): same 28px outer curve as guides, keep exact dimensions */
     #resourceGrid .resource-card {
       padding: 0 !important;
       border-radius: 28px !important;
@@ -421,7 +413,6 @@
       background: transparent !important;
       box-shadow: none !important;
     }
-    /* Clean toolbar without inner shape outlines */
     .disclosure-toolbar {
       background: transparent !important;
       backdrop-filter: none !important;
@@ -438,7 +429,6 @@
       color: #ffffff !important;
       border-radius: 24px !important;
     }
-    /* Typography — pure white, slightly bolded body text */
     #opportunitiesSection .welcome-glass-banner h3,
     #hubExtrasSection .compact-hub-card h3,
     .resource-card h4,
@@ -476,7 +466,6 @@
       -webkit-text-fill-color: transparent !important;
       font-weight: 800 !important;
     }
-    /* Multicolor gradient for bolded text in About SSD Opportunity Hub */
     #aboutDisclosure .crafted-left h2 span,
     #aboutDisclosure .crafted-left p strong,
     #aboutDisclosure .crafted-left p b,
@@ -491,7 +480,6 @@
       -webkit-text-fill-color: transparent !important;
       font-weight: 800 !important;
     }
-    /* Gradient Subtitles & Section Headings at Resource Center */
     #resourceDisclosure .disclosure-toolbar span,
     #resourceDisclosure .resource-panel > p,
     .resource-subtitle-gradient {
@@ -503,12 +491,15 @@
       font-weight: 800 !important;
       letter-spacing: 0.01em;
     }
-    /* Borderless multicolor subtitle labels inside opportunity cards */
+    /* Borderless multicolor subtitle labels across opportunity cards */
     #oppGrid .opp-card .opp-badge,
     #oppGrid .opp-card .opp-tag,
+    #oppGrid .opp-card .opp-subtitle,
     #oppGrid .opp-card .res-badge,
     #oppGrid .opp-card [class*="badge"],
+    #oppGrid .opp-card [class*="subtitle"],
     #oppGrid .ssd-fallback-card .opp-badge,
+    #oppGrid .ssd-fallback-card .opp-subtitle,
     #oppGrid .ssd-fallback-card .res-badge {
       background: transparent !important;
       backdrop-filter: none !important;
@@ -516,6 +507,7 @@
       box-shadow: none !important;
       border-radius: 0 !important;
       padding: 0 !important;
+      margin: 0 !important;
       background-image: var(--text-grad-subtitle) !important;
       -webkit-background-clip: text !important;
       background-clip: text !important;
@@ -535,7 +527,6 @@
       transform: translateY(-4px) !important;
       box-shadow: var(--water-shadow-hover) !important;
     }
-    /* High-contrast glass pills & buttons */
     .btn-details,
     .event-pill-btn.active,
     .ssd-detail-portal-cta,
@@ -573,7 +564,6 @@
       border-radius: 999px !important;
       box-shadow: none !important;
     }
-    /* Footer */
     .liquid-forest-footer {
       margin-bottom: 0 !important;
       min-height: 260px;
@@ -592,7 +582,6 @@
     .footer-forest-stage::after {
       box-shadow: none !important;
     }
-    /* Search Dropdown & Monarch Chat */
     .search-results-dropdown,
     .search-popup,
     .hero-search-results,
@@ -658,6 +647,7 @@
       .category-dock,
       .hero-search-bar { border-radius: 28px !important; }
     }
+    /* Cards: keep pic 2 geometry/radius and fit images like pic 1 edge-to-edge */
     .ssd-fallback-card,
     #oppGrid .opp-card {
       position: relative;
@@ -673,18 +663,32 @@
       box-shadow: var(--water-shadow) !important;
       transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 240ms ease !important;
     }
+    #oppGrid .opp-card .opp-media,
+    #oppGrid .opp-card .opp-img-wrap,
+    #oppGrid .ssd-fallback-card .opp-media {
+      width: 100% !important;
+      height: 215px !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      overflow: hidden !important;
+      border-radius: 28px 28px 0 0 !important;
+      flex-shrink: 0;
+    }
     #oppGrid .opp-card > img,
     #oppGrid .ssd-fallback-card > img,
-    #oppGrid .opp-card .opp-media img {
+    #oppGrid .opp-card .opp-media img,
+    #oppGrid .opp-card .opp-img-wrap img,
+    #oppGrid .ssd-fallback-card .opp-media img {
       width: 100% !important;
-      height: 210px !important;
+      height: 215px !important;
       object-fit: cover !important;
+      object-position: center 42% !important;
       display: block !important;
-      border-radius: 0 !important;
+      border-radius: 28px 28px 0 0 !important;
       margin: 0 !important;
     }
-    #oppGrid .opp-card > *:not(img),
-    #oppGrid .ssd-fallback-card > *:not(img) {
+    #oppGrid .opp-card > *:not(img):not(.opp-media):not(.opp-img-wrap),
+    #oppGrid .ssd-fallback-card > *:not(img):not(.opp-media) {
       padding-left: 22px;
       padding-right: 22px;
     }
@@ -1310,7 +1314,7 @@
   <script src="./events.js?v=8"></script>
   <script src="./hero-slideshow.js?v=5"></script>
   <script src="./search-popup.js?v=16"></script>
-  <script src="./app.js?v=44"></script>
+  <script src="./app.js?v=45"></script>
   <script src="./monarch.js?v=27"></script>
   <!-- Hub Controller, Detail Modal Parser & Disclosure State -->
   <script>
@@ -1334,12 +1338,20 @@
       }
       return val;
     }
-    function stripCardSsdBadges(grid) {
+    function normalizeCardDom(grid) {
       if (!grid) return;
       grid.querySelectorAll(".opp-card, .ssd-fallback-card").forEach((card) => {
-        card.querySelectorAll(".opp-badge, .opp-tag, .res-badge, [class*='badge']").forEach((el) => {
+        card.querySelectorAll(".opp-badge, .opp-tag, .opp-subtitle, .res-badge, [class*='badge'], [class*='subtitle']").forEach((el) => {
           const cleaned = cleanFundingLabel(el.textContent);
           if (cleaned) el.textContent = cleaned;
+        });
+        card.querySelectorAll("img").forEach((img) => {
+          img.style.setProperty("width", "100%", "important");
+          img.style.setProperty("height", "215px", "important");
+          img.style.setProperty("object-fit", "cover", "important");
+          img.style.setProperty("object-position", "center 42%", "important");
+          img.style.setProperty("border-radius", "28px 28px 0 0", "important");
+          img.style.setProperty("margin", "0", "important");
         });
       });
     }
@@ -1817,7 +1829,7 @@
         renderFallbackGrid(activeCategory);
         const summary = document.getElementById("resultsSummary");
         if (summary) summary.textContent = normalizeSummaryText(summary.textContent);
-        stripCardSsdBadges(document.getElementById("oppGrid"));
+        normalizeCardDom(document.getElementById("oppGrid"));
         document.getElementById("opportunitiesDisclosure")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
       }, 60);
     };
@@ -1843,7 +1855,7 @@
       const summary = document.getElementById("resultsSummary");
       if (!grid) return;
       if (!isEmptyStateGrid(grid)) {
-        stripCardSsdBadges(grid);
+        normalizeCardDom(grid);
         return;
       }
       const items = getItemsForCategory(cat);
@@ -1861,7 +1873,7 @@
         const funding = cleanFundingLabel(item.funding || item.badge || item.award || "");
         const imgSrc = resolveItemImage(item);
         const safeTitle = String(title).replace(/"/g, "&quot;");
-        return `<article class="ssd-fallback-card" data-opp-title="${safeTitle}" data-img-src="${escapeHtml(imgSrc)}"><img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(title)}" loading="lazy" onerror="this.onerror=null;this.src='./images/campus-uesd.jpeg';" />${funding ? `<span class="opp-badge">${escapeHtml(funding)}</span>` : ""}<h4>${escapeHtml(title)}</h4><p class="ssd-fallback-desc">${escapeHtml(desc)}</p><div class="ssd-fallback-footer"><div class="ssd-fallback-meta-lines"><span class="ssd-fallback-meta-line" title="${escapeHtml(country)}">📍 ${escapeHtml(country)}</span><span class="ssd-fallback-meta-line" title="${escapeHtml(deadline)}">⏳ ${escapeHtml(deadline)}</span></div><button type="button" class="btn-details" data-opp-title="${safeTitle}">Details</button></div></article>`;
+        return `<article class="ssd-fallback-card" data-opp-title="${safeTitle}" data-img-src="${escapeHtml(imgSrc)}"><div class="opp-media"><img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(title)}" loading="lazy" onerror="this.onerror=null;this.src='./images/campus-uesd.jpeg';" /></div>${funding ? `<span class="opp-badge">${escapeHtml(funding)}</span>` : ""}<h4>${escapeHtml(title)}</h4><p class="ssd-fallback-desc">${escapeHtml(desc)}</p><div class="ssd-fallback-footer"><div class="ssd-fallback-meta-lines"><span class="ssd-fallback-meta-line" title="${escapeHtml(country)}">📍 ${escapeHtml(country)}</span><span class="ssd-fallback-meta-line" title="${escapeHtml(deadline)}">⏳ ${escapeHtml(deadline)}</span></div><button type="button" class="btn-details" data-opp-title="${safeTitle}">Details</button></div></article>`;
       }).join("");
     }
     function activateDockTile(tile) {
@@ -1882,7 +1894,7 @@
         renderFallbackGrid(activeCategory);
         const summary = document.getElementById("resultsSummary");
         if (summary) summary.textContent = normalizeSummaryText(summary.textContent);
-        stripCardSsdBadges(document.getElementById("oppGrid"));
+        normalizeCardDom(document.getElementById("oppGrid"));
         document.getElementById("opportunitiesDisclosure")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
       }, 70);
     }
@@ -1962,7 +1974,7 @@
       const resPanel = document.getElementById("resourceDisclosure");
       const oppGrid = document.getElementById("oppGrid");
       if (oppGrid) {
-        new MutationObserver(() => stripCardSsdBadges(oppGrid)).observe(oppGrid, { childList: true, subtree: true });
+        new MutationObserver(() => normalizeCardDom(oppGrid)).observe(oppGrid, { childList: true, subtree: true });
       }
       if (oppPanel) {
         new MutationObserver(() => {
