@@ -6,205 +6,127 @@
   <meta name="color-scheme" content="light only" />
   <meta name="supported-color-schemes" content="light" />
   <title>SSD Opportunity Hub | School of Sustainable Development — UESD</title>
-  <link rel="icon" type="image/png" href="./images/logo.png?v=9" />
+  <link rel="icon" type="image/png" href="./images/logo.png?v=8" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./style.css?v=42" />
+  <link rel="stylesheet" href="./style.css?v=39" />
   <style>
     :root {
       color-scheme: light only !important;
       forced-color-adjust: none;
-      --water-bg-base: #b8dfd4;
-      --water-ink: #041d13;
-      --water-ink-soft: #064e3b;
-      --water-accent: #0c5c36;
-      --campus-bg-image: url("./images/bg001.jpeg");
-
-      /* Frosted canopy glass with guaranteed text contrast */
-      --glass-surface: linear-gradient(
-        155deg,
-        rgba(242, 253, 245, 0.90) 0%,
-        rgba(209, 242, 218, 0.82) 62%,
-        rgba(167, 224, 186, 0.78) 100%
+      --water-bg-base: #dff4f0;
+      --water-ink: #06211c;
+      --water-ink-soft: rgba(6, 33, 28, 0.84);
+      --water-accent: #056651;
+      --water-film: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.24) 0%,
+        rgba(235, 252, 250, 0.08) 48%,
+        rgba(186, 242, 236, 0.16) 100%
       );
-      --glass-surface-elevated: linear-gradient(
+      --water-film-elevated: linear-gradient(
         155deg,
-        rgba(248, 255, 250, 0.94) 0%,
-        rgba(220, 246, 228, 0.88) 65%,
-        rgba(182, 232, 199, 0.84) 100%
+        rgba(255, 255, 255, 0.34) 0%,
+        rgba(232, 252, 249, 0.14) 50%,
+        rgba(186, 242, 236, 0.22) 100%
       );
-      --glass-blur: blur(22px) saturate(150%) contrast(1.03);
-      --glass-edge:
-        inset 0 1.5px 0 rgba(255, 255, 255, 0.90),
-        inset 1px 0 0 rgba(220, 252, 231, 0.60),
-        inset 0 -1.5px 0 rgba(6, 78, 59, 0.22),
-        0 22px 48px rgba(4, 28, 17, 0.26),
-        0 6px 16px rgba(12, 92, 54, 0.16);
-
-      --water-film: var(--glass-surface);
-      --water-film-elevated: var(--glass-surface-elevated);
       --water-droplet-pill: linear-gradient(
         180deg,
-        rgba(244, 255, 247, 0.92) 0%,
-        rgba(196, 238, 208, 0.78) 100%
+        rgba(255, 255, 255, 0.46) 0%,
+        rgba(224, 250, 246, 0.12) 60%,
+        rgba(165, 243, 252, 0.22) 100%
       );
-      --water-refract: var(--glass-blur);
-      --water-refract-modal: blur(28px) saturate(155%) contrast(1.04) brightness(1.02);
-
-      --water-shadow: var(--glass-edge);
+      --water-deep-tint: linear-gradient(
+        145deg,
+        rgba(8, 44, 38, 0.24) 0%,
+        rgba(6, 30, 28, 0.14) 100%
+      );
+      --water-refract: blur(8px) saturate(165%) contrast(1.06) brightness(1.03);
+      --water-refract-modal: blur(14px) saturate(175%) contrast(1.05) brightness(1.02);
+      --water-rim: none;
+      --water-rim-soft: none;
+      --water-shadow:
+        inset 0 -10px 22px rgba(6, 148, 136, 0.10),
+        inset 6px 0 14px rgba(56, 189, 248, 0.14),
+        inset -6px 0 14px rgba(45, 212, 191, 0.12),
+        0 14px 34px rgba(4, 36, 32, 0.09);
       --water-shadow-hover:
-        inset 0 1.5px 0 rgba(255, 255, 255, 0.96),
-        inset 1px 0 0 rgba(220, 252, 231, 0.72),
-        inset 0 -1.5px 0 rgba(6, 78, 59, 0.28),
-        0 28px 60px rgba(4, 28, 17, 0.32),
-        0 10px 24px rgba(12, 92, 54, 0.20);
+        inset 0 -12px 26px rgba(6, 148, 136, 0.14),
+        inset 8px 0 18px rgba(56, 189, 248, 0.22),
+        inset -8px 0 18px rgba(251, 191, 36, 0.14),
+        0 20px 44px rgba(4, 36, 32, 0.14);
     }
-
     html,
     body {
       color-scheme: light only !important;
       forced-color-adjust: none;
-      position: relative;
-      height: 100%;
-      margin: 0 !important;
-      padding: 0 !important;
-      background: #0d3b27 !important;
+      background:
+        radial-gradient(640px 420px at 12% 14%, rgba(45, 212, 191, 0.34) 0%, transparent 66%),
+        radial-gradient(720px 480px at 88% 18%, rgba(56, 189, 248, 0.30) 0%, transparent 66%),
+        radial-gradient(680px 460px at 48% 52%, rgba(167, 243, 208, 0.36) 0%, transparent 68%),
+        radial-gradient(620px 440px at 84% 78%, rgba(34, 211, 238, 0.28) 0%, transparent 66%),
+        radial-gradient(660px 440px at 14% 84%, rgba(52, 211, 153, 0.30) 0%, transparent 66%),
+        var(--water-bg-base) !important;
+      background-attachment: fixed !important;
       color: var(--water-ink) !important;
-      overflow-x: clip;
     }
-
-    /* Replaces campus-gardens in the exact same fixed viewport space */
-    .campus-lower-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
-      overflow: hidden;
-    }
-    .campus-lower-backdrop::before {
-      content: "";
-      position: absolute;
-      inset: -16px;
-      background-image: var(--campus-bg-image);
-      background-size: cover;
-      background-position: center center;
-      background-repeat: no-repeat;
-      filter: saturate(1.18) brightness(0.95) contrast(1.06);
-      transform: scale(1.02);
-      z-index: 0;
-    }
-    .campus-lower-backdrop::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(
-        180deg,
-        rgba(4, 28, 17, 0.22) 0%,
-        rgba(6, 38, 24, 0.28) 60%,
-        rgba(4, 24, 15, 0.56) 100%
-      );
-      z-index: 1;
-    }
-
-    header.hero {
-      position: relative;
-      z-index: 3;
-      margin-top: 0 !important;
-      top: 0 !important;
-      background-color: #09352f;
-    }
-    header.hero .hero-treeline {
-      display: block;
-      width: 100%;
-      height: 76px;
-      margin-bottom: -1px;
-      opacity: 0.92;
-      pointer-events: none;
-    }
-    header.hero .hero-treeline path {
-      fill: rgba(167, 233, 215, 0.65);
-    }
-
-    .category-dock-wrap,
-    section.section-wrap,
-    footer.liquid-forest-footer {
-      position: relative;
-      z-index: 2;
-    }
-
-    .category-dock-wrap {
-      margin-top: -18px !important;
-      padding-top: 0 !important;
-      background: transparent !important;
-      position: relative !important;
-      z-index: 9999 !important;
-      isolation: isolate !important;
-      pointer-events: auto !important;
-    }
-
-    /* Glass catchlights without heavy dark borders */
     .navbar,
-    .navbar .nav-links button,
     .navbar .nav-links a,
     .hero-eyebrow,
     .hero-search-bar,
     .hero-search-btn,
-    .hide-panel-btn,
-    .event-pill-btn,
-    #chatPanel .chip-btn,
-    #chatPanel .panel-input-form,
-    .yellow-bubble-btn,
-    .modal-backdrop .modal-card .res-badge,
-    .modal-backdrop .modal-card #mSchool,
-    .modal-backdrop .modal-card .ssd-detail-portal-cta,
-    .res-badge,
-    .btn-details,
-    .btn-outline-uesd {
-      border: none !important;
-      outline: none !important;
-    }
-
     .category-dock,
     .category-dock .cat-tile,
-    #chatPanel,
-    .modal-backdrop .modal-card,
-    #opportunitiesSection .welcome-glass-banner,
-    #hubExtrasSection .compact-hub-card,
-    #hubExtrasSection .resource-panel,
-    #hubExtrasSection .crafted-split,
-    #oppGrid .opp-card,
-    #oppGrid .ssd-fallback-card,
+    .welcome-glass-banner,
+    .compact-hub-card,
+    .resource-panel,
+    .crafted-split,
+    .opp-card,
     .guide-glass-tile,
     .resource-card,
     .event-card,
     .disclosure-toolbar,
     .ethics-box,
-    .stat-card-mini {
-      border: 1px solid rgba(255, 255, 255, 0.72) !important;
+    .stat-card-mini,
+    .btn-outline-uesd,
+    .btn-details,
+    .hide-panel-btn,
+    .event-pill-btn,
+    #chatPanel,
+    #chatPanel .chip-btn,
+    #chatPanel .panel-input-form,
+    .yellow-bubble-btn,
+    .modal-backdrop .modal-card,
+    .modal-backdrop .modal-card .res-badge,
+    .modal-backdrop .modal-card #mSchool,
+    .modal-backdrop .modal-card .ssd-detail-portal-cta,
+    .ssd-fallback-card {
+      border: none !important;
       outline: none !important;
     }
-
     .glass-orb {
-      opacity: 0.14 !important;
-      filter: blur(60px) saturate(140%) !important;
+      opacity: 0.85 !important;
+      filter: blur(34px) saturate(165%) !important;
       pointer-events: none !important;
-      z-index: 1 !important;
     }
     .hero-bg,
     .hero-gradient,
-    .welcome-glass-media,
-    .forest-rim-glint {
+    .hero-treeline,
+    .welcome-glass-media {
       pointer-events: none !important;
     }
-    .forest-rim-glint { display: none !important; }
-
+    .forest-rim-glint {
+      display: none !important;
+    }
     .navbar {
       position: relative !important;
       z-index: 10800 !important;
       pointer-events: auto !important;
       background: transparent !important;
+      background-image: none !important;
       backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
       box-shadow: none !important;
       border-radius: 0 !important;
     }
@@ -214,17 +136,17 @@
       cursor: pointer !important;
     }
     .navbar .nav-links a:hover,
-    .navbar .nav-links a.active-link,
-    .navbar .nav-links button:hover,
-    .navbar .nav-links button.active-link {
+    .navbar .nav-links a.active-link {
       background: transparent !important;
       box-shadow: none !important;
       backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
     }
-
     .hero-eyebrow {
       background: transparent !important;
+      background-image: none !important;
       backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
       box-shadow: none !important;
       border-radius: 0 !important;
       padding-left: 0 !important;
@@ -233,46 +155,62 @@
     .hero-search-bar {
       background: linear-gradient(
         135deg,
-        rgba(240, 253, 244, 0.42) 0%,
-        rgba(12, 92, 54, 0.46) 100%
+        rgba(255, 255, 255, 0.24) 0%,
+        rgba(224, 252, 248, 0.10) 100%
       ) !important;
-      backdrop-filter: var(--glass-blur) !important;
-      -webkit-backdrop-filter: var(--glass-blur) !important;
+      backdrop-filter: var(--water-refract) !important;
+      -webkit-backdrop-filter: var(--water-refract) !important;
       box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.82),
-        0 18px 42px rgba(4, 28, 17, 0.34) !important;
+        inset 0 -6px 14px rgba(56, 189, 248, 0.16),
+        0 16px 38px rgba(4, 24, 22, 0.20) !important;
     }
     .hero-search-bar input {
       background: transparent !important;
+      background-color: transparent !important;
       border: none !important;
       outline: none !important;
       box-shadow: none !important;
       border-radius: 999px;
       color: #ffffff !important;
-      font-weight: 700 !important;
     }
-    .hero-search-bar input::placeholder { color: rgba(240, 253, 250, 0.92) !important; }
-
-    /* Category Dock: sculpted frosted canopy bar */
+    .hero-search-bar input::placeholder {
+      color: rgba(255, 255, 255, 0.92) !important;
+    }
+    .category-dock-wrap {
+      position: relative !important;
+      z-index: 9999 !important;
+      isolation: isolate !important;
+      pointer-events: auto !important;
+    }
+    .category-dock,
+    .category-dock .cat-tile,
+    .hero-search-bar,
+    .hero-search-bar input,
+    .compact-hub-card,
+    .resource-panel,
+    .crafted-split,
+    .modal-card,
+    .chat-panel,
+    .panel-input-form,
+    .panel-input-form input {
+      color-scheme: light only !important;
+      forced-color-adjust: none;
+    }
     .category-dock {
       position: relative !important;
       overflow: hidden !important;
-      border-radius: 36px 24px 36px 24px !important;
-      background: var(--glass-surface-elevated) !important;
-      backdrop-filter: var(--glass-blur) !important;
-      -webkit-backdrop-filter: var(--glass-blur) !important;
+      background: var(--water-film-elevated) !important;
+      backdrop-filter: var(--water-refract) !important;
+      -webkit-backdrop-filter: var(--water-refract) !important;
       color: var(--water-ink) !important;
-      box-shadow: var(--glass-edge) !important;
+      box-shadow: var(--water-shadow) !important;
     }
     .category-dock .cat-label {
-      color: #041d13 !important;
-      font-weight: 800 !important;
-      text-shadow: none !important;
+      color: var(--water-ink) !important;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.65);
     }
     .category-dock .cat-count {
-      color: #065f46 !important;
-      font-weight: 800 !important;
-      text-shadow: none !important;
+      color: var(--water-accent) !important;
     }
     .category-dock .cat-tile,
     .category-dock .cat-tile * {
@@ -293,6 +231,8 @@
     .category-dock .cat-tile.ssd-cleared:focus,
     .category-dock .cat-tile.ssd-cleared:focus-visible {
       background: transparent !important;
+      background-color: transparent !important;
+      background-image: none !important;
       box-shadow: none !important;
       border: none !important;
       outline: none !important;
@@ -321,8 +261,9 @@
       left: 0;
       width: 120px;
       height: calc(100% - 12px);
-      border-radius: 22px;
+      border-radius: 999px;
       pointer-events: none !important;
+      cursor: default !important;
       z-index: 9998 !important;
       opacity: 0 !important;
       transition: none !important;
@@ -330,80 +271,42 @@
       will-change: transform, width, opacity;
       border: none !important;
       outline: none !important;
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.85) 0%, rgba(167, 243, 208, 0.50) 100%);
-      backdrop-filter: blur(8px) saturate(160%);
-      -webkit-backdrop-filter: blur(8px) saturate(160%);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.96), 0 8px 20px rgba(6, 78, 59, 0.18);
+      background:
+        radial-gradient(120% 90% at 26% 14%, rgba(255, 255, 255, 0.56) 0%, rgba(255, 255, 255, 0.04) 48%, rgba(165, 243, 252, 0.16) 100%);
+      backdrop-filter: blur(4px) saturate(185%) contrast(1.08) brightness(1.04);
+      -webkit-backdrop-filter: blur(4px) saturate(185%) contrast(1.08) brightness(1.04);
+      box-shadow:
+        inset 0 -7px 14px rgba(14, 165, 233, 0.16),
+        inset 6px 0 12px rgba(56, 189, 248, 0.24),
+        inset -6px 0 12px rgba(45, 212, 191, 0.20),
+        0 8px 20px rgba(4, 36, 32, 0.11);
     }
-    .category-dock .ssd-liquid-lens ~ .ssd-liquid-lens { display: none !important; }
-    .category-dock.is-lens-active .ssd-liquid-lens { opacity: 1 !important; }
-
-    /* Welcome Banner: sculpted frosted canopy glass */
-    #opportunitiesSection .welcome-glass-banner {
-      position: relative;
-      background: var(--glass-surface-elevated) !important;
-      backdrop-filter: var(--glass-blur) !important;
-      -webkit-backdrop-filter: var(--glass-blur) !important;
-      box-shadow: var(--glass-edge) !important;
-      color: #041d13 !important;
-      border-radius: 36px 24px 36px 24px !important;
-      overflow: hidden;
-      transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 240ms ease !important;
+    .category-dock .ssd-liquid-lens ~ .ssd-liquid-lens {
+      display: none !important;
     }
-    #opportunitiesSection .welcome-glass-banner h3 {
-      color: #041d13 !important;
-      font-weight: 900 !important;
-      text-shadow: none !important;
+    .category-dock.is-lens-active .ssd-liquid-lens {
+      opacity: 1 !important;
     }
-    #opportunitiesSection .welcome-glass-banner .welcome-glass-lead {
-      color: #065f46 !important;
-      font-weight: 800 !important;
-      text-shadow: none !important;
-    }
-    #opportunitiesSection .welcome-glass-banner .welcome-glass-copy {
-      color: #133829 !important;
-      font-weight: 600 !important;
-      text-shadow: none !important;
-    }
-
-    /* Hub cards & panels */
-    #hubExtrasSection .compact-hub-card,
-    #hubExtrasSection .resource-panel,
-    #hubExtrasSection .crafted-split,
-    #oppGrid .opp-card,
-    #oppGrid .ssd-fallback-card,
+    .welcome-glass-banner,
+    .compact-hub-card,
+    .resource-panel,
+    .crafted-split,
+    .opp-card,
     .guide-glass-tile,
     .resource-card,
     .event-card {
       position: relative;
-      border-radius: 32px 20px 32px 20px !important;
-      background: var(--glass-surface-elevated) !important;
-      backdrop-filter: var(--glass-blur) !important;
-      -webkit-backdrop-filter: var(--glass-blur) !important;
-      box-shadow: var(--glass-edge) !important;
-      color: #041d13 !important;
-      transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 240ms ease !important;
+      background: var(--water-film) !important;
+      backdrop-filter: var(--water-refract) !important;
+      -webkit-backdrop-filter: var(--water-refract) !important;
+      box-shadow: var(--water-shadow) !important;
+      color: var(--water-ink) !important;
+      transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 240ms ease, background 240ms ease !important;
     }
-    #hubExtrasSection .compact-hub-card:nth-child(even),
-    #oppGrid .opp-card:nth-child(even),
-    #oppGrid .ssd-fallback-card:nth-child(even),
-    .guide-glass-tile:nth-child(even),
-    .resource-card:nth-child(even),
-    .event-card:nth-child(even) {
-      border-radius: 20px 32px 20px 32px !important;
+    .welcome-glass-banner {
+      border-radius: 30px !important;
+      overflow: hidden;
     }
-    #hubExtrasSection .compact-hub-card h3 {
-      color: #041d13 !important;
-      font-weight: 800 !important;
-      text-shadow: none !important;
-    }
-    #hubExtrasSection .compact-hub-card p {
-      color: #133829 !important;
-      font-weight: 600 !important;
-      text-shadow: none !important;
-    }
-
-    /* Subtle top meniscus highlight */
     .welcome-glass-banner::after,
     .compact-hub-card::after,
     .opp-card::after,
@@ -413,81 +316,57 @@
       inset: 0;
       border-radius: inherit;
       pointer-events: none;
-      background: linear-gradient(
-        180deg,
-        rgba(255, 255, 255, 0.45) 0%,
-        rgba(255, 255, 255, 0.06) 36%,
-        rgba(6, 78, 59, 0.05) 100%
+      background: radial-gradient(
+        90% 55% at 18% 0%,
+        rgba(255, 255, 255, 0.34) 0%,
+        rgba(255, 255, 255, 0.03) 55%,
+        transparent 100%
       );
       z-index: 0;
     }
     .welcome-glass-banner > *,
     .compact-hub-card > *,
     .opp-card > *,
-    .ssd-fallback-card > * { position: relative; z-index: 1; }
+    .ssd-fallback-card > * {
+      position: relative;
+      z-index: 1;
+    }
     .compact-hub-card:hover,
     .opp-card:hover,
     .guide-glass-tile:hover,
     .resource-card:hover,
     .event-card:hover,
     .ssd-fallback-card:hover {
-      transform: translateY(-3px) !important;
+      transform: translateY(-4px) !important;
       box-shadow: var(--water-shadow-hover) !important;
     }
-
     .disclosure-toolbar,
     .ethics-box,
     .stat-card-mini {
-      border-radius: 24px !important;
-      background: var(--glass-surface-elevated) !important;
-      backdrop-filter: var(--glass-blur) !important;
-      -webkit-backdrop-filter: var(--glass-blur) !important;
-      box-shadow: var(--glass-edge) !important;
-      color: #041d13 !important;
+      background: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.24) 0%,
+        rgba(224, 250, 246, 0.10) 100%
+      ) !important;
+      backdrop-filter: var(--water-refract) !important;
+      -webkit-backdrop-filter: var(--water-refract) !important;
+      box-shadow: 0 8px 20px rgba(4, 36, 32, 0.06) !important;
     }
     .btn-outline-uesd,
     .hide-panel-btn,
     .event-pill-btn:not(.active) {
-      border-radius: 999px !important;
       background: var(--water-droplet-pill) !important;
-      backdrop-filter: blur(14px) saturate(160%) !important;
-      -webkit-backdrop-filter: blur(14px) saturate(160%) !important;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.94), 0 6px 16px rgba(4, 28, 17, 0.16) !important;
-      color: #041d13 !important;
-      font-weight: 700 !important;
+      backdrop-filter: blur(8px) saturate(170%) !important;
+      -webkit-backdrop-filter: blur(8px) saturate(170%) !important;
+      box-shadow:
+        inset 0 -4px 10px rgba(56, 189, 248, 0.12),
+        0 6px 16px rgba(4, 36, 32, 0.08) !important;
+      color: var(--water-ink) !important;
     }
     .btn-details,
     .event-pill-btn.active {
-      border-radius: 999px !important;
-      background: linear-gradient(135deg, #065f46 0%, #0f766e 100%) !important;
-      color: #ffffff !important;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.42), 0 10px 24px rgba(6, 78, 59, 0.34) !important;
-      font-weight: 700 !important;
+      box-shadow: 0 10px 22px rgba(5, 102, 81, 0.24) !important;
     }
-
-    /* Deep forest-tinted footer blending into bg001.jpeg */
-    .liquid-forest-footer {
-      border: none !important;
-      margin-bottom: 0 !important;
-      min-height: 260px;
-      padding-bottom: 36px !important;
-      background: linear-gradient(
-        180deg,
-        rgba(6, 38, 24, 0) 0%,
-        rgba(6, 38, 24, 0.68) 28%,
-        rgba(4, 28, 17, 0.92) 72%,
-        rgba(3, 20, 12, 0.98) 100%
-      ) !important;
-      box-shadow: none !important;
-    }
-    .liquid-forest-footer::before,
-    .liquid-forest-footer::after,
-    .footer-forest-stage::before,
-    .footer-forest-stage::after {
-      border: none !important;
-      box-shadow: none !important;
-    }
-
     .search-results-dropdown,
     .search-popup,
     .hero-search-results,
@@ -499,40 +378,44 @@
     [class*="search-dropdown"],
     [class*="search-popup"] {
       z-index: 12700 !important;
-      border-radius: 26px !important;
-      background: var(--glass-surface-elevated) !important;
+      background: linear-gradient(
+        155deg,
+        rgba(255, 255, 255, 0.44) 0%,
+        rgba(232, 252, 249, 0.24) 100%
+      ) !important;
       backdrop-filter: var(--water-refract-modal) !important;
       -webkit-backdrop-filter: var(--water-refract-modal) !important;
+      border: none !important;
       outline: none !important;
       box-shadow: var(--water-shadow-hover) !important;
     }
-
     .floating-chat-wrap,
-    #chatPanel { z-index: 11000 !important; }
     #chatPanel {
-      border-radius: 32px !important;
-      background: var(--glass-surface-elevated) !important;
+      z-index: 11000 !important;
+    }
+    #chatPanel {
+      background: linear-gradient(
+        160deg,
+        rgba(255, 255, 255, 0.38) 0%,
+        rgba(232, 252, 249, 0.18) 52%,
+        rgba(186, 242, 236, 0.28) 100%
+      ) !important;
       backdrop-filter: var(--water-refract-modal) !important;
       -webkit-backdrop-filter: var(--water-refract-modal) !important;
-      box-shadow: var(--glass-edge) !important;
+      box-shadow:
+        inset 6px 0 16px rgba(56, 189, 248, 0.16),
+        inset -6px 0 16px rgba(45, 212, 191, 0.14),
+        0 24px 58px rgba(4, 32, 28, 0.20) !important;
     }
     #chatPanel .chip-btn,
     #chatPanel .panel-input-form {
-      border-radius: 999px !important;
-      background: rgba(240, 253, 244, 0.88) !important;
-      backdrop-filter: blur(12px) saturate(165%) !important;
-      -webkit-backdrop-filter: blur(12px) saturate(165%) !important;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 4px 12px rgba(4, 28, 17, 0.16) !important;
+      background: rgba(255, 255, 255, 0.34) !important;
+      backdrop-filter: blur(8px) saturate(170%) !important;
+      -webkit-backdrop-filter: blur(8px) saturate(170%) !important;
+      box-shadow: 0 4px 12px rgba(4, 32, 28, 0.06) !important;
     }
-
-    .modal-backdrop.open {
-      display: flex !important;
-      opacity: 1 !important;
-      visibility: visible !important;
-      pointer-events: auto !important;
-    }
+    .modal-backdrop.open { display: flex !important; opacity: 1 !important; visibility: visible !important; pointer-events: auto !important; }
     #eventModal img { object-fit: cover; object-position: 50% 20%; }
-
     .disclosure-panel { display: none; }
     .disclosure-panel.is-open,
     .disclosure-panel.open,
@@ -544,155 +427,75 @@
       visibility: visible !important;
     }
     .disclosure-panel.is-closed { display: none !important; }
-
     #oppGrid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 22px;
+      gap: 20px;
       min-height: 48px;
     }
     @media (max-width: 1024px) { #oppGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     @media (max-width: 640px) { #oppGrid { grid-template-columns: 1fr; } }
-
-    /* Opportunity Cards: sculpted frosted canopy glass */
-    .ssd-fallback-card,
-    #oppGrid .opp-card {
-      --card-bg-a: rgba(242, 253, 245, 0.90);
-      --card-bg-b: rgba(198, 236, 210, 0.82);
-      --card-ink: #041d13;
-      --card-body: #133829;
-      --card-accent: #065f46;
+    .ssd-fallback-card {
+      --card-bg-a: rgba(255, 255, 255, 0.26);
+      --card-bg-b: rgba(214, 248, 242, 0.12);
+      --card-ink: #06211c;
+      --card-accent: #056651;
       position: relative;
       overflow: hidden;
-      outline: none !important;
-      background: var(--glass-surface-elevated) !important;
-      backdrop-filter: var(--glass-blur) !important;
-      -webkit-backdrop-filter: var(--glass-blur) !important;
-      border-radius: 32px 20px 32px 20px;
+      background: linear-gradient(150deg, var(--card-bg-a) 0%, var(--card-bg-b) 100%) !important;
+      backdrop-filter: var(--water-refract) !important;
+      -webkit-backdrop-filter: var(--water-refract) !important;
+      border-radius: 26px;
       padding: 20px;
       display: flex;
       flex-direction: column;
       gap: 10px;
-      box-shadow: var(--glass-edge) !important;
+      box-shadow: var(--water-shadow) !important;
       transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 240ms ease !important;
     }
-    .ssd-fallback-card h4,
-    #oppGrid .opp-card h3,
-    #oppGrid .opp-card h4 {
-      margin: 0;
-      font-family: 'Outfit', sans-serif;
-      font-size: 1.12rem;
-      font-weight: 800;
-      line-height: 1.3;
-      color: var(--card-ink) !important;
-      text-shadow: none !important;
+    .ssd-fallback-card h4 { margin: 0; font-family: 'Outfit', sans-serif; font-size: 1.08rem; font-weight: 800; line-height: 1.3; color: var(--card-ink); }
+    .ssd-fallback-desc {
+      margin: 0; font-size: 0.92rem; color: var(--card-ink); opacity: 0.90; line-height: 1.55;
+      display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden;
     }
-    .ssd-fallback-desc,
-    #oppGrid .opp-card p {
-      margin: 0;
-      font-size: 0.95rem;
-      font-weight: 600;
-      color: var(--card-body) !important;
-      text-shadow: none !important;
-      line-height: 1.55;
-      display: -webkit-box;
-      -webkit-line-clamp: 4;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-    .ssd-fallback-footer {
-      margin-top: auto;
-      padding-top: 12px;
-      border-top: none !important;
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 12px;
-    }
-    .ssd-fallback-meta-lines {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      font-size: 0.86rem;
-      font-weight: 700;
-      color: var(--card-accent) !important;
-      min-width: 0;
-    }
+    .ssd-fallback-footer { margin-top: auto; padding-top: 12px; border-top: none !important; display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
+    .ssd-fallback-meta-lines { display: flex; flex-direction: column; gap: 4px; font-size: 0.84rem; font-weight: 600; color: var(--card-accent); min-width: 0; }
     .ssd-fallback-meta-line { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-
     .ssd-detail-sections { display: grid; gap: 14px; margin-top: 6px; }
     .ssd-detail-list, .ssd-detail-steps { margin: 6px 0 0 22px; padding: 0; display: grid; gap: 6px; }
     .ssd-detail-list { list-style: disc; }
     .ssd-detail-steps { list-style: decimal; }
     #cbDeadlineList > *, #cbDeadlineList button, #cbDeadlineList a, #cbDeadlineList [role="button"] { cursor: pointer; }
-
-    #detailModal.open,
-    #resourceModal.open,
-    #submitOpportunityModal.open,
-    #eventModal.open,
-    #categoryBriefingModal.open {
-      display: flex !important;
-      align-items: center;
-      justify-content: center;
-      padding: 18px;
-      z-index: 12000 !important;
-      background: rgba(4, 28, 17, 0.45);
-      backdrop-filter: blur(10px) saturate(155%);
-      -webkit-backdrop-filter: blur(10px) saturate(155%);
+    #detailModal.open, #resourceModal.open, #submitOpportunityModal.open, #eventModal.open, #categoryBriefingModal.open {
+      display: flex !important; align-items: center; justify-content: center; padding: 18px; z-index: 12000 !important;
+      background: rgba(6, 26, 24, 0.24); backdrop-filter: blur(8px) saturate(145%); -webkit-backdrop-filter: blur(8px) saturate(145%);
     }
     .modal-backdrop .modal-card {
-      --pic-dominant: 214, 245, 224;
-      --pic-secondary: 168, 224, 188;
-      --pic-accent: #065f46;
-      --pic-accent-2: #ea580c;
-      --pic-cta-a: 6, 95, 70;
-      --pic-cta-b: 15, 118, 110;
-      --pic-cta-ink: #ffffff;
-      --pic-ink: #041d13;
-      position: relative;
-      isolation: isolate;
-      display: flex;
-      flex-direction: column;
-      width: 100%;
-      max-height: min(88vh, 840px);
-      overflow-y: auto !important;
-      overflow-x: hidden;
-      overscroll-behavior: contain;
-      -webkit-overflow-scrolling: touch;
-      scrollbar-width: none;
-      border-radius: 36px 24px 36px 24px !important;
-      background: var(--glass-surface-elevated) !important;
-      backdrop-filter: var(--water-refract-modal) !important;
-      -webkit-backdrop-filter: var(--water-refract-modal) !important;
-      box-shadow: var(--glass-edge) !important;
+      --pic-dominant: 222, 236, 233; --pic-secondary: 196, 218, 222; --pic-accent: #0b7a75; --pic-accent-2: #4b3a7a;
+      --pic-line-rgb: 11, 122, 117; --pic-line-alpha: 0.68; --pic-cta-a: 11, 122, 117; --pic-cta-b: 75, 58, 122;
+      --pic-cta-ink: #ffffff; --pic-ink: #0b2b25;
+      position: relative; isolation: isolate; display: flex; flex-direction: column; width: 100%; max-height: min(88vh, 840px);
+      overflow-y: auto !important; overflow-x: hidden; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; scrollbar-width: none;
+      border-radius: 30px !important;
+      background:
+        radial-gradient(120% 70% at 14% 0%, rgba(255, 255, 255, 0.56) 0%, rgba(var(--pic-dominant), 0.42) 48%, transparent 74%),
+        radial-gradient(110% 70% at 88% 12%, rgba(var(--pic-secondary), 0.44) 0%, transparent 68%),
+        linear-gradient(165deg, rgba(255, 255, 255, 0.62) 0%, rgba(var(--pic-dominant), 0.56) 52%, rgba(var(--pic-secondary), 0.62) 100%) !important;
+      backdrop-filter: var(--water-refract-modal) !important; -webkit-backdrop-filter: var(--water-refract-modal) !important;
+      box-shadow: inset 0 -10px 22px rgba(var(--pic-line-rgb), 0.12), 0 28px 72px rgba(6, 22, 24, 0.24) !important;
       color: var(--pic-ink) !important;
     }
     .modal-backdrop .modal-card::-webkit-scrollbar { display: none; }
-    .modal-backdrop .modal-card::before,
-    .modal-backdrop .modal-card::after { content: none !important; display: none !important; }
+    .modal-backdrop .modal-card::before, .modal-backdrop .modal-card::after { content: none !important; display: none !important; }
     .modal-backdrop .modal-card > img {
-      position: relative;
-      z-index: 1;
-      width: 100%;
-      flex: 0 0 auto;
-      min-height: 205px;
-      max-height: 275px;
-      object-fit: cover;
-      border: none !important;
-      outline: none !important;
+      position: relative; z-index: 1; width: 100%; flex: 0 0 auto; min-height: 205px; max-height: 275px; object-fit: cover;
+      border: none !important; outline: none !important;
       -webkit-mask-image: linear-gradient(to bottom, #000 64%, rgba(0, 0, 0, 0.22) 90%, rgba(0, 0, 0, 0) 100%);
       mask-image: linear-gradient(to bottom, #000 64%, rgba(0, 0, 0, 0.22) 90%, rgba(0, 0, 0, 0) 100%);
     }
     .modal-backdrop .modal-card .modal-inner {
-      position: relative;
-      z-index: 1;
-      flex: 1 0 auto;
-      background: transparent !important;
-      border: none !important;
-      box-shadow: none !important;
-      color: #041d13 !important;
-      font-size: 1.12rem;
-      line-height: 1.68;
+      position: relative; z-index: 1; flex: 1 0 auto; background: transparent !important; border: none !important; box-shadow: none !important;
+      color: #0b2b25 !important; font-size: 1.12rem; line-height: 1.68;
     }
     .modal-backdrop .modal-card .modal-inner h3,
     .modal-backdrop .modal-card #mTitle,
@@ -705,7 +508,8 @@
       letter-spacing: -0.03em !important;
       line-height: 1.15 !important;
       margin-bottom: 14px !important;
-      color: #041d13 !important;
+      color: #031411 !important;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.78) !important;
     }
     .modal-backdrop .modal-card .ssd-detail-meta strong,
     .modal-backdrop .modal-card .ssd-detail-row > strong,
@@ -720,76 +524,122 @@
       border-radius: 999px !important;
       border: none !important;
       font-family: 'Outfit', sans-serif !important;
-      font-size: 0.90rem !important;
+      font-size: 0.92rem !important;
       font-weight: 800 !important;
       letter-spacing: 0.05em !important;
       text-transform: uppercase !important;
       color: #ffffff !important;
       -webkit-text-fill-color: #ffffff !important;
-      background: linear-gradient(105deg, #ea580c 0%, #f97316 100%) !important;
-      box-shadow: 0 6px 16px rgba(234, 88, 12, 0.28) !important;
+      -webkit-background-clip: border-box !important;
+      background-clip: border-box !important;
+      background: linear-gradient(105deg, #c2410c 0%, #ea580c 55%, #f59e0b 100%) !important;
+      box-shadow: 0 6px 16px rgba(194, 65, 12, 0.24) !important;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25) !important;
       margin-bottom: 4px;
+    }
+    #resourceModal .modal-sec {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+    #resourceModal .modal-sec > ul,
+    #resourceModal .modal-sec > p {
+      width: 100%;
+      align-self: stretch;
+    }
+    .modal-backdrop .modal-card .ssd-detail-meta > div:nth-child(1) strong,
+    .modal-backdrop .modal-card [data-field="country"] strong {
+      background: linear-gradient(105deg, #9a3412 0%, #ea580c 52%, #fbbf24 100%) !important;
+      box-shadow: 0 6px 16px rgba(234, 88, 12, 0.28) !important;
+    }
+    .modal-backdrop .modal-card .ssd-detail-meta > div:nth-child(2) strong,
+    .modal-backdrop .modal-card [data-field="deadline"] strong {
+      background: linear-gradient(105deg, #7f1d1d 0%, #dc2626 55%, #fb7185 100%) !important;
+      box-shadow: 0 6px 16px rgba(220, 38, 38, 0.32) !important;
+    }
+    .modal-backdrop .modal-card .ssd-detail-meta > div:nth-child(3) strong,
+    .modal-backdrop .modal-card .ssd-detail-row:nth-of-type(1) > strong {
+      background: linear-gradient(105deg, #1e3a8a 0%, #2563eb 55%, #22d3ee 100%) !important;
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.28) !important;
+    }
+    .modal-backdrop .modal-card .ssd-detail-note-group:nth-of-type(1) .ssd-detail-block-title,
+    .modal-backdrop .modal-card .ssd-detail-row:nth-of-type(2) > strong {
+      background: linear-gradient(105deg, #365314 0%, #65a30d 55%, #eab308 100%) !important;
+      box-shadow: 0 6px 16px rgba(101, 163, 13, 0.28) !important;
+    }
+    .modal-backdrop .modal-card .ssd-detail-note-group:nth-of-type(2) .ssd-detail-block-title,
+    .modal-backdrop .modal-card .ssd-detail-row:nth-of-type(3) > strong {
+      background: linear-gradient(105deg, #831843 0%, #db2777 55%, #fdba74 100%) !important;
+      box-shadow: 0 6px 16px rgba(219, 39, 119, 0.28) !important;
+    }
+    .modal-backdrop .modal-card .ssd-detail-note-group:nth-of-type(3) .ssd-detail-block-title,
+    .modal-backdrop .modal-card .ssd-detail-row:nth-of-type(4) > strong {
+      background: linear-gradient(105deg, #78350f 0%, #b45309 52%, #fde047 100%) !important;
+      box-shadow: 0 6px 16px rgba(180, 83, 9, 0.26) !important;
     }
     .modal-backdrop .modal-card .modal-inner p,
     .modal-backdrop .modal-card #mDesc,
     .modal-backdrop .modal-card #evSummary,
     .modal-backdrop .modal-card #cbSubtitle,
-    .modal-backdrop .modal-card #rSummary,
+    .modal-backdrop .modal-card #rSummary {
+      font-size: 1.12rem !important;
+      font-weight: 700 !important;
+      letter-spacing: -0.005em !important;
+      line-height: 1.68 !important;
+      color: #0b2b25 !important;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.55) !important;
+    }
     .modal-backdrop .modal-card .modal-inner li,
     .modal-backdrop .modal-card .modal-inner div,
     .modal-backdrop .modal-card .draft-pre {
-      font-size: 1.06rem !important;
-      font-weight: 600 !important;
-      line-height: 1.66 !important;
-      color: #133829 !important;
+      font-size: 1.12rem !important;
+      font-weight: 700 !important;
+      letter-spacing: -0.005em !important;
+      color: #0b2b25 !important;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.48);
+    }
+    .modal-backdrop .modal-card .modal-inner .grad-highlight,
+    #rContent .grad-highlight {
+      display: inline-block;
+      font-weight: 900 !important;
+      background: linear-gradient(90deg, #064e3b 0%, #0ea5e9 38%, #d97706 72%, #e11d48 100%) !important;
+      -webkit-background-clip: text !important;
+      background-clip: text !important;
+      color: transparent !important;
+      -webkit-text-fill-color: transparent !important;
+      text-shadow: none !important;
     }
     .modal-backdrop .modal-card .ssd-detail-meta,
     .modal-backdrop .modal-card .ssd-detail-row,
     .modal-backdrop .modal-card .ssd-detail-note-group,
     .modal-backdrop .modal-card .draft-pre {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      background: transparent !important;
-      border: none !important;
-      outline: none !important;
-      box-shadow: none !important;
-      padding: 6px 0 !important;
+      display: flex; flex-direction: column; gap: 6px; background: transparent !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+      border: none !important; outline: none !important; box-shadow: none !important; border-radius: 0 !important; padding: 6px 0 !important;
+      font-size: 1.12rem !important; font-weight: 700 !important; line-height: 1.65 !important; color: #0b2b25 !important;
     }
-    .modal-backdrop .modal-card .res-badge,
-    .modal-backdrop .modal-card #mSchool {
-      background: rgba(240, 253, 244, 0.92) !important;
-      color: #065f46 !important;
-      font-size: 0.90rem !important;
-      font-weight: 800 !important;
-      padding: 6px 14px !important;
-      border-radius: 999px !important;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.94), 0 4px 12px rgba(4, 28, 17, 0.14) !important;
+    .modal-backdrop .modal-card .ssd-section-divider, .modal-backdrop .modal-card .ssd-detail-meta > div + div::before { display: none !important; }
+    .modal-backdrop .modal-card .ssd-detail-meta > div + div { border-top: none !important; padding-top: 12px !important; }
+    .modal-backdrop .modal-card .draft-pre { max-height: 44vh; overflow-y: auto; white-space: pre-wrap; border: none !important; padding: 14px 0 !important; }
+    .modal-backdrop .modal-card .res-badge, .modal-backdrop .modal-card #mSchool {
+      background: rgba(255, 255, 255, 0.72) !important; backdrop-filter: blur(6px) !important; -webkit-backdrop-filter: blur(6px) !important;
+      color: #6d28d9 !important; font-size: 0.92rem !important; font-weight: 900 !important; padding: 6px 14px !important; box-shadow: none !important;
     }
-    .modal-backdrop .modal-card .ssd-detail-portal-cta,
-    #detailModal .modal-card #mOfficialLink,
-    #detailModal .modal-card a[href*="official"],
-    #eventModal .modal-card #evActionLink {
-      background: linear-gradient(135deg, rgb(var(--pic-cta-a, 6, 95, 70)) 0%, rgb(var(--pic-cta-b, 15, 118, 110)) 100%) !important;
-      color: var(--pic-cta-ink, #ffffff) !important;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.38), 0 10px 24px rgba(6, 78, 59, 0.34) !important;
+    .modal-backdrop .modal-card .btn-outline-uesd {
+      background: rgba(255, 255, 255, 0.56) !important; backdrop-filter: blur(8px) !important; -webkit-backdrop-filter: blur(8px) !important;
+      box-shadow: 0 4px 12px rgba(4, 32, 28, 0.08) !important; color: #0b2b25 !important; font-weight: 800;
+    }
+    .modal-backdrop .modal-card .ssd-detail-portal-cta, #detailModal .modal-card #mOfficialLink, #detailModal .modal-card a[href*="official"], #eventModal .modal-card #evActionLink {
+      background: linear-gradient(135deg, rgb(var(--pic-cta-a, var(--pic-dominant))) 0%, rgb(var(--pic-cta-b, var(--pic-secondary))) 100%) !important;
+      color: var(--pic-cta-ink, #ffffff) !important; box-shadow: 0 10px 24px rgba(var(--pic-cta-a, 18, 33, 36), 0.28) !important;
+      transition: background 240ms ease, color 240ms ease, box-shadow 240ms ease;
     }
     @media (min-width: 900px) {
-      #detailModal.open.monarch-side-by-side,
-      #resourceModal.open.monarch-side-by-side,
-      #submitOpportunityModal.open.monarch-side-by-side,
-      #eventModal.open.monarch-side-by-side {
-        justify-content: flex-end;
-        padding-right: 32px;
-        padding-left: 430px;
+      #detailModal.open.monarch-side-by-side, #resourceModal.open.monarch-side-by-side, #submitOpportunityModal.open.monarch-side-by-side, #eventModal.open.monarch-side-by-side {
+        justify-content: flex-end; padding-right: 32px; padding-left: 430px;
       }
-      #detailModal.open.monarch-side-by-side .modal-card,
-      #resourceModal.open.monarch-side-by-side .modal-card,
-      #submitOpportunityModal.open.monarch-side-by-side .modal-card,
-      #eventModal.open.monarch-side-by-side .modal-card {
-        width: 100%;
-        max-width: 720px;
-        margin: 0;
+      #detailModal.open.monarch-side-by-side .modal-card, #resourceModal.open.monarch-side-by-side .modal-card, #submitOpportunityModal.open.monarch-side-by-side .modal-card, #eventModal.open.monarch-side-by-side .modal-card {
+        width: 100%; max-width: 720px; margin: 0;
       }
     }
   </style>
@@ -806,15 +656,13 @@
   </script>
 </head>
 <body>
-  <div class="campus-lower-backdrop" id="campusLowerBackdrop" aria-hidden="true"></div>
   <div class="glass-orb orb-green" aria-hidden="true"></div>
   <div class="glass-orb orb-gold" aria-hidden="true"></div>
   <div class="glass-orb orb-mint" aria-hidden="true"></div>
-
   <header class="hero">
     <div class="hero-bg" id="heroBg"></div>
     <div class="hero-gradient"></div>
-    <nav class="navbar" aria-label="Primary navigation">
+    <nav class="navbar">
       <div class="nav-left-group">
         <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open navigation menu" aria-expanded="false" onclick="toggleMobileNav()">
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
@@ -823,9 +671,9 @@
             <line x1="3" y1="18" x2="21" y2="18"></line>
           </svg>
         </button>
-        <a href="#top" class="brand" onclick="collapseAllSections(); closeMobileNav();">
+        <a href="#" class="brand" onclick="collapseAllSections(); closeMobileNav();">
           <span class="brand-logo-wrap">
-            <img src="./images/logo.png?v=9" alt="SSD Opportunity Hub Crest" onerror="this.onerror=null;this.src='./images/campus-uesd.jpeg';" />
+            <img src="./images/logo.png?v=8" alt="SSD Opportunity Hub Crest" onerror="this.onerror=null;this.src='./images/campus-uesd.jpeg';" />
           </span>
           <span class="brand-text">SSD <span>Opportunity Hub</span></span>
         </a>
@@ -837,14 +685,13 @@
         </svg>
       </button>
       <div class="nav-links" id="navLinksMenu">
-        <button type="button" onclick="collapseAllSections(); closeMobileNav();" class="active-link">Home</button>
-        <button type="button" onclick="toggleDisclosure('eventsDisclosure', true); closeMobileNav();">Events</button>
-        <button type="button" onclick="toggleDisclosure('aboutDisclosure', true); closeMobileNav();">About</button>
-        <button type="button" onclick="openSubmitOpportunityModal(); closeMobileNav();" class="nav-cta">+ Submit an Opportunity</button>
+        <a role="button" tabindex="0" onclick="collapseAllSections(); closeMobileNav();" class="active-link">Home</a>
+        <a role="button" tabindex="0" onclick="toggleDisclosure('eventsDisclosure', true); closeMobileNav();">Events</a>
+        <a role="button" tabindex="0" onclick="toggleDisclosure('aboutDisclosure', true); closeMobileNav();">About</a>
+        <a role="button" tabindex="0" onclick="openSubmitOpportunityModal(); closeMobileNav();" class="nav-cta">+ Submit an Opportunity</a>
       </div>
     </nav>
-
-    <div class="hero-center" id="top">
+    <div class="hero-center">
       <div class="hero-eyebrow" id="heroEyebrow">School of Sustainable Development • UESD, Somanya, Ghana</div>
       <h1 class="hero-title" id="heroTitle">Leading the Way for a Sustainable Future</h1>
       <p class="hero-subtitle" id="heroSubtitle">
@@ -855,14 +702,12 @@
         <button type="button" class="hero-search-btn" onclick="openSearchPopup()">Search</button>
       </div>
     </div>
-
-    <svg class="hero-treeline" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M0,90 L0,58 L35,34 L62,58 L95,22 L128,60 L170,38 L210,64 L265,26 L310,62 L370,42 L420,66 L485,20 L540,62 L610,40 L670,65 L740,28 L800,60 L875,35 L940,64 L1015,24 L1080,62 L1150,38 L1220,65 L1295,28 L1360,60 L1410,38 L1440,58 L1440,90 Z"></path>
+    <svg class="hero-treeline" viewBox="0 0 1440 90" preserveAspectRatio="none">
+      <path fill="#dff4f0" d="M0,90 L0,58 L35,34 L62,58 L95,22 L128,60 L170,38 L210,64 L265,26 L310,62 L370,42 L420,66 L485,20 L540,62 L610,40 L670,65 L740,28 L800,60 L875,35 L940,64 L1015,24 L1080,62 L1150,38 L1220,65 L1295,28 L1360,60 L1410,38 L1440,58 L1440,90 Z"></path>
     </svg>
   </header>
-
   <div class="category-dock-wrap">
-    <div class="category-dock" role="navigation" aria-label="Opportunity categories">
+    <div class="category-dock">
       <button type="button" class="cat-tile" data-cat="ALL" onclick="revealCategory('ALL', this)">
         <span class="cat-icon">🌍</span>
         <span class="cat-label">All SSD Calls</span>
@@ -890,7 +735,6 @@
       </button>
     </div>
   </div>
-
   <section class="section-wrap" id="opportunitiesSection">
     <div class="welcome-glass-banner" id="welcomeGlassBanner">
       <div class="welcome-glass-media" aria-hidden="true">
@@ -901,23 +745,21 @@
         <h3>Welcome to SSD Opportunity Hub</h3>
         <p class="welcome-glass-lead">Your gateway to global opportunities.</p>
         <p class="welcome-glass-copy">
-          The School of Sustainable Development (SSD) Opportunity Hub connects students, graduates, and emerging changemakers to verified scholarships, fellowships, internships, competitions, and international conferences that strengthen research, career readiness, and real-world impact. You do not have to navigate this hub alone — let <strong>Monarch</strong>, your local AI guide, point the way, narrow your search, and surface the right call at every step.
+          The School of Sustainable Development (SSD) Opportunity Hub connects students, graduates, and emerging changemakers to verified scholarships, fellowships, internships, competitions, and international conferences that strengthen research, career readiness, and real-world impact. You do not have to navigate this hub alone, let <strong>Monarch</strong>, your local AI guide, point the way, narrow your search, and surface the right call at every step.
         </p>
       </div>
     </div>
-
     <div class="disclosure-panel" id="opportunitiesDisclosure" style="margin-top:24px;">
       <div class="disclosure-toolbar">
         <div>
           <strong id="gridHeading" style="font-family:'Outfit',sans-serif; font-size:1.1rem;">Verified Opportunities</strong>
-          <span id="resultsSummary" style="display:block; font-size:0.82rem; color:var(--water-ink-soft); font-weight:700;">Click Details on any card for deadlines, eligibility, and official portal links</span>
+          <span id="resultsSummary" style="display:block; font-size:0.82rem; color:var(--muted);">Click Details on any card for deadlines, eligibility, and official portal links</span>
         </div>
         <button type="button" class="hide-panel-btn" onclick="hideOpportunities()">Hide Opportunities ✕</button>
       </div>
       <div class="opp-grid" id="oppGrid"></div>
     </div>
   </section>
-
   <section class="section-wrap" id="hubExtrasSection">
     <div class="compact-hub-row">
       <div class="compact-hub-card">
@@ -941,13 +783,12 @@
         </div>
       </div>
     </div>
-
     <div class="disclosure-panel" id="eventsDisclosure" style="margin-top:24px;">
       <div class="resource-panel">
         <div class="disclosure-toolbar" style="margin-bottom:14px;">
           <div>
             <strong style="font-family:'Outfit',sans-serif; font-size:1.15rem;">Events — Speaker Clinics, Webinars &amp; Senior Stories</strong>
-            <span style="display:block; font-size:0.83rem; color:var(--water-ink-soft); font-weight:700;">Online sessions and scholar stories hosted for UESD SSD students and alumni</span>
+            <span style="display:block; font-size:0.83rem; color:var(--muted);">Online sessions and scholar stories hosted for UESD SSD students and alumni</span>
           </div>
           <button type="button" class="hide-panel-btn" onclick="toggleDisclosure('eventsDisclosure', false)">Hide Events ✕</button>
         </div>
@@ -959,13 +800,12 @@
         <div id="eventsGrid"></div>
       </div>
     </div>
-
     <div class="disclosure-panel" id="resourceDisclosure" style="margin-top:24px;">
       <div class="resource-panel">
         <div class="disclosure-toolbar" style="margin-bottom:14px;">
           <div>
             <strong style="font-family:'Outfit',sans-serif; font-size:1.15rem;">Resource Center, Guides, Templates &amp; Sample Drafts</strong>
-            <span style="display:block; font-size:0.83rem; color:var(--water-ink-soft); font-weight:700;">Click any guide tile or draft card below to preview PDFs in-app or download</span>
+            <span style="display:block; font-size:0.83rem; color:var(--muted);">Click any guide tile or draft card below to preview PDFs in-app or download</span>
           </div>
           <button type="button" class="hide-panel-btn" onclick="toggleDisclosure('resourceDisclosure', false)">Hide Resource Center ✕</button>
         </div>
@@ -981,13 +821,12 @@
             <li>Follow the provider's word limit, file format, naming convention, and submission method. Never invent grades, awards, research experience, publications, financial circumstances, or leadership roles.</li>
             <li>Ask referees for permission before sharing their contact details and give them sufficient time to prepare a recommendation.</li>
           </ul>
-          <small style="color:var(--water-ink-soft); font-weight:700;">
+          <small style="color:var(--muted);">
             <strong>Disclaimer:</strong> All drafted materials are educational templates and fictional examples prepared for SSD Opportunity Hub. They do not guarantee admission or scholarship selection. Always consult the official opportunity announcement and personalise every document truthfully.
           </small>
         </div>
       </div>
     </div>
-
     <div class="disclosure-panel" id="aboutDisclosure" style="margin-top:24px;">
       <div class="crafted-split">
         <div class="crafted-left">
@@ -1030,7 +869,6 @@
       </div>
     </div>
   </section>
-
   <footer class="liquid-forest-footer">
     <svg width="0" height="0" style="position:absolute;" aria-hidden="true">
       <defs>
@@ -1058,18 +896,16 @@
           Location: Somanya, Eastern Region, Ghana | Email: <a href="mailto:njnuamah@jm.uesd.edu.gh">njnuamah@jm.uesd.edu.gh</a>
         </div>
       </div>
-      <div class="footer-bottom-copyright">© 2027 SSD Opportunity Hub</div>
+      <div class="footer-bottom-copyright">© 2026 SSD Opportunity Hub</div>
     </div>
   </footer>
-
-  <!-- Modals -->
   <div class="modal-backdrop" id="eventModal" onclick="closeEventModal()">
     <div class="modal-card" style="max-width:680px;" onclick="event.stopPropagation()">
       <img id="evImg" src="./images/prof-amoah.jpg?v=3" alt="Event preview" onerror="this.onerror=null;this.src='./images/campus-uesd.jpeg';" />
       <div class="modal-inner">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px;">
           <span id="evType" class="res-badge">Event</span>
-          <button type="button" onclick="closeEventModal()" style="border:none; outline:none; background:rgba(240,253,244,0.90); width:32px; height:32px; border-radius:50%; cursor:pointer; font-weight:800; color:#041d13;">✕</button>
+          <button type="button" onclick="closeEventModal()" style="border:none; outline:none; background:rgba(255,255,255,0.45); width:32px; height:32px; border-radius:50%; cursor:pointer; font-weight:800; color:#0b2b25;">✕</button>
         </div>
         <h3 id="evTitle"></h3>
         <p id="evSummary"></p>
@@ -1083,19 +919,18 @@
           <ul id="evHighlights" style="margin-left:18px; line-height:1.55;"></ul>
         </div>
         <div style="display:flex; gap:10px;">
-          <a id="evActionLink" class="ssd-detail-portal-cta" href="https://forms.gle/i3Zi9vHBMrDKo7V17" target="_blank" rel="noopener noreferrer" style="flex:1; text-align:center; padding:12px; border-radius:999px; text-decoration:none; font-weight:800;">Join / Inquire ↗</a>
+          <a id="evActionLink" class="ssd-detail-portal-cta" href="https://forms.gle/i3Zi9vHBMrDKo7V17" target="_blank" rel="noopener noreferrer" style="flex:1; text-align:center; padding:12px; border-radius:14px; text-decoration:none; font-weight:800;">Join / Inquire ↗</a>
           <button type="button" class="btn-outline-uesd" onclick="closeEventModal()">Close</button>
         </div>
       </div>
     </div>
   </div>
-
   <div class="modal-backdrop" id="submitOpportunityModal" onclick="closeSubmitOpportunityModal()">
     <div class="modal-card" style="max-width:520px;" onclick="event.stopPropagation()">
       <div class="modal-inner">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px;">
           <span class="res-badge draft">SSD Contributor Portal</span>
-          <button type="button" onclick="closeSubmitOpportunityModal()" style="border:none; outline:none; background:rgba(240,253,244,0.90); width:32px; height:32px; border-radius:50%; cursor:pointer; font-weight:800; color:#041d13;">✕</button>
+          <button type="button" onclick="closeSubmitOpportunityModal()" style="border:none; outline:none; background:rgba(255,255,255,0.45); width:32px; height:32px; border-radius:50%; cursor:pointer; font-weight:800; color:#0b2b25;">✕</button>
         </div>
         <h3>Submit an Opportunity</h3>
         <p style="margin-bottom:16px;">
@@ -1103,22 +938,21 @@
         </p>
         <div class="ssd-detail-row" style="margin-bottom:16px; word-break:break-all;">
           <strong>Contributor Form:</strong>
-          <a href="https://forms.gle/i3Zi9vHBMrDKo7V17" target="_blank" rel="noopener noreferrer" style="color:#065f46; font-weight:800;">https://forms.gle/i3Zi9vHBMrDKo7V17</a>
+          <a href="https://forms.gle/i3Zi9vHBMrDKo7V17" target="_blank" rel="noopener noreferrer" style="color:#0369a1; font-weight:800;">https://forms.gle/i3Zi9vHBMrDKo7V17</a>
         </div>
         <div style="display:flex; gap:10px;">
-          <a href="https://forms.gle/i3Zi9vHBMrDKo7V17" target="_blank" rel="noopener noreferrer" style="flex:1; text-align:center; background:linear-gradient(135deg, #ea580c, #c2410c); color:#fff; padding:12px; border-radius:999px; text-decoration:none; font-weight:800;">Request Contributor Access ↗</a>
+          <a href="https://forms.gle/i3Zi9vHBMrDKo7V17" target="_blank" rel="noopener noreferrer" style="flex:1; text-align:center; background:linear-gradient(135deg, #d97706, #b45309); color:#fff; padding:12px; border-radius:14px; text-decoration:none; font-weight:800;">Request Contributor Access ↗</a>
           <button type="button" id="copySubmitFormBtn" class="btn-outline-uesd" onclick="copySubmitFormLink()">Copy Link</button>
         </div>
       </div>
     </div>
   </div>
-
   <div class="modal-backdrop" id="categoryBriefingModal" onclick="closeCategoryBriefing()">
     <div class="modal-card" style="max-width:740px;" onclick="event.stopPropagation()">
       <div class="modal-inner">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px;">
           <span id="cbBadge" class="res-badge">SSD Category Spotlight</span>
-          <button type="button" onclick="closeCategoryBriefing()" style="border:none; outline:none; background:rgba(240,253,244,0.90); width:32px; height:32px; border-radius:50%; cursor:pointer; font-weight:800; color:#041d13;">✕</button>
+          <button type="button" onclick="closeCategoryBriefing()" style="border:none; outline:none; background:rgba(255,255,255,0.45); width:32px; height:32px; border-radius:50%; cursor:pointer; font-weight:800; color:#0b2b25;">✕</button>
         </div>
         <h3 id="cbTitle"></h3>
         <p id="cbSubtitle"></p>
@@ -1138,20 +972,19 @@
         </div>
         <div style="display:flex; flex-wrap:wrap; gap:10px;">
           <button type="button" id="cbBrowseBtn" class="btn-details" style="flex:1; padding:12px;">Browse All Cards in Directory →</button>
-          <button type="button" id="cbTemplateBtn" style="flex:1; background:rgba(254, 243, 199, 0.92); color:#78350f; border:none; outline:none; padding:12px; border-radius:999px; font-weight:800; font-size:0.88rem; cursor:pointer;">Open Matching Template</button>
+          <button type="button" id="cbTemplateBtn" style="flex:1; background:rgba(254, 243, 199, 0.72); color:#78350f; border:none; outline:none; padding:12px; border-radius:12px; font-weight:800; font-size:0.88rem; cursor:pointer;">Open Matching Template</button>
           <button type="button" id="cbMonarchBtn" class="btn-outline-uesd" style="flex:1; text-align:center;">Ask Monarch Advisor</button>
         </div>
       </div>
     </div>
   </div>
-
   <div class="modal-backdrop" id="detailModal" onclick="closeModal()">
     <div class="modal-card" onclick="event.stopPropagation()">
       <img id="mImg" src="./images/campus-uesd.jpeg" alt="Opportunity preview" onerror="this.onerror=null;this.src='./images/campus-uesd.jpeg';" />
       <div class="modal-inner">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
           <span id="mSchool">SSD</span>
-          <button type="button" id="closeDetailModalBtn" onclick="closeModal()" style="border:none; outline:none; background:rgba(240,253,244,0.92); width:34px; height:34px; border-radius:50%; cursor:pointer; font-weight:800; color:#041d13;">✕</button>
+          <button type="button" id="closeDetailModalBtn" onclick="closeModal()" style="border:none; outline:none; background:rgba(255,255,255,0.68); width:34px; height:34px; border-radius:50%; cursor:pointer; font-weight:800; color:#0b2b25;">✕</button>
         </div>
         <h3 id="mTitle"></h3>
         <p id="mDesc"></p>
@@ -1161,18 +994,17 @@
           <div><div id="mNotes" style="margin-top:4px;"></div></div>
         </div>
         <div style="display:flex; gap:10px;">
-          <a id="mOfficialLink" class="ssd-detail-portal-cta" href="#" target="_blank" rel="noopener noreferrer" style="flex:1; width:100%; text-align:center; padding:13px; border-radius:999px; text-decoration:none; font-weight:800; font-size:0.98rem;">Visit Official Portal ↗</a>
+          <a id="mOfficialLink" class="ssd-detail-portal-cta" href="#" target="_blank" rel="noopener noreferrer" style="flex:1; width:100%; text-align:center; padding:13px; border-radius:14px; text-decoration:none; font-weight:800; font-size:0.98rem;">Visit Official Portal ↗</a>
         </div>
       </div>
     </div>
   </div>
-
   <div class="modal-backdrop" id="resourceModal" onclick="closeResourceModal()">
     <div class="modal-card" onclick="event.stopPropagation()">
       <div class="modal-inner">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
           <span id="rBadge" class="res-badge">Guide</span>
-          <button type="button" onclick="closeResourceModal()" style="border:none; outline:none; background:rgba(240,253,244,0.90); width:32px; height:32px; border-radius:50%; cursor:pointer; font-weight:800; color:#041d13;">✕</button>
+          <button type="button" onclick="closeResourceModal()" style="border:none; outline:none; background:rgba(255,255,255,0.45); width:32px; height:32px; border-radius:50%; cursor:pointer; font-weight:800; color:#0b2b25;">✕</button>
         </div>
         <h3 id="rTitle"></h3>
         <p id="rSummary"></p>
@@ -1184,8 +1016,6 @@
       </div>
     </div>
   </div>
-
-  <!-- Floating Monarch Chat -->
   <div class="floating-chat-wrap">
     <div class="chat-panel" id="chatPanel">
       <div class="panel-top">
@@ -1223,19 +1053,15 @@
       </svg>
     </button>
   </div>
-
-  <!-- Data & Application Scripts -->
-  <script src="./scholarships.js?v=11"></script>
-  <script src="./competitions.js?v=13"></script>
-  <script src="./conferences.js?v=12"></script>
-  <script src="./resources.js?v=13"></script>
-  <script src="./events.js?v=8"></script>
-  <script src="./hero-slideshow.js?v=5"></script>
-  <script src="./search-popup.js?v=16"></script>
-  <script src="./app.js?v=44"></script>
-  <script src="./monarch.js?v=27"></script>
-
-  <!-- Hub Controller, Detail Modal Parser & Disclosure State -->
+  <script src="./scholarships.js?v=8"></script>
+  <script src="./competitions.js?v=10"></script>
+  <script src="./conferences.js?v=9"></script>
+  <script src="./resources.js?v=10"></script>
+  <script src="./events.js?v=5"></script>
+  <script src="./hero-slideshow.js?v=2"></script>
+  <script src="./search-popup.js?v=13"></script>
+  <script src="./app.js?v=41"></script>
+  <script src="./monarch.js?v=24"></script>
   <script>
   (function () {
     "use strict";
@@ -1262,7 +1088,6 @@
         { items: f, label: "Conferences and Workshops" }
       ];
     }
-
     function resolveItemImage(item) {
       if (!item || typeof item !== "object") return "./images/campus-uesd.jpeg";
       for (const c of [item.image, item.img, item.photo, item.cover, item.banner, item.thumbnail]) {
@@ -1270,7 +1095,6 @@
       }
       return "./images/campus-uesd.jpeg";
     }
-
     function escapeHtml(str) {
       return String(str || "")
         .replace(/&/g, "&amp;")
@@ -1278,7 +1102,6 @@
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;");
     }
-
     function stripUrls(str) {
       return String(str || "")
         .replace(/https?:\/\/\S+/gi, "")
@@ -1286,7 +1109,6 @@
         .replace(/\s{2,}/g, " ")
         .trim();
     }
-
     function isSafeHttpUrl(raw) {
       const val = String(raw || "").trim();
       if (!val || val === "#") return false;
@@ -1297,7 +1119,6 @@
         return false;
       }
     }
-
     function setOfficialLinkState(linkEl, rawUrl) {
       if (!linkEl) return;
       if (isSafeHttpUrl(rawUrl)) {
@@ -1312,14 +1133,12 @@
         linkEl.style.opacity = "0.5";
       }
     }
-
     function summarizeCardCopy(item) {
       const raw = String(item.shortDescription || item.summary || item.description || "").trim();
       if (!raw) return "";
       const firstSentence = raw.split(/(?<=[.!?])\s+/)[0] || raw;
       return firstSentence.length > 190 ? firstSentence.slice(0, 187).trimEnd() + "..." : firstSentence;
     }
-
     function splitBulletItems(raw) {
       return String(raw || "").replace(/\r\n?/g, "\n").split(/\n+/).map((s) => s.replace(/^\s*[-•*]\s*/, "").trim()).filter(Boolean);
     }
@@ -1330,7 +1149,6 @@
       if (Array.isArray(val)) return val.filter(Boolean).join("\n");
       return val ? String(val).trim() : "";
     }
-
     function parseStructuredNotes(notesText) {
       const text = String(notesText || "").replace(/\r\n?/g, "\n").trim();
       if (!text) return null;
@@ -1368,7 +1186,6 @@
       sections.forMoreInfo = buckets.forMoreInfo.join("\n").trim();
       return (sections.requirements || sections.budget || sections.howToApply || sections.forMoreInfo) ? sections : null;
     }
-
     function renderStructuredNotesHtml(item, category) {
       const rawNotes = formatFieldList(item.notes || item.tips || item.eligibility || item.requirements);
       const parsed = parseStructuredNotes(rawNotes);
@@ -1403,11 +1220,13 @@
       blocks.push(`<div class="ssd-detail-note-group"><span class="ssd-detail-block-title">For More Information</span><div>${escapeHtml(infoText)}</div></div>`);
       return blocks.join("");
     }
-
     function hideStrayDockIndicators() {
       const dock = document.querySelector(".category-dock");
       if (!dock) return;
-      dock.querySelectorAll(".ssd-liquid-lens").forEach((el, idx) => { if (idx > 0) el.remove(); });
+      const lenses = dock.querySelectorAll(".ssd-liquid-lens");
+      lenses.forEach((el, idx) => {
+        if (idx > 0) el.remove();
+      });
       dock.querySelectorAll(".liquid-dock-lens").forEach((el) => el.remove());
       dock.querySelectorAll(":scope > *:not(.cat-tile):not(.ssd-liquid-lens)").forEach((el) => {
         el.classList.add("ssd-dock-indicator", "ssd-hidden");
@@ -1418,7 +1237,6 @@
         el.style.setProperty("pointer-events", "none", "important");
       });
     }
-
     function clearDockActiveState() {
       document.querySelectorAll(".category-dock .cat-tile").forEach((tile) => {
         tile.classList.remove("active", "is-active", "selected", "current");
@@ -1439,7 +1257,6 @@
       });
       hideStrayDockIndicators();
     }
-
     function sweepDockClear() {
       clearDockActiveState();
       requestAnimationFrame(clearDockActiveState);
@@ -1447,23 +1264,19 @@
       setTimeout(clearDockActiveState, 160);
       setTimeout(clearDockActiveState, 320);
     }
-
     function isPanelVisible(panel) {
       if (!panel || panel.classList.contains("is-closed")) return false;
       const style = getComputedStyle(panel);
       return style.display !== "none" && style.visibility !== "hidden" && Number(style.opacity || 1) > 0;
     }
-
     function hasAnyOpenDisclosurePanel() {
       return ["opportunitiesDisclosure", "eventsDisclosure", "resourceDisclosure", "aboutDisclosure"].some((id) => isPanelVisible(document.getElementById(id)));
     }
-
     function scrollToTopIfNoPanelsOpen() {
       requestAnimationFrame(() => {
         if (!hasAnyOpenDisclosurePanel()) window.scrollTo({ top: 0, behavior: "smooth" });
       });
     }
-
     function applyPanelOpenState(panel, isOpen) {
       if (!panel) return;
       if (isOpen) {
@@ -1479,12 +1292,26 @@
         panel.style.setProperty("display", "none", "important");
       }
     }
-
-    function openOpportunitiesPanel() { lockOppOpen = true; applyPanelOpenState(document.getElementById("opportunitiesDisclosure"), true); }
-    function closeOpportunitiesPanel() { lockOppOpen = false; applyPanelOpenState(document.getElementById("opportunitiesDisclosure"), false); sweepDockClear(); scrollToTopIfNoPanelsOpen(); }
-    function openResourcePanel() { lockResourceOpen = true; applyPanelOpenState(document.getElementById("resourceDisclosure"), true); }
-    function closeResourcePanel() { lockResourceOpen = false; applyPanelOpenState(document.getElementById("resourceDisclosure"), false); sweepDockClear(); scrollToTopIfNoPanelsOpen(); }
-
+    function openOpportunitiesPanel() {
+      lockOppOpen = true;
+      applyPanelOpenState(document.getElementById("opportunitiesDisclosure"), true);
+    }
+    function closeOpportunitiesPanel() {
+      lockOppOpen = false;
+      applyPanelOpenState(document.getElementById("opportunitiesDisclosure"), false);
+      sweepDockClear();
+      scrollToTopIfNoPanelsOpen();
+    }
+    function openResourcePanel() {
+      lockResourceOpen = true;
+      applyPanelOpenState(document.getElementById("resourceDisclosure"), true);
+    }
+    function closeResourcePanel() {
+      lockResourceOpen = false;
+      applyPanelOpenState(document.getElementById("resourceDisclosure"), false);
+      sweepDockClear();
+      scrollToTopIfNoPanelsOpen();
+    }
     function getItemsForCategory(cat) {
       const pools = getDataPools();
       if (cat === "Scholarship") return pools[0].items;
@@ -1492,7 +1319,6 @@
       if (cat === "Conferences and Workshops") return pools[2].items;
       return pools[0].items.concat(pools[1].items, pools[2].items);
     }
-
     function isEmptyStateGrid(grid) {
       if (!grid || grid.children.length === 0) return true;
       const visibleChildren = Array.from(grid.children).filter((el) => getComputedStyle(el).display !== "none");
@@ -1500,15 +1326,15 @@
       const text = (grid.textContent || "").toLowerCase();
       return text.includes("no matching calls found") || text.includes("verify your data scripts") || text.includes("no opportunities matched");
     }
-
     function normalizeTitleKey(str) {
       return String(str || "").replace(/…|\.{3,}/g, " ").replace(/\b(opportunity|scholarship|competition|conference|workshop|ssd)\b/gi, " ").replace(/[^a-z0-9]+/gi, " ").trim().toLowerCase().replace(/\s+/g, " ");
     }
-
     function findOpportunityByKey(keyOrTitle) {
       if (keyOrTitle === null || keyOrTitle === undefined || keyOrTitle === "") return null;
       const pools = getDataPools();
-      if (typeof keyOrTitle === "object") return (keyOrTitle.title || keyOrTitle.name) ? { item: keyOrTitle, category: keyOrTitle.category || "Opportunity" } : null;
+      if (typeof keyOrTitle === "object") {
+        return (keyOrTitle.title || keyOrTitle.name) ? { item: keyOrTitle, category: keyOrTitle.category || "Opportunity" } : null;
+      }
       const rawStr = String(keyOrTitle).trim();
       const exactNeedle = rawStr.toLowerCase().replace(/\s+/g, " ");
       const normNeedle = normalizeTitleKey(rawStr);
@@ -1543,7 +1369,6 @@
       }
       return null;
     }
-
     function extractRowKey(rowEl) {
       if (!rowEl) return "";
       const directAttr = rowEl.getAttribute("data-opp-title") || rowEl.getAttribute("data-opp-id") || rowEl.getAttribute("data-id") || rowEl.getAttribute("data-slug") || rowEl.getAttribute("data-title");
@@ -1557,12 +1382,10 @@
       clone.querySelectorAll(".deadline, [class*='deadline'], [class*='date'], .badge, [class*='badge'], button, svg").forEach((n) => n.remove());
       return (clone.textContent || "").replace(/\s+/g, " ").trim();
     }
-
     function clearModalInlineLocks(modal) {
       if (!modal) return;
       ["display", "opacity", "visibility", "pointer-events", "z-index"].forEach((p) => modal.style.removeProperty(p));
     }
-
     function closeBriefingModalSoft() {
       const cbModal = document.getElementById("categoryBriefingModal");
       if (!cbModal) return;
@@ -1570,14 +1393,12 @@
       clearModalInlineLocks(cbModal);
       cbModal.style.setProperty("display", "none", "important");
     }
-
     function closeSearchPopupsSoft() {
       document.querySelectorAll(".search-results-dropdown, .search-popup, .hero-search-results, #searchPopup, #searchResults, #searchDropdown, [id*='searchPopup'], [id*='searchResults'], [class*='search-dropdown'], [class*='search-popup']").forEach((p) => {
         p.classList.remove("open", "active", "show", "visible");
         p.style.setProperty("display", "none", "important");
       });
     }
-
     function buildStructuredNotes(item, category) {
       if (category === "Scholarship" || category === "Competitions") {
         const rows = [];
@@ -1608,7 +1429,6 @@
       }
       return `<div class="ssd-detail-sections">${rows.join("")}</div>`;
     }
-
     function forceShowModal(modal) {
       if (!modal) return;
       clearModalInlineLocks(modal);
@@ -1622,13 +1442,13 @@
       const card = modal.querySelector(".modal-card");
       if (card) { card.scrollTop = 0; card.style.setProperty("opacity", "1", "important"); card.style.setProperty("visibility", "visible", "important"); }
     }
-
     function tagDetailMetaRows(modal) {
       if (!modal) return;
       const fields = ["country", "deadline", "notes"];
-      modal.querySelectorAll(".modal-card .ssd-detail-meta > div").forEach((row, i) => { row.dataset.field = fields[i] || `meta-${i}`; });
+      modal.querySelectorAll(".modal-card .ssd-detail-meta > div").forEach((row, i) => {
+        row.dataset.field = fields[i] || `meta-${i}`;
+      });
     }
-
     function populateAndShowDetailModal(entry) {
       const modal = document.getElementById("detailModal");
       if (!modal || !entry || !entry.item) return false;
@@ -1668,7 +1488,6 @@
       if (typeof window.__ssdSyncModalPalette === "function") window.__ssdSyncModalPalette(modal.querySelector(".modal-card"));
       return true;
     }
-
     function populateBriefingFallback(cat) {
       const cbModal = document.getElementById("categoryBriefingModal");
       if (!cbModal) return;
@@ -1687,7 +1506,6 @@
         }).join("");
       }
     }
-
     function forceCloseDetailModal() {
       const modal = document.getElementById("detailModal");
       if (!modal) return;
@@ -1696,7 +1514,6 @@
       modal.style.setProperty("display", "none", "important");
       if (document.activeElement instanceof HTMLElement && modal.contains(document.activeElement)) document.activeElement.blur();
     }
-
     const origCloseModal = window.closeModal;
     window.closeModal = function () { if (typeof origCloseModal === "function") try { origCloseModal.apply(this, arguments); } catch (_) {} forceCloseDetailModal(); };
     const origCloseCategoryBriefing = window.closeCategoryBriefing;
@@ -1751,7 +1568,6 @@
         if (typeof window.__ssdSyncModalPalette === "function") window.__ssdSyncModalPalette(modal.querySelector(".modal-card"));
       }
     };
-
     function renderFallbackGrid(cat) {
       const grid = document.getElementById("oppGrid");
       const heading = document.getElementById("gridHeading");
@@ -1775,7 +1591,6 @@
       }).join("");
       if (typeof window.__ssdSyncCardPalettes === "function") window.__ssdSyncCardPalettes(grid);
     }
-
     function activateDockTile(tile) {
       const cat = tile && tile.getAttribute("data-cat");
       if (!cat) return;
@@ -1799,11 +1614,15 @@
       lockResourceOpen = Boolean(resPanel && (resPanel.classList.contains("revealed") || resPanel.classList.contains("is-open")));
     }
 
-    window.addEventListener("popstate", function () { setTimeout(syncLocksFromDom, 20); });
-    document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape") { forceCloseDetailModal(); closeBriefingModalSoft(); closeSearchPopupsSoft(); }
+    window.addEventListener("popstate", function () {
+      setTimeout(syncLocksFromDom, 20);
     });
 
+    document.addEventListener("keydown", function (e) {
+      const roleBtn = e.target && e.target.closest ? e.target.closest(".nav-links a[role='button']") : null;
+      if (roleBtn && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); roleBtn.click(); return; }
+      if (e.key === "Escape") { forceCloseDetailModal(); closeBriefingModalSoft(); closeSearchPopupsSoft(); }
+    });
     document.addEventListener("click", function (e) {
       const detailModal = document.getElementById("detailModal");
       if (detailModal && detailModal.classList.contains("open")) {
@@ -1823,7 +1642,6 @@
       const directTile = e.target?.closest?.(".category-dock .cat-tile[data-cat]");
       if (directTile) activateDockTile(directTile);
     }, true);
-
     document.addEventListener("click", function (e) {
       const searchPopup = e.target?.closest?.(".search-results-dropdown, .search-popup, .hero-search-results, #searchPopup, #searchResults, #searchDropdown, [id*='searchPopup'], [id*='searchResults'], [class*='search-dropdown'], [class*='search-popup']");
       if (searchPopup) {
@@ -1861,7 +1679,6 @@
         if (found) populateAndShowDetailModal(found);
       }, 30);
     }, false);
-
     document.addEventListener("DOMContentLoaded", function () {
       const dock = document.querySelector(".category-dock");
       if (dock) {
@@ -1884,8 +1701,6 @@
     });
   })();
   </script>
-
-  <!-- Liquid Dock Lens -->
   <script>
   (function () {
     "use strict";
@@ -1905,27 +1720,32 @@
       let targetX = 0, targetW = 128, currentX = 0, currentW = 128, velocityX = 0;
       let isHovering = false;
       let rafId = null;
-
       function hideImmediately() {
         isHovering = false;
         velocityX = 0;
-        if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+        if (rafId) {
+          cancelAnimationFrame(rafId);
+          rafId = null;
+        }
         dock.classList.remove("is-lens-active", "is-scrubbing");
         lens.style.transition = "none";
         lens.style.opacity = "0";
       }
-
       function getTileMetrics(tile) {
         const dockRect = dock.getBoundingClientRect();
         const r = tile.getBoundingClientRect();
         const pad = 4;
         return { x: r.left - dockRect.left - pad, w: r.width + pad * 2 };
       }
-
       function step() {
-        if (!isHovering) { hideImmediately(); return; }
-        const force = (targetX - currentX) * 0.22;
-        velocityX = (velocityX + force) * 0.72;
+        if (!isHovering) {
+          hideImmediately();
+          return;
+        }
+        const stiffness = 0.22;
+        const damping = 0.72;
+        const force = (targetX - currentX) * stiffness;
+        velocityX = (velocityX + force) * damping;
         currentX += velocityX;
         currentW += (targetW - currentW) * 0.28;
         const stretch = Math.min(1.10, Math.max(0.98, 1 + Math.abs(velocityX) * 0.008));
@@ -1934,12 +1754,18 @@
         lens.style.transform = `translate3d(${currentX}px, 0, 0) scale(${stretch.toFixed(3)}, ${squashY.toFixed(3)})`;
         rafId = requestAnimationFrame(step);
       }
-
       dock.addEventListener("pointermove", function (e) {
         const tile = e.target && e.target.closest ? e.target.closest(".cat-tile") : null;
-        if (!tile) { hideImmediately(); return; }
+        if (!tile) {
+          hideImmediately();
+          return;
+        }
         const m = getTileMetrics(tile);
-        if (!isHovering) { currentX = m.x; currentW = m.w; velocityX = 0; }
+        if (!isHovering) {
+          currentX = m.x;
+          currentW = m.w;
+          velocityX = 0;
+        }
         targetX = m.x;
         targetW = m.w;
         isHovering = true;
@@ -1950,45 +1776,40 @@
         const ratio = Math.min(1, Math.max(0, (e.clientX - rect.left) / Math.max(1, rect.width)));
         const shift = (ratio - 0.5) * 20;
         lens.style.boxShadow = `
-          inset 0 -7px 14px rgba(6, 95, 70, 0.22),
-          inset ${(-6 + shift).toFixed(1)}px 0 12px rgba(74, 222, 128, 0.30),
-          inset ${(6 + shift).toFixed(1)}px 0 12px rgba(20, 184, 166, 0.22),
-          0 8px 20px rgba(4, 28, 17, 0.16)
+          inset 0 -7px 14px rgba(14, 165, 233, 0.16),
+          inset ${(-6 + shift).toFixed(1)}px 0 12px rgba(56, 189, 248, 0.26),
+          inset ${(6 + shift).toFixed(1)}px 0 12px rgba(45, 212, 191, 0.22),
+          0 8px 20px rgba(4, 36, 32, 0.11)
         `;
         if (!rafId) rafId = requestAnimationFrame(step);
       });
-
       dock.addEventListener("pointerleave", hideImmediately);
       dock.addEventListener("mouseleave", hideImmediately);
       dock.addEventListener("pointercancel", hideImmediately);
       window.addEventListener("blur", hideImmediately);
-      document.addEventListener("visibilitychange", function () { if (document.hidden) hideImmediately(); });
+      document.addEventListener("visibilitychange", function () {
+        if (document.hidden) hideImmediately();
+      });
     }
-
-    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initLiquidDockLens);
-    else initLiquidDockLens();
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", initLiquidDockLens);
+    } else {
+      initLiquidDockLens();
+    }
   })();
   </script>
-
-  <!-- Image-Adaptive Palette Sync (Light-frosted readability guard) -->
   <script>
   (function () {
     "use strict";
     const DEFAULT_PALETTE = {
-      dominant: { r: 214, g: 245, b: 224 },
-      secondary: { r: 168, g: 224, b: 188 },
-      accent: { r: 6, g: 95, b: 70 },
-      accent2: { r: 15, g: 118, b: 110 }
+      dominant: { r: 222, g: 236, b: 233 },
+      secondary: { r: 196, g: 218, b: 222 },
+      accent: { r: 11, g: 122, b: 117 },
+      accent2: { r: 75, g: 58, b: 122 }
     };
     const paletteCache = new Map();
-
-    function mixWithTint(rgb, ratio) {
-      const tint = { r: 236, g: 253, b: 242 };
-      return {
-        r: Math.round(rgb.r * (1 - ratio) + tint.r * ratio),
-        g: Math.round(rgb.g * (1 - ratio) + tint.g * ratio),
-        b: Math.round(rgb.b * (1 - ratio) + tint.b * ratio)
-      };
+    function mixWithWhite(rgb, ratio) {
+      return { r: Math.round(rgb.r * (1 - ratio) + 255 * ratio), g: Math.round(rgb.g * (1 - ratio) + 255 * ratio), b: Math.round(rgb.b * (1 - ratio) + 255 * ratio) };
     }
     function toHex({ r, g, b }) {
       const h = (n) => Math.max(0, Math.min(255, n)).toString(16).padStart(2, "0");
@@ -2003,12 +1824,12 @@
       const scale = peak > targetMaxChannel ? targetMaxChannel / peak : Math.min(1.15, targetMaxChannel / peak);
       return { r: Math.round(Math.min(255, rgb.r * scale)), g: Math.round(Math.min(255, rgb.g * scale)), b: Math.round(Math.min(255, rgb.b * scale)) };
     }
-    function toDarkAccentHex(rgb) {
+    function toLineRgb(rgb, isLightSurface) {
+      if (!isLightSurface) return { r: Math.min(255, Math.round(rgb.r * 1.25)), g: Math.min(255, Math.round(rgb.g * 1.25)), b: Math.min(255, Math.round(rgb.b * 1.25)) };
       const peak = Math.max(rgb.r, rgb.g, rgb.b, 1);
-      const scale = peak > 105 ? 105 / peak : 0.72;
-      return toHex({ r: Math.round(rgb.r * scale), g: Math.round(rgb.g * scale), b: Math.round(rgb.b * scale) });
+      const scale = peak > 175 ? 175 / peak : 0.72;
+      return { r: Math.round(rgb.r * scale), g: Math.round(rgb.g * scale), b: Math.round(rgb.b * scale) };
     }
-
     function extractFromCanvas(sourceImg) {
       const canvas = document.createElement("canvas");
       const size = 28;
@@ -2037,9 +1858,8 @@
       candidates.sort((a, b) => b.sat - a.sat);
       const accent = candidates[0] || domRaw;
       const accent2 = candidates.find((c) => Math.hypot(c.r - accent.r, c.g - accent.g, c.b - accent.b) > 55) || secRaw;
-      return { dominant: mixWithTint(domRaw, 0.72), secondary: mixWithTint(secRaw, 0.65), accent, accent2 };
+      return { dominant: mixWithWhite(domRaw, 0.74), secondary: mixWithWhite(secRaw, 0.72), accent, accent2 };
     }
-
     function sampleImagePalette(src, existingImg) {
       const cleanSrc = String(src || "").trim();
       if (!cleanSrc) return Promise.resolve(DEFAULT_PALETTE);
@@ -2056,22 +1876,23 @@
         probe.src = cleanSrc;
       });
     }
-
     function applyPaletteToElement(el, pal) {
       if (!el || !pal) return;
       const { dominant, secondary, accent, accent2 } = pal;
       const ctaA = toButtonRgb(accent, 145), ctaB = toButtonRgb(accent2, 125);
       const ctaLum = relativeLuminance(ctaA) * 0.6 + relativeLuminance(ctaB) * 0.4;
+      const isLightSurface = relativeLuminance(dominant) > 0.35;
+      const lineRgb = toLineRgb(relativeLuminance(accent) > relativeLuminance(accent2) ? accent2 : accent, isLightSurface);
       el.style.setProperty("--pic-dominant", `${dominant.r}, ${dominant.g}, ${dominant.b}`);
       el.style.setProperty("--pic-secondary", `${secondary.r}, ${secondary.g}, ${secondary.b}`);
-      el.style.setProperty("--pic-accent", toDarkAccentHex(accent));
-      el.style.setProperty("--pic-accent-2", toDarkAccentHex(accent2));
+      el.style.setProperty("--pic-accent", toHex(accent));
+      el.style.setProperty("--pic-accent-2", toHex(accent2));
+      el.style.setProperty("--pic-line-rgb", `${lineRgb.r}, ${lineRgb.g}, ${lineRgb.b}`);
       el.style.setProperty("--pic-cta-a", `${ctaA.r}, ${ctaA.g}, ${ctaA.b}`);
       el.style.setProperty("--pic-cta-b", `${ctaB.r}, ${ctaB.g}, ${ctaB.b}`);
-      el.style.setProperty("--pic-cta-ink", ctaLum > 0.22 ? "#041d13" : "#ffffff");
-      el.style.setProperty("--pic-ink", "#041d13");
+      el.style.setProperty("--pic-cta-ink", ctaLum > 0.22 ? "#0d1b1e" : "#ffffff");
+      el.style.setProperty("--pic-ink", isLightSurface ? "#0b2b25" : "#f4faf8");
     }
-
     function syncModalPalette(card) {
       if (!card) return;
       const img = card.querySelector(":scope > img");
@@ -2085,34 +1906,26 @@
         new MutationObserver(() => sampleImagePalette(img.currentSrc || img.src, img).then((pal) => applyPaletteToElement(card, pal))).observe(img, { attributes: true, attributeFilter: ["src"] });
       }
     }
-
     function syncCardPalettes(container) {
       (container || document).querySelectorAll(".ssd-fallback-card[data-img-src], .opp-card").forEach((card) => {
         const img = card.querySelector("img");
         const src = card.getAttribute("data-img-src") || img?.currentSrc || img?.src || "";
         sampleImagePalette(src, img).then((pal) => {
-          const rA = Math.min(255, pal.dominant.r + 38);
-          const gA = Math.min(255, pal.dominant.g + 28);
-          const bA = Math.min(255, pal.dominant.b + 34);
-          const rB = Math.min(255, pal.secondary.r + 52);
-          const gB = Math.min(255, pal.secondary.g + 48);
-          const bB = Math.min(255, pal.secondary.b + 48);
-          card.style.setProperty("--card-bg-a", `rgba(${rA}, ${gA}, ${bA}, 0.90)`);
-          card.style.setProperty("--card-bg-b", `rgba(${rB}, ${gB}, ${bB}, 0.84)`);
-          card.style.setProperty("--card-accent", "#065f46");
-          card.style.setProperty("--card-ink", "#041d13");
-          card.style.setProperty("--card-body", "#133829");
-          card.style.setProperty("border", "1px solid rgba(255, 255, 255, 0.72)", "important");
+          const isLight = relativeLuminance(pal.dominant) > 0.35;
+          const lineRgb = toLineRgb(relativeLuminance(pal.accent) > relativeLuminance(pal.accent2) ? pal.accent2 : pal.accent, isLight);
+          card.style.setProperty("--card-bg-a", `rgba(${pal.dominant.r}, ${pal.dominant.g}, ${pal.dominant.b}, 0.28)`);
+          card.style.setProperty("--card-bg-b", `rgba(${pal.secondary.r}, ${pal.secondary.g}, ${pal.secondary.b}, 0.14)`);
+          card.style.setProperty("--card-accent", toHex(lineRgb));
+          card.style.setProperty("--card-ink", isLight ? "#06211c" : "#f4faf8");
+          card.style.setProperty("border", "none", "important");
           card.style.setProperty("outline", "none", "important");
           const footer = card.querySelector(".ssd-fallback-footer");
           if (footer) footer.style.setProperty("border-top", "none", "important");
         });
       });
     }
-
     window.__ssdSyncModalPalette = syncModalPalette;
     window.__ssdSyncCardPalettes = syncCardPalettes;
-
     function init() {
       document.querySelectorAll(".modal-backdrop .modal-card").forEach(syncModalPalette);
       syncCardPalettes(document);
@@ -2123,7 +1936,6 @@
         }
       }).observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ["class"] });
     }
-
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
     else init();
   })();
